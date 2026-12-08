@@ -1,0 +1,29 @@
+# Synthetic data. Values are illustrative.
+schema_version: "0.6"
+kind: flow
+id: monthly
+title: Monthly mean temperature in three cities
+subtitle: Synthetic data. Values are illustrative.
+dimensions:
+  city: {size: 3}
+  day: {size: 365, role: time}
+  month: {size: 12, role: time}
+nodes:
+  - id: daily
+    kind: data
+    label: daily temperature
+    symbol: T
+    dims: [city, day]
+  - id: monthly_mean
+    kind: op
+    label: monthly mean
+    symbol: "mean[d ∈ m]"
+    transform: {contract: {day: month}}
+  - id: monthly
+    kind: data
+    label: monthly mean temperature
+    symbol: M
+    dims: [city, month]
+edges:
+  - {source: daily, target: monthly_mean}
+  - {source: monthly_mean, target: monthly}

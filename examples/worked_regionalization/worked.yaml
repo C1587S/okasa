@@ -1,0 +1,26 @@
+# Toy values, illustrative. okasa checks every result and every invariant before it draws.
+schema_version: "0.1"
+kind: worked-example
+id: regionalization_toy
+title: How regionalization works
+subtitle: Each source region's value is shared among the target regions by its row of W, and the shares are summed.
+dimensions:
+  r: {name: source, role: spatial, labels: [s1, s2, s3, s4]}
+  t: {name: year, role: time, labels: ["2020", "2021"]}
+  a: {name: target, role: target, labels: [a1, a2]}
+arrays:
+  X: {name: value per source, dims: [r, t], quantity: value,
+      values: [[2, 4], [4, 6], [6, 2], [8, 8]]}
+  W: {name: weights, dims: [r, a], quantity: weight,
+      values: [["0.5", "0.5"], [1, 0], [0, 1], ["0.25", "0.75"]]}
+  Y: {name: value per target, dims: [a, t], quantity: value,
+      result: {op: contract, input: X, weights: W, over: r},
+      values: [[7, 10], [13, 10]]}
+invariants:
+  - {kind: sums_to, array: W, over: a, value: 1, note: per-source}
+  - {kind: same_total, arrays: [X, Y], keep: [t]}
+arrange: {kind: row, order: [X, W, Y]}
+highlight: {array: Y, cell: {a: a1, t: "2020"},
+            note: "Target a1 takes half of s1, all of s2 and a quarter of s4."}
+code: Y = W.T @ X
+caption: How one target value is made from source values and weights. The values are illustrative.

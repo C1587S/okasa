@@ -1,0 +1,145 @@
+format: 1
+id: open
+name: Open
+version: 3
+description: Pictograms of things people know, for readers outside the field. Where no thing exists, the geometric form with fills. Same grid and stroke as every okasa pack.
+license: Original work of the okasa project. Apache-2.0.
+grid: 24
+stroke: 1.5
+fallback: null
+# Pack devices. Solid shapes where the thing is solid (heap, header band, bulb), at most 30 % of the live area.
+# Where no thing exists, the geometric form with solid fills. The comment says fallback.
+# The disc (r 1.5) is the value mark. Matrix entries are short written figures. The sum-to-one mark is the
+# accountant's double rule. In before-and-after operations the changed part is solid.
+# Originality: each pictogram was compared, by construction and from memory, with the same-metaphor glyph of the
+# well-known open sets. The comment above a glyph says how this drawing differs.
+icons:
+  # data types
+  raster: {title: "values on a regular grid", tags: [data, grid, raster]}
+  vector: {title: "vector geometry, polygons", tags: [data, geometry, polygon]}
+  # table: the usual table glyph is an outline frame with a header line. Here the header is a solid band.
+  table: {title: "rows and columns", tags: [data, table, columns]}
+  array-store: {title: "chunked N-d array store", tags: [data, array, chunks, store]}
+  sparse-matrix: {title: "sparse matrix, also weights", tags: [data, matrix, sparse]}
+  time-series: {title: "values along time", tags: [data, time, series]}
+  ensemble: {title: "ensemble members or samples", tags: [data, ensemble, members]}
+  # distribution: the one bell, solid: a heap. No marks on it.
+  distribution: {title: "distribution or summary statistics", tags: [data, distribution, density]}
+  # model: fallback to the geometric form: a forest plot, one vertical zero line, three intervals with square estimates. Round knobs on stems read as sliders (C5). Limit: a dot-and-interval plot shares parts with a slider at 16 px.
+  model: {title: "fitted model or coefficients", tags: [data, model, coefficients]}
+  curve: {title: "curve or function", tags: [data, curve, function]}
+  # config: never sliders, knobs or a gear. A card of solid keys and value lines.
+  config: {title: "configuration file", tags: [data, config, settings]}
+  # manifest: the usual tag glyph lies at 45 degrees with a hole. Here an upright shipping tag with a dot eyelet and text lines.
+  manifest: {title: "manifest or provenance record", tags: [data, manifest, provenance]}
+  # script: the usual code glyphs are a brace pair or angle brackets. Here one opening brace and indented lines.
+  script: {title: "script or code", tags: [data, script, code]}
+  # archive: shared pictogram (must): the cylinder file of geometric, unchanged. Squat, ry = rx / 2, no bands.
+  archive: {title: "archive or external service", tags: [data, archive, service, store]}
+  # document: a plain portrait frame, a solid area chart (the figure) above two text lines. No folded corner, which is the construction of the common file glyphs.
+  document: {title: "document or figure", tags: [data, document, figure]}
+  # operation types
+  # load: shared pictogram (must): the store and arrow file of geometric, unchanged.
+  load: {title: "load or fetch", tags: [operation, load, read]}
+  # select: a funnel with its contents as one solid band and one item dropping out below the spout. The usual funnel is one closed outline and nothing else. No loose items above it.
+  select: {title: "select or subset", tags: [operation, select, subset, filter]}
+  # rename: the column family: the after column is one piece, only its header solid.
+  rename: {title: "rename or relabel", tags: [operation, rename, label]}
+  # join: the usual puzzle glyph is one piece with knobs. Here two pieces in one frame, locked by one tab: the key.
+  join: {title: "join or align", tags: [operation, join, align]}
+  # intersect: the usual overlap glyph is two circles. Here a square layer and a round layer, the shared part solid.
+  intersect: {title: "intersect or overlay", tags: [operation, intersect, overlay]}
+  # regrid: not a globe. Half a globe whose curved graticule becomes a square grid.
+  regrid: {title: "regrid or reproject", tags: [operation, regrid, reproject, grid]}
+  # contract: the sum sign is the usual name. Beside it the weights as one column vector, its first cell solid. No kettlebell: a pun on the word weight.
+  contract: {title: "weighted sum over an axis", tags: [operation, sum, contract]}
+  reduce: {title: "mean or sum over an axis", tags: [operation, reduce, aggregate]}
+  # statistic: the solid bell (as in distribution) keeps its full width on top. Below it an arrow to one solid value cell.
+  statistic: {title: "quantile, certainty equivalent", tags: [operation, statistic, quantile]}
+  # resample: a calendar: solid header band, two ring lines, and in the body one solid window of days. No day grid, which closed up at 16 px. Ink 36 %, above 35 % because a calendar is a table of days.
+  resample: {title: "resample in time", tags: [operation, resample, window, time]}
+  # transform: the column family: the same open header cell, every value below it changed (two solid cells). Three pieces, so it never shares the silhouette of rename (C5).
+  transform: {title: "elementwise transform", tags: [operation, transform, map]}
+  # clip: fallback to the geometric form: the high peak of a series pressed flat under the bound, the low peak free. The bound is a solid plate. No clamp and no scissors: puns on the words.
+  clip: {title: "clip or cap at a bound", tags: [operation, clip, cap, bound, winsorize]}
+  fit: {title: "fit or estimate", tags: [operation, fit, estimate, regression]}
+  # simulate: a known path (jagged, observed) that ends in a solid widening cone, the spread of what may come. One path, no branches: the fan is scenarios.
+  simulate: {title: "simulate or project", tags: [operation, simulate, project]}
+  # difference: the open delta is the usual name. Straight sides, sharp apex, 0.92 as tall as wide.
+  difference: {title: "difference, pulse minus control", tags: [operation, difference, delta]}
+  discount: {title: "discount and integrate", tags: [operation, discount, present-value]}
+  # validate: fallback to the geometric form: a series held between a lower and an upper bound. Not the spirit level: a centred bubble read as a radio button and an offset bubble as a toggle switch.
+  validate: {title: "validate or check", tags: [operation, validate, check]}
+  # write: shared pictogram (must): the arrow and store file of geometric, unchanged.
+  write: {title: "write or serialize", tags: [operation, write, save]}
+  # publish: fallback to the geometric form, allowed in every pack: a closed frame, a solid result cell inside it, the arrow leaves through the wall. Not a folder, which was close to the folder-with-arrow glyph of the common sets.
+  publish: {title: "publish", tags: [operation, publish, export]}
+  # domain concepts
+  impact-regions: {title: "impact regions, source geography", tags: [domain, regions, geography, source]}
+  # admin-units: nesting set off-centre. An irregular country, inside it toward the bottom right a rectilinear province cut into three units, one solid. One inner unit lost the plural (C5). Straight inner edges stay crisp at 16 px. No ring in a ring.
+  admin-units: {title: "administrative units, target geography", tags: [domain, admin, geography, target]}
+  basis-raster: {title: "population or area basis raster", tags: [domain, raster, basis, population]}
+  fragments: {title: "intersection fragments of sources and targets", tags: [domain, fragments, overlay]}
+  weights-per-source: {title: "weights that sum to 1 for each source", tags: [domain, weights, matrix, source]}
+  weights-per-destination: {title: "weights that sum to 1 for each target", tags: [domain, weights, matrix, target]}
+  # draws: a jar of lots with a lid band; samples as dots at several heights. Not dice.
+  draws: {title: "Monte Carlo draws or batches", tags: [domain, draws, samples, monte-carlo]}
+  # gcm-ensemble: the geometric file unchanged: the ensemble cards with the shared thermometer on the front card. No globe.
+  gcm-ensemble: {title: "climate model ensemble", tags: [domain, ensemble, climate, gcm]}
+  # scenarios: the fan of geometric with solid ends: one line splits into three branches of different length and direction. Square ends, not the three discs of the share glyph of the common sets. No signpost, a pun on the word.
+  scenarios: {title: "scenarios (RCP, SSP, IAM)", tags: [domain, scenarios, pathways]}
+  # years: a time axis drawn as a solid band, four equal ticks on it. Equal heights, so it is not a bar chart.
+  years: {title: "years", tags: [domain, time, years]}
+  time-window: {title: "time window", tags: [domain, time, window]}
+  warming-levels: {title: "warming levels", tags: [domain, warming, levels, climate]}
+  quantiles: {title: "quantiles", tags: [domain, quantiles, distribution]}
+  # mean: a seesaw. Two solid weights of different size on a beam, the solid fulcrum under their balance point, the mean. No arrow, no loose dots.
+  mean: {title: "mean", tags: [domain, mean, average]}
+  model-weights: {title: "SMME model weights", tags: [domain, weights, models, smme]}
+  # cli-stage: a console window: a deep solid title band, an output line, and a prompt line that starts with a solid cell. No chevron and no underscore cursor, the parts of the common terminal glyphs.
+  cli-stage: {title: "CLI command or pipeline stage", tags: [domain, cli, stage, command]}
+  # sector-damages: no pie. The damage-function axes with three curves of different shape that never cross: convex, straight, and one that dips first. Crossing curves became a scribble at 16 px (C5).
+  sector-damages: {title: "sector damages", tags: [domain, damages, sectors]}
+  # econ-vars: fallback to the geometric form, solid: GDP as an area, population along one axis, GDP per capita along the other. Limit: the person and coin pictogram failed at 16 px. The coin stack went grey and read as a second person, and a round coin reads as a head (C5).
+  econ-vars: {title: "GDP, population, GDP per capita", tags: [domain, economy, gdp, population]}
+  certainty-equivalent: {title: "certainty equivalent", tags: [domain, certainty-equivalent, risk]}
+  # recipe: fallback to the geometric form, with a fill: three parts gathered by a bracket into one solid whole. A choice of how damages are aggregated and valued. No bowl, a pun on the word. The modifier slot stays empty.
+  recipe: {title: "recipe", tags: [domain, recipe, dscim]}
+  # recipe-adding-up: the recipe with one square split into unequal parts, the largest solid.
+  recipe-adding-up: {title: "recipe, adding-up", tags: [domain, recipe, adding-up]}
+  # recipe-risk-aversion: the recipe with a concave utility curve that fills the slot.
+  recipe-risk-aversion: {title: "recipe, risk aversion", tags: [domain, recipe, risk-aversion]}
+  # recipe-equity: the recipe with one frame split into two equal cells. No balance (it closed up at 16 px), not the comb of years.
+  recipe-equity: {title: "recipe, equity", tags: [domain, recipe, equity]}
+  damage-function: {title: "damage function", tags: [domain, damage, function]}
+  # gmst: shared pictogram (must): the thermometer file of geometric, unchanged. The round-top tube was close to a common thermometer glyph.
+  gmst: {title: "global mean surface temperature", tags: [domain, climate, temperature, gmst]}
+  # gmsl: shared pictogram, the water-level sign (solid) over the surface line, a wave below.
+  gmsl: {title: "global mean sea level", tags: [domain, climate, sea-level, gmsl]}
+  # climate-pulse: a solid spike on the control line: the pulse, one year of extra emissions. No arrow: an arrow down onto a line is the download tray.
+  climate-pulse: {title: "FaIR climate pulse and control", tags: [domain, climate, pulse, fair]}
+  marginal-damages: {title: "marginal damages", tags: [domain, damages, marginal]}
+  # scc: a small open spike (the pulse), then the solid discount area, 3 units clear of it. Open, so the two do not merge into one heap. Never the CO2 molecule.
+  scc: {title: "social cost of carbon", tags: [domain, scc, carbon, cost]}
+aliases:
+  vector-polygons: vector
+  discounting: discount
+  extrapolate: simulate
+  parquet: table
+  csv: table
+  zarr: array-store
+  nc: array-store
+  h5: array-store
+  tif: raster
+  shp: vector
+  toml: config
+  yaml: config
+  json: config
+  consumption: econ-vars
+  constant: config
+  discount-factors: time-series
+  file-tree: archive
+  cap: clip
+  clamp: clip
+  winsorize: clip
+  censor: clip

@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1232" height="584" viewBox="0 0 1232 584" role="img" aria-labelledby="dne42a46bb-title dne42a46bb-desc">
+  <title id="dne42a46bb-title">July temperature by region, weighted by population</title>
+  <desc id="dne42a46bb-desc">Tables of July temperature by region, weighted by population: 7 data nodes and 4 operations. Schematic. Table height counts rows, not data.</desc>
+  <defs>
+    <path id="dne42a46bbg2f" d="M351 -709L296 -709L35 89L91 89Z"/>
+    <path id="dne42a46bbg2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dne42a46bbg22c5" d="M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z"/>
+    <path id="dne42a46bbg1d441" d="M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z"/>
+    <path id="dne42a46bbg1d446" d="M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z"/>
+    <path id="dne42a46bbg1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dne42a46bbg1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dne42a46bbg1d461" d="M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z"/>
+  </defs>
+  <rect width="1232" height="584" fill="#F6F7F9"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1C2733" font-weight="600">July temperature by region, weighted by population</text>
+    <text x="32" y="60" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#5B6670">Synthetic data. Values are illustrative.</text>
+  </g>
+  <g class="dn-edge" data-edge="temperature-&gt;weigh">
+    <path d="M324.00,134.00 L350.33,134.00 Q356.33,134.00 356.33,140.00 L356.33,155.64 Q356.33,161.64 362.33,161.64 L375.33,161.64" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="380.33,161.64 374.33,159.12 374.33,164.16" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="population-&gt;weigh">
+    <path d="M240.00,215.00 L318.00,215.00 Q324.00,215.00 330.00,215.00 L330.00,215.00 Q336.00,215.00 336.00,209.00 L336.00,173.64 Q336.00,167.64 342.00,167.64 L375.33,167.64" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="380.33,167.64 374.33,165.12 374.33,170.16" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="weigh-&gt;weighted">
+    <path d="M612.00,164.64 L663.00,164.64" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="668,164.64 662,162.12 662,167.16" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="weighted-&gt;sum_z">
+    <path d="M908.00,164.64 L946.33,164.64 Q952.33,164.64 952.33,170.64 L952.33,239.51 Q952.33,243.01 955.83,243.01 L959.33,243.01" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="964.33,243.01 958.33,240.49 958.33,245.53" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="membership-&gt;sum_z">
+    <path d="M240.00,305.00 L318.00,305.00 Q324.00,305.00 330.00,305.00 L330.11,305.00 Q336.00,305.00 336.00,310.89 L336.00,310.89 Q336.00,316.78 341.89,316.78 L374.00,316.78 Q380.00,316.78 386.00,316.78 L606.00,316.78 Q612.00,316.78 618.00,316.78 L620.93,316.78 Q624.00,316.78 624.00,313.71 L624.00,313.71 Q624.00,310.64 627.07,310.64 L662.00,310.64 Q668.00,310.64 674.00,310.64 L902.00,310.64 Q908.00,310.64 914.00,310.64 L930.00,310.64 Q936.00,310.64 936.00,304.64 L936.00,255.01 Q936.00,249.01 942.00,249.01 L959.33,249.01" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="964.33,249.01 958.33,246.49 958.33,251.53" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="sum_z-&gt;total_z">
+    <path d="M1164.00,246.01 L1174.00,246.01 Q1180.00,246.01 1180.00,252.01 L1180.00,380.00 Q1180.00,386.00 1174.00,386.00 L58.00,386.00 Q52.00,386.00 52.00,392.00 L52.00,420.50 Q52.00,426.00 57.50,426.00 L63.00,426.00" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="68,426 62,423.48 62,428.52" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="population-&gt;sum_w">
+    <path d="M240.00,221.00 L318.00,221.00 Q324.00,221.00 330.00,221.00 L342.00,221.00 Q348.00,221.00 348.00,227.00 L348.00,239.64 Q348.00,245.64 354.00,245.64 L375.33,245.64" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="380.33,245.64 374.33,243.12 374.33,248.16" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="membership-&gt;sum_w">
+    <path d="M240.00,299.00 L318.00,299.00 Q324.00,299.00 330.00,299.00 L342.00,299.00 Q348.00,299.00 348.00,293.00 L348.00,257.64 Q348.00,251.64 354.00,251.64 L375.33,251.64" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="380.33,251.64 374.33,249.12 374.33,254.16" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="sum_w-&gt;total_w">
+    <path d="M580.00,248.64 L606.00,248.64 Q612.00,248.64 618.00,248.64 L663.00,248.64" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="668,248.64 662,246.12 662,251.16" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="total_z-&gt;divide">
+    <path d="M240.00,426.00 L291.00,426.00" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="296,426 290,423.48 290,428.52" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="total_w-&gt;divide">
+    <path d="M856.00,248.64 L918.00,248.64 Q924.00,248.64 924.00,254.64 L924.00,392.00 Q924.00,398.00 918.00,398.00 L286.00,398.00 Q280.00,398.00 280.00,404.00 L280.00,414.00 Q280.00,420.00 286.00,420.00 L292.35,420.00" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="297.35,420 291.35,417.48 291.35,422.52" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="divide-&gt;regional">
+    <path d="M532.00,426.00 L583.00,426.00" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="588,426 582,423.48 582,428.52" fill="#7D8792"/>
+  </g>
+  <g class="dn-node" data-node="temperature" transform="translate(68 120)">
+    <title>mean July temperature per town</title>
+    <rect x="0" y="0" width="256" height="60" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">mean July temperature per town</text>
+    <line x1="0" y1="28.5" x2="256" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="temperature#town">
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" text-anchor="middle" font-weight="600">o</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">town</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="population" transform="translate(68 204)">
+    <title>population per town</title>
+    <rect x="0" y="0" width="172" height="60" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">population per town</text>
+    <line x1="0" y1="28.5" x2="172" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="population#town">
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" text-anchor="middle" font-weight="600">o</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">town</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="membership" transform="translate(68 288)">
+    <title>region of each town</title>
+    <rect x="0" y="0" width="172" height="80" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">region of each town</text>
+    <line x1="0" y1="28.5" x2="172" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="membership#town">
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" text-anchor="middle" font-weight="600">o</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">town</text>
+      <text x="160" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" text-anchor="middle" font-weight="600">−</text>
+    </g>
+    <g class="dn-row" data-row="membership#region">
+      <text x="23" y="69" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#027992" text-anchor="middle" font-weight="600">S</text>
+      <text x="32" y="69" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">region</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="weigh" transform="translate(380 150.64)">
+    <title>multiply by the weight</title>
+    <rect x="0" y="0" width="232" height="28" rx="14" fill="#FFFFFF" stroke="#1C2733" stroke-width="1.25"/>
+    <g class="dn-symbol" color="#1C2733" role="img" aria-label="X · W">
+      <g class="dn-math" fill="currentColor">
+        <title>X · W</title>
+        <use href="#dne42a46bbg1d44b" transform="translate(12 19.21) scale(0.016)"/>
+        <use href="#dne42a46bbg22c5" transform="translate(25.75 19.21) scale(0.016)"/>
+        <use href="#dne42a46bbg1d44a" transform="translate(33.99 19.21) scale(0.016)"/>
+      </g>
+    </g>
+    <text x="56.6" y="18" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">multiply by the weight</text>
+  </g>
+  <g class="dn-node" data-node="weighted" transform="translate(668 150.64)">
+    <title>temperature times population</title>
+    <rect x="0" y="0" width="240" height="60" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">temperature times population</text>
+    <line x1="0" y1="28.5" x2="240" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="weighted#town">
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" text-anchor="middle" font-weight="600">o</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">town</text>
+      <text x="228" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" text-anchor="middle" font-weight="600">−</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="sum_z" transform="translate(964 232.01)">
+    <title>sum Z over the towns</title>
+    <rect x="0" y="0" width="200" height="28" rx="14" fill="#FFFFFF" stroke="#1C2733" stroke-width="1.25"/>
+    <g class="dn-symbol" color="#1C2733" role="img" aria-label="Σ_t">
+      <g class="dn-math" fill="currentColor">
+        <title>Σ_t</title>
+        <use href="#dne42a46bbg2211" transform="translate(12 17.33) scale(0.016)"/>
+        <use href="#dne42a46bbg1d461" transform="translate(26.98 23.09) scale(0.0112)"/>
+      </g>
+    </g>
+    <text x="39.4" y="18" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">sum Z over the towns</text>
+  </g>
+  <g class="dn-node" data-node="sum_w" transform="translate(380 234.64)">
+    <title>sum W over the towns</title>
+    <rect x="0" y="0" width="200" height="28" rx="14" fill="#FFFFFF" stroke="#1C2733" stroke-width="1.25"/>
+    <g class="dn-symbol" color="#1C2733" role="img" aria-label="Σ_t">
+      <g class="dn-math" fill="currentColor">
+        <title>Σ_t</title>
+        <use href="#dne42a46bbg2211" transform="translate(12 17.33) scale(0.016)"/>
+        <use href="#dne42a46bbg1d461" transform="translate(26.98 23.09) scale(0.0112)"/>
+      </g>
+    </g>
+    <text x="39.4" y="18" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">sum W over the towns</text>
+  </g>
+  <g class="dn-node" data-node="total_z" transform="translate(68 412)">
+    <title>sum of Z per region</title>
+    <rect x="0" y="0" width="172" height="60" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">sum of Z per region</text>
+    <line x1="0" y1="28.5" x2="172" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="total_z#region">
+      <text x="11" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" text-anchor="middle" font-weight="600">Σ</text>
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#027992" text-anchor="middle" font-weight="600">S</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">region</text>
+      <text x="83.34" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">← town</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="total_w" transform="translate(668 234.64)">
+    <title>population per region</title>
+    <rect x="0" y="0" width="188" height="60" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">population per region</text>
+    <line x1="0" y1="28.5" x2="188" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="total_w#region">
+      <text x="11" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" text-anchor="middle" font-weight="600">Σ</text>
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#027992" text-anchor="middle" font-weight="600">S</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">region</text>
+      <text x="83.34" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">← town</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="divide" transform="translate(296 412)">
+    <title>divide by the population</title>
+    <rect x="0" y="0" width="236" height="28" rx="14" fill="#FFFFFF" stroke="#1C2733" stroke-width="1.25"/>
+    <g class="dn-symbol" color="#1C2733" role="img" aria-label="S / N">
+      <g class="dn-math" fill="currentColor">
+        <title>S / N</title>
+        <use href="#dne42a46bbg1d446" transform="translate(12 18.96) scale(0.016)"/>
+        <use href="#dne42a46bbg2f" transform="translate(20.54 18.96) scale(0.016)"/>
+        <use href="#dne42a46bbg1d441" transform="translate(26.72 18.96) scale(0.016)"/>
+      </g>
+    </g>
+    <text x="46.14" y="18" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">divide by the population</text>
+  </g>
+  <g class="dn-node" data-node="regional" transform="translate(588 412)">
+    <title>weighted mean July temperature per region</title>
+    <rect x="0" y="0" width="344" height="60" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">weighted mean July temperature per region</text>
+    <line x1="0" y1="28.5" x2="344" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="regional#region">
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#027992" text-anchor="middle" font-weight="600">S</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">region</text>
+    </g>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="508.5" x2="1200" y2="508.5" stroke="#D5DBE1" stroke-width="1"/>
+    <text x="32" y="526" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">Roles</text>
+    <text x="81.73" y="526" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#027992" font-weight="600">S</text>
+    <text x="92.35" y="526" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">spatial, inferred</text>
+    <text x="218.93" y="526" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" font-weight="600">o</text>
+    <text x="229.55" y="526" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">other</text>
+    <text x="32" y="544" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">Rows</text>
+    <text x="81.73" y="544" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">Σ</text>
+    <text x="92.35" y="544" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">receives a contraction</text>
+    <text x="252.04" y="544" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">←</text>
+    <text x="262.66" y="544" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">from</text>
+    <text x="303.15" y="544" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">−</text>
+    <text x="313.77" y="544" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">leaves after this node</text>
+    <text x="32" y="562" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#5B6670">Schematic. Table height counts rows, not data. Source: spec towns.</text>
+  </g>
+</svg>

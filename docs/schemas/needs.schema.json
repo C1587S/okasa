@@ -1,0 +1,600 @@
+{
+  "$defs": {
+    "Counts": {
+      "additionalProperties": false,
+      "description": "Files by status. ``present`` holds files that exist and do not differ in hash.",
+      "properties": {
+        "present": {
+          "default": 0,
+          "title": "Present",
+          "type": "integer"
+        },
+        "missing": {
+          "default": 0,
+          "title": "Missing",
+          "type": "integer"
+        },
+        "differs": {
+          "default": 0,
+          "title": "Differs",
+          "type": "integer"
+        },
+        "not_checked": {
+          "default": 0,
+          "title": "Not Checked",
+          "type": "integer"
+        }
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "FileEntry": {
+      "additionalProperties": false,
+      "description": "One file a plan names.",
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "source",
+            "derived",
+            "config",
+            "call",
+            "document"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "reads": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reads",
+          "type": "array"
+        },
+        "writes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Writes",
+          "type": "array"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pattern"
+        },
+        "status": {
+          "enum": [
+            "present, hash matches",
+            "present, hash differs",
+            "present, not hashed",
+            "missing",
+            "not checked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "via": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Via"
+        },
+        "plan": {
+          "title": "Plan",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "role",
+        "reads",
+        "writes",
+        "sha256",
+        "pattern",
+        "status",
+        "reason",
+        "via",
+        "plan"
+      ],
+      "title": "FileEntry",
+      "type": "object"
+    },
+    "IncompleteEntry": {
+      "additionalProperties": false,
+      "description": "One cause for an incomplete answer.",
+      "properties": {
+        "plan": {
+          "title": "Plan",
+          "type": "string"
+        },
+        "kind": {
+          "description": "A gap kind, or not-read, unstated, tree-leaf, pattern or chain.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan",
+        "kind",
+        "text"
+      ],
+      "title": "IncompleteEntry",
+      "type": "object"
+    },
+    "PlanEntry": {
+      "additionalProperties": false,
+      "description": "A plan that was found, read or not.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Complete"
+        },
+        "read": {
+          "title": "Read",
+          "type": "boolean"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool"
+        },
+        "gaps": {
+          "default": 0,
+          "title": "Gaps",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "label",
+        "read"
+      ],
+      "title": "PlanEntry",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "description": "A file of a plan that matches the file asked about.",
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "source",
+            "derived",
+            "config",
+            "call",
+            "document"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "reads": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reads",
+          "type": "array"
+        },
+        "writes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Writes",
+          "type": "array"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pattern"
+        },
+        "status": {
+          "enum": [
+            "present, hash matches",
+            "present, hash differs",
+            "present, not hashed",
+            "missing",
+            "not checked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "via": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Via"
+        },
+        "plan": {
+          "title": "Plan",
+          "type": "string"
+        },
+        "match": {
+          "enum": [
+            "same path",
+            "same bytes, other path",
+            "inside a named folder",
+            "same name only"
+          ],
+          "title": "Match",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "role",
+        "reads",
+        "writes",
+        "sha256",
+        "pattern",
+        "status",
+        "reason",
+        "via",
+        "plan",
+        "match"
+      ],
+      "title": "Reference",
+      "type": "object"
+    },
+    "SkippedEntry": {
+      "additionalProperties": false,
+      "description": "A file under ``--plans`` that holds no plan, with the reason.",
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "SkippedEntry",
+      "type": "object"
+    },
+    "Unreferenced": {
+      "additionalProperties": false,
+      "description": "A file that no known plan references.",
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Size"
+        },
+        "same_name": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Same Name",
+          "type": "array"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "same_name"
+      ],
+      "title": "Unreferenced",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The answer of one command. This is the JSON of ``--json`` (``okasa.needs``).",
+  "properties": {
+    "format": {
+      "const": "okasa.needs",
+      "default": "okasa.needs",
+      "title": "Format",
+      "type": "string"
+    },
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "command": {
+      "enum": [
+        "needs",
+        "who-needs",
+        "orphans"
+      ],
+      "title": "Command",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "complete": {
+      "description": "True when no plan is incomplete or unread.",
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "certain": {
+      "description": "True exactly when the exit code is 0.",
+      "title": "Certain",
+      "type": "boolean"
+    },
+    "base": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Where relative paths start: --root, document root, config hash, document hash, or null.",
+      "title": "Base"
+    },
+    "base_folder": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The base folder as a plan may show it. Never absolute.",
+      "title": "Base Folder"
+    },
+    "base_file": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "For a base found by hash: the file whose hash confirmed it.",
+      "title": "Base File"
+    },
+    "hash_limit": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Bytes. null: no limit. 0 with no_hash.",
+      "title": "Hash Limit"
+    },
+    "no_hash": {
+      "default": false,
+      "title": "No Hash",
+      "type": "boolean"
+    },
+    "incomplete": {
+      "items": {
+        "$ref": "#/$defs/IncompleteEntry"
+      },
+      "title": "Incomplete",
+      "type": "array"
+    },
+    "plans": {
+      "items": {
+        "$ref": "#/$defs/PlanEntry"
+      },
+      "title": "Plans",
+      "type": "array"
+    },
+    "skipped": {
+      "items": {
+        "$ref": "#/$defs/SkippedEntry"
+      },
+      "title": "Skipped",
+      "type": "array"
+    },
+    "searched": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Searched",
+      "type": "array"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/FileEntry"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/Reference"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "unreferenced": {
+      "items": {
+        "$ref": "#/$defs/Unreferenced"
+      },
+      "title": "Unreferenced",
+      "type": "array"
+    },
+    "counts": {
+      "$ref": "#/$defs/Counts"
+    },
+    "unmatched_records": {
+      "default": 0,
+      "title": "Unmatched Records",
+      "type": "integer"
+    },
+    "above_limit": {
+      "default": 0,
+      "title": "Above Limit",
+      "type": "integer"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "command",
+    "target",
+    "complete",
+    "certain"
+  ],
+  "title": "Okasa needs",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:x-okasa:needs:1"
+}

@@ -1,0 +1,101 @@
+# Theme `terminal-scope`, design language v2.
+# Cyan trace on black. The table face of the schema style: a table per data node,
+# pills for operations, named flags join bands. No graticule: it encodes nothing.
+# One accent, amber, for the tracked wire.
+name: terminal-scope
+family: terminal
+description: Cyan trace on black. A table per data node, named flags between bands. For screens at least 700 px wide.
+role_hue: false
+
+prefers:
+  layout: tables
+  face: table
+  icons: math
+
+colors:
+  canvas: "#05090C"
+  card: "#091418"       # table body
+  ink: "#C4F4EE"
+  muted: "#6FA4A6"
+  hair: "#14272C"       # decorative
+  faint: "#0C1A1F"      # decorative
+  grid: "#183238"       # decorative
+  edge: "#2B8079"       # edges and table frames. Darker than track, so the track reads in grayscale
+  select: "#FFFFFF"     # never the accent
+  code_bg: "#C4F4EE"
+  code_ink: "#05090C"
+  chip_ink: "#05090C"
+  track: "#FFB547"      # amber wire
+
+status:                 # fills. Shape first, word in ink. 3:1 on canvas and card,
+                        # any two of ok, warn, fail >= 1.5 luminance contrast
+  ok: "#387838"
+  warn: "#F0EC4A"
+  fail: "#FC7478"
+  unknown: "#6FA4A6"
+
+marks:                  # reader's marks, view only. No hue in this theme:
+                        # an outlined digit square, never inverse video
+  m1: "#C4F4EE"
+  m2: "#C4F4EE"
+  m3: "#C4F4EE"
+  m4: "#C4F4EE"
+
+prov:                   # no hue in this theme: the PROV graph fills with card
+  entity: "#091418"
+  activity: "#091418"
+  agent: "#091418"
+
+minard:                 # layout `minard` only. Paper, band, side band
+  paper: "#05090C"
+  band: "#0C1A1F"
+  side: "#14272C"
+
+ramp:                  # layout `worked-example` only. It refuses this theme, so these are card and edge
+  low: "#091418"
+  high: "#2B8079"
+
+fonts:
+  sans: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+  mono: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+  math: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"   # one family
+  min_size: 11
+
+type:
+  title: mono
+  label: mono
+  name: mono
+  number: mono
+
+strokes:
+  hair: 0.75
+  outline: 1.25         # table frame
+  edge: 1.25            # one wire
+  op: 1.5               # pill outline
+  lane: 3.0             # unused. Kept for shared code
+  track: 2.5
+  track_bar: 3.0        # bar at the left edge of a tracked row
+  select: 2.5
+  mark: 2.0             # outline of a node the reader marked
+
+radius:
+  card: 2
+  chip: 0
+  panel: 0
+  group: 0
+
+space:
+  unit: 4
+  pad: 8
+  row: 22               # row height
+
+roles:
+  spatial:   {color: "#C4F4EE", shades: [], dash: "", initial: "S"}
+  target:    {color: "#C4F4EE", shades: [], dash: "18 6", initial: "A"}
+  time:      {color: "#C4F4EE", shades: [], dash: "2 3", initial: "T"}
+  ensemble:  {color: "#C4F4EE", shades: [], dash: "5 2 5 7", initial: "E"}
+  scenario:  {color: "#C4F4EE", shades: [], dash: "10 3 2 3", initial: "C"}
+  statistic: {color: "#C4F4EE", shades: [], dash: "2 7", initial: "Q"}
+  category:  {color: "#C4F4EE", shades: [], dash: "16 4 4 4", initial: "K"}
+  physical:  {color: "#C4F4EE", shades: [], dash: "10 3 2 3 2 3", initial: "P"}
+  other:     {color: "#C4F4EE", shades: [], dash: "6 3", initial: "o"}

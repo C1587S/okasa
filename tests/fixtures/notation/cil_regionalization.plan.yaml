@@ -1,0 +1,476 @@
+# Synthetic, schematic plan fixture for the `notation` layout (math style).
+# The concept fixture cil_regionalization.yaml with the config records of a
+# synthetic pipeline TOML.
+# Written by a review script from the concept fixture. No real data.
+schema_version: '0.3'
+kind: flow
+id: cil_regionalization
+title: cil_regionalization · spatial aggregation of Monte Carlo projections
+subtitle: Weights are built once. Each draw is aggregated separately. Statistics come last.
+description: 'Synthetic plan fixture for the math style: the concept fixture with the config records of
+  a synthetic pipeline TOML. Schematic. Not the example spec.'
+schematic: true
+provenance:
+  repository: ClimateImpactLab/cil_regionalization
+  commit: c700662e00a38e952363250a79a8ac30516d1232
+  note: Synthetic fixture. Read from the design page, not from the tool.
+meta:
+  synthetic: true
+dimensions:
+  hierid:
+    size: 24378
+    role: spatial
+    label: impact region
+    symbol: r
+  lat:
+    role: spatial
+    label: latitude
+    symbol: \varphi
+  lon:
+    role: spatial
+    label: longitude
+    symbol: \lambda
+  GID_1:
+    role: target
+    label: GADM 4.1 level 1
+    symbol: a
+  year:
+    role: time
+    label: year
+    symbol: t
+  window:
+    role: time
+    label: time window
+    symbol: w
+    size: 3
+  batch:
+    role: ensemble
+    label: batch
+    symbol: b
+    size: 2
+  gcm:
+    role: ensemble
+    label: climate model
+    symbol: g
+    size: 2
+  rcp:
+    role: scenario
+    size: 1
+  iam:
+    role: scenario
+    size: 2
+  ssp:
+    role: scenario
+    size: 1
+  statistic:
+    role: statistic
+    label: mean and 5 quantiles
+    symbol: q
+    size: 6
+symbols:
+- symbol: n
+  label: value_col of a ratio leaf
+- symbol: d
+  label: denominator_col of a ratio leaf
+nodes:
+- id: geoms
+  kind: data
+  label: impact regions, GADM 4.1 targets
+  short: IR + GADM shapes
+  symbol: \Omega_r,\ \Omega_a
+  dims:
+  - hierid
+  - GID_1
+- id: pop
+  kind: data
+  label: population basis, GPW v4
+  short: population raster
+  symbol: p
+  dims:
+  - lat
+  - lon
+- id: generate
+  kind: op
+  concept: intersect
+  label: generate_weights
+  short: generate_weights
+  symbol: \cap
+  op: weight construction
+  code:
+    path: cil_regionalization/generate.py
+    language: Python
+  transform:
+    reduce:
+    - lat
+    - lon
+  formula:
+    lhs: W_{r,a}
+    cases:
+    - value: P_{r,a} \,/\, \sum_{a'} P_{r,a'}
+      when: per_source
+    - value: P_{r,a} \,/\, \sum_{r'} P_{r',a}
+      when: per_destination
+  notes:
+  - $P_{r,a} = p(\Omega_r \cap \Omega_a),$ the basis raster summed over the overlap.
+  - Normalization is set in the weights TOML, default per_destination.
+  - A group whose $P$ sums to 0 takes area weights (fallback area).
+- id: fetch
+  kind: external
+  label: fetch_weights
+  short: fetch_weights
+  symbol: \operatorname{fetch}
+  code:
+    path: cil_regionalization/fetch.py
+    language: Python
+  dims:
+  - hierid
+  - GID_1
+  system: Zenodo
+- id: wts
+  kind: data
+  label: weights artifact and manifest
+  short: weights
+  symbol: W
+  dims:
+  - hierid
+  - GID_1
+  config:
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: weights.dir
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: weights.stem
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: weights.weight
+- id: tree
+  kind: data
+  label: leaf values and histclim siblings
+  short: leaves
+  symbol: V,\ V^{\mathrm{hist}}
+  dims:
+  - hierid
+  - year
+  - batch
+  - rcp
+  - gcm
+  - iam
+  - ssp
+  config:
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.root
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.levels
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.exclude
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.filename
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.expect
+    dim: batch
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.expect
+    dim: gcm
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.expect
+    dim: rcp
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.expect
+    dim: iam
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.expect
+    dim: ssp
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: data.format
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: data.region_dim
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: data.value_col
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: data.denominator_col
+- id: subtract
+  kind: op
+  concept: difference
+  label: subtract histclim
+  short: subtract
+  symbol: V - V^{\mathrm{hist}}
+  op: difference
+  code:
+    path: cil_regionalization/pipelines/montecarlo.py
+    language: Python
+  caveats:
+  - only when subtract_filename is set
+  - not with ratio
+  formula:
+    lhs: x_{r,t,b,g,\ldots}
+    cases:
+    - value: V_{r,t,b,g,\ldots} - V^{\mathrm{hist}}_{r,t,b,g,\ldots}
+      when: subtract_filename set
+    - value: V_{r,t,b,g,\ldots}
+      when: otherwise
+  notes:
+  - Row for row, before any weighting. Every row must match. Not with ratio.
+  config:
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: tree.subtract_filename
+- id: x
+  kind: data
+  label: leaf values or differences
+  short: values
+  symbol: x
+  dims:
+  - hierid
+  - year
+  - batch
+  - rcp
+  - gcm
+  - iam
+  - ssp
+- id: apply
+  kind: op
+  concept: contract
+  label: apply_weights · extensive
+  short: extensive
+  symbol: \sum_r
+  op: weighted contraction
+  code:
+    path: cil_regionalization/apply.py
+    language: Python
+  needs_normalization: per_source
+  transform:
+    contract:
+      hierid: GID_1
+  formula: y_{a,t,b,g,\ldots} = \sum_r W_{r,a}\, x_{r,t,b,g,\ldots}
+  notes:
+  - Totals are checked to balance for extensive and ratio.
+  config:
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: data.kind
+    value: extensive
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: data.version
+- id: apply_intensive
+  kind: op
+  concept: contract
+  label: apply_weights · intensive
+  short: intensive
+  symbol: \sum_r \,/\, \sum_r
+  op: weighted mean
+  code:
+    path: cil_regionalization/apply.py
+    language: Python
+  needs_normalization: per_destination
+  transform:
+    contract:
+      hierid: GID_1
+  formula: y_{a,t,b,g,\ldots} = \sum_{r\in R_{t,b,g,\ldots}} W_{r,a}\, x_{r,t,b,g,\ldots} \,/\, \sum_{r\in
+    R_{t,b,g,\ldots}} W_{r,a}
+  notes:
+  - $R_{t,b,g,\ldots}$ the sources $r$ where $x_{r,t,b,g,\ldots}$ has a value.
+- id: apply_ratio
+  kind: op
+  concept: contract
+  label: apply_weights · ratio
+  short: ratio
+  symbol: \sum_r \,/\, \sum_r
+  op: ratio of two contractions
+  code:
+    path: cil_regionalization/apply.py
+    language: Python
+  needs_normalization: per_source
+  needs:
+  - x = (n,\, d)
+  - no subtract_filename
+  transform:
+    contract:
+      hierid: GID_1
+  formula: y_{a,t,b,g,\ldots} = \sum_r W_{r,a}\, n_{r,t,b,g,\ldots} \,/\, \sum_r W_{r,a}\, d_{r,t,b,g,\ldots}
+  notes:
+  - $n,\ d$ value_col and denominator_col of the leaf. Ratio reads no $V^{\mathrm{hist}}$.
+- id: leaves
+  kind: data
+  label: aggregated leaves, not written
+  short: aggregated leaves
+  symbol: y
+  dims:
+  - GID_1
+  - year
+  - batch
+  - rcp
+  - gcm
+  - iam
+  - ssp
+  config:
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: output.write_leaves
+- id: smme
+  kind: data
+  label: SMME model weights
+  short: SMME weights
+  symbol: \omega
+  dims:
+  - gcm
+  config:
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.model_weights
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.model_weight_level
+- id: stats
+  kind: op
+  concept: statistic
+  label: window means → pooled statistics
+  short: window mean → pool
+  symbol: S^{\omega}_{q;\,b,g}\circ\operatorname{mean}_{t\in w}
+  op: weighted mean if $q = \mathrm{mean},$ else weighted quantile $q$
+  code:
+    path: cil_regionalization/stats.py
+    language: Python
+  transform:
+    reduce:
+    - year
+    - batch
+    - gcm
+    introduce:
+    - window
+    - statistic
+  formula:
+  - \bar{y}_{a,w,b,g,\ldots} = \operatorname{mean}_{t\in w}\, y_{a,t,b,g,\ldots}
+  - z_{a,w,q,\ldots} = S^{\omega}_{q;\,b,g}\, \bar{y}_{a,w,b,g,\ldots}
+  notes:
+  - $w \in \{[2020, 2039],\ [2040, 2059],\ [2080, 2099]\},$ NaN skipped.
+  - '$S^{\omega}_{q;\,b,g}\,\bar{y} = \sum_{b,g} \omega_g\, \bar{y}_{a,w,b,g,\ldots} \,/\, \sum_{b,g}
+    \omega_g$ for $q = \mathrm{mean},$ else $\min\{\xi : F_{a,w,\ldots}(\xi) \ge q\}$ (inverted_cdf).'
+  - $F_{a,w,\ldots}(\xi)$ is the weighted share of $\bar{y}_{a,w,b,g,\ldots}$ at or below $\xi.$ $\omega_g$
+    is the SMME weight of $g,$ equal for every $b.$
+  - $q \in \{\mathrm{mean},\ 0.05,\ 0.17,\ 0.5,\ 0.83,\ 0.95\}.$
+  config:
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.time_reduction
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.summation
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.sample_dims
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.quantile_method
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.windows
+    dim: window
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.include_mean
+    dim: statistic
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: stats.quantiles
+    dim: statistic
+- id: out
+  kind: data
+  label: statistics, <stem>.parquet
+  short: statistics
+  symbol: z
+  dims:
+  - GID_1
+  - window
+  - rcp
+  - iam
+  - ssp
+  - statistic
+  config:
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: output.dir
+  - file: tests/fixtures/adapters/cil_regionalization/config.synthetic.toml
+    key: output.stem
+edges:
+- source: geoms
+  target: generate
+- source: pop
+  target: generate
+- source: generate
+  target: wts
+- source: fetch
+  target: wts
+- source: tree
+  target: subtract
+- source: subtract
+  target: x
+- source: x
+  target: apply
+  port: values
+- source: wts
+  target: apply
+  port: weights
+- source: x
+  target: apply_intensive
+  port: values
+- source: wts
+  target: apply_intensive
+  port: weights
+- source: x
+  target: apply_ratio
+  port: values
+- source: wts
+  target: apply_ratio
+  port: weights
+- source: apply
+  target: leaves
+- source: apply_intensive
+  target: leaves
+- source: apply_ratio
+  target: leaves
+- source: leaves
+  target: stats
+- source: smme
+  target: stats
+  port: model_weights
+- source: stats
+  target: out
+groups:
+- id: build
+  kind: stage
+  label: Build weights · once, versioned
+  members:
+  - geoms
+  - pop
+  - generate
+  - fetch
+  tag: a
+- id: apply_stage
+  kind: stage
+  label: Apply per draw
+  members:
+  - wts
+  - tree
+  - subtract
+  - x
+  - apply
+  - apply_intensive
+  - apply_ratio
+  - leaves
+  tag: b
+- id: summarize
+  kind: stage
+  label: Summarize
+  members:
+  - smme
+  - stats
+  - out
+  tag: c
+- id: weights_source
+  kind: one_of
+  label: build or fetch
+  members:
+  - generate
+  - fetch
+  default: generate
+- id: kind
+  kind: one_of
+  label: kind
+  members:
+  - apply
+  - apply_intensive
+  - apply_ratio
+  default: apply
+main_path:
+- tree
+- subtract
+- x
+- apply
+- leaves
+- stats
+- out

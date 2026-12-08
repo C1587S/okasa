@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="804" viewBox="0 0 480 804" role="img" aria-labelledby="dn36635621-title dn36635621-desc">
+  <title id="dn36635621-title">July temperature by region, weighted by population</title>
+  <desc id="dn36635621-desc">July temperature by region, weighted by population</desc>
+  <defs>
+    <path id="dn36635621g1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn36635621g1d441" d="M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z"/>
+    <path id="dn36635621g1d446" d="M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z"/>
+    <path id="dn36635621g1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dn36635621g1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dn36635621g1d44c" d="M715 -657L496 -657L490 -627C538 -627 549 -619 549 -604C549 -591 539 -574 528 -561L341 -329L336 -329L309 -412L251 -558C245 -573 241 -587 241 -600C241 -614 259 -627 315 -627L321 -657L63 -657L57 -627C107 -627 131 -616 182 -491L268 -276L238 -131C220 -42 205 -30 116 -30L111 0L405 0L410 -30C327 -30 309 -43 328 -131L359 -281L557 -528C623 -609 649 -622 709 -627Z"/>
+    <path id="dn36635621g1d44d" d="M559 -186L529 -186C473 -75 448 -41 334 -41L129 -41L129 -46L633 -629L639 -657L153 -657L116 -492L148 -492C191 -603 222 -615 325 -615L508 -615L508 -611L2 -29L-3 0L501 0Z"/>
+  </defs>
+  <rect width="480" height="804" fill="#F3ECDF"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">July temperature by region, weighted by</text>
+    <text x="32" y="62.5" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">population</text>
+    <text x="32" y="87" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Synthetic data. Values are illustrative.</text>
+    <text x="32" y="105" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Band width is 144 px at 10,000,000 cells and grows with the square</text>
+    <text x="32" y="123" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">root of the count, the same in every figure. Bands of 1,085 cells or</text>
+    <text x="32" y="141" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">fewer are 1.5 px wide. Widths do not add up at a join. Sizes come</text>
+    <text x="32" y="159" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">from the spec.</text>
+  </g>
+  <g class="dn-scale-key">
+    <polygon points="32,185 104,185 128,189.92 128,194.48 104,199.4 32,199.4" fill="#D8B48A" stroke="#1F2D3D" stroke-width="0.75" stroke-linejoin="round"/>
+    <text x="136" y="196.2" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">100,000 (14.4 px)</text>
+    <polygon points="32,209.4 104,209.4 128,210.93 128,212.43 104,213.95 32,213.95" fill="#D8B48A" stroke="#1F2D3D" stroke-width="0.75" stroke-linejoin="round"/>
+    <text x="136" y="215.68" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">10,000 (4.6 px)</text>
+    <polygon points="32,233.4 104,233.4 128,233.4 128,234.9 104,234.9 32,234.9" fill="#D8B48A" stroke="#1F2D3D" stroke-width="0.75" stroke-linejoin="round"/>
+    <text x="136" y="238.15" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">1,085 or fewer (1.5 px)</text>
+  </g>
+  <g class="dn-symbol-key">
+    <text x="32" y="267.4" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">X mean July temperature per town · W population per town · M region of each</text>
+    <text x="32" y="282.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">town · Z temperature times population · N population per region · S sum of Z per</text>
+    <text x="32" y="297.1" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">region · Y weighted mean July temperature per region</text>
+  </g>
+  <g class="dn-bands">
+    <path d="M78.83 400.55 L78.94 403.55 L79.24 406.55 L79.72 409.55 L80.37 412.55 L81.16 415.55 L82.07 418.55 L83.1 421.55 L84.21 424.55 L85.4 427.55 L86.64 430.55 L87.91 433.55 L89.2 436.55 L90.5 439.55 L91.77 442.55 L93.01 445.55 L94.2 448.55 L95.31 451.55 L96.34 454.55 L97.25 457.55 L98.04 460.55 L98.69 463.55 L99.17 466.55 L99.47 469.55 L99.58 472.55" fill="none" stroke="#1F2D3D" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
+    <path d="M120.33 496.55 L120.22 499.55 L119.92 502.55 L119.44 505.55 L118.79 508.55 L118 511.55 L117.09 514.55 L116.06 517.55 L114.95 520.55 L113.76 523.55 L112.52 526.55 L111.25 529.55 L109.95 532.55 L108.66 535.55 L107.39 538.55 L106.15 541.55 L104.96 544.55 L103.85 547.55 L102.82 550.55 L101.91 553.55 L101.12 556.55 L100.47 559.55 L99.99 562.55 L99.69 565.55 L99.58 568.55" fill="none" stroke="#1F2D3D" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
+    <path d="M78.83 592.55 L78.94 595.55 L79.24 598.55 L79.72 601.55 L80.37 604.55 L81.16 607.55 L82.07 610.55 L83.1 613.55 L84.21 616.55 L85.4 619.55 L86.64 622.55 L87.91 625.55 L89.2 628.55 L90.5 631.55 L91.77 634.55 L93.01 637.55 L94.2 640.55 L95.31 643.55 L96.34 646.55 L97.25 649.55 L98.04 652.55 L98.69 655.55 L99.17 658.55 L99.47 661.55 L99.58 664.55" fill="none" stroke="#1F2D3D" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
+    <polygon points="100.33,376.55 100.33,472.55 100.33,496.55 100.33,568.55 100.33,592.55 100.33,664.55 100.33,688.55 100.33,704.55 98.83,704.55 98.83,688.55 98.83,664.55 98.83,592.55 98.83,568.55 98.83,496.55 98.83,472.55 98.83,376.55" fill="#D8B48A" stroke="#1F2D3D" stroke-width="0.75" stroke-linejoin="round"/>
+  </g>
+  <g class="dn-band-labels">
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="W">
+      <title>W</title>
+      <use href="#dn36635621g1d44a" transform="translate(78.08 340.55) scale(0.014)"/>
+    </g>
+    <text x="94.81" y="340.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">· 1.2</text>
+    <text x="78.08" y="354.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">10</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M">
+      <title>M</title>
+      <use href="#dn36635621g1d440" transform="translate(125.58 436.55) scale(0.014)"/>
+    </g>
+    <text x="141.69" y="436.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">· 1.3</text>
+    <text x="125.58" y="450.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">20</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="N">
+      <title>N</title>
+      <use href="#dn36635621g1d441" transform="translate(32 570.55) scale(0.014)"/>
+    </g>
+    <text x="45.94" y="570.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">· 2.2</text>
+    <text x="73.58" y="584.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2</text>
+  </g>
+  <g class="dn-coverage">
+  </g>
+  <g class="dn-stations">
+    <line x1="99.58" y1="376.55" x2="175.33" y2="376.55" stroke="#7C8894" stroke-width="0.5"/>
+    <line x1="99.58" y1="472.55" x2="175.33" y2="472.55" stroke="#7C8894" stroke-width="0.5"/>
+    <line x1="99.58" y1="568.55" x2="175.33" y2="568.55" stroke="#7C8894" stroke-width="0.5"/>
+    <line x1="99.58" y1="664.55" x2="175.33" y2="664.55" stroke="#7C8894" stroke-width="0.5"/>
+  </g>
+  <g class="dn-notes">
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X">
+      <title>X</title>
+      <use href="#dn36635621g1d44b" transform="translate(181.33 379.05) scale(0.014)"/>
+    </g>
+    <text x="194.2" y="379.05" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">· 1.1</text>
+    <text x="181.33" y="394.05" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">10</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Z">
+      <title>Z</title>
+      <use href="#dn36635621g1d44d" transform="translate(181.33 466.55) scale(0.014)"/>
+    </g>
+    <text x="193.76" y="466.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">· map</text>
+    <text x="181.33" y="483.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">no change</text>
+    <text x="181.33" y="498.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">10</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="S">
+      <title>S</title>
+      <use href="#dn36635621g1d446" transform="translate(181.33 562.55) scale(0.014)"/>
+    </g>
+    <text x="192.75" y="562.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">· contract</text>
+    <text x="181.33" y="579.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">town</text>
+    <text x="215.8" y="579.55" font-size="14" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">→</text>
+    <text x="232.07" y="579.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">region</text>
+    <text x="181.33" y="594.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Y">
+      <title>Y</title>
+      <use href="#dn36635621g1d44c" transform="translate(181.33 658.55) scale(0.014)"/>
+    </g>
+    <text x="193.78" y="658.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">· map</text>
+    <text x="181.33" y="675.55" font-size="14" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic">no change</text>
+    <text x="181.33" y="690.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2</text>
+  </g>
+  <g class="dn-credit">
+    <text x="32" y="736.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">After Ch. J. Minard, 1869.</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="748.55" x2="448" y2="748.55" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="768.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Positions carry no size. Band width follows the scale above.</text>
+  </g>
+</svg>

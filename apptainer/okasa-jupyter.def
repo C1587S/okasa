@@ -1,0 +1,22 @@
+Bootstrap: localimage
+From: okasa.sif
+
+# okasa with JupyterLab, for notebooks on a compute node.
+# Build okasa.sif first, then from the repository root:
+#   apptainer build okasa-jupyter.sif apptainer/okasa-jupyter.def
+
+%post
+    set -eu
+    pip install --no-cache-dir uv==0.13.9
+    uv pip install --python /opt/okasa/bin/python --no-cache "jupyterlab>=4"
+    rm -rf /root/.cache
+
+%runscript
+    exec jupyter lab "$@"
+
+%help
+    Start JupyterLab on a compute node:
+        apptainer exec okasa-jupyter.sif jupyter lab --no-browser --port 8888 --ip 127.0.0.1
+
+    Then open a tunnel from your machine:
+        ssh -N -L 8888:<node>:8888 <user>@<login-host>

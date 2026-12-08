@@ -1,0 +1,76 @@
+# Synthetic data. Values are illustrative.
+schema_version: "0.6"
+kind: flow
+id: towns
+title: July temperature by region, weighted by population
+subtitle: Synthetic data. Values are illustrative.
+dimensions:
+  town: {size: 10}
+  region: {size: 2}
+nodes:
+  - id: temperature
+    kind: data
+    label: mean July temperature per town
+    symbol: X
+    dims: [town]
+  - id: population
+    kind: data
+    label: population per town
+    symbol: W
+    dims: [town]
+  - id: membership
+    kind: data
+    label: region of each town
+    symbol: M
+    dims: [town, region]
+  - id: weigh
+    kind: op
+    label: multiply by the weight
+    symbol: X · W
+  - id: weighted
+    kind: data
+    label: temperature times population
+    symbol: Z
+    dims: [town]
+  - id: sum_z
+    kind: op
+    label: sum Z over the towns
+    symbol: Σ_t
+    transform: {contract: {town: region}}
+  - id: sum_w
+    kind: op
+    label: sum W over the towns
+    symbol: Σ_t
+    transform: {contract: {town: region}}
+  - id: total_z
+    kind: data
+    label: sum of Z per region
+    symbol: S
+    dims: [region]
+  - id: total_w
+    kind: data
+    label: population per region
+    symbol: N
+    dims: [region]
+  - id: divide
+    kind: op
+    label: divide by the population
+    symbol: S / N
+  - id: regional
+    kind: data
+    label: weighted mean July temperature per region
+    symbol: Y
+    dims: [region]
+edges:
+  - {source: temperature, target: weigh}
+  - {source: population, target: weigh}
+  - {source: weigh, target: weighted}
+  - {source: weighted, target: sum_z}
+  - {source: membership, target: sum_z}
+  - {source: sum_z, target: total_z}
+  - {source: population, target: sum_w}
+  - {source: membership, target: sum_w}
+  - {source: sum_w, target: total_w}
+  - {source: total_z, target: divide}
+  - {source: total_w, target: divide}
+  - {source: divide, target: regional}

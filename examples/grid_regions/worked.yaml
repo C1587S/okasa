@@ -1,0 +1,39 @@
+# Made by data.py from the files in data/. Synthetic data. Values are illustrative.
+schema_version: "0.1"
+kind: worked-example
+id: grid_regions
+title: A 4 × 4 grid averaged into two regions
+subtitle: Each cell counts by the share of its area in a region. Synthetic data.
+dimensions:
+  y: {name: row, role: spatial, labels: [r1, r2, r3, r4]}
+  x: {name: column, role: spatial, labels: [c1, c2, c3, c4]}
+  g: {name: region, role: target, labels: [west, east]}
+arrays:
+  X: {name: temperature, dims: [y, x], quantity: temperature,
+      values: [[12, 14, 17, 20], [13, 16, 18, 21], [13, 14, 15, 17], [15, 16, 19, 20]]}
+  W: {name: share of the cell, dims: [y, x, g], quantity: share,
+      values: [[[1, 0], [1, 0], [0, 1], [0, 1]], [[1, 0], [1, 0], [0, 1], [0, 1]], [[1, 0], [0.5, 0.5], [0, 1], [0, 1]], [[1, 0], [0.5, 0.5], [0, 1], [0, 1]]]}
+  Z: {name: W times X, dims: [y, x, g], quantity: product,
+      result: {op: multiply, input: W, other: X},
+      values: [[[12, 0], [14, 0], [0, 17], [0, 20]], [[13, 0], [16, 0], [0, 18], [0, 21]], [[13, 0], [7, 7], [0, 15], [0, 17]], [[15, 0], [8, 8], [0, 19], [0, 20]]]}
+  P: {name: sum of Z per row, dims: [y, g], quantity: product,
+      result: {op: sum, input: Z, over: x}, values: [[26, 37], [29, 39], [20, 39], [23, 47]]}
+  S: {name: sum of Z, dims: [g], quantity: product,
+      result: {op: sum, input: P, over: y}, values: [98, 162]}
+  Q: {name: area per row, dims: [y, g], quantity: area,
+      result: {op: sum, input: W, over: x}, values: [[2, 2], [2, 2], [1.5, 2.5], [1.5, 2.5]]}
+  A: {name: area in cells, dims: [g], quantity: area,
+      result: {op: sum, input: Q, over: y}, values: [7, 9]}
+  Y: {name: mean temperature, dims: [g], quantity: temperature,
+      result: {op: divide, input: S, other: A}, values: [14, 18]}
+invariants:
+  - {kind: sums_to, array: W, over: g, value: 1, note: each cell is shared out in full}
+  - {kind: same_total, arrays: [Z, S]}
+  - {kind: same_total, arrays: [W, A]}
+arrange: {kind: row, order: [X, W, Z, P, S, Q, A, Y]}
+highlight:
+  array: Y
+  cell: {g: west}
+  note: The two cut cells of column c2 count half in the west. Columns c3 and c4 do not count in the west.
+code: Y = (W * X).sum(["y", "x"]) / W.sum(["y", "x"])
+caption: Mean temperature of two regions from a 4 × 4 grid. Synthetic data. Values are illustrative.

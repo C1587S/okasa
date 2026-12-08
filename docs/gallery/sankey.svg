@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="487.05" viewBox="0 0 700 487.05" role="img" aria-labelledby="dn2ea1ea7e-title dn2ea1ea7e-desc">
+  <title id="dn2ea1ea7e-title">July temperature from stations to regions</title>
+  <desc id="dn2ea1ea7e-desc">Volume Sankey of July temperature from stations to regions: 3 arrays through 3 steps, sizes unknown, every band 8 px wide.</desc>
+  <defs>
+    <path id="dn2ea1ea7eg1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn2ea1ea7eg1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dn2ea1ea7eg1d44c" d="M715 -657L496 -657L490 -627C538 -627 549 -619 549 -604C549 -591 539 -574 528 -561L341 -329L336 -329L309 -412L251 -558C245 -573 241 -587 241 -600C241 -614 259 -627 315 -627L321 -657L63 -657L57 -627C107 -627 131 -616 182 -491L268 -276L238 -131C220 -42 205 -30 116 -30L111 0L405 0L410 -30C327 -30 309 -43 328 -131L359 -281L557 -528C623 -609 649 -622 709 -627Z"/>
+  </defs>
+  <rect width="700" height="487.05" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">July temperature from stations to regions</text>
+    <text x="32" y="64.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Synthetic data. Values are illustrative.</text>
+    <text x="32" y="82.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">The spec declares sizes but no dtype, so no band has a size in bytes. Every band has one width, except</text>
+    <text x="32" y="100.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">where the spec states coverage: there the band that enters is wider and splits by count.</text>
+  </g>
+  <g class="dn-bands">
+    <title>Bands</title>
+    <g class="dn-node" data-node="readings">
+      <title>mean July temperature per station</title>
+      <path d="M36.00,192.50 C224.00,192.50 224.00,217.50 412.00,217.50 L412.00,247.50 C224.00,247.50 224.00,222.50 36.00,222.50 Z" fill="#D3D8DE"/>
+      <path d="M36.00,192.50 C224.00,192.50 224.00,217.50 412.00,217.50" fill="none" stroke="#7C8894" stroke-width="0.75" stroke-dasharray="2 2" stroke-linecap="butt" stroke-linejoin="round"/>
+      <path d="M36.00,222.50 C224.00,222.50 224.00,247.50 412.00,247.50" fill="none" stroke="#7C8894" stroke-width="0.75" stroke-dasharray="2 2" stroke-linecap="butt" stroke-linejoin="round"/>
+    </g>
+    <g class="dn-node" data-node="lookup">
+      <title>region of each station</title>
+      <path d="M36.00,276.50 C224.00,276.50 224.00,251.50 412.00,251.50 L412.00,259.50 C224.00,259.50 224.00,284.50 36.00,284.50 Z" fill="#D3D8DE"/>
+      <path d="M36.00,276.50 C224.00,276.50 224.00,251.50 412.00,251.50" fill="none" stroke="#7C8894" stroke-width="0.75" stroke-dasharray="2 2" stroke-linecap="butt" stroke-linejoin="round"/>
+      <path d="M36.00,284.50 C224.00,284.50 224.00,259.50 412.00,259.50" fill="none" stroke="#7C8894" stroke-width="0.75" stroke-dasharray="2 2" stroke-linecap="butt" stroke-linejoin="round"/>
+    </g>
+    <g class="dn-node" data-node="regional">
+      <title>mean July temperature per region</title>
+      <path d="M416.00,217.50 C444.00,217.50 444.00,217.50 472.00,217.50 L472.00,242.50 C444.00,242.50 444.00,242.50 416.00,242.50 Z" fill="#D3D8DE"/>
+      <path d="M416.00,217.50 C444.00,217.50 444.00,217.50 472.00,217.50" fill="none" stroke="#7C8894" stroke-width="0.75" stroke-dasharray="2 2" stroke-linecap="butt" stroke-linejoin="round"/>
+      <path d="M416.00,242.50 C444.00,242.50 444.00,242.50 472.00,242.50" fill="none" stroke="#7C8894" stroke-width="0.75" stroke-dasharray="2 2" stroke-linecap="butt" stroke-linejoin="round"/>
+      <rect x="472" y="217.5" width="4" height="25" fill="#1F2D3D"/>
+    </g>
+  </g>
+  <g class="dn-steps">
+    <title>Steps</title>
+    <g class="dn-node" data-node="readings">
+      <title>1.1 load</title>
+      <rect x="32" y="192.5" width="4" height="30" fill="#1F2D3D"/>
+    </g>
+    <g class="dn-node" data-node="lookup">
+      <title>1.2 load</title>
+      <rect x="32" y="276.5" width="4" height="8" fill="#1F2D3D"/>
+    </g>
+    <g class="dn-node" data-node="region_mean">
+      <title>2.1 contract</title>
+      <rect x="412" y="204.5" width="4" height="55" fill="#1F2D3D"/>
+    </g>
+  </g>
+  <g class="dn-coverage">
+    <title>Targets left out</title>
+    <rect x="416" y="246.5" width="24" height="5" fill="#D3D8DE"/>
+    <line x1="416" y1="246.5" x2="440" y2="246.5" stroke="#7C8894" stroke-width="0.75" stroke-dasharray="2 2" stroke-linecap="butt"/>
+    <line x1="416" y1="251.5" x2="440" y2="251.5" stroke="#7C8894" stroke-width="0.75" stroke-dasharray="2 2" stroke-linecap="butt"/>
+    <rect x="440" y="245" width="2" height="8" fill="#1F2D3D"/>
+    <text x="450" y="254" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">2 of 12 stations left out</text>
+    <text x="450" y="268" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">no region in the lookup table</text>
+  </g>
+  <g class="dn-labels">
+    <title>Band labels</title>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X">
+      <title>X</title>
+      <use href="#dn2ea1ea7eg1d44b" transform="translate(44 151.5) scale(0.014)"/>
+    </g>
+    <text x="56.52" y="151.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">mean July temperature per</text>
+    <text x="44" y="169.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">station</text>
+    <text x="44" y="184.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1.1 · bytes ?</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M">
+      <title>M</title>
+      <use href="#dn2ea1ea7eg1d440" transform="translate(44 301.5) scale(0.014)"/>
+    </g>
+    <text x="59.77" y="301.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">region of each station</text>
+    <text x="44" y="316.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1.2 · bytes ?</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Y">
+      <title>Y</title>
+      <use href="#dn2ea1ea7eg1d44c" transform="translate(484 176.5) scale(0.014)"/>
+    </g>
+    <text x="496.1" y="176.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">mean July temperature per</text>
+    <text x="484" y="194.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">region</text>
+    <text x="484" y="209.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2.1 · bytes ?</text>
+  </g>
+  <g class="dn-axis">
+    <title>Steps</title>
+    <line x1="34" y1="340.5" x2="34" y2="344.5" stroke="#7C8894" stroke-width="1" stroke-linecap="butt"/>
+    <text x="34" y="358.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">load</text>
+    <line x1="414" y1="340.5" x2="414" y2="344.5" stroke="#7C8894" stroke-width="1" stroke-linecap="butt"/>
+    <text x="414" y="358.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.1 contract</text>
+  </g>
+  <text x="32" y="396.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Index letters. s station · r region (spatial, inferred)</text>
+  <g class="dn-footer">
+    <line x1="32" y1="423.35" x2="668" y2="423.35" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="443.35" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Positions carry no size. Plan of stations. okasa drew this from the spec and ran nothing.</text>
+    <text x="32" y="458.2" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Coverage is stated in the spec. okasa did not measure it.</text>
+  </g>
+</svg>

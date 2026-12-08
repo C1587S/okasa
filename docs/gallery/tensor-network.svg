@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="557.7" viewBox="0 0 700 557.7" role="img" aria-labelledby="dn9abc8f5b-title dn9abc8f5b-desc">
+  <title id="dn9abc8f5b-title">Two orders of the same two steps</title>
+  <desc id="dn9abc8f5b-desc">Tensor network of 2 variants of Two orders of the same two steps across 3 stages. Each leg is one of 3 dimensions.</desc>
+  <defs>
+    <path id="dn9abc8f5bg2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dn9abc8f5bg1d444" d="M685 -409C685 -545 610 -669 432 -669C219 -669 60 -492 60 -252C61 -82 145 -1 301 8L316 51C348 136 410 173 564 173L614 173L619 145C476 145 436 60 396 0L396 -3C555 -39 685 -176 685 -409ZM583 -415C583 -187 485 -31 324 -31C206 -31 163 -115 163 -243C162 -484 283 -626 417 -626C533 -626 583 -539 583 -415Z"/>
+    <path id="dn9abc8f5bg1d466" d="M251 -325C239 -405 232 -437 210 -475L195 -475L53 -464L53 -435C53 -435 74 -437 88 -437C149 -437 154 -388 161 -343L220 9C192 52 112 165 93 165C71 165 60 112 22 112C-1 112 -17 125 -17 155C-17 192 18 220 60 220C136 220 197 112 289 -15C341 -87 398 -173 452 -268C484 -322 496 -367 496 -406C496 -449 470 -482 433 -482C404 -482 389 -464 389 -443C389 -405 438 -377 438 -351C438 -327 429 -303 405 -264L290 -79L284 -79L275 -179Z"/>
+  </defs>
+  <rect width="700" height="557.7" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Two orders of the same two steps</text>
+    <rect x="488.71" y="24" width="179.29" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="495.71" y="39" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · no data attached</text>
+  </g>
+  <g class="dn-heading">
+    <text x="307.56" y="74" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">after the first step</text>
+    <text x="455.56" y="74" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">percentiles</text>
+    <text x="111.56" y="74" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">hot days</text>
+  </g>
+  <text x="185.56" y="109" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600" letter-spacing="0.08em">TOTAL FIRST</text>
+  <line x1="185.56" y1="190" x2="455.56" y2="190" stroke="#7C8894" stroke-width="1.25"/>
+  <g class="dn-node" data-node="total_first/hot_days">
+    <title>Total first · hot days per year</title>
+    <circle cx="185.56" cy="190" r="3.2" fill="#1F2D3D"/>
+  </g>
+  <g class="dn-node" data-node="total_first/total">
+    <title>Total first · decade total</title>
+    <rect x="216.51" y="178" width="34.11" height="24" rx="12" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σy">
+      <title>Σy</title>
+      <use href="#dn9abc8f5bg2211" transform="translate(222.51 194.11) scale(0.01371)"/>
+      <use href="#dn9abc8f5bg1d466" transform="translate(237.62 194.11) scale(0.01371)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="total_first/totals">
+    <title>decade total per model</title>
+    <line x1="307.56" y1="190" x2="287.56" y2="155.36" stroke="#9A6100" stroke-width="2.5" stroke-dasharray="5 2 5 7" stroke-linecap="butt"/>
+    <circle cx="307.56" cy="190" r="7.5" fill="#1F2D3D"/>
+    <text x="282.67" y="150.49" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#9A6100" text-anchor="middle" font-style="italic">k</text>
+  </g>
+  <g class="dn-node" data-node="total_first/pct">
+    <title>Total first · percentiles of the models</title>
+    <rect x="369.56" y="178" width="24" height="24" rx="12" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Q">
+      <title>Q</title>
+      <use href="#dn9abc8f5bg1d444" transform="translate(376.71 194.11) scale(0.01371)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="total_first/result">
+    <title>percentiles</title>
+    <line x1="455.56" y1="190" x2="475.56" y2="155.36" stroke="#AF307E" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="butt"/>
+    <circle cx="455.56" cy="190" r="7.5" fill="#1F2D3D"/>
+    <text x="480.45" y="150.49" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#AF307E" text-anchor="middle" font-style="italic">q</text>
+  </g>
+  <text x="511.56" y="194" font-size="12.5" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic" xml:space="preserve"><tspan fill="#1F2D3D">P</tspan><tspan fill="#55636F" font-style="normal">[</tspan><tspan fill="#AF307E" font-weight="600">q</tspan><tspan fill="#55636F" font-style="normal">]</tspan></text>
+  <text x="185.56" y="241" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600" letter-spacing="0.08em">PERCENTILES FIRST</text>
+  <line x1="185.56" y1="322" x2="455.56" y2="322" stroke="#7C8894" stroke-width="1.25"/>
+  <g class="dn-node" data-node="percentiles_first/hot_days">
+    <title>Percentiles first · hot days per year</title>
+    <circle cx="185.56" cy="322" r="3.2" fill="#1F2D3D"/>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/pct">
+    <title>Percentiles first · percentiles of the models</title>
+    <rect x="221.56" y="310" width="24" height="24" rx="12" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Q">
+      <title>Q</title>
+      <use href="#dn9abc8f5bg1d444" transform="translate(228.71 326.11) scale(0.01371)"/>
+    </g>
+    <text x="233.56" y="347" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-style="italic">moved</text>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/per_year">
+    <title>percentiles per year</title>
+    <line x1="307.56" y1="322" x2="287.56" y2="287.36" stroke="#7C8894" stroke-width="1" stroke-dasharray="1 3" stroke-linecap="butt"/>
+    <line x1="307.56" y1="322" x2="307.56" y2="282" stroke="#403C3A" stroke-width="4.5" stroke-dasharray="2 3" stroke-linecap="butt"/>
+    <line x1="307.56" y1="322" x2="327.56" y2="287.36" stroke="#AF307E" stroke-width="4.5" stroke-dasharray="2 7" stroke-linecap="butt"/>
+    <circle cx="307.56" cy="322" r="7.5" fill="#1F2D3D"/>
+    <text x="282.67" y="282.49" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#55636F" text-anchor="middle" font-style="italic">k</text>
+    <circle cx="307.56" cy="282" r="3.6" fill="#403C3A"/>
+    <text x="307.56" y="265.6" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#403C3A" text-anchor="middle" font-weight="600" font-style="italic">y</text>
+    <circle cx="327.56" cy="287.36" r="3.6" fill="#AF307E"/>
+    <text x="334.49" y="278.96" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#AF307E" text-anchor="middle" font-weight="600" font-style="italic">q</text>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/total">
+    <title>Percentiles first · decade total</title>
+    <rect x="364.51" y="310" width="34.11" height="24" rx="12" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σy">
+      <title>Σy</title>
+      <use href="#dn9abc8f5bg2211" transform="translate(370.51 326.11) scale(0.01371)"/>
+      <use href="#dn9abc8f5bg1d466" transform="translate(385.62 326.11) scale(0.01371)"/>
+    </g>
+    <text x="381.56" y="347" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-style="italic">moved</text>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/result">
+    <title>percentiles</title>
+    <line x1="455.56" y1="322" x2="475.56" y2="287.36" stroke="#AF307E" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="butt"/>
+    <circle cx="455.56" cy="322" r="7.5" fill="#1F2D3D"/>
+    <text x="480.45" y="282.49" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#AF307E" text-anchor="middle" font-style="italic">q</text>
+  </g>
+  <text x="511.56" y="326" font-size="12.5" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" font-style="italic" xml:space="preserve"><tspan fill="#1F2D3D">P</tspan><tspan fill="#55636F" font-style="normal">[</tspan><tspan fill="#AF307E" font-weight="600">q</tspan><tspan fill="#55636F" font-style="normal">]</tspan></text>
+  <g class="dn-edge">
+    <path d="M119.06,256.00 L152.31,256.00 L152.31,196.00 Q152.31,190.00 158.31,190.00 L185.56,190.00" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="round"/>
+    <path d="M119.06,256.00 L152.31,256.00 L152.31,316.00 Q152.31,322.00 158.31,322.00 L185.56,322.00" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="round"/>
+  </g>
+  <g class="dn-node" data-node="total_first/hot_days">
+    <title>hot days per year</title>
+    <line x1="111.56" y1="256" x2="91.56" y2="221.36" stroke="#9A6100" stroke-width="2.5" stroke-dasharray="5 2 5 7" stroke-linecap="butt"/>
+    <line x1="111.56" y1="256" x2="111.56" y2="216" stroke="#403C3A" stroke-width="2.5" stroke-dasharray="2 3" stroke-linecap="butt"/>
+    <circle cx="111.56" cy="256" r="7.5" fill="#1F2D3D"/>
+    <text x="86.67" y="216.49" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#9A6100" text-anchor="middle" font-style="italic">k</text>
+    <text x="111.56" y="203.6" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#403C3A" text-anchor="middle" font-style="italic">y</text>
+  </g>
+  <text x="119.56" y="286" font-size="12.5" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#1F2D3D" text-anchor="end" font-style="italic" xml:space="preserve"><tspan fill="#1F2D3D">Y</tspan><tspan fill="#55636F" font-style="normal">[</tspan><tspan fill="#9A6100" font-weight="600">k</tspan><tspan fill="#55636F" font-style="normal">,</tspan><tspan fill="#403C3A" font-weight="600">y</tspan><tspan fill="#55636F" font-style="normal">]</tspan></text>
+  <text x="119.56" y="300" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="end">hot days per year</text>
+  <g class="dn-legend">
+    <text x="32" y="380" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="700">Indices</text>
+    <line x1="105.06" y1="376" x2="127.06" y2="376" stroke="#9A6100" stroke-width="3" stroke-dasharray="5 2 5 7" stroke-linecap="butt"/>
+    <text x="135.06" y="380" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#9A6100" font-weight="600" font-style="italic">k</text>
+    <text x="147.69" y="380" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#9A6100" font-weight="600">model</text>
+    <line x1="218.67" y1="376" x2="240.67" y2="376" stroke="#403C3A" stroke-width="3" stroke-dasharray="2 3" stroke-linecap="butt"/>
+    <text x="248.67" y="380" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#403C3A" font-weight="600" font-style="italic">y</text>
+    <text x="261.3" y="380" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" font-weight="600">year</text>
+    <line x1="332.27" y1="376" x2="354.27" y2="376" stroke="#AF307E" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="butt"/>
+    <text x="362.27" y="380" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#AF307E" font-weight="600" font-style="italic">q</text>
+    <text x="374.91" y="380" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#AF307E" font-weight="600">quantile</text>
+  </g>
+  <g class="dn-legend">
+    <text x="32" y="408" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="700">Marks</text>
+    <line x1="105.06" y1="404" x2="127.06" y2="404" stroke="#7C8894" stroke-width="1" stroke-dasharray="1 3" stroke-linecap="butt"/>
+    <text x="135.06" y="408" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">absent here, present in Total first</text>
+    <line x1="321.36" y1="404" x2="339.36" y2="404" stroke="#55636F" stroke-width="4.5" stroke-linecap="butt"/>
+    <circle cx="339.36" cy="404" r="3.6" fill="#55636F"/>
+    <text x="351.36" y="408" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">added here, absent in Total first</text>
+    <text x="105.06" y="428" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-style="italic">moved</text>
+    <text x="147.38" y="428" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">operation of Total first at another position</text>
+  </g>
+  <g class="dn-legend">
+    <rect x="32" y="440" width="24" height="24" rx="12" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Q">
+      <title>Q</title>
+      <use href="#dn9abc8f5bg1d444" transform="translate(39.15 456.11) scale(0.01371)"/>
+    </g>
+    <text x="64" y="456" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">pointwise, not additive · Total first, Percentiles first</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="476" x2="668" y2="476" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="496" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+    <text x="32" y="510.85" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Each leg is one dimension and keeps its direction in every cell.</text>
+  </g>
+  <text x="32" y="525.85" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Total over the years first, or percentiles over the models first. Synthetic data.</text>
+</svg>

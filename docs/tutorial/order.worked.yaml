@@ -1,0 +1,42 @@
+# Toy values from data/hot_days.csv. Synthetic data. Values are illustrative.
+schema_version: "0.1"
+kind: worked-example
+id: order_matters
+title: The median of a total need not be the total of the medians
+subtitle: Each model has one year with many hot days. The models do not agree on which year.
+dimensions:
+  m: {name: model, role: ensemble, labels: [m1, m2, m3, m4, m5]}
+  y: {name: year, role: time, labels: ["31", "32", "33", "34", "35", "36", "37", "38", "39", "40"]}
+arrays:
+  H: {name: hot days, dims: [m, y], quantity: days,
+      values: [[20, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+               [10, 25, 10, 10, 10, 10, 10, 10, 10, 10],
+               [10, 10, 30, 10, 10, 10, 10, 10, 10, 10],
+               [10, 10, 10, 35, 10, 10, 10, 10, 10, 10],
+               [10, 10, 10, 10, 40, 10, 10, 10, 10, 10]]}
+  D: {name: decade total, dims: [m], quantity: days,
+      result: {op: sum, input: H, over: y}, values: [110, 115, 120, 125, 130]}
+  Qy: {symbol: E, name: median per year, dims: [y], quantity: days,
+       result: {op: quantile, input: H, over: m, q: "0.5", method: inverted_cdf},
+       values: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]}
+  QD: {name: median of the totals, dims: [], quantity: days,
+       result: {op: quantile, input: D, over: m, q: "0.5", method: inverted_cdf}, values: 120}
+  QyD: {name: total of the medians, dims: [], quantity: days,
+        result: {op: sum, input: Qy, over: y}, values: 100}
+  My: {symbol: F, name: mean per year, dims: [y], quantity: days,
+       result: {op: mean, input: H, over: m},
+       values: [12, 13, 14, 15, 16, 10, 10, 10, 10, 10]}
+  MD: {name: mean of the totals, dims: [], quantity: days,
+       result: {op: mean, input: D, over: m}, values: 120}
+  MyD: {name: total of the means, dims: [], quantity: days,
+        result: {op: sum, input: My, over: y}, values: 120}
+invariants:
+  - {kind: differ, arrays: [QD, QyD]}
+  - {kind: agree, arrays: [MD, MyD]}
+arrange:
+  kind: squares
+  squares:
+    - {title: "Median, q = 0.5", input: H, total: D, summary: Qy, sum_first: QD, summary_first: QyD}
+    - {title: Mean, input: H, total: D, summary: My, sum_first: MD, summary_first: MyD}
+highlight: {array: QD, cell: {}}
+caption: Total first, then the median, gives 120. Median first, then the total, gives 100. The mean gives 120 in both orders. Synthetic data. Values are illustrative.

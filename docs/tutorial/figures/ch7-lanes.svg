@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="778.57" height="514.1" viewBox="0 0 778.57 514.1" role="img" aria-labelledby="dn71861a73-title dn71861a73-desc">
+  <title id="dn71861a73-title">Monthly mean temperature, with a step nobody described</title>
+  <desc id="dn71861a73-desc">Dimension lanes of Monthly mean temperature, with a step nobody described: 3 dimensions, 3 data nodes and 2 operations.</desc>
+  <defs>
+    <path id="dn71861a73g61" d="M308 -62C314 -18 324 5 368 5C419 5 443 -16 476 -64L461 -80C447 -65 433 -55 414 -55C393 -55 384 -63 384 -104L384 -331C384 -435 343 -485 234 -485C125 -485 58 -431 58 -375C58 -342 80 -327 100 -327C128 -327 144 -342 144 -373C144 -433 154 -454 211 -454C271 -454 301 -421 301 -334L301 -290C215 -263 38 -237 38 -105C38 -41 80 7 157 7C221 7 257 -21 304 -62ZM301 -92C267 -64 231 -48 198 -48C155 -48 126 -79 126 -129C126 -207 210 -234 301 -257Z"/>
+    <path id="dn71861a73g65" d="M415 -143C383 -101 352 -65 271 -65C191 -65 115 -128 115 -266L431 -266C426 -406 354 -485 245 -485C128 -485 34 -405 34 -238C34 -77 127 10 247 10C350 10 398 -53 434 -129ZM114 -303C122 -396 162 -445 230 -445C301 -445 334 -377 337 -303Z"/>
+    <path id="dn71861a73g6d" d="M185 -357C214 -384 258 -421 310 -421C356 -421 390 -399 390 -314L390 -116C390 -46 384 -29 313 -29L313 0L550 0L550 -29C478 -29 473 -47 473 -116L473 -359C506 -387 547 -421 588 -421C635 -421 674 -399 674 -308L674 -116C674 -55 671 -29 603 -29L603 0L829 0L829 -29C760 -29 757 -53 757 -116L757 -320C757 -441 706 -485 628 -485C575 -485 524 -456 469 -402L465 -402C445 -450 411 -485 354 -485C286 -485 240 -448 186 -401L182 -401L182 -482L158 -482L33 -453L33 -424C33 -424 45 -426 60 -426C88 -426 102 -417 102 -381L102 -101C102 -41 95 -29 32 -29L32 0L260 0L260 -29C198 -29 185 -41 185 -97Z"/>
+    <path id="dn71861a73g6e" d="M481 -307C481 -422 438 -485 347 -485C284 -485 240 -449 186 -401L182 -401L183 -482L160 -482L33 -453L33 -424C33 -424 43 -426 60 -426C87 -426 102 -418 102 -382L102 -101C102 -45 99 -28 32 -28L32 0L261 0L261 -28C189 -28 185 -45 185 -101L185 -358C215 -385 252 -421 306 -421C351 -421 398 -402 398 -282L398 -101C398 -45 395 -28 324 -28L324 0L555 0L555 -28C488 -28 481 -45 481 -101Z"/>
+    <path id="dn71861a73g2208" d="M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z"/>
+    <path id="dn71861a73g1d451" d="M529 -705L507 -705L371 -694L371 -668C371 -668 390 -670 402 -670C432 -670 437 -656 437 -639C437 -625 434 -607 434 -607L401 -439L398 -439C374 -464 341 -479 296 -479C157 -479 37 -340 37 -162C37 -45 89 12 163 12C222 12 279 -24 329 -85L337 -85C335 -73 332 -54 332 -42C332 -11 353 10 393 10C462 10 499 -53 530 -97L510 -112C496 -93 469 -60 437 -60C424 -60 418 -65 418 -79C418 -92 423 -121 423 -121ZM346 -177C319 -101 274 -54 206 -54C157 -54 126 -78 126 -169C126 -299 190 -441 291 -441C349 -441 377 -394 377 -351C377 -333 372 -252 346 -177Z"/>
+    <path id="dn71861a73g1d453" d="M190 -467L186 -426L270 -426L205 -37C194 29 168 193 115 193C77 193 110 104 50 104C24 104 10 125 10 153C10 188 35 225 99 225C236 225 282 1 296 -85L353 -426L447 -426L453 -467L358 -467L370 -538C385 -623 410 -682 461 -682C485 -682 487 -658 491 -633C494 -612 504 -594 531 -594C552 -594 571 -609 571 -638C571 -681 537 -711 476 -711C390 -711 349 -665 323 -618C300 -577 288 -523 276 -467Z"/>
+    <path id="dn71861a73g1d45a" d="M403 0L435 -138C472 -228 587 -407 649 -407C672 -407 679 -390 679 -367C679 -346 670 -308 663 -282L612 -88C611 -83 607 -65 607 -49C607 -19 622 10 673 10C744 10 784 -60 810 -97L790 -112C774 -93 750 -60 715 -60C702 -60 696 -68 696 -79C696 -91 699 -103 699 -103L754 -334C757 -348 764 -382 764 -408C764 -444 750 -479 700 -479C596 -479 514 -346 471 -270L463 -270L480 -334C481 -339 489 -379 489 -408C489 -444 476 -479 426 -479C312 -479 227 -338 185 -259L177 -259L227 -476L204 -476L66 -465L66 -438C66 -438 85 -440 98 -440C122 -440 130 -430 130 -413C130 -398 127 -380 127 -380L47 0L129 0L160 -137C210 -250 309 -407 375 -407C398 -407 405 -390 405 -367C405 -351 400 -328 399 -325C375 -215 349 -107 320 0Z"/>
+  </defs>
+  <rect width="778.57" height="514.1" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Monthly mean temperature, with a step nobody described</text>
+    <text x="32" y="60" font-size="12.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Synthetic data. Values are illustrative.</text>
+    <rect x="567.28" y="24" width="179.29" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="574.28" y="39" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · no data attached</text>
+  </g>
+  <g class="dn-gaps">
+    <polygon points="39,73.5 45.83,85.2 32.17,85.2" fill="#D47448"/>
+    <line x1="39" y1="77.72" x2="39" y2="81.3" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="39" cy="83.25" r="0.9" fill="#FFFFFF"/>
+    <text x="52" y="84" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">INCOMPLETE · 1 gap. The figure may leave out or misplace these steps</text>
+    <text x="52" y="99.95" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">unknown operation · clean the readings: The cleaning script is not described. okasa does not know which readings it removes.</text>
+  </g>
+  <g class="dn-lanes">
+    <line x1="126.57" y1="226.55" x2="722.57" y2="226.55" stroke="#D3D8DE" stroke-width="1" stroke-dasharray="1 5"/>
+    <line x1="32" y1="226.55" x2="50" y2="226.55" stroke="#707062" stroke-width="3" stroke-dasharray="6 3"/>
+    <text x="57" y="230.55" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" font-weight="600">c city</text>
+    <line x1="126.57" y1="256.55" x2="722.57" y2="256.55" stroke="#D3D8DE" stroke-width="1" stroke-dasharray="1 5"/>
+    <line x1="32" y1="256.55" x2="50" y2="256.55" stroke="#403C3A" stroke-width="3" stroke-dasharray="2 3"/>
+    <text x="57" y="260.55" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" font-weight="600">d day</text>
+    <line x1="126.57" y1="286.55" x2="722.57" y2="286.55" stroke="#D3D8DE" stroke-width="1" stroke-dasharray="1 5"/>
+    <line x1="32" y1="286.55" x2="50" y2="286.55" stroke="#5C5856" stroke-width="3" stroke-dasharray="2 3"/>
+    <text x="57" y="290.55" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" font-weight="600">m month</text>
+  </g>
+  <g class="dn-lanes">
+    <line x1="191.57" y1="226.55" x2="309.57" y2="226.55" stroke="#707062" stroke-width="3" stroke-dasharray="6 3" stroke-dashoffset="191.57"/>
+    <line x1="191.57" y1="256.55" x2="309.57" y2="256.55" stroke="#403C3A" stroke-width="3" stroke-dasharray="2 3" stroke-dashoffset="191.57"/>
+    <line x1="309.57" y1="209.55" x2="418.57" y2="209.55" stroke="#7C8894" stroke-width="1.25" stroke-dasharray="1 4"/>
+    <line x1="427.57" y1="209.55" x2="539.57" y2="209.55" stroke="#7C8894" stroke-width="1.25" stroke-dasharray="1 4"/>
+    <line x1="545.57" y1="209.55" x2="654.57" y2="209.55" stroke="#7C8894" stroke-width="1.25" stroke-dasharray="1 4"/>
+  </g>
+  <g class="dn-lanes">
+    <text x="204.57" y="220.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">3</text>
+    <text x="204.57" y="250.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">365</text>
+    <text x="676.57" y="220.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">3</text>
+    <text x="676.57" y="280.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">12</text>
+  </g>
+  <g class="dn-node" data-node="daily">
+    <title>daily temperature</title>
+    <line x1="191.57" y1="172.55" x2="191.57" y2="213.55" stroke="#D3D8DE" stroke-width="1"/>
+    <rect x="182.57" y="214.55" width="18" height="54" rx="9" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="191.57" cy="226.55" r="4.2" fill="#707062"/>
+    <circle cx="191.57" cy="256.55" r="4.2" fill="#403C3A"/>
+  </g>
+  <g class="dn-node" data-node="clean">
+    <title>clean the readings</title>
+    <line x1="309.57" y1="202.55" x2="309.57" y2="294.55" stroke="#1F2D3D" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="295.57" y="174.55" width="28" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="f">
+      <title>f</title>
+      <use href="#dn71861a73g1d453" transform="translate(304.95 193.35) scale(0.016)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="cleaned">
+    <title>cleaned daily temperature</title>
+    <line x1="427.57" y1="172.55" x2="427.57" y2="213.55" stroke="#D3D8DE" stroke-width="1"/>
+    <rect x="418.57" y="214.55" width="18" height="84" rx="9" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="427.57" y="260.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">?</text>
+  </g>
+  <g class="dn-node" data-node="monthly_mean">
+    <title>monthly mean</title>
+    <line x1="545.57" y1="202.55" x2="545.57" y2="294.55" stroke="#1F2D3D" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="508.48" y="174.55" width="74.18" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="mean[d ∈ m]">
+      <title>mean[d ∈ m]</title>
+      <use href="#dn71861a73g6d" transform="translate(514.48 193.35) scale(0.016)"/>
+      <use href="#dn71861a73g65" transform="translate(528.11 193.35) scale(0.016)"/>
+      <use href="#dn71861a73g61" transform="translate(535.53 193.35) scale(0.016)"/>
+      <use href="#dn71861a73g6e" transform="translate(543.21 193.35) scale(0.016)"/>
+      <use href="#dn71861a73g1d451" transform="translate(552.43 196.71) scale(0.0112)"/>
+      <use href="#dn71861a73g2208" transform="translate(558.66 196.71) scale(0.0112)"/>
+      <use href="#dn71861a73g1d45a" transform="translate(566.72 196.71) scale(0.0112)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="monthly">
+    <title>monthly mean temperature</title>
+    <line x1="663.57" y1="172.55" x2="663.57" y2="213.55" stroke="#D3D8DE" stroke-width="1"/>
+    <rect x="654.57" y="214.55" width="18" height="84" rx="9" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="663.57" cy="226.55" r="4.2" fill="#707062"/>
+    <circle cx="663.57" cy="286.55" r="4.2" fill="#5C5856"/>
+  </g>
+  <g class="dn-node" data-node="daily">
+    <title>daily temperature</title>
+    <text x="191.57" y="131.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">T</tspan><tspan> daily</tspan></text>
+    <text x="191.57" y="146.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">temperature</text>
+  </g>
+  <g class="dn-node" data-node="clean">
+    <title>clean the readings</title>
+    <text x="309.57" y="131.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">clean the readings</text>
+    <text x="309.57" y="312.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">change of</text>
+    <text x="309.57" y="327.4" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">dimensions not</text>
+    <text x="309.57" y="342.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">described</text>
+  </g>
+  <g class="dn-node" data-node="cleaned">
+    <title>cleaned daily temperature</title>
+    <text x="427.57" y="131.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">C</tspan><tspan> cleaned daily</tspan></text>
+    <text x="427.57" y="146.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">temperature</text>
+    <text x="427.57" y="312.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">dimensions not listed</text>
+  </g>
+  <g class="dn-node" data-node="monthly_mean">
+    <title>monthly mean</title>
+    <text x="545.57" y="131.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">monthly mean</text>
+    <text x="545.57" y="312.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">day → month</text>
+    <text x="545.57" y="327.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">input dimensions not</text>
+    <text x="545.57" y="342.4" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">listed</text>
+  </g>
+  <g class="dn-node" data-node="monthly">
+    <title>monthly mean temperature</title>
+    <text x="663.57" y="131.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">M</tspan><tspan> monthly mean</tspan></text>
+    <text x="663.57" y="146.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">temperature</text>
+  </g>
+  <line x1="32" y1="378.25" x2="746.57" y2="378.25" stroke="#D3D8DE" stroke-width="1"/>
+  <g class="dn-legend">
+    <rect x="35" y="388.25" width="14" height="16" rx="7" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="42" cy="396.25" r="3.2" fill="#55636F"/>
+    <text x="62" y="400.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">data node, one dot per dimension</text>
+    <rect x="256.18" y="388.25" width="14" height="16" rx="7" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="283.18" y="400.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">dashed outline: dimensions not known</text>
+    <line x1="32" y1="416.25" x2="56" y2="416.25" stroke="#7C8894" stroke-width="1.25" stroke-dasharray="1 4"/>
+    <text x="62" y="420.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">dimensions not known between columns</text>
+  </g>
+  <g class="dn-legend">
+    <text x="32" y="440.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="700">Roles</text>
+    <line x1="74.72" y1="436.25" x2="96.72" y2="436.25" stroke="#403C3A" stroke-width="3" stroke-dasharray="2 3"/>
+    <text x="102.72" y="440.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">time</text>
+    <line x1="141.16" y1="436.25" x2="163.16" y2="436.25" stroke="#707062" stroke-width="3" stroke-dasharray="6 3"/>
+    <text x="169.16" y="440.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">other</text>
+    <circle cx="220.24" cy="436.25" r="7" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.2"/>
+    <text x="238.24" y="440.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">operation</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="465.25" x2="746.57" y2="465.25" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="485.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Plan of unknown. okasa drew this from the spec and ran nothing. The plan is incomplete: 1 gap. Shapes carry no sizes.</text>
+  </g>
+</svg>

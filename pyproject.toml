@@ -1,0 +1,211 @@
+[project]
+name = "okasa"
+version = "1.0.0"
+description = "Draw scientific computation as clear, reusable figures."
+readme = "README.md"
+requires-python = ">=3.10"
+# The wheel bundles elkjs (used under EPL-2.0), the STIX Two Math outline subset (OFL-1.1) and
+# MIT, ISC and BSD-3-Clause viewer code. PEP 639 asks the expression to cover all of them.
+license = "Apache-2.0 AND EPL-2.0 AND MIT AND ISC AND BSD-3-Clause AND OFL-1.1"
+license-files = [
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "src/okasa/_static/viewer/THIRD_PARTY_LICENSES.txt",
+    "src/okasa/math/data/OFL.txt",
+]
+authors = [{ name = "Sebastian Cadavid Sanchez", email = "s.cadavid1587@gmail.com" }]
+keywords = [
+    "visualization",
+    "scientific computing",
+    "diagrams",
+    "svg",
+    "xarray",
+    "provenance",
+    "computation graph",
+    "reproducibility",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: Jupyter",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+data = [
+    "xarray>=2024.1",
+    "zarr>=2.16",
+    "h5netcdf>=1.3",
+    "h5py>=3.10",
+    "dask>=2024.1",
+    "pandas>=2.1",
+]
+parquet = [
+    "pyarrow>=15",
+    "pandas>=2.1",
+]
+widget = [
+    "anywidget>=0.9",
+]
+export = [
+    "resvg-py>=0.5",
+    "typst>=0.13",
+]
+adapters = [
+    "tomli>=2; python_version < '3.11'",
+]
+prov = [
+    "prov[xml]>=2.0",
+]
+all = [
+    "okasa[data,parquet,widget,export,adapters,prov]",
+]
+
+[project.urls]
+Homepage = "https://github.com/C1587S/okasa"
+Documentation = "https://c1587s.github.io/okasa"
+Source = "https://github.com/C1587S/okasa"
+Issues = "https://github.com/C1587S/okasa/issues"
+
+[project.scripts]
+okasa = "okasa.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-PyYAML>=6",
+    "hypothesis>=6",
+    "mkdocs-material>=9.5",
+    "nbformat>=5.9",
+    "marimo>=0.9",
+    "fonttools>=4.50",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/okasa"]
+exclude = ["**/__pycache__", "**/*.py[cod]", "**/.DS_Store", "**/._*"]
+
+[tool.hatch.build.targets.sdist]
+# Anchored at the root: an unanchored "src" also matched the same folder inside any other tree.
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+    "/scripts",
+    "/docs",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE",
+    "/THIRD_PARTY_NOTICES.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/Makefile",
+    "/pyproject.toml",
+]
+# Private notes, build output and caches never ship, at any depth, tracked or not.
+exclude = [
+    "/.claude",
+    "/.agent",
+    "/_review",
+    "/REVIEW.md",
+    "/CLAUDE.md",
+    "/site",
+    "/dist",
+    "**/.claude",
+    "**/.agent",
+    "**/_review",
+    "**/REVIEW.md",
+    "**/CLAUDE.md",
+    "**/node_modules",
+    "**/__pycache__",
+    "**/*.py[cod]",
+    "**/.pytest_cache",
+    "**/.mypy_cache",
+    "**/.ruff_cache",
+    "**/.hypothesis",
+    "**/.ipynb_checkpoints",
+    "**/.DS_Store",
+    "**/.coverage",
+    "**/.coverage.*",
+    "**/coverage.xml",
+    "**/htmlcov",
+    "**/*.egg-info",
+    "**/._*",
+    "**/_fixtures",
+    "**/_out",
+    "**/__marimo__",
+    "**/*.sif",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = ["docs/gallery", "*.ipynb"]  # the notebook is written by scripts/make_notebook.py
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = [
+    "RUF001",  # math symbols in strings are intended
+    "RUF002",
+    "RUF003",
+    "RUF012",  # layouts declare `supports` and `options` as plain class attributes
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011", "RUF043"]
+"examples/**" = ["E402", "E501"]  # examples hold long text literals
+"scripts/make_notebook.py" = ["E501"]  # notebook cells are kept as text
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/okasa"]
+strict = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["xarray.*", "zarr.*", "dask.*", "pandas.*", "pyarrow.*", "h5netcdf.*", "h5py.*", "anywidget.*", "traitlets.*", "numpy.*", "resvg_py.*", "typst.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore::okasa.ExperimentalWarning"]
+markers = [
+    "data: needs the data extra",
+    "slow: slower integration checks",
+]
+
+[tool.coverage.run]
+source = ["okasa"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

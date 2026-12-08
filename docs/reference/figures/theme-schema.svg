@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="312" viewBox="0 0 800 312" role="img" aria-labelledby="dn0ac03a06-title dn0ac03a06-desc">
+  <title id="dn0ac03a06-title">Monthly mean temperature in three cities</title>
+  <desc id="dn0ac03a06-desc">Tables of Monthly mean temperature in three cities: 2 data nodes and 1 operation. Schematic. Table height counts rows, not data.</desc>
+  <defs>
+    <path id="dn0ac03a06g61" d="M308 -62C314 -18 324 5 368 5C419 5 443 -16 476 -64L461 -80C447 -65 433 -55 414 -55C393 -55 384 -63 384 -104L384 -331C384 -435 343 -485 234 -485C125 -485 58 -431 58 -375C58 -342 80 -327 100 -327C128 -327 144 -342 144 -373C144 -433 154 -454 211 -454C271 -454 301 -421 301 -334L301 -290C215 -263 38 -237 38 -105C38 -41 80 7 157 7C221 7 257 -21 304 -62ZM301 -92C267 -64 231 -48 198 -48C155 -48 126 -79 126 -129C126 -207 210 -234 301 -257Z"/>
+    <path id="dn0ac03a06g65" d="M415 -143C383 -101 352 -65 271 -65C191 -65 115 -128 115 -266L431 -266C426 -406 354 -485 245 -485C128 -485 34 -405 34 -238C34 -77 127 10 247 10C350 10 398 -53 434 -129ZM114 -303C122 -396 162 -445 230 -445C301 -445 334 -377 337 -303Z"/>
+    <path id="dn0ac03a06g6d" d="M185 -357C214 -384 258 -421 310 -421C356 -421 390 -399 390 -314L390 -116C390 -46 384 -29 313 -29L313 0L550 0L550 -29C478 -29 473 -47 473 -116L473 -359C506 -387 547 -421 588 -421C635 -421 674 -399 674 -308L674 -116C674 -55 671 -29 603 -29L603 0L829 0L829 -29C760 -29 757 -53 757 -116L757 -320C757 -441 706 -485 628 -485C575 -485 524 -456 469 -402L465 -402C445 -450 411 -485 354 -485C286 -485 240 -448 186 -401L182 -401L182 -482L158 -482L33 -453L33 -424C33 -424 45 -426 60 -426C88 -426 102 -417 102 -381L102 -101C102 -41 95 -29 32 -29L32 0L260 0L260 -29C198 -29 185 -41 185 -97Z"/>
+    <path id="dn0ac03a06g6e" d="M481 -307C481 -422 438 -485 347 -485C284 -485 240 -449 186 -401L182 -401L183 -482L160 -482L33 -453L33 -424C33 -424 43 -426 60 -426C87 -426 102 -418 102 -382L102 -101C102 -45 99 -28 32 -28L32 0L261 0L261 -28C189 -28 185 -45 185 -101L185 -358C215 -385 252 -421 306 -421C351 -421 398 -402 398 -282L398 -101C398 -45 395 -28 324 -28L324 0L555 0L555 -28C488 -28 481 -45 481 -101Z"/>
+    <path id="dn0ac03a06g2208" d="M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z"/>
+    <path id="dn0ac03a06g1d451" d="M529 -705L507 -705L371 -694L371 -668C371 -668 390 -670 402 -670C432 -670 437 -656 437 -639C437 -625 434 -607 434 -607L401 -439L398 -439C374 -464 341 -479 296 -479C157 -479 37 -340 37 -162C37 -45 89 12 163 12C222 12 279 -24 329 -85L337 -85C335 -73 332 -54 332 -42C332 -11 353 10 393 10C462 10 499 -53 530 -97L510 -112C496 -93 469 -60 437 -60C424 -60 418 -65 418 -79C418 -92 423 -121 423 -121ZM346 -177C319 -101 274 -54 206 -54C157 -54 126 -78 126 -169C126 -299 190 -441 291 -441C349 -441 377 -394 377 -351C377 -333 372 -252 346 -177Z"/>
+    <path id="dn0ac03a06g1d45a" d="M403 0L435 -138C472 -228 587 -407 649 -407C672 -407 679 -390 679 -367C679 -346 670 -308 663 -282L612 -88C611 -83 607 -65 607 -49C607 -19 622 10 673 10C744 10 784 -60 810 -97L790 -112C774 -93 750 -60 715 -60C702 -60 696 -68 696 -79C696 -91 699 -103 699 -103L754 -334C757 -348 764 -382 764 -408C764 -444 750 -479 700 -479C596 -479 514 -346 471 -270L463 -270L480 -334C481 -339 489 -379 489 -408C489 -444 476 -479 426 -479C312 -479 227 -338 185 -259L177 -259L227 -476L204 -476L66 -465L66 -438C66 -438 85 -440 98 -440C122 -440 130 -430 130 -413C130 -398 127 -380 127 -380L47 0L129 0L160 -137C210 -250 309 -407 375 -407C398 -407 405 -390 405 -367C405 -351 400 -328 399 -325C375 -215 349 -107 320 0Z"/>
+  </defs>
+  <rect width="800" height="312" fill="#F6F7F9"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1C2733" font-weight="600">Monthly mean temperature in three cities</text>
+    <text x="32" y="60" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#5B6670">Synthetic data. Values are illustrative.</text>
+  </g>
+  <g class="dn-edge" data-edge="daily-&gt;monthly_mean">
+    <path d="M228.00,134.00 L279.00,134.00" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="284,134 278,131.48 278,136.52" fill="#7D8792"/>
+  </g>
+  <g class="dn-edge" data-edge="monthly_mean-&gt;monthly">
+    <path d="M468.00,134.00 L519.00,134.00" fill="none" stroke="#7D8792" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="524,134 518,131.48 518,136.52" fill="#7D8792"/>
+  </g>
+  <g class="dn-node" data-node="daily" transform="translate(68 120)">
+    <title>daily temperature</title>
+    <rect x="0" y="0" width="160" height="80" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">daily temperature</text>
+    <line x1="0" y1="28.5" x2="160" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="daily#city">
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" text-anchor="middle" font-weight="600">o</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">city</text>
+    </g>
+    <g class="dn-row" data-row="daily#day">
+      <text x="23" y="69" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" text-anchor="middle" font-weight="600">T</text>
+      <text x="32" y="69" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">day</text>
+      <text x="148" y="69" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" text-anchor="middle" font-weight="600">−</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="monthly_mean" transform="translate(284 120)">
+    <title>monthly mean</title>
+    <rect x="0" y="0" width="184" height="28" rx="14" fill="#FFFFFF" stroke="#1C2733" stroke-width="1.25"/>
+    <g class="dn-symbol" color="#1C2733" role="img" aria-label="mean[d ∈ m]">
+      <g class="dn-math" fill="currentColor">
+        <title>mean[d ∈ m]</title>
+        <use href="#dn0ac03a06g6d" transform="translate(12 16.05) scale(0.016)"/>
+        <use href="#dn0ac03a06g65" transform="translate(25.63 16.05) scale(0.016)"/>
+        <use href="#dn0ac03a06g61" transform="translate(33.06 16.05) scale(0.016)"/>
+        <use href="#dn0ac03a06g6e" transform="translate(40.74 16.05) scale(0.016)"/>
+        <use href="#dn0ac03a06g1d451" transform="translate(49.95 19.41) scale(0.0112)"/>
+        <use href="#dn0ac03a06g2208" transform="translate(56.18 19.41) scale(0.0112)"/>
+        <use href="#dn0ac03a06g1d45a" transform="translate(64.24 19.41) scale(0.0112)"/>
+      </g>
+    </g>
+    <text x="82.18" y="18" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">monthly mean</text>
+  </g>
+  <g class="dn-node" data-node="monthly" transform="translate(524 120)">
+    <title>monthly mean temperature</title>
+    <rect x="0" y="0" width="208" height="80" rx="4" fill="#FFFFFF" stroke="#7D8792" stroke-width="1"/>
+    <text x="10" y="19" font-size="13" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">monthly mean temperature</text>
+    <line x1="0" y1="28.5" x2="208" y2="28.5" stroke="#D5DBE1" stroke-width="1"/>
+    <g class="dn-row" data-row="monthly#city">
+      <text x="23" y="47" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" text-anchor="middle" font-weight="600">o</text>
+      <text x="32" y="47" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">city</text>
+    </g>
+    <g class="dn-row" data-row="monthly#month">
+      <text x="11" y="69" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" text-anchor="middle" font-weight="600">Σ</text>
+      <text x="23" y="69" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" text-anchor="middle" font-weight="600">T</text>
+      <text x="32" y="69" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733">month</text>
+      <text x="76.12" y="69" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">← day</text>
+    </g>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="236.5" x2="768" y2="236.5" stroke="#D5DBE1" stroke-width="1"/>
+    <text x="32" y="254" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">Roles</text>
+    <text x="81.73" y="254" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" font-weight="600">T</text>
+    <text x="92.35" y="254" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">time</text>
+    <text x="132.84" y="254" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" font-weight="600">o</text>
+    <text x="143.46" y="254" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">other</text>
+    <text x="32" y="272" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">Rows</text>
+    <text x="81.73" y="272" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">Σ</text>
+    <text x="92.35" y="272" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">receives a contraction</text>
+    <text x="252.04" y="272" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">←</text>
+    <text x="262.66" y="272" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">from</text>
+    <text x="303.15" y="272" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1C2733" font-weight="600">−</text>
+    <text x="313.77" y="272" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#5B6670">leaves after this node</text>
+    <text x="32" y="290" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#5B6670">Schematic. Table height counts rows, not data. Source: spec monthly.</text>
+  </g>
+</svg>

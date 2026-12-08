@@ -1,0 +1,101 @@
+# Theme `terminal-bricks`, design language v2.
+# Green phosphor. One brick per dimension, flat (no 3D faces). Roles carry no
+# hue and no dash: each brick prints its role initial.
+# One accent, amber, for tracked paths.
+name: terminal-bricks
+family: terminal
+description: Green phosphor. A brick per dimension, one lane per dimension. For wide screens. Falls back to the tui face below the figure's width.
+role_hue: false
+
+prefers:
+  layout: bricks
+  face: tui             # the face of the canvas and of the fallback
+  icons: math
+
+colors:
+  canvas: "#06110A"
+  card: "#0C1D12"       # brick fill
+  ink: "#C8F2D3"
+  muted: "#7FAF8E"
+  hair: "#1D3526"       # decorative
+  faint: "#0F2416"      # decorative
+  grid: "#24402E"       # decorative
+  edge: "#4F9A6B"       # brick outline, wires
+  select: "#F2FFF5"     # brightest phosphor. Never the accent
+  code_bg: "#C8F2D3"
+  code_ink: "#06110A"
+  chip_ink: "#06110A"
+  track: "#FFB547"      # amber accent
+
+status:                 # fills. Shape first, word in ink. 3:1 on canvas and card,
+                        # any two of ok, warn, fail >= 1.5 luminance contrast
+  ok: "#387838"
+  warn: "#F0EC4A"
+  fail: "#FC7478"
+  unknown: "#7FAF8E"    # muted
+
+marks:                  # reader's marks, view only. No hue in this theme:
+                        # an outlined digit square, never inverse video
+  m1: "#C8F2D3"
+  m2: "#C8F2D3"
+  m3: "#C8F2D3"
+  m4: "#C8F2D3"
+
+prov:                   # no hue in this theme: the PROV graph fills with card
+  entity: "#0C1D12"
+  activity: "#0C1D12"
+  agent: "#0C1D12"
+
+minard:                 # layout `minard` only. Paper, band, side band
+  paper: "#06110A"
+  band: "#0F2416"
+  side: "#1D3526"
+
+ramp:                  # layout `worked-example` only. It refuses this theme, so these are card and edge
+  low: "#0C1D12"
+  high: "#4F9A6B"
+
+fonts:
+  sans: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+  mono: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+  math: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"   # one family
+  min_size: 11
+
+type:                   # one family. The terminal is mono
+  title: mono
+  label: mono
+  name: mono
+  number: mono
+
+strokes:
+  hair: 0.75
+  outline: 1.25         # brick outline
+  edge: 1.25
+  op: 1.25
+  lane: 3.0             # unused by bricks. Kept for shared code
+  track: 2.5
+  track_bar: 3.0        # bar at the left edge of a tracked row
+  select: 2.5
+  mark: 2.0             # outline of a node the reader marked
+
+radius:
+  card: 1
+  chip: 1
+  panel: 0
+  group: 0
+
+space:
+  unit: 4
+  pad: 8
+  row: 24               # brick lane: a 22 px brick and a 2 px gap, the same in every tower
+
+roles:                  # monochrome. The initial is the role channel. No dash is drawn
+  spatial:   {color: "#C8F2D3", shades: [], dash: "", initial: "S"}
+  target:    {color: "#C8F2D3", shades: [], dash: "18 6", initial: "A"}
+  time:      {color: "#C8F2D3", shades: [], dash: "2 3", initial: "T"}
+  ensemble:  {color: "#C8F2D3", shades: [], dash: "5 2 5 7", initial: "E"}
+  scenario:  {color: "#C8F2D3", shades: [], dash: "10 3 2 3", initial: "C"}
+  statistic: {color: "#C8F2D3", shades: [], dash: "2 7", initial: "Q"}
+  category:  {color: "#C8F2D3", shades: [], dash: "16 4 4 4", initial: "K"}
+  physical:  {color: "#C8F2D3", shades: [], dash: "10 3 2 3 2 3", initial: "P"}
+  other:     {color: "#C8F2D3", shades: [], dash: "6 3", initial: "o"}

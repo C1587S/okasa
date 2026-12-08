@@ -1,0 +1,149 @@
+{
+  "$comment": "contract draft fixture · no_version · cil_regionalization 70c4ab5 · synthetic",
+  "leaves": [
+    {
+      "leaf": [
+        "batch0",
+        "rcp85",
+        "CCSM4",
+        "low",
+        "SSP3"
+      ],
+      "path": "/synthetic/cil/montecarlo/batch0/rcp85/CCSM4/low/SSP3/mortality_damages_IR_batch.nc4",
+      "rows_in": 45000,
+      "rows_out": 2700,
+      "rows_reduced": 60,
+      "coverage": {},
+      "target_coverage": {
+        "basis": "pop_raw",
+        "left_out": {},
+        "partial": {
+          "count": 0
+        }
+      },
+      "output": null,
+      "worker_peak_gb": 0.15,
+      "error": null
+    },
+    {
+      "leaf": [
+        "batch0",
+        "rcp85",
+        "MIROC5",
+        "low",
+        "SSP3"
+      ],
+      "path": "/synthetic/cil/montecarlo/batch0/rcp85/MIROC5/low/SSP3/mortality_damages_IR_batch.nc4",
+      "rows_in": 45000,
+      "rows_out": 2700,
+      "rows_reduced": 60,
+      "coverage": {},
+      "target_coverage": {
+        "basis": "pop_raw",
+        "left_out": {},
+        "partial": {
+          "count": 0
+        }
+      },
+      "output": null,
+      "worker_peak_gb": 0.15,
+      "error": null
+    },
+    {
+      "leaf": [
+        "batch0",
+        "rcp85",
+        "NorESM1-M",
+        "low",
+        "SSP3"
+      ],
+      "path": "/synthetic/cil/montecarlo/batch0/rcp85/NorESM1-M/low/SSP3/mortality_damages_IR_batch.nc4",
+      "rows_in": 45000,
+      "rows_out": 2700,
+      "rows_reduced": 60,
+      "coverage": {},
+      "target_coverage": {
+        "basis": "pop_raw",
+        "left_out": {},
+        "partial": {
+          "count": 0
+        }
+      },
+      "output": null,
+      "worker_peak_gb": 0.15,
+      "error": null
+    }
+  ],
+  "n_leaves": 3,
+  "stage": "all",
+  "leaves_manifest": null,
+  "artifact_sha256": {
+    "table": "fa72cd10af22c5284e7edac7524bcdc4ffdcfffdb619764cce914d8dff314ba0",
+    "manifest": "79e0984a1243daa8f28aa76304f9e9fcfa5ee7d9c33582af15189040733033ed"
+  },
+  "weight": "pop",
+  "spatial_aggregation": "weighted",
+  "kind": "extensive",
+  "data_version": "world-combo-201710",
+  "artifact_source_version": "synthetic-source-1",
+  "artifact_regions_version": "synthetic-regions-1",
+  "sample_dims": [
+    "gcm"
+  ],
+  "windows": [
+    "2040-2059",
+    "2080-2099"
+  ],
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "quantile_method": "inverted_cdf",
+  "plain_median": "synthetic sentence: plain_median is True on the q50 of lower_step",
+  "summation": "exact",
+  "time_reduction": "window_mean",
+  "years": null,
+  "warming_levels": null,
+  "target_coverage": {
+    "basis": "pop_raw",
+    "left_out": {},
+    "partial": {
+      "count": 0,
+      "smallest": null,
+      "targets": []
+    }
+  },
+  "reduced": null,
+  "model_weights": "/synthetic/cil/model_weights/smme.csv",
+  "model_weight_level": "gcm",
+  "model_weight_names": null,
+  "model_dims": [
+    "gcm"
+  ],
+  "model_weights_record": {
+    "path": "/synthetic/cil/model_weights/smme.csv",
+    "sha256": "160f860c55d5cc555373fb340259e2fe3d4fe8930689f895ca9d3bae896c755f",
+    "table_names": [
+      "CCSM4",
+      "MIROC5",
+      "NorESM1-M"
+    ],
+    "table_names_unused": [],
+    "members": [
+      {
+        "row": 0,
+        "weight": 0.4,
+        "n_leaves": 1
+      }
+    ],
+    "unmatched_rows": []
+  },
+  "subtract_filename": null,
+  "excluded_leaves": [],
+  "aggregate_threads": 1,
+  "package_versions": {
+    "cil_regionalization": "0.5.0",
+    "pandas": "0.0.0-synthetic"
+  }
+}

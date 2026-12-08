@@ -1,0 +1,84 @@
+# Dark theme. Optional. Light hues on a deep blue canvas.
+# Lightness tiers mirror the light theme: a role that is darkest (most
+# prominent) in light is lightest (most prominent) here.
+#   high (L* 76-87): target, scenario, time
+#   mid  (L* 69-72): category, physical
+#   low  (L* 58-62): spatial, ensemble, statistic, other
+# Every role colour has at least 4.5:1 against canvas and card, and canvas-
+# coloured text on a filled role chip has at least 4.5:1.
+name: dark
+description: Deep canvas with light hues for slides and dark notebooks.
+
+colors:
+  canvas: "#0F1A24"
+  card: "#16242F"
+  ink: "#E8EDF2"        # 14.9:1 on canvas
+  muted: "#8D9BA8"      # 6.2:1 on canvas. Kept away from the time role
+  hair: "#2C3E4D"       # decorative
+  faint: "#1B2A36"      # decorative
+  grid: "#33475A"       # decorative
+  edge: "#8FA0B0"       # 6.6:1 on canvas
+  select: "#FFFFFF"     # never a role hue
+  code_bg: "#E8EDF2"
+  code_ink: "#0F1A24"
+
+status:                 # shape first: check, triangle, cross, question mark
+  ok: "#9CCB5E"
+  warn: "#E8C15A"
+  fail: "#EF6B6B"
+  unknown: "#8D9BA8"    # same as muted
+
+fonts:
+  sans: "Inter, 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  serif: "'STIX Two Text', 'Source Serif 4', Georgia, 'Times New Roman', serif"
+  mono: "'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+  min_size: 11
+
+# shades: strongest to weakest against the canvas. Here that is light to dark.
+# The second shade keeps at least 3:1 against the canvas.
+roles:
+  spatial:              # teal, low tier, L* 61.9
+    color: "#02A5B6"
+    shades: ["#02A5B6", "#037885", "#02515A"]
+    dash: ""
+    initial: "S"
+  target:               # pale blue, high tier, L* 87.0
+    color: "#CED9FF"
+    shades: ["#CED9FF", "#A3ADCE", "#7E86A0"]
+    dash: "18 6"
+    initial: "A"
+  time:                 # light slate, high tier, L* 76.3
+    color: "#B8BDBF"
+    shades: ["#B8BDBF", "#8E9294", "#686C6D"]
+    dash: "2 3"
+    initial: "T"
+  ensemble:             # ochre, low tier, L* 58.4
+    color: "#B58338"
+    shades: ["#B58338", "#8E6422", "#62420D"]
+    dash: "5 2 5 7"
+    initial: "E"
+  scenario:             # lavender, high tier, L* 78.0
+    color: "#D8B1FE"
+    shades: ["#D8B1FE", "#A988CA", "#7F6599"]
+    dash: "10 3 2 3"
+    initial: "C"
+  statistic:            # orchid, low tier, L* 57.8
+    color: "#D067A3"
+    shades: ["#D067A3", "#A74C81", "#752E58"]
+    dash: "2 7"
+    initial: "Q"
+  category:             # sage, mid tier, L* 69.3
+    color: "#80B687"
+    shades: ["#80B687", "#5C8A62", "#3E6343"]
+    dash: "16 4 4 4"
+    initial: "K"
+  physical:             # apricot, mid tier, L* 72.1
+    color: "#F39C67"
+    shades: ["#F39C67", "#BE7547", "#8C532F"]
+    dash: "10 3 2 3 2 3"
+    initial: "P"
+  other:                # warm grey, low tier, L* 58.0
+    color: "#8F8B82"
+    shades: ["#8F8B82", "#6F6C64", "#4B4842"]
+    dash: "6 3"
+    initial: "o"

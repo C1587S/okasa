@@ -1,0 +1,2317 @@
+{
+  "format": "okasa.plan",
+  "format_version": 1,
+  "tool": {
+    "name": "cil_regionalization",
+    "version": "70c4ab5",
+    "follows": "cil_regionalization@70c4ab5",
+    "adapter": "cil_regionalization"
+  },
+  "config": {
+    "path": "config.synthetic.toml",
+    "sha256": "7ae88880de798500fb6ca1cb9c0129effb1ef3af9a9668934d70bca04cf098da",
+    "format": "toml"
+  },
+  "call": null,
+  "okasa_version": "1.0.0",
+  "run_time": "2026-11-29T00:00:00Z",
+  "mode": "inspect",
+  "groups": [
+    {
+      "number": 1,
+      "title": "INGEST"
+    },
+    {
+      "number": 2,
+      "title": "AGGREGATE"
+    },
+    {
+      "number": 3,
+      "title": "STATISTICS"
+    }
+  ],
+  "dims": [
+    {
+      "name": "hierid",
+      "symbol": "r",
+      "meaning": "impact region (source). hierid is the plan's name. The manifest's source key columns: hierid",
+      "role": "spatial",
+      "size": 24378,
+      "values": null,
+      "key": "data.region_dim"
+    },
+    {
+      "name": "year",
+      "symbol": "t",
+      "meaning": "year",
+      "role": "time",
+      "size": 80,
+      "values": null,
+      "key": "stats.time_col"
+    },
+    {
+      "name": "batch",
+      "symbol": "b",
+      "meaning": "batch of Monte Carlo draws",
+      "role": "ensemble",
+      "size": 2,
+      "values": [
+        "batch0",
+        "batch1"
+      ],
+      "key": "tree.expect.batch"
+    },
+    {
+      "name": "rcp",
+      "symbol": "p",
+      "meaning": "emissions scenario (RCP)",
+      "role": "scenario",
+      "size": 1,
+      "values": [
+        "rcp85"
+      ],
+      "key": "tree.expect.rcp"
+    },
+    {
+      "name": "gcm",
+      "symbol": "g",
+      "meaning": "climate model",
+      "role": "ensemble",
+      "size": 2,
+      "values": [
+        "gcm-a",
+        "gcm-b"
+      ],
+      "key": "tree.expect.gcm"
+    },
+    {
+      "name": "iam",
+      "symbol": "i",
+      "meaning": "economic model",
+      "role": "scenario",
+      "size": 2,
+      "values": [
+        "high",
+        "low"
+      ],
+      "key": "tree.expect.iam"
+    },
+    {
+      "name": "ssp",
+      "symbol": "s",
+      "meaning": "socioeconomic scenario (SSP)",
+      "role": "scenario",
+      "size": 1,
+      "values": [
+        "SSP3"
+      ],
+      "key": "tree.expect.ssp"
+    },
+    {
+      "name": "target",
+      "symbol": "a",
+      "meaning": "target region. Set by manifest id_fields",
+      "role": "target",
+      "size": 222,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "window",
+      "symbol": "w",
+      "meaning": "time window",
+      "role": "time",
+      "size": 3,
+      "values": null,
+      "key": "stats.windows"
+    },
+    {
+      "name": "statistic",
+      "symbol": "q",
+      "meaning": "statistic: mean, q05, q17, q50, q83, q95",
+      "role": "statistic",
+      "size": 6,
+      "values": [
+        "mean",
+        "0.05",
+        "0.17",
+        "0.5",
+        "0.83",
+        "0.95"
+      ],
+      "key": "stats.quantiles"
+    }
+  ],
+  "arrays": [
+    {
+      "name": "tree",
+      "symbol": "V",
+      "meaning": "Monte Carlo tree leaves · synthetic_damages-levels.nc4",
+      "dtype": "float32"
+    },
+    {
+      "name": "hist",
+      "symbol": "V^hist",
+      "meaning": "Sibling leaves · synthetic_damages-histclim-levels.nc4",
+      "dtype": "float32"
+    },
+    {
+      "name": "wts",
+      "symbol": "W",
+      "meaning": "Weights W · weights.parquet + weights.manifest.json",
+      "dtype": "float64"
+    },
+    {
+      "name": "smme",
+      "symbol": "ω",
+      "meaning": "SMME model weights · rcp85_SMME_weights.tsv",
+      "dtype": "float64"
+    },
+    {
+      "name": "diff",
+      "symbol": "X",
+      "meaning": "Leaf minus its sibling, per leaf",
+      "dtype": "float32"
+    },
+    {
+      "name": "leaves",
+      "symbol": "Y",
+      "meaning": "Aggregated leaves",
+      "dtype": "float64"
+    },
+    {
+      "name": "means",
+      "symbol": "M",
+      "meaning": "Window means",
+      "dtype": "float64"
+    },
+    {
+      "name": "stat_mean",
+      "symbol": "z[mean]",
+      "meaning": "Mean per target",
+      "dtype": "float64"
+    },
+    {
+      "name": "stat_quantiles",
+      "symbol": "zq",
+      "meaning": "Quantiles per target",
+      "dtype": "float64"
+    },
+    {
+      "name": "statistics",
+      "symbol": "z",
+      "meaning": "Statistics before the share column",
+      "dtype": "float64"
+    },
+    {
+      "name": "share",
+      "symbol": "φ",
+      "meaning": "Share of the weight basis per group of the statistics",
+      "dtype": "float64"
+    },
+    {
+      "name": "out",
+      "symbol": "z",
+      "meaning": "synthetic_extensive_rcp85.parquet + synthetic_extensive_rcp85.manifest.json",
+      "dtype": "float64"
+    }
+  ],
+  "steps": [
+    {
+      "id": "tree",
+      "number": "1.1",
+      "group": 1,
+      "op": "load",
+      "title": "Monte Carlo tree leaves · synthetic_damages-levels.nc4",
+      "formula": "V ← synthetic_damages-levels.nc4",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tree",
+          "symbol": "V",
+          "dims": [
+            {
+              "name": "hierid",
+              "size": 24378
+            },
+            {
+              "name": "year",
+              "size": 80
+            },
+            {
+              "name": "batch",
+              "size": 2
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "gcm",
+              "size": 2
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            }
+          ],
+          "dtype": "float32",
+          "bytes": 62407680,
+          "rows": null,
+          "file": "montecarlo/batch0/rcp85/gcm-a/high/SSP3/synthetic_damages-levels.nc4",
+          "sha256": "45eac4d0fe5904f8af9702bd655df3623f4bfce9c925006fbba21703ac4347dd"
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": "D1",
+      "config_keys": [
+        "tree.filename",
+        "tree.root",
+        "tree.levels",
+        "tree.expect.batch",
+        "tree.expect.rcp",
+        "tree.expect.gcm",
+        "tree.expect.iam",
+        "tree.expect.ssp",
+        "tree.exclude",
+        "data.format",
+        "data.value_col",
+        "data.region_dim",
+        "data.region_labels",
+        "data.version",
+        "stats.time_col"
+      ],
+      "note": null
+    },
+    {
+      "id": "hist",
+      "number": "1.2",
+      "group": 1,
+      "op": "load",
+      "title": "Sibling leaves · synthetic_damages-histclim-levels.nc4",
+      "formula": "V^hist ← synthetic_damages-histclim-levels.nc4",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "hist",
+          "symbol": "V^hist",
+          "dims": [
+            {
+              "name": "hierid",
+              "size": 24378
+            },
+            {
+              "name": "year",
+              "size": 80
+            },
+            {
+              "name": "batch",
+              "size": 2
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "gcm",
+              "size": 2
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            }
+          ],
+          "dtype": "float32",
+          "bytes": 62407680,
+          "rows": null,
+          "file": "montecarlo/batch0/rcp85/gcm-a/high/SSP3/synthetic_damages-histclim-levels.nc4",
+          "sha256": "e1063defb161936d9a4c74866fa2f2def2947180cd58c2b750a1a20038fbde45"
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": "D1",
+      "config_keys": [
+        "tree.subtract_filename"
+      ],
+      "note": null
+    },
+    {
+      "id": "wts",
+      "number": "1.3",
+      "group": 1,
+      "op": "load",
+      "title": "Weights W · weights.parquet + weights.manifest.json",
+      "formula": "W ← weights.parquet",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "wts",
+          "symbol": "W",
+          "dims": [
+            {
+              "name": "hierid",
+              "size": 24378
+            },
+            {
+              "name": "target",
+              "size": 222
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 195024,
+          "rows": 24378,
+          "file": "weights/weights.parquet",
+          "sha256": "e5cddfdb3ecdcb5f9715bc9b2ddd7f6881c4e4490b09a7e0c7c0f350d9af1917"
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": null,
+      "config_keys": [
+        "weights.stem",
+        "weights.dir",
+        "weights.weight"
+      ],
+      "note": null
+    },
+    {
+      "id": "smme",
+      "number": "1.4",
+      "group": 1,
+      "op": "load",
+      "title": "SMME model weights · rcp85_SMME_weights.tsv",
+      "formula": "ω ← rcp85_SMME_weights.tsv",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "smme",
+          "symbol": "ω",
+          "dims": [
+            {
+              "name": "gcm",
+              "size": 2
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 16,
+          "rows": 2,
+          "file": "smme/rcp85_SMME_weights.tsv",
+          "sha256": "f5f125f949fb70f08cee8031c07008c693a7787c3a7f581d04eddc4dcedbcfe9"
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": null,
+      "config_keys": [
+        "stats.model_weights",
+        "stats.model_weight_level"
+      ],
+      "note": null
+    },
+    {
+      "id": "subtract",
+      "number": "2.1",
+      "group": 2,
+      "op": "subtract",
+      "title": "subtract siblings",
+      "formula": "X = V − V^hist",
+      "formula_tex": [
+        "X_{r,t,\\ldots} = V_{r,t,\\ldots} - V^{\\mathrm{hist}}_{r,t,\\ldots}"
+      ],
+      "inputs": [
+        "tree",
+        "hist"
+      ],
+      "outputs": [
+        {
+          "name": "diff",
+          "symbol": "X",
+          "dims": [
+            {
+              "name": "hierid",
+              "size": 24378
+            },
+            {
+              "name": "year",
+              "size": 80
+            },
+            {
+              "name": "batch",
+              "size": 2
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "gcm",
+              "size": 2
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            }
+          ],
+          "dtype": "float32",
+          "bytes": 62407680,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "commutes": "when",
+      "conditions": [
+        "same-missing"
+      ],
+      "order_statistic": false,
+      "group_title": "AGGREGATE",
+      "level": "D1",
+      "config_keys": [
+        "tree.subtract_filename"
+      ],
+      "note": null
+    },
+    {
+      "id": "apply",
+      "number": "2.2",
+      "group": 2,
+      "op": "contract",
+      "title": "apply weights (extensive)",
+      "formula": "Y = Σr X W",
+      "formula_tex": [
+        "Y_{a,\\ldots} = \\sum_r W_{r,a} X_{r,\\ldots}"
+      ],
+      "inputs": [
+        "diff",
+        "wts"
+      ],
+      "outputs": [
+        {
+          "name": "leaves",
+          "symbol": "Y",
+          "dims": [
+            {
+              "name": "target",
+              "size": 222
+            },
+            {
+              "name": "year",
+              "size": 80
+            },
+            {
+              "name": "batch",
+              "size": 2
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "gcm",
+              "size": 2
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 1136640,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "hierid",
+          "kind": "contract-into",
+          "into": "target",
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "when",
+      "conditions": [
+        "same-missing"
+      ],
+      "order_statistic": false,
+      "group_title": "AGGREGATE",
+      "level": "D2",
+      "config_keys": [
+        "data.kind"
+      ],
+      "note": "per-source, extensive"
+    },
+    {
+      "id": "window_mean",
+      "number": "2.3",
+      "group": 2,
+      "op": "resample",
+      "title": "window means",
+      "formula": "M = mean[t ∈ w](Y)",
+      "formula_tex": [
+        "M_{a,w,\\ldots} = \\operatorname{mean}_{t \\in w} Y_{a,t,\\ldots}"
+      ],
+      "inputs": [
+        "leaves"
+      ],
+      "outputs": [
+        {
+          "name": "means",
+          "symbol": "M",
+          "dims": [
+            {
+              "name": "target",
+              "size": 222
+            },
+            {
+              "name": "window",
+              "size": 3
+            },
+            {
+              "name": "batch",
+              "size": 2
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "gcm",
+              "size": 2
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 42624,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "year",
+          "kind": "contract-into",
+          "into": "window",
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "when",
+      "conditions": [
+        "same-missing"
+      ],
+      "order_statistic": false,
+      "group_title": "AGGREGATE",
+      "level": "D2",
+      "config_keys": [
+        "stats.time_reduction",
+        "stats.windows",
+        "stats.summation"
+      ],
+      "note": null
+    },
+    {
+      "id": "mean",
+      "number": "3.1",
+      "group": 3,
+      "op": "reduce",
+      "title": "mean over the sample",
+      "formula": "z[mean] = M̄^ω[b,g]",
+      "formula_tex": [
+        "z_{a,w,\\mathrm{mean},\\ldots} = \\sum_{b,g} \\omega_{g} M_{a,w,b,g,\\ldots} \\,/\\, \\sum_{b,g} \\omega_{g}"
+      ],
+      "inputs": [
+        "means",
+        "smme"
+      ],
+      "outputs": [
+        {
+          "name": "stat_mean",
+          "symbol": "z[mean]",
+          "dims": [
+            {
+              "name": "target",
+              "size": 222
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            },
+            {
+              "name": "window",
+              "size": 3
+            },
+            {
+              "name": "statistic",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 10656,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "batch",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "gcm",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "statistic",
+          "kind": "introduce",
+          "into": null,
+          "size": 1
+        }
+      ],
+      "linear": null,
+      "commutes": "when",
+      "conditions": [
+        "same-missing",
+        "same-members"
+      ],
+      "order_statistic": false,
+      "group_title": "STATISTICS",
+      "level": "D3",
+      "config_keys": [
+        "stats.sample_dims",
+        "stats.include_mean",
+        "stats.include_n_members"
+      ],
+      "note": null
+    },
+    {
+      "id": "quantiles",
+      "number": "3.2",
+      "group": 3,
+      "op": "statistic",
+      "title": "quantiles over the sample",
+      "formula": "zq = Q^ω[q;b,g](M, ω)",
+      "formula_tex": [
+        "z_{a,w,q,\\ldots} = \\min \\{ M_{(k)} : F_k \\ge q \\}, q a quantile, method inverted_cdf"
+      ],
+      "inputs": [
+        "means",
+        "smme"
+      ],
+      "outputs": [
+        {
+          "name": "stat_quantiles",
+          "symbol": "zq",
+          "dims": [
+            {
+              "name": "target",
+              "size": 222
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            },
+            {
+              "name": "window",
+              "size": 3
+            },
+            {
+              "name": "statistic",
+              "size": 5
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 53280,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "batch",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "gcm",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "statistic",
+          "kind": "introduce",
+          "into": null,
+          "size": 5
+        }
+      ],
+      "linear": false,
+      "commutes": "no",
+      "order_statistic": true,
+      "group_title": "STATISTICS",
+      "level": "D3",
+      "config_keys": [
+        "stats.sample_dims",
+        "stats.quantiles",
+        "stats.quantile_method"
+      ],
+      "note": "does not commute with 2.2 and 2.3. The run takes it after both"
+    },
+    {
+      "id": "stack",
+      "number": "3.3",
+      "group": 3,
+      "op": "join",
+      "title": "stack the statistic rows",
+      "formula": "z = stack(z[mean], zq)",
+      "formula_tex": [],
+      "inputs": [
+        "stat_mean",
+        "stat_quantiles"
+      ],
+      "outputs": [
+        {
+          "name": "statistics",
+          "symbol": "z",
+          "dims": [
+            {
+              "name": "target",
+              "size": 222
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            },
+            {
+              "name": "window",
+              "size": 3
+            },
+            {
+              "name": "statistic",
+              "size": 6
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 63936,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "statistic",
+          "kind": "select",
+          "into": null,
+          "size": 6,
+          "by": "labels"
+        }
+      ],
+      "linear": true,
+      "commutes": "yes",
+      "order_statistic": false,
+      "group_title": "STATISTICS",
+      "level": "D3",
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "weight_share",
+      "number": "3.4",
+      "group": 3,
+      "op": "statistic",
+      "title": "share of the weight basis",
+      "formula": "φ = min[b,g]σ(M)",
+      "formula_tex": [
+        "\\phi_{a,w,\\ldots} = \\min_{(b,g):\\, M_{a,w,\\ldots,b,g} \\ne \\mathrm{NaN},\\ \\omega_{g} > 0} \\sigma_{a,w,\\ldots,b,g}"
+      ],
+      "inputs": [
+        "means"
+      ],
+      "outputs": [
+        {
+          "name": "share",
+          "symbol": "φ",
+          "dims": [
+            {
+              "name": "target",
+              "size": 222
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            },
+            {
+              "name": "window",
+              "size": 3
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 10656,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "batch",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "gcm",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": false,
+      "group_title": "STATISTICS",
+      "level": "D3",
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "attach_share",
+      "number": "3.5",
+      "group": 3,
+      "op": "join",
+      "title": "write the share as the column weight_share",
+      "formula": "z = attach(z, φ)",
+      "formula_tex": [],
+      "inputs": [
+        "statistics",
+        "share"
+      ],
+      "outputs": [
+        {
+          "name": "out",
+          "symbol": "z",
+          "dims": [
+            {
+              "name": "target",
+              "size": 222
+            },
+            {
+              "name": "rcp",
+              "size": 1
+            },
+            {
+              "name": "iam",
+              "size": 2
+            },
+            {
+              "name": "ssp",
+              "size": 1
+            },
+            {
+              "name": "window",
+              "size": 3
+            },
+            {
+              "name": "statistic",
+              "size": 6
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 63936,
+          "rows": null,
+          "file": "out/synthetic_extensive_rcp85.parquet",
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "statistic",
+          "kind": "broadcast",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": true,
+      "commutes": "yes",
+      "operands": [
+        "share"
+      ],
+      "order_statistic": false,
+      "group_title": "STATISTICS",
+      "level": "D3",
+      "config_keys": [],
+      "note": null
+    }
+  ],
+  "spec": {
+    "schema_version": "0.6",
+    "kind": "flow",
+    "id": "plan_config.synthetic",
+    "title": "Plan of config.synthetic.toml · cil_regionalization",
+    "subtitle": "extensive · window_mean · 7 leaves · pooled over batch, gcm · drawn for stage all",
+    "provenance": {
+      "repository": "ClimateImpactLab/cil_regionalization",
+      "commit": "70c4ab5577878ffe2df7a7d3d191c8a35e5e8503",
+      "paths": [
+        "config.synthetic.toml"
+      ],
+      "note": "Derived by okasa.adapters.cil_regionalization from the config file. Schema facts from the library at 70c4ab5."
+    },
+    "dimensions": {
+      "hierid": {
+        "role": "spatial",
+        "label": "impact region (source). hierid is the plan's name. The manifest's source key columns: hierid",
+        "symbol": "r"
+      },
+      "year": {
+        "role": "time",
+        "label": "year",
+        "symbol": "t"
+      },
+      "target": {
+        "role": "target",
+        "label": "target region. Set by manifest id_fields",
+        "symbol": "a"
+      },
+      "batch": {
+        "role": "ensemble",
+        "label": "batch of Monte Carlo draws",
+        "symbol": "b"
+      },
+      "rcp": {
+        "role": "scenario",
+        "label": "emissions scenario (RCP)",
+        "symbol": "p"
+      },
+      "gcm": {
+        "role": "ensemble",
+        "label": "climate model",
+        "symbol": "g"
+      },
+      "iam": {
+        "role": "scenario",
+        "label": "economic model",
+        "symbol": "i"
+      },
+      "ssp": {
+        "role": "scenario",
+        "label": "socioeconomic scenario (SSP)",
+        "symbol": "s"
+      },
+      "window": {
+        "size": 3,
+        "role": "time",
+        "label": "time window",
+        "symbol": "w"
+      },
+      "statistic": {
+        "size": 6,
+        "role": "statistic",
+        "label": "statistic: mean, q05, q17, q50, q83, q95",
+        "symbol": "q"
+      }
+    },
+    "symbols": [
+      {
+        "symbol": "W",
+        "label": "weights of the artifact"
+      },
+      {
+        "symbol": "m",
+        "label": "member: one value of each of batch, gcm"
+      },
+      {
+        "symbol": "\\omega",
+        "label": "SMME model weight of a member"
+      }
+    ],
+    "notes": [
+      "The meaning of iam is okasa's reading of the name. The guide of the library names the batch, the RCP, the climate model and the socioeconomic scenario as levels, and not this one (docs/guide/pipeline.md:3-5)."
+    ],
+    "caveats": [
+      "The config is synthetic. It is not a real run."
+    ],
+    "meta": {
+      "plan": {
+        "adapter": "cil_regionalization",
+        "follows": "cil_regionalization@70c4ab5",
+        "stage": "all",
+        "complete": false,
+        "gaps": [
+          {
+            "kind": "upstream",
+            "text": "The leaves were made by steps this plan does not show.",
+            "step": "tree"
+          },
+          {
+            "kind": "upstream",
+            "text": "The sibling leaves were made by steps this plan does not show.",
+            "step": "hist"
+          }
+        ],
+        "inspect": true
+      }
+    },
+    "nodes": [
+      {
+        "id": "tree",
+        "kind": "data",
+        "concept": "draws",
+        "label": "Monte Carlo tree leaves · synthetic_damages-levels.nc4",
+        "short": "tree · 7 leaves",
+        "notes": [
+          "Leaf path: montecarlo/<batch>/<rcp>/<gcm>/<iam>/<ssp>/synthetic_damages-levels.nc4.",
+          "A leaf that holds statistics is refused at every read (statistics_input.py:27-63, montecarlo.py:2961-2974).",
+          "7 leaves: 2 × 1 × 2 × 2 × 1 declared, 1 excluded (tree.exclude).",
+          "NetCDF leaves: variable rebased on dimension region (data.region_dim). The region dimension becomes the artifact's single source key column. Other dimensions pass through. The config does not name them."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.root",
+            "line": 11,
+            "value": "montecarlo"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.levels",
+            "line": 12,
+            "value": "[batch, rcp, gcm, iam, ssp]"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.filename",
+            "line": 13,
+            "value": "synthetic_damages-levels.nc4"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.expect.batch",
+            "line": 18,
+            "value": "[batch0, batch1]",
+            "dim": "batch"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.expect.rcp",
+            "line": 19,
+            "value": "[rcp85]",
+            "dim": "rcp"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.expect.gcm",
+            "line": 20,
+            "value": "[gcm-a, gcm-b]",
+            "dim": "gcm"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.expect.iam",
+            "line": 21,
+            "value": "[high, low]",
+            "dim": "iam"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.expect.ssp",
+            "line": 22,
+            "value": "[SSP3]",
+            "dim": "ssp"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.exclude",
+            "line": 15,
+            "value": "[[batch1, rcp85, gcm-b, low, SSP3]]"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "data.format",
+            "line": 25,
+            "value": "netcdf"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "data.value_col",
+            "line": 28,
+            "value": "rebased",
+            "dim": "rebased"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "data.region_dim",
+            "line": 26,
+            "value": "region",
+            "dim": "hierid"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "data.region_labels",
+            "line": 27,
+            "value": "regions"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "data.version",
+            "line": 30,
+            "value": "world-combo-201710"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.time_col",
+            "line": 34,
+            "value": "year",
+            "dim": "year"
+          }
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "level": "D1",
+        "dims": [
+          "hierid",
+          "year",
+          "batch",
+          "rcp",
+          "gcm",
+          "iam",
+          "ssp"
+        ],
+        "sizes": {
+          "batch": 2,
+          "rcp": 1,
+          "gcm": 2,
+          "iam": 2,
+          "ssp": 1
+        },
+        "symbol": "V",
+        "variables": {
+          "rebased": {
+            "label": "value column (data.value_col)",
+            "symbol": "V"
+          }
+        },
+        "format": "netcdf"
+      },
+      {
+        "id": "hist",
+        "kind": "data",
+        "concept": "draws",
+        "label": "Sibling leaves · synthetic_damages-histclim-levels.nc4",
+        "short": "siblings",
+        "notes": [
+          "One sibling per leaf: …/<ssp>/synthetic_damages-histclim-levels.nc4. A sibling that holds statistics is refused (statistics_input.py:27-63, montecarlo.py:3033, 2961-2974)."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.subtract_filename",
+            "line": 14,
+            "value": "synthetic_damages-histclim-levels.nc4"
+          }
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "level": "D1",
+        "dims": [
+          "hierid",
+          "year",
+          "batch",
+          "rcp",
+          "gcm",
+          "iam",
+          "ssp"
+        ],
+        "sizes": {
+          "batch": 2,
+          "rcp": 1,
+          "gcm": 2,
+          "iam": 2,
+          "ssp": 1
+        },
+        "symbol": "V^{\\mathrm{hist}}",
+        "variables": {
+          "rebased": {
+            "symbol": "V^{\\mathrm{hist}}"
+          }
+        },
+        "format": "netcdf"
+      },
+      {
+        "id": "subtract",
+        "kind": "op",
+        "concept": "difference",
+        "label": "subtract siblings",
+        "short": "subtract",
+        "notes": [
+          "Rows match one to one on every non-value column. The columns must be equal. A row of the leaf with no match raises, and so does a row of the sibling that the leaf lacks, so the two files cover the same regions and years (montecarlo.py:3050-3071). A sibling that holds statistics is refused (statistics_input.py:27-63)."
+        ],
+        "caveats": [
+          "not with data.denominator_col"
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "tree.subtract_filename",
+            "line": 14,
+            "value": "synthetic_damages-histclim-levels.nc4"
+          }
+        ],
+        "group": "2.0",
+        "group_title": "Aggregate",
+        "level": "D1",
+        "symbol": "V - V^{\\mathrm{hist}}",
+        "op": "row-for-row difference before any weighting",
+        "formula": "X_{r,t,\\ldots} = V_{r,t,\\ldots} - V^{\\mathrm{hist}}_{r,t,\\ldots}",
+        "commutes": "when",
+        "conditions": [
+          "same-missing"
+        ]
+      },
+      {
+        "id": "diff",
+        "kind": "data",
+        "concept": "draws",
+        "label": "Leaf minus its sibling, per leaf",
+        "short": "leaf values",
+        "group": "2.0",
+        "group_title": "Aggregate",
+        "level": "D1",
+        "symbol": "X",
+        "variables": {
+          "rebased": {
+            "symbol": "X"
+          }
+        }
+      },
+      {
+        "id": "wts",
+        "kind": "data",
+        "concept": "weights-per-source",
+        "label": "Weights W · weights.parquet + weights.manifest.json",
+        "short": "W",
+        "notes": [
+          "Loaded from weights/weights.parquet and weights.manifest.json. The pipeline never fetches. Build the artifact with cilreg run, or fetch it with cilreg fetch and point weights.dir at the cache folder.",
+          "The manifest must record normalization, source_version, id_fields, source_key_columns and weight_names.",
+          "Manifest: normalization per_source; source_version world-combo-201710; regions_version synthetic; id_fields [GID_1]; weight_names [pop]; partial_coverage 0.",
+          "Rows with weight NaN or 0 are dropped when the weights are applied."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "weights.dir",
+            "line": 6,
+            "value": "weights"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "weights.stem",
+            "line": 7,
+            "value": "weights"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "weights.weight",
+            "line": 8,
+            "value": "pop",
+            "dim": "pop"
+          }
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "dims": [
+          "hierid",
+          "target"
+        ],
+        "symbol": "W",
+        "variables": {
+          "pop": {
+            "label": "weight column (weights.weight)"
+          }
+        },
+        "format": "parquet",
+        "normalization": "per_source"
+      },
+      {
+        "id": "apply",
+        "kind": "op",
+        "concept": "contract",
+        "label": "apply weights (extensive)",
+        "short": "apply · extensive",
+        "notes": [
+          "Mass balance is checked.",
+          "Writes the column weight_share on the same rows as the value: 1 where every source row of the target that carries basis contributed, else the basis of the sources that contributed over the whole basis of the target (apply.py:699-704). The rows keep it."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "data.kind",
+            "line": 29,
+            "value": "extensive"
+          }
+        ],
+        "group": "2.0",
+        "group_title": "Aggregate",
+        "level": "D2",
+        "symbol": "\\sum_r",
+        "op": "weighted sum",
+        "transform": {
+          "contract": {
+            "hierid": "target"
+          }
+        },
+        "formula": "Y_{a,\\ldots} = \\sum_r W_{r,a} X_{r,\\ldots}",
+        "needs_normalization": "per_source",
+        "commutes": "when",
+        "conditions": [
+          "same-missing"
+        ]
+      },
+      {
+        "id": "apply_intensive",
+        "kind": "op",
+        "concept": "contract",
+        "label": "apply weights (intensive)",
+        "short": "apply · intensive",
+        "notes": [
+          "Only sources with a value count in the denominator.",
+          "Writes the column weight_share on the same rows as the value: 1 where every source row of the target that carries basis contributed, else the basis of the sources that contributed over the whole basis of the target (apply.py:699-704). The rows keep it."
+        ],
+        "group": "2.0",
+        "group_title": "Aggregate",
+        "level": "D2",
+        "symbol": "\\sum_r",
+        "op": "weighted mean over the sources with a value",
+        "transform": {
+          "contract": {
+            "hierid": "target"
+          }
+        },
+        "formula": "Y_{a,\\ldots} = \\sum_r W_{r,a} X_{r,\\ldots} \\,/\\, \\sum_{r:\\, X_r \\ne \\mathrm{NaN}} W_{r,a}",
+        "needs_normalization": "per_destination",
+        "commutes": "when",
+        "conditions": [
+          "same-missing"
+        ]
+      },
+      {
+        "id": "apply_ratio",
+        "kind": "op",
+        "concept": "contract",
+        "label": "apply weights (ratio)",
+        "short": "apply · ratio",
+        "notes": [
+          "N is data.value_col and D is data.denominator_col. C is the set of sources of the target whose N and D both have a value. Both sums run over the same sources C (apply.py:670, 678-682).",
+          "A row whose denominator sums to 0 is dropped, and a target left with no row is left out as 'zero denominator'. This is not a refusal (apply.py:698, 707-710, 724-725).",
+          "Mass balance is checked on each part.",
+          "A ratio of two sums does not commute with a sum over another axis.",
+          "Writes the column weight_share on the same rows as the value: 1 where every source row of the target that carries basis contributed, else the basis of the sources that contributed over the whole basis of the target (apply.py:699-704). The rows keep it."
+        ],
+        "group": "2.0",
+        "group_title": "Aggregate",
+        "level": "D2",
+        "symbol": "\\sum_r N/\\sum_r D",
+        "op": "ratio of two weighted sums, over the sources with both sides",
+        "transform": {
+          "contract": {
+            "hierid": "target"
+          }
+        },
+        "formula": "Y_{a,\\ldots} = \\sum_{r \\in C_{a,\\ldots}} W_{r,a} N_{r,\\ldots} \\,/\\, \\sum_{r \\in C_{a,\\ldots}} W_{r,a} D_{r,\\ldots}",
+        "needs": [
+          "no subtract_filename",
+          "denominator_col"
+        ],
+        "needs_normalization": "per_source",
+        "commutes": "no"
+      },
+      {
+        "id": "leaves",
+        "kind": "data",
+        "concept": "table",
+        "label": "Aggregated leaves",
+        "short": "Y · per leaf",
+        "notes": [
+          "Not written (output.write_leaves is false).",
+          "Each row holds the column weight_share beside the value, written by the weights step. The rows keep it (apply.py:699-704)."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "output.write_leaves",
+            "line": 47,
+            "value": "false"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "policies.on_unmatched",
+            "value": "error (default)"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "policies.on_zero_weight",
+            "value": "error (default)"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "policies.on_absent_from_data",
+            "value": "error (default)"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "run.n_workers",
+            "line": 51,
+            "value": "1"
+          }
+        ],
+        "group": "2.0",
+        "group_title": "Aggregate",
+        "level": "D2",
+        "dims": [
+          "target",
+          "year",
+          "batch",
+          "rcp",
+          "gcm",
+          "iam",
+          "ssp"
+        ],
+        "sizes": {
+          "batch": 2,
+          "rcp": 1,
+          "gcm": 2,
+          "iam": 2,
+          "ssp": 1
+        },
+        "symbol": "Y",
+        "variables": {
+          "weight_share": {
+            "label": "share of the weight basis behind the value of the row",
+            "symbol": "\\sigma"
+          }
+        }
+      },
+      {
+        "id": "window_mean",
+        "kind": "op",
+        "concept": "resample",
+        "label": "window means",
+        "short": "window means",
+        "notes": [
+          "Windows: 2020-2039, 2040-2059, 2080-2099. A label is lo-hi, or the year alone when lo = hi.",
+          "NaN values drop out of the mean, and a member whose whole window is NaN drops out of the statistics (stats.py:13-15). A frame of statistics handed to the window mean is refused (stats.py:1278).",
+          "The share keeps its smallest value over the years of the window that have a value, and is NaN where no year has one (stats.py:1183-1197).",
+          "A leaf with no row for a year of a window is refused, since a window over fewer years than its span is another quantity. A year whose row holds no value is covered (montecarlo.py:2395-2408, called at 3254-3256).",
+          "Pass 1, per leaf in a worker, then the level columns and the model weight are attached (montecarlo.py:3263-3274, 3288-3293). Only the frame handed back is reduced (montecarlo.py:3083-3084)."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.time_reduction",
+            "line": 37,
+            "value": "window_mean"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.windows",
+            "line": 38,
+            "value": "[[2020, 2039], [2040, 2059], [2080, 2099]]",
+            "dim": "window"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.summation",
+            "line": 36,
+            "value": "exact"
+          }
+        ],
+        "group": "2.0",
+        "group_title": "Aggregate",
+        "level": "D2",
+        "symbol": "\\operatorname{mean}_{t \\in w}",
+        "op": "mean over the years of each window, NaN skipped",
+        "transform": {
+          "contract": {
+            "year": "window"
+          }
+        },
+        "formula": "M_{a,w,\\ldots} = \\operatorname{mean}_{t \\in w} Y_{a,t,\\ldots}",
+        "commutes": "when",
+        "conditions": [
+          "same-missing"
+        ]
+      },
+      {
+        "id": "means",
+        "kind": "data",
+        "concept": "table",
+        "label": "Window means",
+        "short": "window means",
+        "group": "2.0",
+        "group_title": "Aggregate",
+        "level": "D2",
+        "symbol": "M",
+        "variables": {
+          "weight_share": {
+            "label": "share of the weight basis. The smallest over the years of the window that have a value",
+            "symbol": "\\sigma"
+          }
+        }
+      },
+      {
+        "id": "smme",
+        "kind": "data",
+        "concept": "model-weights",
+        "label": "SMME model weights · rcp85_SMME_weights.tsv",
+        "short": "ω · SMME",
+        "notes": [
+          "One weight per value of gcm, constant over the other sample dimensions, or 1 without the file. The file is read once in the parent, before pass 1 or when the reduce starts (montecarlo.py:1182, 2583-2584). The weight of a member is looked up in the parent (montecarlo.py:2329-2333) and attached as model_weight per leaf or per block (pandas_blocks.py:1114-1115).",
+          "A member takes the row of its own name, letter for letter, or the row declared for it in stats.model_weight_names (model_weights.py:50-52)."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.model_weights",
+            "line": 41,
+            "value": "smme/rcp85_SMME_weights.tsv"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.model_weight_level",
+            "line": 42,
+            "value": "gcm",
+            "dim": "gcm"
+          }
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "dims": [
+          "gcm"
+        ],
+        "symbol": "\\omega",
+        "format": "tsv"
+      },
+      {
+        "id": "mean",
+        "kind": "op",
+        "concept": "mean",
+        "label": "mean over the sample",
+        "short": "mean",
+        "notes": [
+          "Identity is every column except sample_dims, the value, the model weight and weight_share. Only sample_dims are pooled (stats.py:1461-1467).",
+          "A weighted mean of the window means, by the SMME model weight ω of the member. Every member counts equally without model weights.",
+          "A member whose whole window is NaN drops out of the statistics (stats.py:13-15).",
+          "The run takes the weights, then the window means, then the statistics (montecarlo.py:3191-3202, 3266-3272, 1379-1390).",
+          "Statistics handed back as input are refused here too (stats.py:1433, statistics_input.py:27-63).",
+          "Also refused, with an error: infinite values in a window or in the pooled sample (stats.py:1302, 1460, 1505), duplicate rows (stats.py:1309-1318, 1472-1477; apply.py:627-632) and a window that selects no rows (stats.py:1337-1341; montecarlo.py:2311-2317). These are facts of the data."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.sample_dims",
+            "line": 33,
+            "value": "[batch, gcm]"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.include_mean",
+            "line": 40,
+            "value": "true",
+            "dim": "statistic"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.include_n_members",
+            "value": "false (default)"
+          }
+        ],
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "symbol": "\\bar{M}^{\\omega}_{b,g}",
+        "op": "mean over batch, gcm",
+        "transform": {
+          "reduce": [
+            "batch",
+            "gcm"
+          ],
+          "introduce": {
+            "statistic": 1
+          }
+        },
+        "formula": "z_{a,w,\\mathrm{mean},\\ldots} = \\sum_{b,g} \\omega_{g} M_{a,w,b,g,\\ldots} \\,/\\, \\sum_{b,g} \\omega_{g}",
+        "commutes": "when",
+        "conditions": [
+          "same-missing",
+          "same-members"
+        ]
+      },
+      {
+        "id": "quantiles",
+        "kind": "op",
+        "concept": "quantiles",
+        "label": "quantiles over the sample",
+        "short": "quantiles",
+        "notes": [
+          "Identity is every column except sample_dims, the value, the model weight and weight_share. Only sample_dims are pooled (stats.py:1461-1467).",
+          "$F_k$ is the cumulative weight share of the sorted values $M_{(k)}$.",
+          "The run takes the weights, then the window means, then the statistics (montecarlo.py:3191-3202, 3266-3272, 1379-1390).",
+          "Statistics handed back as input are refused here too (stats.py:1433, statistics_input.py:27-63).",
+          "Also refused, with an error: infinite values in a window or in the pooled sample (stats.py:1302, 1460, 1505), duplicate rows (stats.py:1309-1318, 1472-1477; apply.py:627-632) and a window that selects no rows (stats.py:1337-1341; montecarlo.py:2311-2317). These are facts of the data.",
+          "Quantiles are order statistics: they do not commute with a sum over another axis."
+        ],
+        "caveats": [
+          "pointwise, not additive"
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.sample_dims",
+            "line": 33,
+            "value": "[batch, gcm]"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.quantiles",
+            "line": 39,
+            "value": "[0.05, 0.17, 0.5, 0.83, 0.95]",
+            "dim": "statistic"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "stats.quantile_method",
+            "line": 35,
+            "value": "inverted_cdf"
+          }
+        ],
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "symbol": "Q^{\\omega}_{q;\\,b,g}",
+        "op": "quantiles over batch, gcm",
+        "transform": {
+          "reduce": [
+            "batch",
+            "gcm"
+          ],
+          "introduce": {
+            "statistic": 5
+          }
+        },
+        "formula": {
+          "lhs": "z_{a,w,q,\\ldots}",
+          "cases": [
+            {
+              "value": "\\min \\{ M_{(k)} : F_k \\ge q \\}",
+              "when": "q a quantile, method inverted_cdf"
+            }
+          ]
+        },
+        "commutes": "no"
+      },
+      {
+        "id": "stat_mean",
+        "kind": "data",
+        "concept": "table",
+        "label": "Mean per target",
+        "short": "mean per target",
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "dims": [
+          "target",
+          "rcp",
+          "iam",
+          "ssp",
+          "window",
+          "statistic"
+        ],
+        "symbol": "z_{\\mathrm{mean}}"
+      },
+      {
+        "id": "stat_quantiles",
+        "kind": "data",
+        "concept": "table",
+        "label": "Quantiles per target",
+        "short": "quantiles per target",
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "dims": [
+          "target",
+          "rcp",
+          "iam",
+          "ssp",
+          "window",
+          "statistic"
+        ],
+        "symbol": "z_{q}"
+      },
+      {
+        "id": "stack",
+        "kind": "op",
+        "concept": "join",
+        "label": "stack the statistic rows",
+        "short": "stack rows",
+        "notes": [
+          "The library concatenates the pieces of the statistics into one frame (stats.py:1497, column order 1498, and pandas_blocks.py:373 in pass 2), before the check of the quantile order (stats.py:1506). The plan draws the mean and the quantiles as siblings, so this step joins them.",
+          "Quantiles that cross are refused (stats.py:916-978, called at 1506-1513)."
+        ],
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "symbol": "\\operatorname{stack}",
+        "op": "the mean rows and the quantile rows are one table, one row for each statistic",
+        "transform": {
+          "select": {
+            "statistic": [
+              "mean",
+              "q05",
+              "q17",
+              "q50",
+              "q83",
+              "q95"
+            ]
+          }
+        },
+        "commutes": "yes"
+      },
+      {
+        "id": "statistics",
+        "kind": "data",
+        "concept": "table",
+        "label": "Statistics before the share column",
+        "short": "statistics",
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "dims": [
+          "target",
+          "rcp",
+          "iam",
+          "ssp",
+          "window",
+          "statistic"
+        ],
+        "sizes": {
+          "statistic": 6
+        },
+        "symbol": "z"
+      },
+      {
+        "id": "share",
+        "kind": "data",
+        "concept": "table",
+        "label": "Share of the weight basis per group of the statistics",
+        "short": "share",
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "dims": [
+          "target",
+          "rcp",
+          "iam",
+          "ssp",
+          "window"
+        ],
+        "symbol": "\\phi"
+      },
+      {
+        "id": "weight_share",
+        "kind": "op",
+        "concept": "statistic",
+        "label": "share of the weight basis",
+        "short": "weight_share",
+        "notes": [
+          "Reads the share that the window means carry. For each group of the identity columns it keeps the smallest share over the members behind it, those with a value and a model weight above 0. The weight is a column of the rows, attached before the statistics (montecarlo.py:3288-3293, pandas_blocks.py:1114-1115) (stats.py:1113-1122, 1146-1169). The members are the values of the sample dimensions. Nothing else is reduced.",
+          "The identity is every column except the sample dimensions, the value, the model weight and the share (stats.py:1461-1467). So it holds the target, the kept tree levels, the window, and the columns of the leaf that are not sample dimensions. The plan does not name those last ones.",
+          "The run stacks the statistic rows and counts n_members and n_models first, then sets the share, and then checks the quantile order (stats.py:1497-1513). Under pooled and warming levels the other counts follow the checks (pandas_blocks.py:854-896, 1148-1149). The check reads values only. A group with no member behind it gets NaN, and the manifest writes null. A minimum does not commute with a sum.",
+          "In the one process that pools the leaves (montecarlo.py:1379-1390)."
+        ],
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "symbol": "\\min_{b,g}\\,\\sigma",
+        "op": "the smallest share over the members behind each statistic, taken over the sample dimensions only",
+        "transform": {
+          "reduce": [
+            "batch",
+            "gcm"
+          ]
+        },
+        "formula": "\\phi_{a,w,\\ldots} = \\min_{(b,g):\\, M_{a,w,\\ldots,b,g} \\ne \\mathrm{NaN},\\ \\omega_{g} > 0} \\sigma_{a,w,\\ldots,b,g}",
+        "commutes": "unknown"
+      },
+      {
+        "id": "attach_share",
+        "kind": "op",
+        "concept": "join",
+        "label": "write the share as the column weight_share",
+        "short": "attach share",
+        "notes": [
+          "The share of a group is merged onto the statistic rows on the identity columns, which do not hold the statistic (stats.py:1162-1169). The column weight_share holds it on each row. It does not change a statistic."
+        ],
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "symbol": "\\operatorname{attach}",
+        "op": "every statistic of a group has the same share",
+        "transform": {
+          "broadcast": [
+            "statistic"
+          ]
+        },
+        "commutes": "yes"
+      },
+      {
+        "id": "out",
+        "kind": "data",
+        "concept": "table",
+        "label": "synthetic_extensive_rcp85.parquet + synthetic_extensive_rcp85.manifest.json",
+        "short": "statistics",
+        "notes": [
+          "Written to out/synthetic_extensive_rcp85.parquet and synthetic_extensive_rcp85.manifest.json.",
+          "Columns: the target id fields of the weights manifest, rcp, iam, ssp, window, statistic, rebased, plain_median, weight_share. Statistic labels: mean, q05, q17, q50, q83, q95 (stats.py:1069-1073). plain_median is True on a q50 that lower_step gives as the plain median of members that count equally, and False on every other row (stats.py:199-207, 671-683). weight_share is the smallest share of the weight basis over the members behind the statistic, the same for every statistic of a group (stats.py:1146-1169, 1501-1502). The order of the columns is reduce/base.py:203-224, reduce/pandas_blocks.py:863-864 and montecarlo.py:2630-2643.",
+          "Also synthetic_extensive_rcp85.reduced.parquet (output.write_reduced), only under stage all with window_mean: the window means of every leaf, one row per target, window and member, with the level columns and model_weight, sorted. Regroup reads this file and groups targets before the statistics, in another run (regroup.py:45-172, docs/guide/arithmetic.md:8-18)."
+        ],
+        "config": [
+          {
+            "file": "config.synthetic.toml",
+            "key": "output.dir",
+            "line": 45,
+            "value": "out"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "output.stem",
+            "line": 46,
+            "value": "synthetic_extensive_rcp85"
+          },
+          {
+            "file": "config.synthetic.toml",
+            "key": "output.write_reduced",
+            "line": 48,
+            "value": "true"
+          }
+        ],
+        "group": "3.0",
+        "group_title": "Statistics",
+        "level": "D3",
+        "dims": [
+          "target",
+          "rcp",
+          "iam",
+          "ssp",
+          "window",
+          "statistic"
+        ],
+        "sizes": {
+          "statistic": 6
+        },
+        "symbol": "z",
+        "variables": {
+          "weight_share": {
+            "label": "share of the weight basis. The smallest over the members behind the statistic",
+            "symbol": "\\sigma"
+          }
+        },
+        "format": "parquet"
+      }
+    ],
+    "edges": [
+      {
+        "source": "tree",
+        "target": "subtract"
+      },
+      {
+        "source": "hist",
+        "target": "subtract"
+      },
+      {
+        "source": "subtract",
+        "target": "diff"
+      },
+      {
+        "source": "diff",
+        "target": "apply",
+        "port": "values"
+      },
+      {
+        "source": "wts",
+        "target": "apply",
+        "port": "weights"
+      },
+      {
+        "source": "apply",
+        "target": "leaves"
+      },
+      {
+        "source": "diff",
+        "target": "apply_intensive",
+        "port": "values"
+      },
+      {
+        "source": "wts",
+        "target": "apply_intensive",
+        "port": "weights"
+      },
+      {
+        "source": "apply_intensive",
+        "target": "leaves"
+      },
+      {
+        "source": "diff",
+        "target": "apply_ratio",
+        "port": "values"
+      },
+      {
+        "source": "wts",
+        "target": "apply_ratio",
+        "port": "weights"
+      },
+      {
+        "source": "apply_ratio",
+        "target": "leaves"
+      },
+      {
+        "source": "leaves",
+        "target": "window_mean",
+        "port": "values"
+      },
+      {
+        "source": "window_mean",
+        "target": "means"
+      },
+      {
+        "source": "means",
+        "target": "mean",
+        "port": "values"
+      },
+      {
+        "source": "smme",
+        "target": "mean",
+        "port": "model_weights"
+      },
+      {
+        "source": "mean",
+        "target": "stat_mean"
+      },
+      {
+        "source": "means",
+        "target": "quantiles",
+        "port": "values"
+      },
+      {
+        "source": "smme",
+        "target": "quantiles",
+        "port": "model_weights"
+      },
+      {
+        "source": "quantiles",
+        "target": "stat_quantiles"
+      },
+      {
+        "source": "stat_mean",
+        "target": "stack",
+        "port": "mean"
+      },
+      {
+        "source": "stat_quantiles",
+        "target": "stack",
+        "port": "quantiles"
+      },
+      {
+        "source": "stack",
+        "target": "statistics"
+      },
+      {
+        "source": "means",
+        "target": "weight_share",
+        "port": "values"
+      },
+      {
+        "source": "weight_share",
+        "target": "share"
+      },
+      {
+        "source": "stack",
+        "target": "weight_share",
+        "kind": "control"
+      },
+      {
+        "source": "statistics",
+        "target": "attach_share",
+        "port": "values"
+      },
+      {
+        "source": "share",
+        "target": "attach_share",
+        "port": "operand"
+      },
+      {
+        "source": "attach_share",
+        "target": "out"
+      }
+    ],
+    "groups": [
+      {
+        "id": "model_weights",
+        "kind": "stage",
+        "label": "Before pass 1 · model weights, read once in the parent",
+        "sublabel": "[stats] model_weights",
+        "members": [
+          "smme"
+        ],
+        "tag": "a"
+      },
+      {
+        "id": "apply_stage",
+        "kind": "stage",
+        "label": "Pass 1 · per leaf, in workers",
+        "sublabel": "[tree] [data] [weights] [policies] [stats] time_reduction",
+        "members": [
+          "wts",
+          "tree",
+          "hist",
+          "subtract",
+          "diff",
+          "apply",
+          "apply_intensive",
+          "apply_ratio",
+          "leaves",
+          "window_mean",
+          "means"
+        ],
+        "tag": "a"
+      },
+      {
+        "id": "summarize",
+        "kind": "stage",
+        "label": "Per run · pooled statistics, in the parent",
+        "sublabel": "[stats] [output]",
+        "members": [
+          "mean",
+          "quantiles",
+          "stat_mean",
+          "stat_quantiles",
+          "stack",
+          "statistics",
+          "weight_share",
+          "share",
+          "attach_share",
+          "out"
+        ],
+        "tag": "b"
+      },
+      {
+        "id": "kind",
+        "kind": "one_of",
+        "label": "kind",
+        "sublabel": "a normalization mismatch raises",
+        "members": [
+          "apply",
+          "apply_intensive",
+          "apply_ratio"
+        ],
+        "default": "apply"
+      }
+    ],
+    "main_path": [
+      "tree",
+      "subtract",
+      "diff",
+      "apply",
+      "leaves",
+      "window_mean",
+      "means",
+      "mean",
+      "stat_mean",
+      "stack",
+      "statistics",
+      "attach_share",
+      "out"
+    ]
+  },
+  "annotations": {
+    "run": {
+      "git.commit": "a1b2c3d",
+      "git.dirty": false,
+      "user.purpose": "rerun after the weights fix"
+    },
+    "steps": {
+      "subtract": {
+        "slurm.job_id": "7301101",
+        "slurm.state": "COMPLETED",
+        "slurm.exit_code": "0:0",
+        "slurm.partition": "demo-cpu",
+        "slurm.nodes": 1,
+        "slurm.cpus": 2,
+        "slurm.start": "2026-11-28T21:58:02",
+        "slurm.end": "2026-11-28T22:03:14",
+        "slurm.elapsed_s": 312,
+        "slurm.cpu_used_s": 500,
+        "slurm.cpu_hours": 0.173333,
+        "slurm.max_rss_bytes": 1288489984,
+        "slurm.req_mem_bytes": 8589934592,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true
+      },
+      "apply": {
+        "slurm.job_id": "7301102",
+        "slurm.task_ids": {
+          "COMPLETED": "0-3,5-7",
+          "FAILED": "4"
+        },
+        "slurm.array_task": "0-7",
+        "slurm.tasks": 8,
+        "slurm.states": {
+          "COMPLETED": 7,
+          "FAILED": 1
+        },
+        "slurm.exit_code": "1:0",
+        "slurm.task_elapsed_max_s": 2468,
+        "slurm.partition": "demo-cpu",
+        "slurm.req_mem_bytes": 17179869184,
+        "slurm.nodes": 1,
+        "slurm.cpus": 4,
+        "slurm.start": "2026-11-28T22:07:31",
+        "slurm.end": "2026-11-28T22:49:49",
+        "slurm.elapsed_s": 2538,
+        "slurm.cpu_used_s": 48731,
+        "slurm.cpu_hours": 17.465556,
+        "slurm.max_rss_bytes": 8482560000,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true,
+        "user.note": "task 4 hit one node. Resubmitted as 7301177"
+      },
+      "window_mean": {
+        "slurm.job_id": "7301103",
+        "slurm.state": "CANCELLED",
+        "slurm.exit_code": "0:15",
+        "slurm.partition": "demo-cpu",
+        "slurm.nodes": 1,
+        "slurm.cpus": 1,
+        "slurm.start": "2026-11-29T00:14:02",
+        "slurm.end": "2026-11-29T00:16:33",
+        "slurm.elapsed_s": 151,
+        "slurm.cpu_used_s": 120,
+        "slurm.cpu_hours": 0.041944,
+        "slurm.max_rss_bytes": 268435456,
+        "slurm.req_mem_bytes": 4294967296,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true
+      },
+      "quantiles": {
+        "slurm.job_id": "7301104",
+        "slurm.state": "PENDING",
+        "slurm.partition": "demo-cpu",
+        "slurm.req_mem_bytes": 4294967296,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true
+      }
+    }
+  },
+  "complete": false,
+  "gaps": [
+    {
+      "kind": "upstream",
+      "text": "The leaves were made by steps this plan does not show.",
+      "step": "tree",
+      "key": null,
+      "cite": null
+    },
+    {
+      "kind": "upstream",
+      "text": "The sibling leaves were made by steps this plan does not show.",
+      "step": "hist",
+      "key": null,
+      "cite": null
+    }
+  ]
+}

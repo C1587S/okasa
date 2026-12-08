@@ -1,0 +1,54 @@
+# Synthetic data. Values are illustrative.
+schema_version: "0.6"
+kind: flow
+id: ensemble
+title: Hot days in one city, five models, 2031 to 2040
+subtitle: Synthetic data. Values are illustrative.
+dimensions:
+  model: {size: 5, role: ensemble}
+  year: {size: 10, role: time}
+nodes:
+  - id: hot_days
+    kind: data
+    label: hot days per year
+    symbol: H
+    dims: [model, year]
+  - id: decade_total
+    kind: op
+    label: decade total
+    symbol: Σ_y
+    transform: {reduce: [year]}
+    commutes: "yes"
+  - id: totals
+    kind: data
+    label: hot days in the decade
+    symbol: D
+    dims: [model]
+  - id: model_mean
+    kind: op
+    label: mean of the models
+    symbol: μ_m
+    transform: {reduce: [model]}
+    commutes: "yes"
+  - id: mean
+    kind: data
+    label: mean
+    symbol: A
+    dims: []
+  - id: model_percentiles
+    kind: op
+    label: percentiles of the models
+    symbol: "Q_{q,m}"
+    transform: {reduce: [model], quantiles: [0.1, 0.5, 0.9]}
+    commutes: "no"
+  - id: percentiles
+    kind: data
+    label: percentiles
+    symbol: P
+edges:
+  - {source: hot_days, target: decade_total}
+  - {source: decade_total, target: totals}
+  - {source: totals, target: model_mean}
+  - {source: model_mean, target: mean}
+  - {source: totals, target: model_percentiles}
+  - {source: model_percentiles, target: percentiles}

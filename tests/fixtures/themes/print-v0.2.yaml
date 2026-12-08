@@ -1,0 +1,79 @@
+# Print theme. White canvas, neutral greys, stronger hairlines.
+# It must stay readable on a grayscale printer.
+# Role colours, shades, dashes, initials and status colours are the same as in
+# the light theme, so a figure keeps its colours between notebook and paper.
+# Grayscale separation comes from the lightness tiers and the dash patterns.
+name: print
+description: White canvas and neutral greys for papers and grayscale printing.
+
+colors:
+  canvas: "#FFFFFF"
+  card: "#FFFFFF"
+  ink: "#111111"        # 18.9:1
+  muted: "#55636F"      # 6.2:1. Same as light, kept away from time and other
+  hair: "#B8B8B8"       # decorative
+  faint: "#F2F2F2"      # decorative
+  grid: "#C4C4C4"       # decorative
+  edge: "#5E5E5E"       # 6.5:1
+  select: "#111111"     # never a role hue
+  code_bg: "#222222"
+  code_ink: "#FFFFFF"
+
+status:                 # shape first: check, triangle, cross, question mark
+  ok: "#3B7A1E"
+  warn: "#B04E00"
+  fail: "#B3303F"
+  unknown: "#55636F"
+
+fonts:
+  sans: "Inter, 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  serif: "'STIX Two Text', 'Source Serif 4', Georgia, 'Times New Roman', serif"
+  mono: "'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+  min_size: 11
+
+roles:
+  spatial:
+    color: "#037A8D"
+    shades: ["#037A8D", "#4796A8", "#80BDCC"]
+    dash: ""
+    initial: "S"
+  target:
+    color: "#043B58"
+    shades: ["#043B58", "#3D607C", "#69859E"]
+    dash: "18 6"
+    initial: "A"
+  time:
+    color: "#404548"
+    shades: ["#404548", "#666B6E", "#8D9194"]
+    dash: "2 3"
+    initial: "T"
+  ensemble:
+    color: "#926119"
+    shades: ["#926119", "#B48242", "#DAAB75"]
+    dash: "5 2 5 7"
+    initial: "E"
+  scenario:
+    color: "#492974"
+    shades: ["#492974", "#715098", "#9678B6"]
+    dash: "10 3 2 3"
+    initial: "C"
+  statistic:
+    color: "#A5407C"
+    shades: ["#A5407C", "#CA6DA1", "#EC9BC7"]
+    dash: "2 7"
+    initial: "Q"
+  category:
+    color: "#2B663D"
+    shades: ["#2B663D", "#598E66", "#88B491"]
+    dash: "16 4 4 4"
+    initial: "K"
+  physical:
+    color: "#7E3F17"
+    shades: ["#7E3F17", "#A86842", "#CC9170"]
+    dash: "10 3 2 3 2 3"
+    initial: "P"
+  other:
+    color: "#716C65"
+    shades: ["#716C65", "#8F8A84", "#B7B2AD"]
+    dash: "6 3"
+    initial: "o"

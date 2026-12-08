@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="456" viewBox="0 0 640 456" role="img" aria-labelledby="dnf56b6646-title dnf56b6646-desc">
+  <title id="dnf56b6646-title">Monthly mean temperature in three cities</title>
+  <desc id="dnf56b6646-desc">Patent drawing of Monthly mean temperature in three cities: 2 marks with reference numerals and a description list.</desc>
+  <rect width="640" height="456" fill="#FFFFFF"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" font-weight="600">Monthly mean temperature in three cities</text>
+    <rect x="32" y="50" width="179.29" height="20" fill="#000000"/>
+    <text x="39" y="65" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#FFFFFF" font-weight="600" letter-spacing="0.04em">CONCEPT · no data attached</text>
+  </g>
+  <g class="dn-edges">
+    <polyline points="284,156 320,156 349.6,156" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
+    <polygon points="356,156 348,152.64 348,159.36" fill="#000000"/>
+  </g>
+  <g class="dn-node" data-node="daily">
+    <title>daily</title>
+    <rect x="164" y="130" width="120" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.25"/>
+    <text x="224" y="152" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" text-anchor="middle" letter-spacing="0.06em">DAILY</text>
+    <text x="224" y="168" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" text-anchor="middle" letter-spacing="0.06em">TEMPERATURE</text>
+  </g>
+  <g class="dn-node" data-node="monthly_mean">
+    <title>monthly_mean</title>
+    <rect x="356" y="130" width="120" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.25"/>
+    <text x="416" y="152" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" text-anchor="middle" letter-spacing="0.06em">MONTHLY</text>
+    <text x="416" y="168" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" text-anchor="middle" letter-spacing="0.06em">MEAN</text>
+  </g>
+  <g class="dn-numeral">
+    <title>10</title>
+    <path d="M254.00 130.00C258.00 114.00 268.00 104.00 278.00 102.00" fill="none" stroke="#000000" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round"/>
+    <text x="282" y="104" font-size="16" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000">10</text>
+  </g>
+  <g class="dn-numeral">
+    <title>20</title>
+    <path d="M446.00 130.00C450.00 114.00 460.00 104.00 470.00 102.00" fill="none" stroke="#000000" stroke-width="0.75" stroke-linecap="butt" stroke-linejoin="round"/>
+    <text x="474" y="104" font-size="16" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000">20</text>
+  </g>
+  <text x="320" y="228" font-size="18" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" text-anchor="middle" letter-spacing="0.15em">FIG. 1</text>
+  <g class="dn-list">
+    <title>Description of the reference numerals</title>
+    <text x="32" y="266" font-size="13" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" font-weight="600" xml:space="preserve">1  INGEST</text>
+    <text x="64" y="286" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" text-anchor="end">10</text>
+    <text x="72" y="286" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000">Daily temperature. city, day.</text>
+    <text x="32" y="308" font-size="13" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" font-weight="600" xml:space="preserve">2  COMPUTE</text>
+    <text x="64" y="328" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000" text-anchor="end">20</text>
+    <text x="72" y="328" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000">Monthly mean. city, month.</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="368" x2="608" y2="368" stroke="#000000" stroke-width="1"/>
+    <text x="32" y="388" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000">Schematic. Box size and position carry no size. Source: spec monthly.</text>
+    <text x="32" y="402" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000">Box: a step. Numerals are explained in the list.</text>
+  </g>
+  <text x="32" y="417" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif" fill="#000000">Synthetic data. Values are illustrative.</text>
+</svg>

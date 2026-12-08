@@ -1,0 +1,629 @@
+{
+"checks": [],
+"dims": [
+[
+"member",
+30,
+"ensemble",
+0,
+"ensemble member",
+null,
+"flow"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"edges": [
+{
+"dependency": null,
+"dims": [
+[
+"member",
+30,
+"ensemble",
+0,
+"ensemble member",
+null,
+"flow"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"key": "simulations->ensemble_mean",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "simulations",
+"target": "ensemble_mean"
+},
+{
+"dependency": null,
+"dims": [
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"key": "ensemble_mean->mean_field",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "ensemble_mean",
+"target": "mean_field"
+},
+{
+"dependency": null,
+"dims": [
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"key": "mean_field->area_average",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "mean_field",
+"target": "area_average"
+},
+{
+"dependency": null,
+"dims": [
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+]
+],
+"key": "area_average->global_series",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "area_average",
+"target": "global_series"
+}
+],
+"groups": [],
+"id": "quickstart",
+"issues": [],
+"main_path": [
+"simulations",
+"ensemble_mean",
+"mean_field",
+"area_average",
+"global_series"
+],
+"mode": "concept",
+"nodes": [
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"member",
+30,
+"ensemble",
+0,
+"ensemble member",
+null,
+"flow"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "simulations",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "simulations",
+"outputs": [
+"ensemble_mean"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "simulations",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": null,
+"before": [
+"member",
+30,
+"ensemble",
+0,
+"ensemble member",
+null,
+"propagated"
+],
+"into": null,
+"kind": "reduce",
+"name": "member",
+"source": []
+},
+{
+"after": [
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+"before": [
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+"into": null,
+"kind": "preserve",
+"name": "time",
+"source": []
+},
+{
+"after": [
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+"before": [
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+"into": null,
+"kind": "preserve",
+"name": "lat",
+"source": []
+},
+{
+"after": [
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+],
+"before": [
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+],
+"into": null,
+"kind": "preserve",
+"name": "lon",
+"source": []
+}
+],
+"checks": [],
+"dims": [
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "ensemble_mean",
+"input_dims": [
+[
+"member",
+30,
+"ensemble",
+0,
+"ensemble member",
+null,
+"propagated"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"inputs": [
+"simulations"
+],
+"kind": "op",
+"label": "ensemble mean",
+"outputs": [
+"mean_field"
+],
+"rank": 1,
+"resolved_glyph": "",
+"short": "ensemble mean",
+"status": null,
+"symbol": "μ"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"glyph": "raster",
+"groups": [],
+"id": "mean_field",
+"input_dims": null,
+"inputs": [
+"ensemble_mean"
+],
+"kind": "data",
+"label": "mean field",
+"outputs": [
+"area_average"
+],
+"rank": 2,
+"resolved_glyph": "raster",
+"short": "mean field",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": [
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+"before": [
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+"into": null,
+"kind": "preserve",
+"name": "time",
+"source": []
+},
+{
+"after": null,
+"before": [
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+"into": null,
+"kind": "reduce",
+"name": "lat",
+"source": []
+},
+{
+"after": null,
+"before": [
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+],
+"into": null,
+"kind": "reduce",
+"name": "lon",
+"source": []
+}
+],
+"checks": [],
+"dims": [
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "area_average",
+"input_dims": [
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lat",
+null,
+"spatial",
+0,
+null,
+null,
+"unknown"
+],
+[
+"lon",
+null,
+"spatial",
+1,
+null,
+null,
+"unknown"
+]
+],
+"inputs": [
+"mean_field"
+],
+"kind": "op",
+"label": "area average",
+"outputs": [
+"global_series"
+],
+"rank": 3,
+"resolved_glyph": "",
+"short": "area average",
+"status": null,
+"symbol": "Σ"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"time",
+null,
+"time",
+0,
+null,
+null,
+"unknown"
+]
+],
+"glyph": "series",
+"groups": [],
+"id": "global_series",
+"input_dims": null,
+"inputs": [
+"area_average"
+],
+"kind": "data",
+"label": "global series",
+"outputs": [],
+"rank": 4,
+"resolved_glyph": "series",
+"short": "global series",
+"status": null,
+"symbol": ""
+}
+]
+}

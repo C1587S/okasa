@@ -1,0 +1,59 @@
+# Synthetic flow for the wrap rules of the tables layout. Not research data. Band "chain" is a line of nine items with one edge per
+# cut. Band "fan" has three lines across every cut, so it cannot wrap. Band "far" reads
+# from the chain two bands up.
+schema_version: '0.3'
+kind: flow
+id: tables_wrap_synthetic
+title: Synthetic wrap flow
+subtitle: Synthetic. A long chain, a fan that cannot wrap and a skip-band input.
+dimensions:
+  region: {size: 24, role: spatial, symbol: r}
+  year: {role: time, symbol: t}
+nodes:
+- {id: d0, label: chain table zero, short: chain table zero, dims: [region, year]}
+- {id: s1, kind: op, label: first step of the chain, symbol: f}
+- {id: d1, label: chain table one, short: chain table one, dims: [region, year]}
+- {id: s2, kind: op, label: second step of the chain, symbol: g}
+- {id: d2, label: chain table two, short: chain table two, dims: [region, year]}
+- {id: s3, kind: op, label: third step of the chain, symbol: h}
+- {id: d3, label: chain table three, short: chain table three, dims: [region, year]}
+- {id: s4, kind: op, label: fourth step of the chain, symbol: k}
+- {id: d4, label: chain table four, short: chain table four, dims: [region, year]}
+- {id: a, label: fan source, short: fan source, dims: [region, year]}
+- {id: x1, kind: op, label: fan step one, symbol: u}
+- {id: x2, kind: op, label: fan step two, symbol: v}
+- {id: x3, kind: op, label: fan step three, symbol: w}
+- {id: b, label: fan middle, short: fan middle, dims: [region, year]}
+- {id: y1, kind: op, label: fan step four, symbol: p}
+- {id: y2, kind: op, label: fan step five, symbol: q}
+- {id: y3, kind: op, label: fan step six, symbol: s}
+- {id: c, label: fan sink, short: fan sink, dims: [region, year]}
+- {id: z, kind: op, label: far step, symbol: m, needs: ['n \ge 2', n is at least two for every region]}
+- {id: e, label: far table, short: far table, dims: [region, year]}
+edges:
+- {source: d0, target: s1}
+- {source: s1, target: d1}
+- {source: d1, target: s2}
+- {source: s2, target: d2}
+- {source: d2, target: s3}
+- {source: s3, target: d3}
+- {source: d3, target: s4}
+- {source: s4, target: d4}
+- {source: a, target: x1}
+- {source: a, target: x2}
+- {source: a, target: x3}
+- {source: x1, target: b}
+- {source: x2, target: b}
+- {source: x3, target: b}
+- {source: b, target: y1}
+- {source: b, target: y2}
+- {source: b, target: y3}
+- {source: y1, target: c}
+- {source: y2, target: c}
+- {source: y3, target: c}
+- {source: d0, target: z, port: values}
+- {source: z, target: e}
+groups:
+- {id: chain, kind: stage, tag: a, label: Chain, members: [d0, s1, d1, s2, d2, s3, d3, s4, d4]}
+- {id: fan, kind: stage, tag: b, label: Fan, members: [a, x1, x2, x3, b, y1, y2, y3, c]}
+- {id: far, kind: stage, tag: c, label: Far, members: [z, e]}

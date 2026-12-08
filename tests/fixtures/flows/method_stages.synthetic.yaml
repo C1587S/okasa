@@ -1,0 +1,317 @@
+# Synthetic test flow. A schematic method of a wave solver, with stages and alternatives. Nothing was run.
+schema_version: '0.2'
+kind: flow
+id: method_stages
+title: Solver · storm surge from a storm track
+subtitle: Depth-averaged shallow water equations on adaptively refined grids. Read from the documentation
+  and the source. Nothing was run.
+dimensions:
+  x: {label: x (longitude)}
+  y: {label: y (latitude)}
+  time: {symbol: t}
+  level: {role: other, label: refinement level (schematic)}
+  frame: {role: time, label: output frame}
+  gauge: {role: target, label: gauge (fixed point)}
+  storm: {role: ensemble, label: storm of the ensemble}
+  return_period: {role: statistic, label: return period}
+node_types:
+  output-file:
+    label: Output file
+    description: A file that the solver writes.
+    shape: document
+    face: [Files=format]
+    badges: [meta.status]
+    inspector:
+    - title: Source
+      fields: [Status=meta.status, Cited from=meta.source]
+notation: ['q = (h, hu, hv)', eta = h + B, h_t + (hu)_x + (hv)_y = 0]
+notes: ['Synthetic flow. Nothing was run.', fgmax keeps
+    the maximum depth h. The surface eta = h + B must be derived.]
+caveats: [Schematic. The solver alternates regridding and time steps. The loop is drawn once., Patches
+    are rectangles of different size. `level` is not an array axis., A run usually has one wave source.
+    The solver does not forbid storm forcing and dtopo together., Post-processing is common practice and
+    is not part of the solver.]
+meta:
+  plan:
+    complete: false
+    gaps:
+    - {kind: not-modelled, step: step, text: 'The solver alternates regridding and time steps. The spec
+        draws the loop once, so it does not state their order inside a run.'}
+    - {kind: not-modelled, step: regrid, text: Storm runs also flag cells by wind speed and by distance
+        to the eye. The spec draws no edge from the wind field to the regrid.}
+    - {kind: not-modelled, step: winds, text: The source holds nine parametric wind models. The spec draws
+        the Holland 1980 profile only.}
+    - {kind: upstream, step: topo, text: The topography was made by steps this spec does not show.}
+    - {kind: upstream, step: track, text: The storm track was made by steps this spec does not show.}
+    - {kind: upstream, step: dtopo, text: The seafloor deformation of a tsunami run was made by steps
+        this spec does not show.}
+nodes:
+- id: topo
+  kind: data
+  label: Topography and bathymetry B
+  short: Topography B
+  notes: [B is positive up. Types 1 to 3 are text files. Type 4 is NetCDF.]
+  meta: {status: cited, source: 'https://example.org/solver/topo.html'}
+  dims: [x, y]
+  glyph: topo
+  format: topotype 1 to 4
+- id: track
+  kind: data
+  label: Storm track
+  notes: ['Eye location, maximum wind speed, radius of maximum wind and central pressure.']
+  meta: {status: cited, source: 'https://example.org/solver/storm_module.html, https://example.org/solver/surgedata.html'}
+  dims: [time]
+  glyph: track
+- id: setrun
+  kind: data
+  label: setrun.py
+  short: setrun.py
+  notes: ['Domain, cells and output times (clawdata).', 'Refinement levels and ratios (amrdata), regions,
+      gauges and fgmax grids.', Storm model and storm file (surge_data)., '`make .data` writes the *.data
+      files that the solver reads.']
+  code: {path: examples/surge/case/setrun.py, language: Python}
+  meta: {status: cited, source: 'https://example.org/solver/setrun_solver.html, https://example.org/solver/makefiles.html'}
+  dims: []
+  glyph: code
+- id: winds
+  kind: op
+  label: Parametric wind and pressure
+  short: wind model
+  notes: [storm_specification_type = 1. The source holds nine parametric models., Evaluated on each grid
+      patch before each step and stored in the aux arrays.]
+  code: {path: src/solver/surge/storm_module.f90, language: Fortran}
+  meta: {status: cited, source: 'https://example.org/solver/surgedata.html, solver@synthetic:src/solver/surge/storm_module.f90,
+      solver@synthetic:src/solver/b4step2.f90:L97-98'}
+  symbol: f
+  op: Holland 1980 profile
+  transform:
+    introduce: [x, y]
+- id: forcing
+  kind: data
+  label: Wind and pressure fields
+  short: Wind, pressure
+  notes: [Never one array. Evaluated on each grid patch before each step.]
+  meta: {status: schematic, source: 'solver@synthetic:src/solver/b4step2.f90:L97-98'}
+  dims: [time, x, y]
+  glyph: raster
+- id: dtopo
+  kind: data
+  label: Seafloor deformation
+  short: dtopo (tsunami)
+  notes: [The source of a tsunami run. At most one file., Moves the seafloor B over time. It is not a
+      source term.]
+  meta: {status: cited, source: 'https://example.org/solver/dtopo.html, https://example.org/solver/setrun_solver.html'}
+  dims: [time, x, y]
+  glyph: raster
+  format: dtopotype 1 or 3
+- id: regrid
+  kind: op
+  label: Adaptive mesh refinement
+  short: regrid
+  notes: [Flags cells where the surface or the speed exceeds a tolerance., Adds buffer cells and clusters
+      them into rectangular patches., 'Level k + 1 refines level k in x, y and t.', Storm runs also flag
+      by wind speed (wind_refine) and distance to the eye (R_refine).]
+  meta: {status: cited, source: 'https://example.org/solver/amr_algorithm.html, https://example.org/solver/refinement.html'}
+  symbol: ⊞
+  op: flag, buffer, cluster
+  transform:
+    introduce: [level]
+- id: patches
+  kind: data
+  label: Grid patches
+  notes: ['Patches are rectangles of different size on each level, not one array.']
+  meta: {status: schematic, source: 'https://example.org/solver/amr_algorithm.html'}
+  dims: [level, x, y]
+  glyph: amr
+- id: step
+  kind: op
+  label: Finite volume step
+  short: time step
+  notes: [A Riemann solver splits the jump between two cells into waves., Cells may be dry (h = 0)., 'Friction,
+      Coriolis, wind and pressure enter as source terms.']
+  meta: {status: cited, source: 'https://example.org/solver/wp_algorithms.html, https://example.org/solver/riemann/Shallow_water_Riemann_solvers.html,
+      https://example.org/solver/overview.html'}
+  symbol: ∂t
+  op: wave propagation
+  formula: h_t + (hu)_x + (hv)_y = 0
+- id: state
+  kind: data
+  label: Solution q = (h, hu, hv)
+  short: Solution q
+  notes: [Depth and momentum for every cell of every patch.]
+  meta: {status: schematic, source: 'https://example.org/solver/riemann/Shallow_water_Riemann_solvers.html'}
+  dims: [time, level, x, y]
+  glyph: wave
+- id: write
+  kind: op
+  label: Write frames
+  short: write
+  meta: {status: cited, source: 'https://example.org/solver/output_styles.html'}
+  symbol: ▤
+  op: output at chosen times
+  transform:
+    rename: {time: frame}
+- id: frames
+  kind: data
+  type: output-file
+  label: Frames
+  notes: ['h, hu, hv and eta for every cell of every patch.']
+  meta: {status: schematic, source: 'https://example.org/solver/output_styles.html, solver@synthetic:src/solver/valout.f90'}
+  dims: [frame, level, x, y]
+  glyph: file
+  format: fort.qNNNN, fort.tNNNN
+- id: sample
+  kind: op
+  label: Sample at gauges
+  short: gauges
+  notes: ['The level is kept as a column: the finest level that covers the gauge.']
+  meta: {status: cited, source: 'https://example.org/solver/gauges.html, solver@synthetic:src/solver/gauges_module.f90:L97,
+      L356-365'}
+  symbol: ⋈
+  op: 'finest patch: bilinear if the 4 nearest cells are wet, else the cell value'
+  transform:
+    contract: {x: gauge, y: gauge}
+    reduce: [level]
+- id: gauges
+  kind: data
+  type: output-file
+  label: Gauge series
+  notes: ['Level, t, h, hu, hv and eta at each gauge.']
+  meta: {status: cited, source: 'https://example.org/solver/gauges.html'}
+  dims: [gauge, time]
+  glyph: gauge
+  format: gaugeNNNNN.txt
+- id: monitor
+  kind: op
+  label: fgmax monitor
+  short: fgmax
+  notes: ['Keeps the maximum depth h, not the maximum surface eta.', 'x, y holds for point_style 2, 3
+      and 4. Style 0 is a point list, 1 a transect.', Each value comes from the cell that contains the
+      point. The level is a column.]
+  meta: {status: schematic, source: 'https://example.org/solver/fgmax.html'}
+  symbol: max
+  op: maximum on a fixed grid
+  transform:
+    reduce: [time, level]
+- id: fgmax
+  kind: data
+  type: output-file
+  label: fgmax maxima
+  notes: ['Level, B, maximum depth h and its time, arrival time.']
+  meta: {status: cited, source: 'https://example.org/solver/fgmax.html'}
+  dims: [x, y]
+  glyph: raster
+  format: fgmax0001.txt
+- id: peak
+  kind: op
+  label: Maximum surface per gauge
+  short: peak
+  notes: [Common practice. Not in the solver documentation.]
+  meta: {status: schematic, source: 'https://example.org/solver/gauges.html'}
+  symbol: max
+  op: maximum of eta over time
+  transform:
+    reduce: [time]
+- id: peaks
+  kind: data
+  label: Peak surge
+  meta: {status: schematic}
+  dims: [gauge]
+  glyph: table
+- id: collect
+  kind: op
+  label: Collect the ensemble
+  short: collect
+  notes: [One solver run handles one storm. The ensemble is a loop outside the solver.]
+  meta: {status: schematic, source: 'https://example.org/solver/setrun_solver.html'}
+  symbol: ⊕
+  op: one run for each storm
+  transform:
+    introduce: [storm]
+- id: ensemble
+  kind: data
+  label: Peak surge of every storm
+  short: Ensemble peaks
+  meta: {status: schematic}
+  dims: [storm, gauge]
+  glyph: table
+- id: rp
+  kind: op
+  label: Return periods
+  short: return periods
+  notes: [Common practice. Not in the solver documentation.]
+  meta: {status: schematic}
+  symbol: Q
+  op: empirical exceedance rate
+  transform:
+    reduce: [storm]
+    introduce: [return_period]
+- id: levels
+  kind: data
+  label: Return levels
+  meta: {status: schematic}
+  dims: [gauge, return_period]
+  glyph: curve
+edges:
+- {source: track, target: winds}
+- {source: winds, target: forcing}
+- {source: topo, target: regrid, port: topography}
+- {source: setrun, target: regrid, port: parameters}
+- {source: regrid, target: patches}
+- {source: patches, target: step}
+- {source: forcing, target: step, port: source}
+- {source: dtopo, target: step, port: topography}
+- {source: setrun, target: step, port: parameters}
+- {source: step, target: state}
+- {source: state, target: write}
+- {source: write, target: frames}
+- {source: state, target: sample}
+- {source: sample, target: gauges}
+- {source: state, target: monitor}
+- {source: monitor, target: fgmax}
+- {source: gauges, target: peak}
+- {source: peak, target: peaks}
+- {source: peaks, target: collect}
+- {source: collect, target: ensemble}
+- {source: ensemble, target: rp}
+- {source: rp, target: levels}
+groups:
+- id: inputs
+  kind: stage
+  label: Inputs
+  members: [topo, track]
+  tag: '1'
+- id: configuration
+  kind: stage
+  label: Configuration
+  members: [setrun]
+  tag: '2'
+- id: forcing_stage
+  kind: stage
+  label: Forcing
+  sublabel: storm or tsunami
+  members: [winds, forcing, dtopo]
+  tag: '3'
+- id: solver
+  kind: stage
+  label: Solver
+  sublabel: xsolver
+  members: [regrid, patches, step, state]
+  tag: '4'
+- id: outputs
+  kind: stage
+  label: Outputs
+  members: [write, frames, sample, gauges, monitor, fgmax]
+  tag: '5'
+- id: post
+  kind: stage
+  label: Post-processing
+  sublabel: outside the solver
+  members: [peak, peaks, collect, ensemble, rp, levels]
+  tag: '6'
+- id: source
+  kind: one_of
+  label: Source of the waves
+  members: [forcing, dtopo]
+  default: forcing
+main_path: [track, winds, forcing, step, state, sample, gauges, peak, peaks, collect, ensemble, rp, levels]

@@ -1,0 +1,136 @@
+# Theme `schema`, design language v2.
+# A quiet database-tool look. A node is a table, a row per dimension.
+# Names are printed in ink. The role is the initial column, printed in the
+# role colour, so hue stays small and the table stays calm.
+name: schema
+family: schema
+description: Quiet table look. A row per dimension, row-to-row edges.
+role_hue: true
+
+prefers:
+  layout: tables
+  face: table
+
+colors:
+  canvas: "#F6F7F9"
+  card: "#FFFFFF"
+  ink: "#1C2733"
+  muted: "#5B6670"
+  hair: "#D5DBE1"       # row rules and table borders. Decorative
+  faint: "#EEF1F4"      # table header band. Decorative
+  grid: "#C3CAD2"       # decorative
+  edge: "#7D8792"
+  select: "#1C2733"     # never a role hue
+  code_bg: "#1C2733"
+  code_ink: "#FFFFFF"
+  chip_ink: "#FFFFFF"
+  track: "#7B3FF2"      # same accent as paper
+
+status:                 # fills. Shape first, word in ink. 3:1 on canvas and card,
+                        # any two of ok, warn, fail >= 1.5 luminance contrast
+  ok: "#008030"
+  warn: "#D47448"
+  fail: "#980028"
+  unknown: "#5B6670"
+
+marks:                  # reader's marks, view only. Node outline and a
+                        # header square with the digit 1 to 4. Never a role hue
+  m1: "#0078D2"
+  m2: "#6C3054"
+  m3: "#787800"
+  m4: "#4E4206"
+
+prov:                   # fills of the PROV graph. Layout `prov` only. Text on them is ink
+  entity: "#EFE7A8"
+  activity: "#D5DEF4"
+  agent: "#F7E0B5"
+
+minard:                 # layout `minard` only. Paper, band, side band
+  paper: "#F3ECDF"
+  band: "#D8B48A"
+  side: "#A89A85"
+
+ramp:                  # layout `worked-example` only. It refuses this theme, so these are card and edge
+  low: "#FFFFFF"
+  high: "#7D8792"
+
+fonts:
+  sans: "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif"
+  mono: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+  math: "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif"
+  min_size: 11
+
+type:
+  title: sans
+  label: mono           # table names are identifiers
+  name: mono
+  number: mono
+
+strokes:
+  hair: 0.75
+  outline: 1.0
+  edge: 1.25
+  op: 1.25              # operations are quiet pills, not heavy circles
+  lane: 3.0
+  track: 2.5
+  track_bar: 3.0        # bar at the left edge of a tracked row
+  select: 2.5
+  mark: 2.0             # outline of a node the reader marked
+
+radius:
+  card: 4               # table
+  chip: 2
+  panel: 4
+  group: 6
+
+space:
+  unit: 4
+  pad: 8
+  row: 22
+
+roles:                  # same hues as paper. Printed as the initial column
+  spatial:
+    color: "#027992"
+    shades: ["#027992", "#4E95AB", "#8AB8C8"]
+    dash: ""
+    initial: "S"
+  target:
+    color: "#033952"
+    shades: ["#033952", "#33546B", "#607586"]
+    dash: "18 6"
+    initial: "A"
+  time:
+    color: "#403C3A"
+    shades: ["#403C3A", "#5C5856", "#7D7B79"]
+    dash: "2 3"
+    initial: "T"
+  ensemble:
+    color: "#9A6100"
+    shades: ["#9A6100", "#B8813A", "#D6A976"]
+    dash: "5 2 5 7"
+    initial: "E"
+  scenario:
+    color: "#3B227E"
+    shades: ["#3B227E", "#5C4192", "#7E68A3"]
+    dash: "10 3 2 3"
+    initial: "C"
+  statistic:
+    color: "#AF307E"
+    shades: ["#AF307E", "#C75D99", "#DC90B8"]
+    dash: "2 7"
+    initial: "Q"
+  category:
+    color: "#336535"
+    shades: ["#336535", "#588257", "#86A484"]
+    dash: "16 4 4 4"
+    initial: "K"
+  physical:
+    color: "#8B2B04"
+    shades: ["#8B2B04", "#A7502D", "#C07B61"]
+    dash: "10 3 2 3 2 3"
+    initial: "P"
+  other:
+    color: "#707062"
+    shades: ["#707062", "#8D8D81", "#B2B2A9"]
+    dash: "6 3"
+    initial: "o"

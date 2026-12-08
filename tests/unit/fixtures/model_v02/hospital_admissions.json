@@ -1,0 +1,491 @@
+{
+"checks": [],
+"dims": [
+[
+"hospital",
+4,
+"spatial",
+0,
+null,
+"h",
+"flow"
+],
+[
+"day",
+14,
+"time",
+0,
+null,
+"t",
+"flow"
+],
+[
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"flow"
+],
+[
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"flow"
+]
+],
+"edges": [
+{
+"dependency": null,
+"dims": [
+[
+"hospital",
+4,
+"spatial",
+0,
+null,
+"h",
+"flow"
+],
+[
+"day",
+14,
+"time",
+0,
+null,
+"t",
+"flow"
+]
+],
+"key": "daily->roll_up",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "daily",
+"target": "roll_up"
+},
+{
+"dependency": null,
+"dims": [
+[
+"hospital",
+4,
+"spatial",
+0,
+null,
+"h",
+"flow"
+],
+[
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"flow"
+]
+],
+"key": "lookup->roll_up:weights",
+"kind": "data",
+"label": null,
+"port": "weights",
+"source": "lookup",
+"target": "roll_up"
+},
+{
+"dependency": null,
+"dims": [
+[
+"day",
+14,
+"time",
+0,
+null,
+"t",
+"flow"
+],
+[
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"flow"
+]
+],
+"key": "calendar->roll_up:weights",
+"kind": "data",
+"label": null,
+"port": "weights",
+"source": "calendar",
+"target": "roll_up"
+},
+{
+"dependency": null,
+"dims": [
+[
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"propagated"
+],
+[
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"propagated"
+]
+],
+"key": "roll_up->weekly",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "roll_up",
+"target": "weekly"
+}
+],
+"groups": [],
+"id": "hospital_admissions",
+"issues": [],
+"main_path": [
+"daily",
+"roll_up",
+"weekly"
+],
+"mode": "concept",
+"nodes": [
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"hospital",
+4,
+"spatial",
+0,
+null,
+"h",
+"flow"
+],
+[
+"day",
+14,
+"time",
+0,
+null,
+"t",
+"flow"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "daily",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "admissions per hospital and day",
+"outputs": [
+"roll_up"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "admissions per hospital and day",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"hospital",
+4,
+"spatial",
+0,
+null,
+"h",
+"flow"
+],
+[
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"flow"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "lookup",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "district of each hospital",
+"outputs": [
+"roll_up"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "district of each hospital",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"day",
+14,
+"time",
+0,
+null,
+"t",
+"flow"
+],
+[
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"flow"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "calendar",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "week of each day",
+"outputs": [
+"roll_up"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "week of each day",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": null,
+"before": [
+"hospital",
+4,
+"spatial",
+0,
+null,
+"h",
+"propagated"
+],
+"into": "district",
+"kind": "contract",
+"name": "hospital",
+"source": []
+},
+{
+"after": null,
+"before": [
+"day",
+14,
+"time",
+0,
+null,
+"t",
+"propagated"
+],
+"into": "week",
+"kind": "contract",
+"name": "day",
+"source": []
+},
+{
+"after": [
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"propagated"
+],
+"before": [
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"propagated"
+],
+"into": null,
+"kind": "target",
+"name": "district",
+"source": [
+"hospital"
+]
+},
+{
+"after": [
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"propagated"
+],
+"before": [
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"propagated"
+],
+"into": null,
+"kind": "target",
+"name": "week",
+"source": [
+"day"
+]
+}
+],
+"checks": [],
+"dims": [
+[
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"propagated"
+],
+[
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"propagated"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "roll_up",
+"input_dims": [
+[
+"hospital",
+4,
+"spatial",
+0,
+null,
+"h",
+"propagated"
+],
+[
+"day",
+14,
+"time",
+0,
+null,
+"t",
+"propagated"
+],
+[
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"propagated"
+],
+[
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"propagated"
+]
+],
+"inputs": [
+"daily",
+"lookup",
+"calendar"
+],
+"kind": "op",
+"label": "sum per week and district",
+"outputs": [
+"weekly"
+],
+"rank": 1,
+"resolved_glyph": "",
+"short": "sum per week and district",
+"status": null,
+"symbol": "Σ_{h,t}"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"district",
+2,
+"spatial",
+1,
+null,
+"d",
+"propagated"
+],
+[
+"week",
+2,
+"time",
+1,
+null,
+"w",
+"propagated"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "weekly",
+"input_dims": null,
+"inputs": [
+"roll_up"
+],
+"kind": "data",
+"label": "admissions per district and week",
+"outputs": [],
+"rank": 2,
+"resolved_glyph": "tensor",
+"short": "admissions per district and week",
+"status": null,
+"symbol": ""
+}
+]
+}

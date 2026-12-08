@@ -1,0 +1,881 @@
+/* v0.3 faces of the canvas: table, tui, notation,
+   reader's marks, track tags and dimming. Every colour, font, stroke, radius and row height comes from the theme tokens. */
+
+.dn-tface,
+.dn-tui,
+.dn-pillnode,
+.dn-notation {
+  min-width: 0;
+  max-width: none;
+  font-family: var(--d-type-name);
+}
+.dn-tface {
+  min-width: 160px;
+  background: var(--d-card);
+  border: var(--d-stroke-outline) solid var(--d-edge);
+  border-radius: var(--d-radius-card);
+  padding-bottom: 4px;
+}
+.dn-tface.dn-kind-external {
+  background: var(--d-canvas);
+}
+/* The folded top right corner of an external node. */
+.dn-tface.dn-kind-external::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  background: var(--d-canvas);
+  border-left: var(--d-stroke-outline) solid var(--d-edge);
+  border-bottom: var(--d-stroke-outline) solid var(--d-edge);
+}
+.dn-thead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--d-hair);
+  margin-bottom: 4px;
+}
+.dn-tface .dn-label {
+  font-family: var(--d-type-label);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--d-ink);
+  white-space: nowrap;
+}
+.dn-thead-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dn-tbadge {
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+  white-space: nowrap;
+}
+.dn-hstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dn-hstatus-word {
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-ink);
+}
+
+/* Rows: one grid, so the columns of every row align. Each row is a subgrid with its own ports. */
+.dn-rows-grid {
+  display: grid;
+  grid-template-columns: 22px 12px max-content max-content minmax(16px, 1fr) max-content max-content 22px;
+}
+.dn-frow {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  height: var(--d-space-row);
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-ink);
+  white-space: nowrap;
+}
+.dn-row-trackable {
+  cursor: pointer;
+}
+/* Hover on a row: the faint row fill, nothing dimmed (viewer only). */
+.dn-row-trackable:hover {
+  background: var(--d-faint);
+}
+.dn-cell {
+  min-width: 0;
+}
+.dn-c-entry,
+.dn-c-exit {
+  text-align: center;
+  color: var(--d-ink);
+}
+.dn-c-init {
+  text-align: center;
+  font-weight: 600;
+  color: var(--d-ink);
+}
+.dn-c-name {
+  padding-left: 9px;
+  font-family: var(--d-type-name);
+  font-size: 12px;
+  color: var(--d-ink);
+}
+.dn-c-from {
+  padding-left: 8px;
+  color: var(--d-muted);
+}
+.dn-c-size {
+  text-align: right;
+  color: var(--d-muted);
+  font-family: var(--d-type-number);
+}
+.dn-c-dtype {
+  padding-left: 12px;
+  color: var(--d-muted);
+}
+.dn-var-rule {
+  grid-column: 1 / -1;
+  height: 1px;
+  margin: 2px 8px;
+  background: var(--d-hair);
+}
+.dn-tfoot {
+  margin-top: 4px;
+  padding: 4px 10px 0;
+  border-top: 1px solid var(--d-hair);
+}
+.dn-step {
+  font-size: var(--d-font-min, 11px);
+  line-height: 14px;
+  color: var(--d-ink);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dn-tfoot .dn-step {
+  min-height: 18px;
+}
+.dn-step-op,
+.dn-step-record {
+  color: var(--d-muted);
+}
+.dn-step-warn_more {
+  padding-left: 16px;
+}
+.dn-step-art {
+  color: var(--d-ink);
+}
+
+/* An operation: a pill with its symbol and label, then its text lines in one column. */
+.dn-pillnode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.dn-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 14px 0 12px;
+  background: var(--d-card);
+  border: var(--d-stroke-op) solid var(--d-ink);
+  border-radius: 14px;
+  color: var(--d-ink);
+}
+.dn-plabel {
+  font-family: var(--d-type-label);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.dn-opsym {
+  color: var(--d-ink);
+}
+.dn-opsym svg {
+  max-height: 24px;
+  width: auto;
+}
+.dn-disc {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--d-ink);
+  flex: none;
+}
+.dn-steps {
+  padding-left: 12px;
+}
+
+/* The reader's mark: a 2 px outline in the mark colour and a 14 px digit square in the header. */
+.dn-mark-sq {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--d-font-mono);
+  font-size: var(--d-font-min, 11px);
+  font-weight: 600;
+  line-height: 1;
+  background: var(--mk);
+  color: var(--d-chip_ink);
+}
+.dn-mark-m1,
+.okasa-root .react-flow__node[data-mark="m1"] {
+  --mk: var(--d-mark-m1);
+}
+.dn-mark-m2,
+.okasa-root .react-flow__node[data-mark="m2"] {
+  --mk: var(--d-mark-m2);
+}
+.dn-mark-m3,
+.okasa-root .react-flow__node[data-mark="m3"] {
+  --mk: var(--d-mark-m3);
+}
+.dn-mark-m4,
+.okasa-root .react-flow__node[data-mark="m4"] {
+  --mk: var(--d-mark-m4);
+}
+/* Without hue the square is outlined, never inverse video: card fill, 2 px ink outline, digit in ink. */
+.okasa-root[data-family="math"] .dn-mark-sq,
+.okasa-root[data-family="terminal"] .dn-mark-sq,
+.okasa-root[data-theme="print"] .dn-mark-sq {
+  background: var(--d-card);
+  color: var(--d-ink);
+  box-shadow: inset 0 0 0 var(--d-stroke-mark) var(--d-ink);
+}
+.okasa-root .react-flow__node[data-mark] .dn-tface,
+.okasa-root .react-flow__node[data-mark] .dn-pill,
+.okasa-root .react-flow__node[data-mark] .dn-tui,
+.okasa-root .react-flow__node[data-mark] .dn-notation,
+.okasa-root .react-flow__node[data-mark] .dn-collapsed,
+.okasa-root .react-flow__node[data-mark] .dn-node.dn-face-card,
+.okasa-root .react-flow__node[data-mark] .dn-node.dn-face-compact,
+.okasa-root .react-flow__node[data-mark] .dn-node.dn-face-block {
+  box-shadow: 0 0 0 var(--d-stroke-mark) var(--mk);
+}
+
+/* Track tags: a 14 px square, card fill, 1.25 px track outline, the digit in ink. */
+.dn-tags {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+.dn-tags-start {
+  right: calc(100% + 6px);
+}
+.dn-tags-far {
+  left: calc(100% + 6px);
+}
+.dn-tag-sq {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--d-card);
+  box-shadow: inset 0 0 0 1.25px var(--d-track);
+  color: var(--d-ink);
+  font-family: var(--d-font-mono);
+  font-size: var(--d-font-min, 11px);
+  font-weight: 600;
+  line-height: 1;
+}
+.dn-tag-cell {
+  background: var(--d-track);
+  color: var(--d-chip_ink);
+  font-family: var(--d-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: pre;
+}
+.dn-frow .dn-tags-far {
+  left: calc(100% + 6px);
+}
+.dn-node-tags {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  height: 0;
+}
+
+/* A tracked row: the bar at its left edge, in the track colour. */
+.dn-row-tracked::before {
+  content: "";
+  position: absolute;
+  left: 0.5px;
+  top: 2px;
+  bottom: 2px;
+  width: var(--d-stroke-track_bar);
+  background: var(--d-track);
+}
+/* Dimmed rows: muted text and initials. No opacity: text keeps 4.5:1. */
+.dn-row-dim .dn-cell {
+  color: var(--d-muted) !important;
+}
+.dn-row-selected .dn-c-name {
+  font-weight: 600;
+  text-decoration: underline 1px var(--d-select);
+  text-underline-offset: 2px;
+}
+.dn-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--d-ink);
+}
+.dn-icon svg {
+  display: block;
+}
+
+/* The notation face: the typeset art of the payload, recoloured through currentColor. */
+.dn-notation {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px 6px;
+  color: var(--d-ink);
+  background: var(--d-canvas);
+}
+.dn-nhead {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--d-ink);
+}
+.dn-nlabel {
+  font-family: var(--d-type-label);
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+  white-space: nowrap;
+}
+
+/* The tui face: box drawing on a character grid. Light rules, the title in the top rule. */
+.dn-tui {
+  position: relative;
+  font-family: var(--d-font-mono);
+  font-size: 12px;
+  color: var(--d-ink);
+  background: var(--d-card);
+  border: var(--d-stroke-outline) solid var(--d-edge);
+  border-top: none;
+  border-radius: 0;
+  padding: 0 1ch 4px;
+}
+.dn-tui-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6ch;
+  height: 20px;
+  margin: 0 -1ch;
+  white-space: nowrap;
+}
+.dn-tui-top::before,
+.dn-tui-top::after {
+  content: "";
+  height: var(--d-stroke-outline);
+  background: var(--d-edge);
+  align-self: center;
+}
+.dn-tui-top::before {
+  flex: 0 0 2ch;
+}
+.dn-tui-top::after {
+  flex: 0 0 1ch;
+}
+.dn-tui-rule {
+  flex: 1 1 1ch;
+  min-width: 1ch;
+  height: var(--d-stroke-outline);
+  background: var(--d-edge);
+}
+.dn-tui .dn-label {
+  font-family: var(--d-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--d-ink);
+  white-space: nowrap;
+}
+.dn-tui-badge {
+  color: var(--d-muted);
+}
+.dn-tui-sel {
+  display: none;
+  color: var(--d-select);
+}
+.dn-tui .dn-rows-grid {
+  /* initial, name, from (hidden), fill, size, exit: the tui row has no entry gutter and no dtype column */
+  grid-template-columns: 2ch max-content 0 minmax(2ch, 1fr) max-content 2ch;
+}
+.dn-tui .dn-frow {
+  height: 20px;
+  font-size: 12px;
+}
+.dn-tui .dn-c-init {
+  text-align: left;
+}
+.dn-tui .dn-c-name {
+  padding-left: 1ch;
+}
+/* In tui a tracked row is inverse video: track fill, chip_ink text. */
+.dn-tui .dn-row-tracked {
+  background: var(--d-track);
+}
+.dn-tui .dn-row-tracked .dn-cell {
+  color: var(--d-chip_ink) !important;
+}
+.dn-tui .dn-row-tracked::before {
+  display: none;
+}
+.dn-tui-lines {
+  padding-top: 2px;
+}
+.dn-tui .dn-step {
+  font-size: 12px;
+  line-height: 20px;
+}
+.dn-tui .dn-steps {
+  padding-left: 0;
+}
+.dn-tui-op .dn-opsym svg {
+  max-height: 18px;
+}
+
+/* Selection in tui: heavy rules and the pointer, never inverse video. */
+.okasa-root .react-flow__node.selected .dn-tui {
+  border-width: var(--d-stroke-select);
+  border-color: var(--d-select);
+  outline: none;
+}
+.okasa-root .react-flow__node.selected .dn-tui .dn-tui-top::before,
+.okasa-root .react-flow__node.selected .dn-tui .dn-tui-top::after,
+.okasa-root .react-flow__node.selected .dn-tui .dn-tui-rule {
+  height: var(--d-stroke-select);
+  background: var(--d-select);
+}
+.okasa-root .react-flow__node.selected .dn-tui-sel {
+  display: inline;
+}
+/* Selection of a table or a pill: the select stroke and a solid 1 px ring 3 px outside. */
+.okasa-root .react-flow__node.selected .dn-tface,
+.okasa-root .react-flow__node.selected .dn-pill {
+  border-color: var(--d-select);
+  border-width: var(--d-stroke-select);
+  outline: 1px solid var(--d-select);
+  outline-offset: 3px;
+}
+.okasa-root .react-flow__node.selected .dn-pillnode {
+  outline: none;
+}
+.okasa-root .react-flow__node.selected .dn-notation {
+  outline: 1px solid var(--d-select);
+  outline-offset: 3px;
+}
+.okasa-root .react-flow__node.selected .dn-tface .dn-label,
+.okasa-root .react-flow__node.selected .dn-pill .dn-label {
+  font-weight: 600;
+}
+.dn-handle.dn-row-handle {
+  top: 50%;
+}
+
+/*
+ * Tracked links: track 1 and 3 a single line at strokes.track, track 2 and 4 two 1 px lines 2 px apart.
+ * Below 100 % the strokes keep their screen width (--dn-zk is 1 / zoom, at most 2.5), so the two lines of a double
+ * stroke stay apart and the two tracks stay told apart by their mark, not by a colour (critic C5).
+ */
+.dn-link .dn-link-line,
+.dn-link.dn-single .dn-link-line {
+  fill: none;
+  stroke: var(--d-track);
+  stroke-width: calc(var(--d-stroke-track) * var(--dn-zk, 1));
+  stroke-linejoin: round;
+}
+.dn-link.dn-double .dn-link-casing {
+  fill: none;
+  stroke: var(--d-track);
+  stroke-width: calc(4px * var(--dn-zk, 1));
+  stroke-linejoin: round;
+}
+.dn-link.dn-double .dn-link-line {
+  stroke: var(--d-canvas);
+  stroke-width: calc(2px * var(--dn-zk, 1));
+}
+.dn-port-dot {
+  fill: var(--d-track);
+}
+.dn-link-selected .dn-link-line,
+.dn-link-selected .dn-link-casing {
+  filter: none;
+}
+.dn-link-selected.dn-single .dn-link-line {
+  stroke-width: calc(var(--d-stroke-track) + 1px);
+}
+.okasa-root .react-flow__edge:focus-visible .dn-link-line {
+  stroke-width: calc(var(--d-stroke-track) + 1px);
+}
+/* A tracked pill gets the 1.5 px track outline. A table keeps its frame: its tracked row carries the bar. */
+.okasa-root[data-face="table"] .react-flow__node:not(.dn-dim) .dn-pillnode.dn-on-track .dn-pill {
+  border-color: var(--d-track);
+  border-width: 1.5px;
+}
+.okasa-root[data-face="card"] .react-flow__node:not(.dn-dim) .dn-node {
+  --dn-tracked: var(--d-track);
+}
+/* Dimmed row faces: hair outlines in the edge colour, muted text and initials. */
+.okasa-root .react-flow__node.dn-dim .dn-tface,
+.okasa-root .react-flow__node.dn-dim .dn-tui {
+  border-color: var(--d-edge);
+  border-width: var(--d-stroke-hair);
+}
+.okasa-root .react-flow__node.dn-dim .dn-pill {
+  border-color: var(--d-edge);
+  border-width: var(--d-stroke-hair);
+}
+.okasa-root .react-flow__node.dn-dim .dn-c-init {
+  color: var(--d-muted) !important;
+}
+.okasa-root .react-flow__node.dn-dim .dn-disc {
+  background: var(--d-muted);
+}
+
+/* The hover label of an edge: the dimensions before and after, or the index signature in the math theme. Viewer only. */
+.dn-edge-hover {
+  position: absolute;
+  pointer-events: none;
+  z-index: 60;
+  padding: 1px 6px;
+  border: 1px solid var(--d-hair);
+  border-radius: var(--d-radius-chip);
+  background: var(--d-card);
+  color: var(--d-ink);
+  font-family: var(--d-type-name);
+  font-size: var(--d-font-min, 11px);
+  line-height: 16px;
+  white-space: nowrap;
+}
+.dn-edge-sig {
+  color: var(--d-ink);
+}
+/* Animated flow: small dots move along a data edge in the direction of flow. Off by default. Never under reduced motion. */
+.dn-flow-dots {
+  stroke: var(--d-ink);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 0 14;
+  animation: dn-flow 1.4s linear infinite;
+  pointer-events: none;
+}
+@keyframes dn-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dn-flow-dots {
+    display: none;
+    animation: none;
+  }
+}
+.okasa-reduced .dn-flow-dots {
+  display: none;
+}
+
+/* The track key under the header. */
+.okasa-trackkey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 6px 12px;
+  background: var(--d-card);
+  border-bottom: 1px solid var(--d-hair);
+  font-size: 12px;
+}
+.dn-tk-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dn-tk-sample {
+  flex: none;
+  /* The key is not zoomed: its sample keeps the plain stroke widths. */
+  --dn-zk: 1;
+}
+.dn-tk-sample .dn-link-line,
+.dn-tk-sample .dn-link-casing {
+  fill: none;
+}
+.dn-tk-name {
+  font-family: var(--d-type-name);
+  color: var(--d-ink);
+}
+.dn-tk-close {
+  min-height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--d-hair);
+  border-radius: var(--d-radius-chip);
+  background: var(--d-card);
+  color: var(--d-ink);
+  font-size: var(--d-font-min, 11px);
+  cursor: pointer;
+}
+.dn-tk-close:hover {
+  background: var(--d-faint);
+}
+.dn-tk-note {
+  color: var(--d-muted);
+}
+
+/* Trace motion. The player sits under the track key. The marker is a disc with its digit, never colour alone. */
+.dn-tk-motion {
+  min-height: 20px;
+  padding: 0 8px;
+  border: 1px solid var(--d-hair);
+  border-radius: var(--d-radius-chip);
+  background: var(--d-card);
+  color: var(--d-ink);
+  font-size: var(--d-font-min, 11px);
+  cursor: pointer;
+}
+.dn-tk-motion[aria-expanded="true"] {
+  border-color: var(--d-ink);
+}
+.okasa-motion {
+  padding: 6px 12px 8px;
+  background: var(--d-card);
+  border-bottom: 1px solid var(--d-hair);
+  font-size: 12px;
+  color: var(--d-ink);
+}
+.dn-mo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.dn-mo-bar button,
+.dn-mo-format select {
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--d-hair);
+  border-radius: var(--d-radius-chip);
+  background: var(--d-card);
+  color: var(--d-ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+.dn-mo-bar button:hover:not(:disabled) {
+  background: var(--d-faint);
+}
+.dn-mo-bar button[aria-pressed="true"] {
+  border-color: var(--d-ink);
+  font-weight: 600;
+}
+.dn-mo-bar button:disabled {
+  color: var(--d-muted);
+  cursor: default;
+}
+.dn-mo-speeds {
+  display: inline-flex;
+  gap: 4px;
+}
+.dn-mo-format {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--d-muted);
+}
+.dn-mo-line {
+  margin: 6px 0 2px;
+  color: var(--d-muted);
+}
+.dn-mo-now {
+  margin: 2px 0;
+  font-weight: 600;
+}
+.dn-mo-count {
+  font-family: var(--d-font-mono);
+  font-weight: 400;
+}
+.dn-mo-note {
+  margin: 2px 0;
+  color: var(--d-muted);
+}
+.dn-mo-all {
+  margin-top: 4px;
+}
+.dn-mo-all summary {
+  cursor: pointer;
+  color: var(--d-muted);
+}
+.dn-mo-steps {
+  margin: 4px 0 0;
+  padding-left: 22px;
+  max-height: 96px;
+  overflow: auto;
+  color: var(--d-muted);
+}
+.dn-mo-steps li.dn-mo-on {
+  color: var(--d-ink);
+  font-weight: 600;
+}
+.okasa-root .react-flow__viewport-portal {
+  /* The marker and the ring of the trace motion lie above the nodes. */
+  z-index: 1000;
+}
+.dn-motion-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.dn-motion-ring {
+  fill: none;
+  stroke: var(--d-ink);
+  stroke-width: 2.5px;
+}
+.dn-motion-marker {
+  pointer-events: none;
+}
+.dn-motion-disc {
+  fill: var(--d-track);
+  stroke: var(--d-canvas);
+  stroke-width: 2px;
+}
+.dn-motion-outer {
+  fill: none;
+  stroke: var(--d-track);
+  stroke-width: 1.5px;
+}
+.dn-motion-digit {
+  fill: var(--d-chip_ink);
+  font-family: var(--d-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* A note on a node: the word "note" in its header, before the mark square. The text is in the inspector and the tooltip. */
+.dn-note-mark {
+  flex: none;
+  font-family: var(--d-font-mono);
+  font-size: var(--d-font-min, 11px);
+  line-height: 1;
+  color: var(--d-muted);
+}
+/* The note mark of an edge sits beside its middle, on the canvas colour. */
+.dn-edge-note {
+  position: absolute;
+  padding: 1px 2px;
+  background: var(--d-canvas);
+  pointer-events: all;
+}
+
+/* Inspector parts of 0.3. */
+.dn-rows-table .dn-insp-init {
+  display: inline-block;
+  width: 1.4ch;
+  font-weight: 600;
+}
+.dn-track-list li,
+.dn-links li {
+  padding: 1px 0;
+}
+.dn-links-kind .dn-sub {
+  margin: 8px 0 2px;
+  font-size: 12px;
+}
+.dn-flow-line {
+  margin: 0 0 4px;
+  line-height: 1.6;
+}
+.dn-edits .dn-mark-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.dn-edits .dn-mark-pick button {
+  min-height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--d-hair);
+  border-radius: var(--d-radius-chip);
+  background: var(--d-card);
+  cursor: pointer;
+}
+.dn-edits .dn-mark-pick button[aria-checked="true"] {
+  border-color: var(--d-ink);
+  box-shadow: inset 0 0 0 1px var(--d-ink);
+}
+.dn-note-label {
+  display: block;
+  margin: 4px 0 2px;
+}
+.dn-note {
+  width: 100%;
+  font: inherit;
+  font-size: 12px;
+  color: var(--d-ink);
+  background: var(--d-card);
+  border: 1px solid var(--d-edge);
+  border-radius: var(--d-radius-chip);
+  padding: 4px 6px;
+  resize: vertical;
+}
+.dn-note:focus-visible {
+  outline: 2px solid var(--d-select);
+  outline-offset: 1px;
+}
+.dn-hide-btn,
+.okasa-linkish {
+  margin-top: 8px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--d-hair);
+  border-radius: var(--d-radius-chip);
+  background: var(--d-card);
+  color: var(--d-ink);
+  cursor: pointer;
+}
+.okasa-linkish {
+  margin: 0 0 0 4px;
+  min-height: 18px;
+  font-size: var(--d-font-min, 11px);
+}
+.dn-legend-mark {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: center;
+}
+
+/* Canvas mode: the viewer fills the window. */
+.okasa-root.okasa-full {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+}
+/* Card face while a track is open: a tracked node and a tracked chip get the 1.5 px accent outline. */
+.okasa-root[data-tracking][data-face="card"] .react-flow__node:not(.dn-dim) .dn-face,
+.okasa-root[data-tracking][data-face="compact"] .react-flow__node:not(.dn-dim) .dn-face,
+.okasa-root[data-tracking][data-face="block"] .react-flow__node:not(.dn-dim) .dn-face {
+  stroke: var(--d-track);
+  stroke-width: 1.5px;
+}
+.okasa-root[data-tracking] .dn-chip-active {
+  box-shadow: inset 0 0 0 1.5px var(--d-track);
+}
+
+/* A long menu (every track of a large flow) scrolls inside the window. */
+.okasa-root .okasa-menu {
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+}

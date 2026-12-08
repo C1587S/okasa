@@ -1,0 +1,14 @@
+{
+  "viewer_version": "0.3.0",
+  "payload_version": "0.3",
+  "files": {
+    "viewer.js": {
+      "bytes": 2131494,
+      "sha256": "2970aeef3555a5f9a039f8ae3f308aa74e76168f7a8b5697d95b932e1bc5614a"
+    },
+    "viewer.css": {
+      "bytes": 64486,
+      "sha256": "80226f76319d22d8b2a7638dd2e2cd6cbb717b670b975450499bf097599004ba"
+    }
+  }
+}

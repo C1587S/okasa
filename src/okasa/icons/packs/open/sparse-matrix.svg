@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>sparse matrix, also weights</title>
+  <rect x="2.25" y="2.25" width="18" height="18"/>
+  <line x1="11.25" y1="6.75" x2="14.25" y2="6.75"/>
+  <line x1="5.25" y1="11.25" x2="8.25" y2="11.25"/>
+  <line x1="14.25" y1="15.75" x2="17.25" y2="15.75"/>
+</svg>

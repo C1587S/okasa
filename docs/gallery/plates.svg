@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="501" viewBox="0 0 684 501" role="img" aria-labelledby="dnddf1980a-title dnddf1980a-desc">
+  <title id="dnddf1980a-title">Two orders of the same two steps</title>
+  <desc id="dnddf1980a-desc">Plate stacks of Two orders of the same two steps: 2 variants over 3 stages, one plate for each of 3 dimensions.</desc>
+  <defs>
+    <path id="dnddf1980ag2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dnddf1980ag1d444" d="M685 -409C685 -545 610 -669 432 -669C219 -669 60 -492 60 -252C61 -82 145 -1 301 8L316 51C348 136 410 173 564 173L614 173L619 145C476 145 436 60 396 0L396 -3C555 -39 685 -176 685 -409ZM583 -415C583 -187 485 -31 324 -31C206 -31 163 -115 163 -243C162 -484 283 -626 417 -626C533 -626 583 -539 583 -415Z"/>
+    <path id="dnddf1980ag1d466" d="M251 -325C239 -405 232 -437 210 -475L195 -475L53 -464L53 -435C53 -435 74 -437 88 -437C149 -437 154 -388 161 -343L220 9C192 52 112 165 93 165C71 165 60 112 22 112C-1 112 -17 125 -17 155C-17 192 18 220 60 220C136 220 197 112 289 -15C341 -87 398 -173 452 -268C484 -322 496 -367 496 -406C496 -449 470 -482 433 -482C404 -482 389 -464 389 -443C389 -405 438 -377 438 -351C438 -327 429 -303 405 -264L290 -79L284 -79L275 -179Z"/>
+  </defs>
+  <rect width="684" height="501" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Two orders of the same two steps</text>
+    <rect x="472.71" y="24" width="179.29" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="479.71" y="39" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · no data attached</text>
+  </g>
+  <text x="143.98" y="74" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">hot days</text>
+  <text x="344.3" y="74" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">after the first step</text>
+  <text x="518.62" y="74" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">percentiles</text>
+  <g class="dn-node" data-node="total_first/hot_days">
+    <title>hot days per year</title>
+    <polygon points="102.98,178.57 126.98,170.17 184.98,170.17 184.98,173.53 160.98,181.93 102.98,181.93" fill="#9A6100" stroke="#1F2D3D" stroke-width="0.8" stroke-linejoin="round"/>
+    <line x1="102.98" y1="178.57" x2="160.98" y2="178.57" stroke="#1F2D3D" stroke-width="0.8"/>
+    <line x1="160.98" y1="178.57" x2="184.98" y2="170.17" stroke="#1F2D3D" stroke-width="0.8"/>
+    <text x="99.98" y="180.05" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#9A6100" text-anchor="end" font-weight="600">k</text>
+    <polygon points="102.98,192.57 126.98,184.17 184.98,184.17 184.98,187.53 160.98,195.93 102.98,195.93" fill="#403C3A" stroke="#1F2D3D" stroke-width="0.8" stroke-linejoin="round"/>
+    <line x1="102.98" y1="192.57" x2="160.98" y2="192.57" stroke="#1F2D3D" stroke-width="0.8"/>
+    <line x1="160.98" y1="192.57" x2="184.98" y2="184.17" stroke="#1F2D3D" stroke-width="0.8"/>
+    <text x="99.98" y="194.05" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" text-anchor="end" font-weight="600">y</text>
+    <polygon points="102.98,206.57 160.98,206.57 184.98,198.17 126.98,198.17" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <text x="84.98" y="180.05" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#9A6100" text-anchor="end" font-weight="600">model</text>
+    <text x="84.98" y="194.05" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" text-anchor="end" font-weight="600">year</text>
+    <text x="84.98" y="208.05" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="end">quantile</text>
+  </g>
+  <text x="303.3" y="111.85" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600" letter-spacing="0.08em">TOTAL FIRST</text>
+  <path d="M190.98,190.05 L210.98,190.05 L210.98,150.16 Q210.98,144.16 216.98,144.16 L230.98,144.16" fill="none" stroke="#7C8894" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="230.98" y1="144.16" x2="291.3" y2="144.16" stroke="#7C8894" stroke-width="1.2"/>
+  <g class="dn-node" data-node="total_first/total">
+    <title>decade total</title>
+    <rect x="242.23" y="130.16" width="37.8" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σy">
+      <title>Σy</title>
+      <use href="#dnddf1980ag2211" transform="translate(248.23 148.96) scale(0.016)"/>
+      <use href="#dnddf1980ag1d466" transform="translate(265.88 148.96) scale(0.016)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="total_first/totals">
+    <title>decade total per model</title>
+    <polygon points="303.3,133.5 327.3,125.7 385.3,125.7 385.3,128.82 361.3,136.62 303.3,136.62" fill="#9A6100" stroke="#1F2D3D" stroke-width="0.8" stroke-linejoin="round"/>
+    <line x1="303.3" y1="133.5" x2="361.3" y2="133.5" stroke="#1F2D3D" stroke-width="0.8"/>
+    <line x1="361.3" y1="133.5" x2="385.3" y2="125.7" stroke="#1F2D3D" stroke-width="0.8"/>
+    <text x="300.3" y="135.16" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#9A6100" text-anchor="end" font-weight="600">k</text>
+    <polygon points="303.3,146.5 361.3,146.5 385.3,138.7 327.3,138.7" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <polygon points="303.3,159.5 361.3,159.5 385.3,151.7 327.3,151.7" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+  </g>
+  <line x1="405.3" y1="144.16" x2="465.62" y2="144.16" stroke="#7C8894" stroke-width="1.2"/>
+  <g class="dn-node" data-node="total_first/pct">
+    <title>percentiles of the models</title>
+    <rect x="421.46" y="130.16" width="28" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Q">
+      <title>Q</title>
+      <use href="#dnddf1980ag1d444" transform="translate(429.8 148.96) scale(0.016)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="total_first/result">
+    <title>percentiles</title>
+    <polygon points="477.62,133.5 535.62,133.5 559.62,125.7 501.62,125.7" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <polygon points="477.62,146.5 535.62,146.5 559.62,138.7 501.62,138.7" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <polygon points="477.62,159.5 501.62,151.7 559.62,151.7 559.62,154.82 535.62,162.62 477.62,162.62" fill="#AF307E" stroke="#1F2D3D" stroke-width="0.8" stroke-linejoin="round"/>
+    <line x1="477.62" y1="159.5" x2="535.62" y2="159.5" stroke="#1F2D3D" stroke-width="0.8"/>
+    <line x1="535.62" y1="159.5" x2="559.62" y2="151.7" stroke="#1F2D3D" stroke-width="0.8"/>
+    <text x="474.62" y="161.16" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#AF307E" text-anchor="end" font-weight="600">q</text>
+  </g>
+  <text x="579.62" y="148.16" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#000000" font-weight="600" xml:space="preserve"><tspan fill="#AF307E">quantile</tspan></text>
+  <text x="303.3" y="203.62" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600" letter-spacing="0.08em">PERCENTILES FIRST</text>
+  <g class="dn-node" data-node="percentiles_first/hot_days">
+    <title>hot days per year</title>
+    <path d="M190.98,190.05 L210.98,190.05 L210.98,229.93 Q210.98,235.93 216.98,235.93 L230.98,235.93" fill="none" stroke="#7C8894" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="230.98" y1="235.93" x2="291.3" y2="235.93" stroke="#7C8894" stroke-width="1.2"/>
+  <g class="dn-node" data-node="percentiles_first/pct">
+    <title>percentiles of the models</title>
+    <rect x="247.14" y="221.93" width="28" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Q">
+      <title>Q</title>
+      <use href="#dnddf1980ag1d444" transform="translate(255.48 240.73) scale(0.016)"/>
+    </g>
+    <text x="261.14" y="264.93" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-style="italic">moved</text>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/per_year">
+    <title>percentiles per year</title>
+    <polygon points="303.3,225.27 361.3,225.27 385.3,217.47 327.3,217.47" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <g class="dn-mark" data-mark="−">
+      <title>removed: model</title>
+      <line x1="388.3" y1="222.93" x2="394.3" y2="222.93" stroke="#1F2D3D" stroke-width="1.8"/>
+    </g>
+    <polygon points="303.3,238.27 327.3,230.47 385.3,230.47 385.3,233.59 361.3,241.39 303.3,241.39" fill="#403C3A" stroke="#1F2D3D" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="303.3" y1="238.27" x2="361.3" y2="238.27" stroke="#1F2D3D" stroke-width="0.8"/>
+    <line x1="361.3" y1="238.27" x2="385.3" y2="230.47" stroke="#1F2D3D" stroke-width="0.8"/>
+    <text x="300.3" y="239.93" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" text-anchor="end" font-weight="600">y</text>
+    <g class="dn-mark" data-mark="+">
+      <title>added: year</title>
+      <line x1="387.3" y1="235.93" x2="395.3" y2="235.93" stroke="#1F2D3D" stroke-width="1.8"/>
+      <line x1="391.3" y1="231.93" x2="391.3" y2="239.93" stroke="#1F2D3D" stroke-width="1.8"/>
+    </g>
+    <polygon points="303.3,251.27 327.3,243.47 385.3,243.47 385.3,246.59 361.3,254.39 303.3,254.39" fill="#AF307E" stroke="#1F2D3D" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="303.3" y1="251.27" x2="361.3" y2="251.27" stroke="#1F2D3D" stroke-width="0.8"/>
+    <line x1="361.3" y1="251.27" x2="385.3" y2="243.47" stroke="#1F2D3D" stroke-width="0.8"/>
+    <text x="300.3" y="252.93" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#AF307E" text-anchor="end" font-weight="600">q</text>
+    <g class="dn-mark" data-mark="+">
+      <title>added: quantile</title>
+      <line x1="387.3" y1="248.93" x2="395.3" y2="248.93" stroke="#1F2D3D" stroke-width="1.8"/>
+      <line x1="391.3" y1="244.93" x2="391.3" y2="252.93" stroke="#1F2D3D" stroke-width="1.8"/>
+    </g>
+  </g>
+  <line x1="405.3" y1="235.93" x2="465.62" y2="235.93" stroke="#7C8894" stroke-width="1.2"/>
+  <g class="dn-node" data-node="percentiles_first/total">
+    <title>decade total</title>
+    <rect x="416.55" y="221.93" width="37.8" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σy">
+      <title>Σy</title>
+      <use href="#dnddf1980ag2211" transform="translate(422.55 240.73) scale(0.016)"/>
+      <use href="#dnddf1980ag1d466" transform="translate(440.2 240.73) scale(0.016)"/>
+    </g>
+    <text x="435.46" y="264.93" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-style="italic">moved</text>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/result">
+    <title>percentiles</title>
+    <polygon points="477.62,225.27 535.62,225.27 559.62,217.47 501.62,217.47" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <polygon points="477.62,238.27 535.62,238.27 559.62,230.47 501.62,230.47" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <polygon points="477.62,251.27 501.62,243.47 559.62,243.47 559.62,246.59 535.62,254.39 477.62,254.39" fill="#AF307E" stroke="#1F2D3D" stroke-width="0.8" stroke-linejoin="round"/>
+    <line x1="477.62" y1="251.27" x2="535.62" y2="251.27" stroke="#1F2D3D" stroke-width="0.8"/>
+    <line x1="535.62" y1="251.27" x2="559.62" y2="243.47" stroke="#1F2D3D" stroke-width="0.8"/>
+    <text x="474.62" y="252.93" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#AF307E" text-anchor="end" font-weight="600">q</text>
+  </g>
+  <text x="579.62" y="239.93" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#000000" font-weight="600" xml:space="preserve"><tspan fill="#AF307E">quantile</tspan></text>
+  <line x1="32" y1="280.93" x2="652" y2="280.93" stroke="#D3D8DE" stroke-width="1"/>
+  <g class="dn-legend">
+    <rect x="41" y="284.93" width="28" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Q">
+      <title>Q</title>
+      <use href="#dnddf1980ag1d444" transform="translate(49.34 303.73) scale(0.016)"/>
+    </g>
+    <text x="84" y="302.93" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-style="italic">pointwise, not additive</text>
+  </g>
+  <line x1="32" y1="334.93" x2="652" y2="334.93" stroke="#D3D8DE" stroke-width="1"/>
+  <g class="dn-legend">
+    <polygon points="34,351.33 52,351.33 60,345.93 42,345.93" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <text x="80" y="354.93" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">dimension absent</text>
+    <polygon points="190.64,351.33 198.64,345.93 216.64,345.93 216.64,348.09 208.64,353.49 190.64,353.49" fill="#9A6100" stroke="#1F2D3D" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="190.64" y1="351.33" x2="208.64" y2="351.33" stroke="#1F2D3D" stroke-width="0.8"/>
+    <line x1="208.64" y1="351.33" x2="216.64" y2="345.93" stroke="#1F2D3D" stroke-width="0.8"/>
+    <g class="dn-mark" data-mark="+">
+      <title>added: legend</title>
+      <line x1="220.64" y1="349.71" x2="228.64" y2="349.71" stroke="#1F2D3D" stroke-width="1.8"/>
+      <line x1="224.64" y1="345.71" x2="224.64" y2="353.71" stroke="#1F2D3D" stroke-width="1.8"/>
+    </g>
+    <text x="236.64" y="354.93" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">added, compared with Total first</text>
+    <polygon points="34,374.18 52,374.18 60,368.78 42,368.78" fill="none" stroke="#7C8894" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round" opacity="0.55"/>
+    <g class="dn-mark" data-mark="−">
+      <title>removed: legend</title>
+      <line x1="65" y1="372.56" x2="71" y2="372.56" stroke="#1F2D3D" stroke-width="1.8"/>
+    </g>
+    <text x="80" y="377.78" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">removed, compared with Total first</text>
+    <text x="278.42" y="377.78" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-style="italic">moved</text>
+    <text x="324.42" y="377.78" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">an operation of Total first at another position</text>
+  </g>
+  <g class="dn-legend">
+    <text x="32" y="402.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="700">Roles</text>
+    <line x1="74.72" y1="398.63" x2="96.72" y2="398.63" stroke="#403C3A" stroke-width="3" stroke-dasharray="2 3"/>
+    <text x="103.72" y="402.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#403C3A" text-anchor="middle" font-weight="700">T</text>
+    <text x="114.72" y="402.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">time</text>
+    <line x1="153.16" y1="398.63" x2="175.16" y2="398.63" stroke="#9A6100" stroke-width="3" stroke-dasharray="5 2 5 7"/>
+    <text x="182.16" y="402.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#9A6100" text-anchor="middle" font-weight="700">E</text>
+    <text x="193.16" y="402.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">ensemble</text>
+    <line x1="259.1" y1="398.63" x2="281.1" y2="398.63" stroke="#AF307E" stroke-width="3" stroke-dasharray="2 7"/>
+    <text x="288.1" y="402.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#AF307E" text-anchor="middle" font-weight="700">Q</text>
+    <text x="299.1" y="402.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">statistic, inferred</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="431.63" x2="652" y2="431.63" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="451.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+  </g>
+  <text x="32" y="466.63" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Total over the years first, or percentiles over the models first. Synthetic data.</text>
+</svg>

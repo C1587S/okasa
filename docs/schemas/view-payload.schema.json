@@ -1,0 +1,3397 @@
+{
+  "$defs": {
+    "Art": {
+      "additionalProperties": false,
+      "description": "A drawing made by Python.\n\n``assets`` maps a carried theme name to a key of ``ViewPayload.assets``.\nArt that depends on the theme has one entry per carried theme. Art that\npaints with ``currentColor`` suits every theme and has the one key ``*``.\nEach asset is one complete, sanitized ``<svg>`` element with a\n``viewBox``. A key is the first 12 hex digits of the SHA-256 of the SVG text.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "assets": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Assets",
+          "type": "object"
+        },
+        "width": {
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "assets",
+        "width",
+        "height"
+      ],
+      "title": "Art",
+      "type": "object"
+    },
+    "Badge": {
+      "additionalProperties": false,
+      "description": "A short marker on a node or group, for example ``array 0-999 %50``.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "tone": {
+          "default": "neutral",
+          "enum": [
+            "neutral",
+            "info",
+            "ok",
+            "warn",
+            "fail",
+            "unknown"
+          ],
+          "title": "Tone",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Badge",
+      "type": "object"
+    },
+    "ChangeView": {
+      "additionalProperties": false,
+      "description": "What an operation does to one dimension. ``kind`` is a ``ChangeKind``.\n\nDeprecated in 0.3: tracking reads ``tracks``. Kept for the inspector.\n\nAttributes\n----------\nstarts\n    The dimension does not exist before the operation.\nends\n    The dimension is gone after the operation.\noverlap\n    For a contraction: one cell may fall into two targets, as overlapping windows do.\ndecided_by\n    For a select: the id of the array whose values decide the labels kept. ``None`` when\n    the config names the labels.",
+      "properties": {
+        "dim": {
+          "title": "Dim",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "into": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Into"
+        },
+        "source": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source",
+          "type": "array"
+        },
+        "starts": {
+          "default": false,
+          "title": "Starts",
+          "type": "boolean"
+        },
+        "ends": {
+          "default": false,
+          "title": "Ends",
+          "type": "boolean"
+        },
+        "overlap": {
+          "default": false,
+          "title": "Overlap",
+          "type": "boolean"
+        },
+        "decided_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decided By"
+        }
+      },
+      "required": [
+        "dim",
+        "kind"
+      ],
+      "title": "ChangeView",
+      "type": "object"
+    },
+    "CheckView": {
+      "additionalProperties": false,
+      "description": "Result of one check. ``key`` is the config key it concerns.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "status": {
+          "default": "unknown",
+          "enum": [
+            "ok",
+            "warn",
+            "fail",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Node"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "CheckView",
+      "type": "object"
+    },
+    "Columns": {
+      "additionalProperties": false,
+      "description": "Row fields a native face prints, for each detail level.",
+      "properties": {
+        "full": {
+          "items": {
+            "enum": [
+              "name",
+              "label",
+              "symbol",
+              "size",
+              "dtype",
+              "role",
+              "change",
+              "origin",
+              "labels"
+            ],
+            "type": "string"
+          },
+          "title": "Full",
+          "type": "array"
+        },
+        "minimal": {
+          "items": {
+            "enum": [
+              "name",
+              "label",
+              "symbol",
+              "size",
+              "dtype",
+              "role",
+              "change",
+              "origin",
+              "labels"
+            ],
+            "type": "string"
+          },
+          "title": "Minimal",
+          "type": "array"
+        }
+      },
+      "title": "Columns",
+      "type": "object"
+    },
+    "ConfigRefView": {
+      "additionalProperties": false,
+      "description": "One config key that produced a node.\n\n``argument`` is true for a call argument, which figures print as ``call: <key>``.",
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "dim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dim"
+        },
+        "argument": {
+          "default": false,
+          "title": "Argument",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file",
+        "key"
+      ],
+      "title": "ConfigRefView",
+      "type": "object"
+    },
+    "DiffView": {
+      "additionalProperties": false,
+      "description": "What a diff figure says beside its nodes.\n\nAttributes\n----------\na, b\n    Names of the two runs.\nkey\n    The key line, for example ``Δ changed from A to B. Unchanged steps are dimmed.``\nonly_in_a\n    Steps of A that B does not have, as ``number title``.",
+      "properties": {
+        "a": {
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "title": "B",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "only_in_a": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Only In A",
+          "type": "array"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "key"
+      ],
+      "title": "DiffView",
+      "type": "object"
+    },
+    "DimView": {
+      "additionalProperties": false,
+      "description": "One dimension on a node or in the flow.\n\nAttributes\n----------\nsize\n    Length. ``None`` means unknown and prints as ``?``.\nrole, shade\n    Semantic role and index inside the role family. They select the colour\n    and the dash pattern from the theme tokens.\norigin\n    Where the size comes from: ``declared``, ``flow``, ``bound``,\n    ``propagated``, ``derived`` or ``unknown``.\nchunks\n    Chunk length in the bound file, when known.\nsize_source\n    Where documentation states the size, for example ``README.md:110``,\n    while the size is that one. ``None`` when the size is declared on a\n    node, read from a file, unknown or stated nowhere. The viewer prints\n    such a size as ``24,378 *``.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "role": {
+          "default": "other",
+          "title": "Role",
+          "type": "string"
+        },
+        "shade": {
+          "default": 0,
+          "title": "Shade",
+          "type": "integer"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "origin": {
+          "default": "unknown",
+          "enum": [
+            "declared",
+            "flow",
+            "bound",
+            "propagated",
+            "derived",
+            "unknown"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "chunks": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chunks"
+        },
+        "size_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Source"
+        },
+        "ragged_over": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ragged Over",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "DimView",
+      "type": "object"
+    },
+    "EdgeView": {
+      "additionalProperties": false,
+      "description": "An edge as the viewer draws it.\n\nAttributes\n----------\nkind\n    ``data`` carries an array. ``control`` orders steps. ``reference``\n    points to related material.\ndims\n    Names of the dimensions the edge carries.\nlinks\n    The rows that cross the edge. Control and reference edges have none.\nnotation\n    The index signature of an edge out of an operation, typeset, for\n    example ``rtb, ra → atb``. Its source is in the ``notation`` section.\ndependency\n    Scheduler condition as a plain label, for example ``afterok``. The\n    viewer never styles an edge by it. Python sets ``line`` and ``tone``.\nline\n    Stroke style. ``data`` is solid, ``control`` without a dependency is\n    dashed, ``reference`` is dotted. ``afterok``, ``after`` and ``aftercorr``\n    are solid, ``afterany`` is dashed and ``afternotok`` is double.\ntone\n    Optional emphasis, for example ``fail`` for ``afternotok``.",
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "kind": {
+          "default": "data",
+          "enum": [
+            "data",
+            "control",
+            "reference"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Port"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "dims": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dims",
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/LinkView"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "notation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Art"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dependency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dependency"
+        },
+        "line": {
+          "default": "solid",
+          "enum": [
+            "solid",
+            "dashed",
+            "dotted",
+            "double"
+          ],
+          "title": "Line",
+          "type": "string"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "enum": [
+                "neutral",
+                "info",
+                "ok",
+                "warn",
+                "fail",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tone"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "source",
+        "target"
+      ],
+      "title": "EdgeView",
+      "type": "object"
+    },
+    "ForceOptions": {
+      "additionalProperties": false,
+      "description": "Parameters of the force arrangement (d3-force). The seed gives one layout.\n\nThe defaults are those of the viewer.",
+      "properties": {
+        "seed": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "charge": {
+          "default": -900.0,
+          "maximum": 0,
+          "title": "Charge",
+          "type": "number"
+        },
+        "link": {
+          "default": 120.0,
+          "exclusiveMinimum": 0,
+          "title": "Link",
+          "type": "number"
+        },
+        "collide": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Collide",
+          "type": "number"
+        },
+        "frozen": {
+          "default": false,
+          "title": "Frozen",
+          "type": "boolean"
+        }
+      },
+      "title": "ForceOptions",
+      "type": "object"
+    },
+    "ForceState": {
+      "additionalProperties": false,
+      "description": "Force parameters a reader changed. Every key is optional.",
+      "properties": {
+        "seed": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "charge": {
+          "anyOf": [
+            {
+              "maximum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Charge"
+        },
+        "link": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Link"
+        },
+        "collide": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collide"
+        },
+        "frozen": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frozen"
+        }
+      },
+      "title": "ForceState",
+      "type": "object"
+    },
+    "GroupSummary": {
+      "additionalProperties": false,
+      "description": "What a collapsed group shows.\n\nAttributes\n----------\nnodes\n    Number of nodes inside, at any depth.\nsteps\n    Number of plan steps inside: loads and operations. A folded function\n    group prints it as ``4 steps``.\ndims\n    Union of the dimensions of the nodes inside, in flow order.\nstatus\n    Worst status of the checks inside. ``None`` when there are no checks.",
+      "properties": {
+        "nodes": {
+          "default": 0,
+          "title": "Nodes",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 0,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "dims": {
+          "items": {
+            "$ref": "#/$defs/DimView"
+          },
+          "title": "Dims",
+          "type": "array"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "ok",
+                "warn",
+                "fail",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        }
+      },
+      "title": "GroupSummary",
+      "type": "object"
+    },
+    "GroupView": {
+      "additionalProperties": false,
+      "description": "A group that the viewer can expand and collapse.\n\nAttributes\n----------\nkind\n    ``stage``, ``each_of``, ``one_of`` or ``variant`` for groups of the\n    spec. Execution views add ``job``, ``array`` and ``container``. The\n    viewer styles the kinds it knows and draws any other kind as a plain frame.\nmembers\n    Direct children: node ids and group ids. The order is the display\n    order inside the group. A group with no members is listed and not drawn.\nparent\n    Id of the group that holds this one, or ``None`` at the top.\ndefault\n    For ``one_of``: the member that linear layouts follow.\ncollapsed\n    State when the figure opens.\nfunction\n    The function group number the group stands for, for example ``2.0``,\n    when all its steps share one. Kind ``function`` marks a\n    group made only for that, around inputs that no stage holds.\nlevels\n    The processing levels of the nodes inside, in order, for ``D1–D2``.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "sublabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sublabel"
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tag"
+        },
+        "members": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        },
+        "collapsed": {
+          "default": false,
+          "title": "Collapsed",
+          "type": "boolean"
+        },
+        "function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Function"
+        },
+        "levels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Levels",
+          "type": "array"
+        },
+        "summary": {
+          "$ref": "#/$defs/GroupSummary"
+        },
+        "badges": {
+          "items": {
+            "$ref": "#/$defs/Badge"
+          },
+          "title": "Badges",
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label"
+      ],
+      "title": "GroupView",
+      "type": "object"
+    },
+    "IconView": {
+      "additionalProperties": false,
+      "description": "The icon of a node.\n\nAttributes\n----------\nref\n    The icon reference, ``id`` or ``pack:id``.\nart\n    Carried pack id to asset key. An icon paints with ``currentColor``, so\n    one asset serves every theme. A pack without the icon has no entry.",
+      "properties": {
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "art": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Art",
+          "type": "object"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "IconView",
+      "type": "object"
+    },
+    "LevelView": {
+      "additionalProperties": false,
+      "description": "One processing level of the okasa scale, for layer bands.",
+      "properties": {
+        "id": {
+          "enum": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "LevelView",
+      "type": "object"
+    },
+    "LineView": {
+      "additionalProperties": false,
+      "description": "One printed line of a node, for example a ``needs`` condition.\n\n``text`` is the source. ``art`` is the typeset line when the text is\nnotation, else ``None`` and the line prints as words.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "art": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Art"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "LineView",
+      "type": "object"
+    },
+    "LinkView": {
+      "additionalProperties": false,
+      "description": "One row crossing one edge. The edge that lists it is its edge.\n\nAttributes\n----------\nsource\n    Row id on the source node of the edge.\ntarget\n    Row id on the target node of the edge, or ``None``: the row does not\n    continue past the target.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pass",
+            "rename",
+            "contract",
+            "reduce",
+            "select",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "source"
+      ],
+      "title": "LinkView",
+      "type": "object"
+    },
+    "MarkTokens": {
+      "additionalProperties": false,
+      "description": "Colours of the reader's marks ``m1`` to ``m4``. View only.",
+      "properties": {
+        "m1": {
+          "title": "M1",
+          "type": "string"
+        },
+        "m2": {
+          "title": "M2",
+          "type": "string"
+        },
+        "m3": {
+          "title": "M3",
+          "type": "string"
+        },
+        "m4": {
+          "title": "M4",
+          "type": "string"
+        }
+      },
+      "required": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "title": "MarkTokens",
+      "type": "object"
+    },
+    "MotionStep": {
+      "additionalProperties": false,
+      "description": "One stop of a trace motion (0.3, optional).\n\nAttributes\n----------\nnode\n    Node id where the marker stops.\nkind\n    ``start``, or the kind of the link that arrives: ``pass`` (the row is\n    carried to the end of its path), ``rename``, ``contract``, ``reduce``,\n    ``select`` or ``unknown``.\nlinks\n    Link ids the marker travels to reach the stop, in order. Empty for a start.\nend\n    True when the path stops here.\ngroup\n    Id of the ``one_of`` group when the stop stands for its members: a run\n    takes one of them, so they are one stop. ``None`` for a plain stop.\nmembers\n    Node ids of the members of the group that the track enters, in flow order.\nchosen\n    The member that the document chose, or ``None``. Then ``node`` is that member.",
+      "properties": {
+        "node": {
+          "title": "Node",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "start",
+            "pass",
+            "rename",
+            "contract",
+            "reduce",
+            "select",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "end": {
+          "default": false,
+          "title": "End",
+          "type": "boolean"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "members": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "chosen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chosen"
+        }
+      },
+      "required": [
+        "node",
+        "kind"
+      ],
+      "title": "MotionStep",
+      "type": "object"
+    },
+    "NodeTypeView": {
+      "additionalProperties": false,
+      "description": "A node type used in the figure. The viewer lists the types in its legend.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "shape": {
+          "default": "card",
+          "enum": [
+            "rect",
+            "card",
+            "pill",
+            "circle",
+            "diamond",
+            "hexagon",
+            "cylinder",
+            "stack",
+            "document",
+            "folder",
+            "chip",
+            "frame"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "name",
+        "label"
+      ],
+      "title": "NodeTypeView",
+      "type": "object"
+    },
+    "NodeView": {
+      "additionalProperties": false,
+      "description": "A node as the viewer draws it.\n\nAttributes\n----------\ntype\n    Name of the node type, or ``None`` for a plain node. The type is already\n    applied: ``shape``, ``glyph``, ``face``, ``badges`` and ``sections``\n    hold its result.\nconcept\n    Vocabulary id of the node, or ``None``.\nshape\n    Outline of the node.\nglyph\n    Drawing shown on the ``card`` face. ``None`` shows no drawing.\nblock\n    Drawing shown on the ``block`` face. ``None`` falls back to ``glyph``.\nicon\n    Icon of the node in each carried pack, or ``None``.\nnotation\n    The typeset object (``x ∈ ℝ^{r×t}``) of a data or external node with a\n    symbol, or the typeset operator symbol of an operation. Operator\n    symbols are notation in every theme. The source is in the ``notation``\n    section.\nsymbol\n    Operation symbol, for example ``Σ``, or the declared symbol of a data\n    or external node.\nface\n    Extra lines printed on the node, below the label.\nrows\n    Dimensions, then variables. An operation holds the rows of\n    its output. A face decides which rows it draws.\ndims\n    Dimensions of the node (for an operation: of its output). ``None`` is unknown.\ninput_dims, changes\n    For operations. Deprecated in 0.3: kept for the inspector, not read for\n    tracking. Removed in 0.4.\ncouples\n    For an opaque operation: the dimensions it couples.\ncommutes, conditions\n    For an operation: whether it commutes with a weighted sum, and the ids of the\n    conditions under which it does. ``None`` when the spec declares nothing.\nconfig\n    Config records that produced the node.\nneeds\n    Conditions the operation needs, printed at every detail level. The\n    normalization the operation needs is the last line.\ncaveats\n    Short lines that every detail level prints.\nchecks\n    Checks of the node, for example the check of kind against\n    normalization. A face prints the ``warn`` and ``fail`` lines.\nweights\n    The weights line of a node with ``normalization``, for example\n    ``per_source · Σ over GID_1 = 1 for each hierid``.\nparent\n    Id of the innermost group that holds the node, or ``None``.\ngroups\n    Ids of every group that holds the node, innermost first.\nnumber\n    The step number of the plan, for example ``2.2``.\nlevel\n    Processing level of what the node holds or makes: ``D1``, ``D2`` or ``D3``.\nfunction\n    Function group of the node, for example ``2.0``.\ndiff\n    In a diff figure: the kinds of change from run A that touch the node,\n    for example ``[\"config\", \"shape\"]``, or ``[\"new\"]``. ``None`` outside a diff.\nrun\n    The Slurm record and notes of the step, from the bound plan, as strings\n    for the badge and the ``Run`` section. ``None`` without a record or notes.\npreview\n    The data preview of the inspector. ``None`` without a plan.\nsections\n    Inspector content, in display order.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "data",
+            "op",
+            "external"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "concept": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concept"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "short": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Short"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "shape": {
+          "default": "card",
+          "enum": [
+            "rect",
+            "card",
+            "pill",
+            "circle",
+            "diamond",
+            "hexagon",
+            "cylinder",
+            "stack",
+            "document",
+            "folder",
+            "chip",
+            "frame"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "glyph": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Art"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "block": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Art"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IconView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Art"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "face": {
+          "items": {
+            "$ref": "#/$defs/Row"
+          },
+          "title": "Face",
+          "type": "array"
+        },
+        "badges": {
+          "items": {
+            "$ref": "#/$defs/Badge"
+          },
+          "title": "Badges",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/RowView"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "dims": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DimView"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dims"
+        },
+        "input_dims": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DimView"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Dims"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/ChangeView"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "couples": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Couples",
+          "type": "array"
+        },
+        "commutes": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no",
+                "when",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commutes"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "config": {
+          "items": {
+            "$ref": "#/$defs/ConfigRefView"
+          },
+          "title": "Config",
+          "type": "array"
+        },
+        "needs": {
+          "items": {
+            "$ref": "#/$defs/LineView"
+          },
+          "title": "Needs",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/CheckView"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "weights": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "ok",
+                "warn",
+                "fail",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "groups": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "rank": {
+          "default": 0,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "enum": [
+                "D1",
+                "D2",
+                "D3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Function"
+        },
+        "diff": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diff"
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "preview": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreviewView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label"
+      ],
+      "title": "NodeView",
+      "type": "object"
+    },
+    "PackView": {
+      "additionalProperties": false,
+      "description": "An icon pack the payload carries. The toolbar offers only carried packs.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "license"
+      ],
+      "title": "PackView",
+      "type": "object"
+    },
+    "PlanView": {
+      "additionalProperties": false,
+      "description": "The document is the plan of a config file, from ``meta.plan`` of the spec.\n\nAttributes\n----------\nadapter\n    Name of the adapter that read the config.\nfollows\n    The upstream schema the adapter follows, as ``repo@sha``.\nentry\n    The function that takes the call arguments, or ``None``.\ninspect\n    True when the adapter read file metadata (``--inspect``). False when\n    no file but the config and the call file was read.",
+      "properties": {
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adapter"
+        },
+        "follows": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Follows"
+        },
+        "entry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry"
+        },
+        "inspect": {
+          "default": false,
+          "title": "Inspect",
+          "type": "boolean"
+        }
+      },
+      "title": "PlanView",
+      "type": "object"
+    },
+    "PreviewLine": {
+      "additionalProperties": false,
+      "description": "The line of the data preview: at most 1,000 values, ``None`` for a NaN.",
+      "properties": {
+        "values": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "first": {
+          "title": "First",
+          "type": "string"
+        },
+        "last": {
+          "title": "Last",
+          "type": "string"
+        },
+        "low": {
+          "title": "Low",
+          "type": "string"
+        },
+        "high": {
+          "title": "High",
+          "type": "string"
+        },
+        "nan": {
+          "default": 0,
+          "title": "Nan",
+          "type": "integer"
+        },
+        "stride": {
+          "default": 1,
+          "title": "Stride",
+          "type": "integer"
+        },
+        "total": {
+          "default": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "values",
+        "first",
+        "last",
+        "low",
+        "high"
+      ],
+      "title": "PreviewLine",
+      "type": "object"
+    },
+    "PreviewRow": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "cells": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "cells"
+      ],
+      "title": "PreviewRow",
+      "type": "object"
+    },
+    "PreviewTable": {
+      "additionalProperties": false,
+      "description": "The head table of the data preview: at most 5 rows of 4 columns, as strings.",
+      "properties": {
+        "head": {
+          "default": "",
+          "title": "Head",
+          "type": "string"
+        },
+        "corner": {
+          "default": "",
+          "title": "Corner",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/PreviewRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "rows"
+      ],
+      "title": "PreviewTable",
+      "type": "object"
+    },
+    "PreviewView": {
+      "additionalProperties": false,
+      "description": "The data preview of a node. Inspect mode only.\n\n``message`` is set instead of the data when there is nothing to preview.",
+      "properties": {
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreviewLine"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "table": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreviewTable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        }
+      },
+      "title": "PreviewView",
+      "type": "object"
+    },
+    "RadiusTokens": {
+      "additionalProperties": false,
+      "description": "Corner radii in pixels. See ``okasa.themes.Radius``.",
+      "properties": {
+        "card": {
+          "title": "Card",
+          "type": "number"
+        },
+        "chip": {
+          "title": "Chip",
+          "type": "number"
+        },
+        "panel": {
+          "title": "Panel",
+          "type": "number"
+        },
+        "group": {
+          "title": "Group",
+          "type": "number"
+        }
+      },
+      "required": [
+        "card",
+        "chip",
+        "panel",
+        "group"
+      ],
+      "title": "RadiusTokens",
+      "type": "object"
+    },
+    "RoleTokens": {
+      "additionalProperties": false,
+      "description": "Style of one semantic role. See ``okasa.themes.RoleStyle``.",
+      "properties": {
+        "color": {
+          "title": "Color",
+          "type": "string"
+        },
+        "shades": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shades",
+          "type": "array"
+        },
+        "dash": {
+          "default": "",
+          "title": "Dash",
+          "type": "string"
+        },
+        "initial": {
+          "default": "",
+          "title": "Initial",
+          "type": "string"
+        }
+      },
+      "required": [
+        "color"
+      ],
+      "title": "RoleTokens",
+      "type": "object"
+    },
+    "Row": {
+      "additionalProperties": false,
+      "description": "One key and value line, on a node face or in an inspector section.\n\nAttributes\n----------\nkey\n    Label of the row. ``None`` gives a full-width value.\nmono\n    Print the value in the monospace font (ids, paths, code).\ncopyable\n    Offer a copy button for the value.\ntone\n    Optional emphasis. It never uses a dimension hue.",
+      "properties": {
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "mono": {
+          "default": false,
+          "title": "Mono",
+          "type": "boolean"
+        },
+        "copyable": {
+          "default": false,
+          "title": "Copyable",
+          "type": "boolean"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "enum": [
+                "neutral",
+                "info",
+                "ok",
+                "warn",
+                "fail",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tone"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "Row",
+      "type": "object"
+    },
+    "RowView": {
+      "additionalProperties": false,
+      "description": "One row of a node: a dimension or a variable.\n\nAttributes\n----------\nid\n    ``<node id>#<name>``. In a variant set ``<variant>/<node id>#<name>``.\nnode\n    Id of the node that holds the row, as in ``ViewPayload.nodes``.\nkind\n    ``dim`` or ``var``. Dimensions come first, then variables.\nsize\n    Dimensions only. ``None`` prints ``?``.\nrole, shade\n    Dimensions only. Variables have no role.\nlabels\n    Known label set, at most 50 labels, or ``None``.\nchange\n    How the row came to be: ``source``, ``pass``, ``introduce``,\n    ``rename``, ``contract``, ``reduce``, ``select`` or ``unknown``.\nsize_source\n    Dimensions only. Where documentation states the size, as\n    :attr:`DimView.size_source`.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "node": {
+          "title": "Node",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "dim",
+            "var"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "shade": {
+          "default": 0,
+          "title": "Shade",
+          "type": "integer"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Labels"
+        },
+        "change": {
+          "default": "unknown",
+          "enum": [
+            "source",
+            "pass",
+            "introduce",
+            "rename",
+            "contract",
+            "reduce",
+            "select",
+            "unknown"
+          ],
+          "title": "Change",
+          "type": "string"
+        },
+        "origin": {
+          "default": "unknown",
+          "title": "Origin",
+          "type": "string"
+        },
+        "size_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Source"
+        }
+      },
+      "required": [
+        "id",
+        "node",
+        "name",
+        "kind"
+      ],
+      "title": "RowView",
+      "type": "object"
+    },
+    "RunField": {
+      "additionalProperties": false,
+      "description": "One label and value of the ``Run`` section. Python formats ``value`` and ``note``.\n\n``ratio``, ``percent`` and ``over`` are set on the ``max RSS`` field only, when the job\nasked for memory on one CPU of one node: ``ratio`` is max RSS over the request, ``percent``\nits text (``6 %``) and ``over`` is true above 100 %. The viewer draws a track from them.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "fail",
+                "warn"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape"
+        },
+        "copyable": {
+          "default": false,
+          "title": "Copyable",
+          "type": "boolean"
+        },
+        "ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ratio"
+        },
+        "percent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent"
+        },
+        "over": {
+          "default": false,
+          "title": "Over",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "title": "RunField",
+      "type": "object"
+    },
+    "RunLine": {
+      "additionalProperties": false,
+      "description": "One line of the badge under a node card.\n\n``status`` lines (the word of a failed, cancelled or unstarted step) stay at\nminimal detail. The numbers line is hidden there. ``shape`` is the status\nshape drawn before the word, or ``None``.",
+      "properties": {
+        "shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "fail",
+                "warn"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "status": {
+          "default": false,
+          "title": "Status",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "RunLine",
+      "type": "object"
+    },
+    "RunNote": {
+      "additionalProperties": false,
+      "description": "A ``user.*`` or ``git.*`` annotation of a step.",
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "title": "RunNote",
+      "type": "object"
+    },
+    "RunTask": {
+      "additionalProperties": false,
+      "description": "The tasks of an array in one state: count, state and the task ids.",
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ids"
+        }
+      },
+      "required": [
+        "count",
+        "state"
+      ],
+      "title": "RunTask",
+      "type": "object"
+    },
+    "RunView": {
+      "additionalProperties": false,
+      "description": "The Slurm record and the notes of one step, as strings ready to print.\n\n``badge`` is empty and ``fields`` is empty for a step that has notes only.\n``not_stored`` is the last line of the section: the ``sacct`` fields never stored, and how\nto add one. ``stored_on_request`` names the ones let in by ``--slurm-include``.",
+      "properties": {
+        "badge": {
+          "items": {
+            "$ref": "#/$defs/RunLine"
+          },
+          "title": "Badge",
+          "type": "array"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/RunField"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/RunTask"
+          },
+          "title": "Tasks",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/RunNote"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "not_stored": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not Stored"
+        },
+        "stored_on_request": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stored On Request"
+        }
+      },
+      "title": "RunView",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "description": "One block of the inspector panel. The viewer renders it by ``kind``.\n\n| kind | Content used |\n| --- | --- |\n| ``rows`` | ``rows`` as a key and value table |\n| ``dims`` | ``dims`` as a table of name, size, role and chunks |\n| ``changes`` | ``art`` (the lane strip, optional) and ``changes`` |\n| ``checks`` | ``checks`` with status marks |\n| ``text`` | ``text`` as paragraphs. ``mono`` rows are not used |\n| ``code`` | ``text`` in the monospace font, with a copy button |\n| ``art`` | ``art`` as a drawing, with ``text`` as its caption |\n\nStandard section ids: ``overview``, ``dims``, ``transform``, ``formula``,\n``code``, ``attributes``, ``execution``, ``storage``, ``runs``, ``file``,\n``config`` (the config records of a node), ``flows`` (the links of an\nedge), ``checks``, ``notes``, ``provenance``, ``description``,\n``notation`` (notation source text). Other ids are allowed.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "default": "rows",
+          "enum": [
+            "rows",
+            "dims",
+            "changes",
+            "checks",
+            "text",
+            "code",
+            "art"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/Row"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "dims": {
+          "items": {
+            "$ref": "#/$defs/DimView"
+          },
+          "title": "Dims",
+          "type": "array"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/ChangeView"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/CheckView"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "art": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Art"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "SpaceTokens": {
+      "additionalProperties": false,
+      "description": "Spacing in pixels: grid unit, inner padding and the height of one row.",
+      "properties": {
+        "unit": {
+          "title": "Unit",
+          "type": "number"
+        },
+        "pad": {
+          "title": "Pad",
+          "type": "number"
+        },
+        "row": {
+          "title": "Row",
+          "type": "number"
+        }
+      },
+      "required": [
+        "unit",
+        "pad",
+        "row"
+      ],
+      "title": "SpaceTokens",
+      "type": "object"
+    },
+    "StrokeTokens": {
+      "additionalProperties": false,
+      "description": "Stroke weights in pixels. See ``okasa.themes.Strokes``.",
+      "properties": {
+        "hair": {
+          "title": "Hair",
+          "type": "number"
+        },
+        "outline": {
+          "title": "Outline",
+          "type": "number"
+        },
+        "edge": {
+          "title": "Edge",
+          "type": "number"
+        },
+        "op": {
+          "title": "Op",
+          "type": "number"
+        },
+        "lane": {
+          "title": "Lane",
+          "type": "number"
+        },
+        "track": {
+          "title": "Track",
+          "type": "number"
+        },
+        "track_bar": {
+          "title": "Track Bar",
+          "type": "number"
+        },
+        "select": {
+          "title": "Select",
+          "type": "number"
+        },
+        "mark": {
+          "title": "Mark",
+          "type": "number"
+        }
+      },
+      "required": [
+        "hair",
+        "outline",
+        "edge",
+        "op",
+        "lane",
+        "track",
+        "track_bar",
+        "select",
+        "mark"
+      ],
+      "title": "StrokeTokens",
+      "type": "object"
+    },
+    "ThemeTokens": {
+      "additionalProperties": false,
+      "description": "Visual tokens of one theme, copied from an ``okasa.themes.Theme``.\n\nAttributes\n----------\nfamily\n    Drawing grammar: ``paper``, ``schema``, ``math``, ``terminal``, ``patent`` or ``blueprint``.\nface\n    The face the theme draws nodes with (``prefers.face``).\nrole_hue\n    False when every role colour is ``ink``.\ncolors\n    Neutral colours, with ``track`` (the one accent) and ``chip_ink``.\nfonts\n    Font stacks ``sans``, ``mono`` and ``math``.",
+      "properties": {
+        "family": {
+          "default": "paper",
+          "enum": [
+            "paper",
+            "schema",
+            "math",
+            "terminal",
+            "patent",
+            "blueprint"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "face": {
+          "default": "card",
+          "enum": [
+            "card",
+            "table",
+            "notation",
+            "tui",
+            "compact",
+            "block"
+          ],
+          "title": "Face",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "role_hue": {
+          "default": true,
+          "title": "Role Hue",
+          "type": "boolean"
+        },
+        "colors": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Colors",
+          "type": "object"
+        },
+        "status": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Status",
+          "type": "object"
+        },
+        "marks": {
+          "$ref": "#/$defs/MarkTokens"
+        },
+        "fonts": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Fonts",
+          "type": "object"
+        },
+        "type": {
+          "$ref": "#/$defs/TypeTokens"
+        },
+        "strokes": {
+          "$ref": "#/$defs/StrokeTokens"
+        },
+        "radius": {
+          "$ref": "#/$defs/RadiusTokens"
+        },
+        "space": {
+          "$ref": "#/$defs/SpaceTokens"
+        },
+        "roles": {
+          "additionalProperties": {
+            "$ref": "#/$defs/RoleTokens"
+          },
+          "title": "Roles",
+          "type": "object"
+        },
+        "min_size": {
+          "default": 11.0,
+          "title": "Min Size",
+          "type": "number"
+        }
+      },
+      "required": [
+        "colors",
+        "status",
+        "marks",
+        "fonts",
+        "strokes",
+        "radius",
+        "space",
+        "roles"
+      ],
+      "title": "ThemeTokens",
+      "type": "object"
+    },
+    "TrackView": {
+      "additionalProperties": false,
+      "description": "A track: one dimension, variable, label set or config key along its path.\n\nEvery field holds ids, not objects. The viewer highlights exactly these\nids. In a variant set a dimension, variable or config track joins the\nvariants: its id is the same in each, and its lists hold the ids of every\nvariant.\n\n``motion`` (0.3, optional) holds the stages of a trace motion. A stage is a\nlist of stops (:class:`MotionStep`) reached at the same depth of the track. The\nstops of a stage have no order between them. In a variant set the stage ``i`` of\nevery variant is one stage. The viewer plays a track from it and never orders\nor walks links.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "dim",
+            "var",
+            "labels",
+            "config"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "rows": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "starts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Starts",
+          "type": "array"
+        },
+        "ends": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ends",
+          "type": "array"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "motion": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/MotionStep"
+            },
+            "type": "array"
+          },
+          "title": "Motion",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "label"
+      ],
+      "title": "TrackView",
+      "type": "object"
+    },
+    "TypeTokens": {
+      "additionalProperties": false,
+      "description": "Which font preset each class of text uses.",
+      "properties": {
+        "title": {
+          "default": "sans",
+          "enum": [
+            "sans",
+            "mono",
+            "math"
+          ],
+          "title": "Title",
+          "type": "string"
+        },
+        "label": {
+          "default": "sans",
+          "enum": [
+            "sans",
+            "mono",
+            "math"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "name": {
+          "default": "mono",
+          "enum": [
+            "sans",
+            "mono",
+            "math"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "number": {
+          "default": "mono",
+          "enum": [
+            "sans",
+            "mono",
+            "math"
+          ],
+          "title": "Number",
+          "type": "string"
+        }
+      },
+      "title": "TypeTokens",
+      "type": "object"
+    },
+    "UiState": {
+      "additionalProperties": false,
+      "description": "Panel state of the viewer, as in the 0.2 hash.",
+      "properties": {
+        "legend": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Legend"
+        },
+        "inspector": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inspector"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "enum": [
+                "graph",
+                "figure"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "View"
+        }
+      },
+      "title": "UiState",
+      "type": "object"
+    },
+    "ViewOptions": {
+      "additionalProperties": false,
+      "description": "How the figure opens.\n\nAttributes\n----------\ndirection\n    Direction of flow: left to right or top to bottom.\nface\n    How nodes are drawn: ``card``, ``table``, ``notation`` or ``tui``, and\n    the v0.2 viewer faces ``compact`` and ``block``. By default the face of\n    the theme.\ntheme\n    Any key of ``ViewPayload.themes``.\nicons\n    Active icon pack, a carried pack id, or ``None`` when no pack is carried.\ndetail\n    ``full`` or ``minimal``.\narrange, force\n    The live arrangement and the parameters of the force arrangement.\ncolumns\n    Row fields each native face prints, per detail level.\nlayers\n    Draw layer bands by processing level. Needs ``ViewPayload.levels``.",
+      "properties": {
+        "direction": {
+          "default": "LR",
+          "enum": [
+            "LR",
+            "TB"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "face": {
+          "default": "card",
+          "enum": [
+            "card",
+            "table",
+            "notation",
+            "tui",
+            "compact",
+            "block"
+          ],
+          "title": "Face",
+          "type": "string"
+        },
+        "theme": {
+          "default": "paper",
+          "title": "Theme",
+          "type": "string"
+        },
+        "icons": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icons"
+        },
+        "detail": {
+          "default": "full",
+          "enum": [
+            "full",
+            "minimal"
+          ],
+          "title": "Detail",
+          "type": "string"
+        },
+        "arrange": {
+          "default": "layered",
+          "enum": [
+            "layered",
+            "force",
+            "radial",
+            "manual"
+          ],
+          "title": "Arrange",
+          "type": "string"
+        },
+        "force": {
+          "$ref": "#/$defs/ForceOptions"
+        },
+        "columns": {
+          "$ref": "#/$defs/Columns"
+        },
+        "minimap": {
+          "default": true,
+          "title": "Minimap",
+          "type": "boolean"
+        },
+        "inspector": {
+          "default": true,
+          "title": "Inspector",
+          "type": "boolean"
+        },
+        "layers": {
+          "default": false,
+          "title": "Layers",
+          "type": "boolean"
+        }
+      },
+      "title": "ViewOptions",
+      "type": "object"
+    },
+    "ViewState": {
+      "additionalProperties": false,
+      "description": "What a reader can change. Saved in the URL hash, the widget and the page.\n\nEvery field is optional. ``None`` means \"use the option of the payload\".\nA state without ``version`` is a 0.2 state: ``trace`` becomes\n``tracks: [\"dim:<trace>\"]``, ``face_style`` becomes ``face``, theme\n``light`` becomes ``paper`` and unknown keys are dropped. A 0.3 state with\nan unknown key is an error.\n\nAttributes\n----------\nselected\n    A node id, group id, edge key or row id.\ncollapsed, hidden\n    Collapsed groups. Hidden nodes, each with every node downstream of it.\narrange, direction, force\n    The live arrangement and its parameters.\npositions\n    Node id to ``[x, y]``: the top left corner in canvas units at zoom 1.\n    A collapsed group may be pinned under its group id. Pinned in every arrangement.\ntracks\n    Up to four track ids, in channel order.\nmarks\n    Node id to ``m1`` … ``m4``.\nnotes\n    Node, group or edge id to plain text. At most 500 notes of 1,000 characters.\ntheme, icons, detail, face, layers\n    Override the payload options.\nui\n    Panel state.",
+      "properties": {
+        "version": {
+          "const": "0.3",
+          "default": "0.3",
+          "title": "Version",
+          "type": "string"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected"
+        },
+        "collapsed": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collapsed"
+        },
+        "hidden": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hidden"
+        },
+        "viewport": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Viewport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "arrange": {
+          "anyOf": [
+            {
+              "enum": [
+                "layered",
+                "force",
+                "radial",
+                "manual"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arrange"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "LR",
+                "TB"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "force": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ForceState"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "positions": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positions"
+        },
+        "tracks": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tracks"
+        },
+        "marks": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "enum": [
+                  "m1",
+                  "m2",
+                  "m3",
+                  "m4"
+                ],
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Marks"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Theme"
+        },
+        "icons": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icons"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "enum": [
+                "full",
+                "minimal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "face": {
+          "anyOf": [
+            {
+              "enum": [
+                "card",
+                "table",
+                "notation",
+                "tui",
+                "compact",
+                "block"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Face"
+        },
+        "layers": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layers"
+        },
+        "ui": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UiState"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ViewState",
+      "type": "object"
+    },
+    "Viewport": {
+      "additionalProperties": false,
+      "description": "Pan and zoom of the canvas.",
+      "properties": {
+        "x": {
+          "default": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "zoom": {
+          "default": 1.0,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "title": "Viewport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Everything the interactive viewer needs to draw one flow or variant set.\n\nAttributes\n----------\nplan\n    The plan an adapter made from a config, or ``None`` for any other document.\nnodes\n    All nodes in topological order. In a variant set the ids are\n    ``variant/node``.\ngroups\n    All groups. Nesting is given by ``parent`` and ``members``.\ntracks\n    Every track of the flow, by kind then flow order.\nlevels\n    The processing levels used by the nodes, for layer bands. Empty when no\n    node states a level.\ndiff\n    Set in a diff figure: the viewer marks the nodes with ``diff`` and dims\n    the rest. A diff figure shows no track.\nassets\n    Asset key to sanitized SVG text. Keys are content hashes, so equal\n    drawings are stored once.\nthemes\n    Tokens of every carried theme. The toolbar offers only these.\npacks\n    Carried icon packs. The toolbar offers only these.\nsections\n    Inspector content of the document itself. Shown when nothing is selected.\nbadges\n    Short markers of the document, shown next to the title in every view,\n    for example ``synthetic run records``.\nfigure\n    The static figure of one layout, as art in every carried theme. The\n    viewer offers it beside the interactive graph. ``None`` when no figure travels.\nfigure_layout\n    Name of the layout of ``figure``, for example ``hpc-plan``.\nstate\n    State to restore when the figure opens.\nwatch\n    True when ``--watch`` writes the page. The page polls ``<page>.watch.js`` and reloads.",
+  "properties": {
+    "payload_version": {
+      "const": "0.3",
+      "default": "0.3",
+      "title": "Payload Version",
+      "type": "string"
+    },
+    "generator": {
+      "default": "okasa",
+      "title": "Generator",
+      "type": "string"
+    },
+    "kind": {
+      "default": "flow",
+      "enum": [
+        "flow",
+        "variants"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "subtitle": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subtitle"
+    },
+    "mode": {
+      "default": "concept",
+      "enum": [
+        "concept",
+        "inspect"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlanView"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schematic": {
+      "default": true,
+      "title": "Schematic",
+      "type": "boolean"
+    },
+    "caveats": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Caveats",
+      "type": "array"
+    },
+    "badges": {
+      "items": {
+        "$ref": "#/$defs/Badge"
+      },
+      "title": "Badges",
+      "type": "array"
+    },
+    "figure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Art"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "figure_layout": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Figure Layout"
+    },
+    "watch": {
+      "default": false,
+      "title": "Watch",
+      "type": "boolean"
+    },
+    "dims": {
+      "items": {
+        "$ref": "#/$defs/DimView"
+      },
+      "title": "Dims",
+      "type": "array"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/NodeView"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/EdgeView"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/GroupView"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "tracks": {
+      "items": {
+        "$ref": "#/$defs/TrackView"
+      },
+      "title": "Tracks",
+      "type": "array"
+    },
+    "levels": {
+      "items": {
+        "$ref": "#/$defs/LevelView"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "diff": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DiffView"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/CheckView"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "node_types": {
+      "items": {
+        "$ref": "#/$defs/NodeTypeView"
+      },
+      "title": "Node Types",
+      "type": "array"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "assets": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Assets",
+      "type": "object"
+    },
+    "themes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ThemeTokens"
+      },
+      "title": "Themes",
+      "type": "object"
+    },
+    "packs": {
+      "items": {
+        "$ref": "#/$defs/PackView"
+      },
+      "title": "Packs",
+      "type": "array"
+    },
+    "options": {
+      "$ref": "#/$defs/ViewOptions"
+    },
+    "state": {
+      "$ref": "#/$defs/ViewState"
+    }
+  },
+  "required": [
+    "id",
+    "title"
+  ],
+  "title": "Okasa view payload 0.3",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

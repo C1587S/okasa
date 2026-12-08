@@ -1,0 +1,16 @@
+.git
+.venv
+.agent
+.claude
+.github
+dist
+build
+site
+docs
+tests
+examples
+**/__pycache__
+**/_fixtures
+**/_out
+**/_review
+*.sif

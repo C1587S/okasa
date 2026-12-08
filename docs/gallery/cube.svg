@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="615.61" viewBox="0 0 700 615.61" role="img" aria-labelledby="dna1a29fd4-title dna1a29fd4-desc">
+  <title id="dna1a29fd4-title">Two orders of the same two steps</title>
+  <desc id="dna1a29fd4-desc">Comparison cube of Two orders of the same two steps: 2 variants as layers, 3 stages by 3 dimensions. Raised tiles are dimensions added to Total first. Hollow dashed cells are removed.</desc>
+  <rect width="700" height="615.61" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Two orders of the same two steps</text>
+    <rect x="488.71" y="24" width="179.29" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="495.71" y="39" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · no data attached</text>
+  </g>
+  <g class="dn-plane" data-variant="total_first">
+    <polygon points="184,157.36 268,199.36 352,157.36 268,115.36" fill="#EEF0F2" stroke="#C9D2DB" stroke-width="1" stroke-linejoin="round"/>
+    <line x1="212" y1="171.36" x2="296" y2="129.36" stroke="#C9D2DB" stroke-width="0.7" opacity="0.8"/>
+    <line x1="240" y1="185.36" x2="324" y2="143.36" stroke="#C9D2DB" stroke-width="0.7" opacity="0.8"/>
+    <line x1="212" y1="143.36" x2="296" y2="185.36" stroke="#C9D2DB" stroke-width="0.7" opacity="0.8"/>
+    <line x1="240" y1="129.36" x2="324" y2="171.36" stroke="#C9D2DB" stroke-width="0.7" opacity="0.8"/>
+  </g>
+  <g class="dn-node" data-node="total_first/hot_days">
+    <title>hot days per year</title>
+    <g class="dn-cell" data-dim="year" data-stage="input" data-state="present">
+      <title>Total first · hot days · year (present)</title>
+      <polygon points="216.48,138.88 240,150.64 240,155.12 216.48,143.36" fill="#39393B" stroke="#403C3A" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="240,150.64 263.52,138.88 263.52,143.36 240,155.12" fill="#33363B" stroke="#403C3A" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="216.48,138.88 240,150.64 263.52,138.88 240,127.12" fill="#565250" stroke="#403C3A" stroke-width="1" stroke-linejoin="round"/>
+      <text x="240" y="142.18" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">y</text>
+    </g>
+    <g class="dn-cell" data-dim="model" data-stage="input" data-state="present">
+      <title>Total first · hot days · model (present)</title>
+      <polygon points="188.48,152.88 212,164.64 212,169.12 188.48,157.36" fill="#81570C" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="212,164.64 235.52,152.88 235.52,157.36 212,169.12" fill="#6B4D17" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="188.48,152.88 212,164.64 235.52,152.88 212,141.12" fill="#A5731D" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <text x="212" y="156.18" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">k</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="total_first/totals">
+    <title>decade total per model</title>
+    <g class="dn-cell" data-dim="model" data-stage="middle" data-state="present">
+      <title>Total first · after the first step · model (present)</title>
+      <polygon points="216.48,166.88 240,178.64 240,183.12 216.48,171.36" fill="#81570C" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="240,178.64 263.52,166.88 263.52,171.36 240,183.12" fill="#6B4D17" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="216.48,166.88 240,178.64 263.52,166.88 240,155.12" fill="#A5731D" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <text x="240" y="170.18" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">k</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="total_first/result">
+    <title>percentiles</title>
+    <g class="dn-cell" data-dim="quantile" data-stage="result" data-state="present">
+      <title>Total first · percentiles · quantile (present)</title>
+      <polygon points="300.48,152.88 324,164.64 324,169.12 300.48,157.36" fill="#922F71" stroke="#AF307E" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="324,164.64 347.52,152.88 347.52,157.36 324,169.12" fill="#782F65" stroke="#AF307E" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="300.48,152.88 324,164.64 347.52,152.88 324,141.12" fill="#B8488C" stroke="#AF307E" stroke-width="1" stroke-linejoin="round"/>
+      <text x="324" y="156.18" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">q</text>
+    </g>
+  </g>
+  <g class="dn-axis" data-axis="dimension">
+    <line x1="187" y1="150.36" x2="193" y2="150.36" stroke="#7C8894" stroke-width="1"/>
+    <text x="183" y="154.36" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#9A6100" text-anchor="end" font-weight="600">model</text>
+    <line x1="215" y1="136.36" x2="221" y2="136.36" stroke="#7C8894" stroke-width="1"/>
+    <text x="211" y="140.36" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#403C3A" text-anchor="end" font-weight="600">year</text>
+    <line x1="243" y1="122.36" x2="249" y2="122.36" stroke="#7C8894" stroke-width="1"/>
+    <text x="239" y="126.36" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#AF307E" text-anchor="end" font-weight="600">quantile</text>
+  </g>
+  <g class="dn-axis" data-axis="stage">
+    <line x1="282" y1="122.36" x2="321.2" y2="102.76" stroke="#7C8894" stroke-width="1"/>
+    <text x="327.2" y="106.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">hot days</text>
+    <line x1="310" y1="136.36" x2="349.2" y2="116.76" stroke="#7C8894" stroke-width="1"/>
+    <text x="355.2" y="120.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">after the first step</text>
+    <line x1="338" y1="150.36" x2="377.2" y2="130.76" stroke="#7C8894" stroke-width="1"/>
+    <text x="383.2" y="134.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">percentiles</text>
+  </g>
+  <g class="dn-caption" data-variant="total_first">
+    <text x="212" y="179.36" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="end" font-weight="600" letter-spacing="0.08em">TOTAL FIRST</text>
+    <text x="212" y="196.36" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="end">pointwise, not additive</text>
+  </g>
+  <g class="dn-plane" data-variant="percentiles_first">
+    <polygon points="184,274.21 268,316.21 352,274.21 268,232.21" fill="#EEF0F2" stroke="#C9D2DB" stroke-width="1" stroke-linejoin="round"/>
+    <line x1="212" y1="288.21" x2="296" y2="246.21" stroke="#C9D2DB" stroke-width="0.7" opacity="0.8"/>
+    <line x1="240" y1="302.21" x2="324" y2="260.21" stroke="#C9D2DB" stroke-width="0.7" opacity="0.8"/>
+    <line x1="212" y1="260.21" x2="296" y2="302.21" stroke="#C9D2DB" stroke-width="0.7" opacity="0.8"/>
+    <line x1="240" y1="246.21" x2="324" y2="288.21" stroke="#C9D2DB" stroke-width="0.7" opacity="0.8"/>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/hot_days">
+    <title>hot days per year</title>
+    <g class="dn-cell" data-dim="year" data-stage="input" data-state="present">
+      <title>Percentiles first · hot days · year (present)</title>
+      <polygon points="216.48,255.73 240,267.49 240,271.97 216.48,260.21" fill="#39393B" stroke="#403C3A" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="240,267.49 263.52,255.73 263.52,260.21 240,271.97" fill="#33363B" stroke="#403C3A" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="216.48,255.73 240,267.49 263.52,255.73 240,243.97" fill="#565250" stroke="#403C3A" stroke-width="1" stroke-linejoin="round"/>
+      <text x="240" y="259.03" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">y</text>
+    </g>
+    <g class="dn-cell" data-dim="model" data-stage="input" data-state="present">
+      <title>Percentiles first · hot days · model (present)</title>
+      <polygon points="188.48,269.73 212,281.49 212,285.97 188.48,274.21" fill="#81570C" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="212,281.49 235.52,269.73 235.52,274.21 212,285.97" fill="#6B4D17" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="188.48,269.73 212,281.49 235.52,269.73 212,257.97" fill="#A5731D" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <text x="212" y="273.03" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">k</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/per_year">
+    <title>percentiles per year</title>
+    <g class="dn-cell" data-dim="quantile" data-stage="middle" data-state="added">
+      <title>Percentiles first · after the first step · quantile (added)</title>
+      <polygon points="272.48,248.45 296,260.21 296,271.97 272.48,260.21" fill="#922F71" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="296,260.21 319.52,248.45 319.52,260.21 296,271.97" fill="#782F65" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="272.48,248.45 296,260.21 319.52,248.45 296,236.69" fill="#B8488C" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+      <text x="296" y="251.75" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">q</text>
+    </g>
+    <g class="dn-cell" data-dim="year" data-stage="middle" data-state="added">
+      <title>Percentiles first · after the first step · year (added)</title>
+      <polygon points="244.48,262.45 268,274.21 268,285.97 244.48,274.21" fill="#39393B" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="268,274.21 291.52,262.45 291.52,274.21 268,285.97" fill="#33363B" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="244.48,262.45 268,274.21 291.52,262.45 268,250.69" fill="#565250" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+      <text x="268" y="265.75" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">y</text>
+    </g>
+    <g class="dn-cell" data-dim="model" data-stage="middle" data-state="removed">
+      <title>Percentiles first · after the first step · model (removed)</title>
+      <polygon points="216.48,288.21 240,299.97 263.52,288.21 240,276.45" fill="none" stroke="#9A6100" stroke-width="1.5" stroke-dasharray="3.5 2.5" stroke-linejoin="round"/>
+      <text x="240" y="291.51" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#55636F" text-anchor="middle" font-weight="600" font-style="italic">k</text>
+    </g>
+  </g>
+  <g class="dn-node" data-node="percentiles_first/result">
+    <title>percentiles</title>
+    <g class="dn-cell" data-dim="quantile" data-stage="result" data-state="present">
+      <title>Percentiles first · percentiles · quantile (present)</title>
+      <polygon points="300.48,269.73 324,281.49 324,285.97 300.48,274.21" fill="#922F71" stroke="#AF307E" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="324,281.49 347.52,269.73 347.52,274.21 324,285.97" fill="#782F65" stroke="#AF307E" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="300.48,269.73 324,281.49 347.52,269.73 324,257.97" fill="#B8488C" stroke="#AF307E" stroke-width="1" stroke-linejoin="round"/>
+      <text x="324" y="273.03" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#F7F5F0" text-anchor="middle" font-weight="600" font-style="italic">q</text>
+    </g>
+  </g>
+  <g class="dn-axis" data-axis="dimension" data-variant="percentiles_first">
+    <text x="186" y="271.21" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#9A6100" text-anchor="end" font-weight="600" font-style="italic">k</text>
+    <text x="214" y="257.21" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#403C3A" text-anchor="end" font-weight="600" font-style="italic">y</text>
+    <text x="242" y="243.21" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#AF307E" text-anchor="end" font-weight="600" font-style="italic">q</text>
+  </g>
+  <g class="dn-caption" data-variant="percentiles_first">
+    <text x="212" y="296.21" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="end" font-weight="600" letter-spacing="0.08em">PERCENTILES FIRST</text>
+    <text x="212" y="313.21" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="end">pointwise, not additive</text>
+    <text x="212" y="330.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="end">moved: Q, Σy</text>
+  </g>
+  <g class="dn-panel">
+    <text x="32" y="364.91" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="700" letter-spacing="0.1em">DIFFERENCES VS TOTAL FIRST</text>
+    <g class="dn-key" data-state="present">
+      <polygon points="35.76,388.91 45,393.95 45,397.95 35.76,392.91" fill="#81570C" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="45,393.95 54.24,388.91 54.24,392.91 45,397.95" fill="#6B4D17" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="35.76,388.91 45,393.95 54.24,388.91 45,383.87" fill="#A5731D" stroke="#9A6100" stroke-width="1" stroke-linejoin="round"/>
+    </g>
+    <text x="70" y="397.91" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">flat tile: present in both</text>
+    <g class="dn-key" data-state="added">
+      <polygon points="35.76,413.91 45,418.95 45,427.95 35.76,422.91" fill="#81570C" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="45,418.95 54.24,413.91 54.24,422.91 45,427.95" fill="#6B4D17" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="35.76,413.91 45,418.95 54.24,413.91 45,408.87" fill="#A5731D" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+    <text x="70" y="427.91" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">raised tile: dimension added</text>
+    <g class="dn-key" data-state="removed">
+      <polygon points="35.76,452.91 45,457.95 54.24,452.91 45,447.87" fill="none" stroke="#9A6100" stroke-width="1.5" stroke-dasharray="3.5 2.5" stroke-linejoin="round"/>
+    </g>
+    <text x="70" y="457.91" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">hollow dashed: dimension removed</text>
+    <text x="32" y="478.91" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Tiles mark presence only. They carry no size.</text>
+  </g>
+  <g class="dn-legend">
+    <text x="32" y="513.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="700">Roles</text>
+    <line x1="74.72" y1="509.76" x2="96.72" y2="509.76" stroke="#403C3A" stroke-width="3" stroke-dasharray="2 3"/>
+    <text x="103.72" y="513.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#403C3A" text-anchor="middle" font-weight="700">T</text>
+    <text x="114.72" y="513.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">time</text>
+    <line x1="153.16" y1="509.76" x2="175.16" y2="509.76" stroke="#9A6100" stroke-width="3" stroke-dasharray="5 2 5 7"/>
+    <text x="182.16" y="513.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#9A6100" text-anchor="middle" font-weight="700">E</text>
+    <text x="193.16" y="513.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">ensemble</text>
+    <line x1="259.1" y1="509.76" x2="281.1" y2="509.76" stroke="#AF307E" stroke-width="3" stroke-dasharray="2 7"/>
+    <text x="288.1" y="513.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#AF307E" text-anchor="middle" font-weight="700">Q</text>
+    <text x="299.1" y="513.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">statistic, inferred</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="546.76" x2="668" y2="546.76" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="566.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+  </g>
+  <text x="32" y="581.76" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Total over the years first, or percentiles over the models first. Synthetic data.</text>
+</svg>

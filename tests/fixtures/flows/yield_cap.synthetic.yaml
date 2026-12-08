@@ -1,0 +1,190 @@
+# Synthetic test flow. Made up. Nothing was run.
+schema_version: '0.6'
+kind: flow
+id: yield_cap
+title: Yield cap before aggregation · synthetic
+subtitle: A maximum over regions comes back as a bound on every region. Then the tool aggregates.
+caveats:
+  - The config is synthetic. It is not a real run.
+notes:
+  - The cap is the maximum over regions of F, per crop and year. F is the GAEZ potential yield times a country ratio.
+  - Both the yields without climate change and with it are capped, before their difference.
+  - The cap runs in cropmodel, before the tool. The library then weights, takes window means and statistics.
+dimensions:
+  region: {role: spatial, label: impact region, symbol: r}
+  target: {role: target, label: target region, symbol: a}
+  crop: {role: other, label: crop, symbol: c}
+  year: {role: time, label: year, symbol: t}
+  window: {role: time, label: time window, symbol: w}
+  gcm: {role: ensemble, label: climate model, symbol: g}
+  statistic: {role: statistic, label: statistic, symbol: q}
+nodes:
+  - id: gaez
+    kind: data
+    label: GAEZ potential yield times a country ratio
+    short: F · potential
+    dims: [region, crop, year]
+    symbol: F
+    concept: table
+  - id: cap
+    kind: op
+    label: maximum over regions
+    short: max over r
+    concept: reduce
+    commutes: 'no'
+    symbol: \max_r
+    op: the largest value of F over every region, per crop and year
+    transform: {reduce: [region]}
+    formula: B_{c,t} = \max_r F_{r,c,t}
+    group: '1.0'
+    group_title: cropmodel
+  - id: bound
+    kind: data
+    label: Yield cap
+    short: B · cap
+    dims: [crop, year]
+    symbol: B
+  - id: y_nocc
+    kind: data
+    label: Yields without climate change
+    short: Y⁰
+    dims: [region, crop, year, gcm]
+    symbol: Y^{0}
+    concept: draws
+  - id: y_cc
+    kind: data
+    label: Yields with climate change
+    short: Y¹
+    dims: [region, crop, year, gcm]
+    symbol: Y^{1}
+    concept: draws
+  - id: clip_nocc
+    kind: op
+    label: cap the yields without climate change
+    short: clip Y⁰
+    concept: clip
+    commutes: 'no'
+    symbol: \min(Y^{0}, B)
+    op: clip each region and year at the cap of its crop and year
+    transform: {broadcast: [region, gcm]}
+    formula: \tilde Y^{0}_{r,c,t,g} = \min(Y^{0}_{r,c,t,g},\ B_{c,t})
+    group: '1.0'
+    group_title: cropmodel
+  - id: capped_nocc
+    kind: data
+    label: Capped yields without climate change
+    short: Ỹ⁰
+    dims: [region, crop, year, gcm]
+    symbol: \tilde Y^{0}
+  - id: clip_cc
+    kind: op
+    label: cap the yields with climate change
+    short: clip Y¹
+    concept: clip
+    commutes: 'no'
+    symbol: \min(Y^{1}, B)
+    op: clip each region and year at the cap of its crop and year
+    transform: {broadcast: [region, gcm]}
+    formula: \tilde Y^{1}_{r,c,t,g} = \min(Y^{1}_{r,c,t,g},\ B_{c,t})
+    group: '1.0'
+    group_title: cropmodel
+  - id: capped_cc
+    kind: data
+    label: Capped yields with climate change
+    short: Ỹ¹
+    dims: [region, crop, year, gcm]
+    symbol: \tilde Y^{1}
+  - id: change
+    kind: op
+    label: difference of the capped yields
+    short: Ỹ¹ − Ỹ⁰
+    concept: difference
+    commutes: 'yes'
+    symbol: \tilde Y^{1} - \tilde Y^{0}
+    formula: X_{r,c,t,g} = \tilde Y^{1}_{r,c,t,g} - \tilde Y^{0}_{r,c,t,g}
+    group: '1.0'
+    group_title: cropmodel
+  - id: effect
+    kind: data
+    label: Yield change per region
+    short: X
+    dims: [region, crop, year, gcm]
+    symbol: X
+  - id: wts
+    kind: data
+    label: Cropped-area weights
+    short: W
+    dims: [region, target, crop]
+    symbol: W
+    concept: sparse-matrix
+  - id: apply
+    kind: op
+    label: weighted mean over the sources with a value
+    short: Σr W X
+    concept: contract
+    commutes: when
+    conditions: [same-missing]
+    symbol: \sum_r
+    transform: {contract: {region: target}}
+    formula: Y_{a,c,t,g} = \sum_r W_{r,a,c} X_{r,c,t,g} \,/\, \sum_{r:\, X_r \ne \mathrm{NaN}} W_{r,a,c}
+    group: '2.0'
+    group_title: library
+  - id: aggregated
+    kind: data
+    label: Aggregated yield change
+    short: Y
+    dims: [target, crop, year, gcm]
+    symbol: Y
+  - id: window_mean
+    kind: op
+    label: window means
+    short: mean over t ∈ w
+    concept: resample
+    commutes: when
+    conditions: [same-missing]
+    symbol: \operatorname{mean}_{t \in w}
+    transform: {contract: {year: window}}
+    formula: M_{a,c,w,g} = \operatorname{mean}_{t \in w} Y_{a,c,t,g}
+    group: '2.0'
+    group_title: library
+  - id: means
+    kind: data
+    label: Window means
+    short: M
+    dims: [target, crop, window, gcm]
+    symbol: M
+  - id: quantiles
+    kind: op
+    label: quantiles over climate models
+    short: Q over g
+    concept: quantiles
+    symbol: Q_{q;\,g}
+    transform: {reduce: [gcm], introduce: [statistic]}
+    formula: z_{a,c,w,q} = Q_q(M_{a,c,w,\cdot})
+    group: '3.0'
+    group_title: statistics
+  - id: out
+    kind: data
+    label: Statistics per target region
+    short: z
+    dims: [target, crop, window, statistic]
+    symbol: z
+edges:
+  - {source: gaez, target: cap}
+  - {source: cap, target: bound}
+  - {source: y_nocc, target: clip_nocc, port: values}
+  - {source: bound, target: clip_nocc, port: bound}
+  - {source: clip_nocc, target: capped_nocc}
+  - {source: y_cc, target: clip_cc, port: values}
+  - {source: bound, target: clip_cc, port: bound}
+  - {source: clip_cc, target: capped_cc}
+  - {source: capped_cc, target: change}
+  - {source: capped_nocc, target: change}
+  - {source: change, target: effect}
+  - {source: effect, target: apply, port: values}
+  - {source: wts, target: apply, port: weights}
+  - {source: apply, target: aggregated}
+  - {source: aggregated, target: window_mean}
+  - {source: window_mean, target: means}
+  - {source: means, target: quantiles}
+  - {source: quantiles, target: out}

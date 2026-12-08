@@ -1,0 +1,58 @@
+# Synthetic data. Values are illustrative.
+schema_version: "0.6"
+kind: flow
+id: grid_regions
+title: Mean temperature of two regions from a 4 × 4 grid
+subtitle: Synthetic data. Values are illustrative.
+dimensions:
+  cell: {size: 16, role: spatial}
+  region: {size: 2, role: spatial}
+nodes:
+  - id: temperature
+    kind: data
+    label: temperature per grid cell
+    symbol: X
+    dims: [cell]
+  - id: share
+    kind: data
+    label: share of each cell in each region
+    symbol: W
+    dims: [cell, region]
+  - id: sum_xw
+    kind: op
+    label: sum X times W over the cells
+    symbol: Σ_c
+    transform: {contract: {cell: region}, overlap: true}
+  - id: total
+    kind: data
+    label: sum of X times W per region
+    symbol: S
+    dims: [region]
+  - id: sum_w
+    kind: op
+    label: sum W over the cells
+    symbol: Σ_c
+    transform: {reduce: [cell]}
+  - id: area
+    kind: data
+    label: area of each region, in cells
+    symbol: A
+    dims: [region]
+  - id: divide
+    kind: op
+    label: divide by the area
+    symbol: S / A
+  - id: regional
+    kind: data
+    label: mean temperature per region
+    symbol: Y
+    dims: [region]
+edges:
+  - {source: temperature, target: sum_xw}
+  - {source: share, target: sum_xw, port: weights}
+  - {source: sum_xw, target: total}
+  - {source: share, target: sum_w}
+  - {source: sum_w, target: area}
+  - {source: total, target: divide}
+  - {source: area, target: divide}
+  - {source: divide, target: regional}

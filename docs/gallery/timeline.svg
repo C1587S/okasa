@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="444.1" viewBox="0 0 700 444.1" role="img" aria-labelledby="dn36b78461-title dn36b78461-desc">
+  <title id="dn36b78461-title">Monthly mean temperature, one Slurm task per month</title>
+  <desc id="dn36b78461-desc">Run timeline of Monthly mean temperature, one Slurm task per month: 3 run records of 2 jobs on a time axis of 16 min, synthetic. Bar length is run time. Bar shape and fill show the state.</desc>
+  <rect width="700" height="444.1" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Monthly mean temperature, one</text>
+    <text x="32" y="62.5" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Slurm task per month</text>
+    <rect x="383.59" y="24" width="284.41" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="390.59" y="39" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · synthetic run records, no data files</text>
+  </g>
+  <g class="dn-header">
+    <rect x="32" y="70.5" width="84.26" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="39" y="85.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">SYNTHETIC</text>
+    <text x="128.26" y="84.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">Run timeline · synthetic run records · source: sacct-file</text>
+    <text x="32" y="102.7" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">starts 2026-01-12 09:00:10</text>
+  </g>
+  <g class="dn-axis">
+    <title>Elapsed time</title>
+    <text x="42" y="141.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="600">Elapsed time</text>
+    <text x="248.98" y="141.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">0</text>
+    <line x1="248.98" y1="147.55" x2="248.98" y2="153.55" stroke="#55636F" stroke-width="1" stroke-linecap="butt"/>
+    <text x="374.3" y="141.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">5 min</text>
+    <line x1="374.3" y1="147.55" x2="374.3" y2="153.55" stroke="#55636F" stroke-width="1" stroke-linecap="butt"/>
+    <text x="499.62" y="141.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">10 min</text>
+    <line x1="499.62" y1="147.55" x2="499.62" y2="153.55" stroke="#55636F" stroke-width="1" stroke-linecap="butt"/>
+    <text x="624.94" y="141.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">15 min</text>
+    <line x1="624.94" y1="147.55" x2="624.94" y2="153.55" stroke="#55636F" stroke-width="1" stroke-linecap="butt"/>
+    <line x1="248.98" y1="153.55" x2="650" y2="153.55" stroke="#55636F" stroke-width="1" stroke-linecap="butt"/>
+  </g>
+  <g class="dn-node" data-node="monthly_mean">
+    <title>monthly mean</title>
+    <rect x="32" y="161.55" width="636" height="52" rx="3" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="1"/>
+    <path d="M248.98,162.55 L248.98,212.55 M374.30,162.55 L374.30,212.55 M499.62,162.55 L499.62,212.55 M624.94,162.55 L624.94,212.55" fill="none" stroke="#C9D2DB" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="round"/>
+    <text x="42" y="180.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">month</text>
+    <g class="dn-run" data-job="7601001" data-mark="span" data-state="COMPLETED">
+      <title>7601001 · completed · 5 min 12 s</title>
+      <rect x="248.98" y="168.55" width="130.33" height="14" rx="1" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+      <text x="254.98" y="179.4" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">span · 12 tasks</text>
+    </g>
+    <g class="dn-run" data-job="7601013" data-mark="none" data-state="COMPLETED">
+      <title>7601013 · completed · 5 min</title>
+      <rect x="497.53" y="168.55" width="125.32" height="14" rx="1" fill="#008030"/>
+      <text x="491.53" y="179.4" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="end">retry · task 7</text>
+    </g>
+    <text x="248.98" y="206.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">12 tasks · 11 completed, 1 failed, then 12 of 12 completed after 1 retry</text>
+  </g>
+  <g class="dn-node" data-node="combine">
+    <title>combine the twelve months</title>
+    <rect x="32" y="225.55" width="636" height="52" rx="3" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="1"/>
+    <path d="M248.98,226.55 L248.98,276.55 M374.30,226.55 L374.30,276.55 M499.62,226.55 L499.62,276.55 M624.94,226.55 L624.94,276.55" fill="none" stroke="#C9D2DB" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="round"/>
+    <text x="42" y="244.55" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">combine</text>
+    <g class="dn-run" data-job="7601014" data-mark="none" data-state="COMPLETED">
+      <title>7601014 · completed · 1 min</title>
+      <rect x="624.94" y="233.55" width="25.06" height="14" rx="1" fill="#008030"/>
+    </g>
+    <g class="dn-release" data-dependency="afterany" data-source="monthly_mean" data-target="combine">
+      <title>monthly_mean ended, released combine (afterany)</title>
+      <line x1="618.94" y1="240.55" x2="624.94" y2="240.55" stroke="#55636F" stroke-width="1"/>
+      <circle cx="618.94" cy="240.55" r="3.4" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    </g>
+    <text x="248.98" y="270.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">1 job</text>
+  </g>
+  <g class="dn-edge" data-dependency="afterany" data-source="monthly_mean" data-target="combine">
+    <title>monthly_mean to combine (afterany)</title>
+    <path d="M230.98,177.55 L230.98,235.95" fill="none" stroke="#1F2D3D" stroke-width="1.25" stroke-dasharray="6 4" stroke-linecap="butt" stroke-linejoin="round"/>
+    <polygon points="230.98,241.55 233.92,234.55 228.04,234.55" fill="#1F2D3D"/>
+    <text x="216.98" y="245.51" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="end">afterany</text>
+  </g>
+  <g class="dn-legend">
+    <line x1="32" y1="299.55" x2="668" y2="299.55" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="319.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="700">Key</text>
+    <rect x="66.79" y="311.05" width="20" height="9" rx="1" fill="#008030"/>
+    <text x="102.79" y="319.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">completed</text>
+    <rect x="174.03" y="311.05" width="20" height="9" rx="1" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="210.03" y="319.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">array: first start to last end, tasks not drawn</text>
+    <line x1="66.79" y1="333.55" x2="84.79" y2="333.55" stroke="#55636F" stroke-width="1" stroke-linecap="butt"/>
+    <circle cx="84.79" cy="333.55" r="3.4" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <text x="96.79" y="337.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">release: the job it waits for ended</text>
+    <path d="M285.29,333.55 L319.69,333.55" fill="none" stroke="#1F2D3D" stroke-width="1.25" stroke-dasharray="6 4" stroke-linecap="butt" stroke-linejoin="round"/>
+    <polygon points="325.29,333.55 318.29,330.61 318.29,336.49" fill="#1F2D3D"/>
+    <text x="331.29" y="337.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">afterany</text>
+    <text x="32" y="357.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">A lane is a display row, not a compute node.</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="380.4" x2="668" y2="380.4" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="400.4" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+    <text x="32" y="415.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Bars are run time and pending lines are waiting time, both on the time axis. Nothing else is drawn to scale.</text>
+  </g>
+</svg>

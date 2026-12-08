@@ -1,0 +1,134 @@
+format: 1
+id: geometric
+name: Geometric
+version: 4
+description: Forms for data and operations. Grids, polygons, cylinders, stacked slices, curves. The default pack.
+license: Original work of the okasa project. Apache-2.0.
+grid: 24
+stroke: 1.5
+fallback: null
+icons:
+  # data types
+  raster: {title: "values on a regular grid", tags: [data, grid, raster]}
+  vector: {title: "vector geometry, polygons", tags: [data, geometry, polygon]}
+  table: {title: "rows and columns", tags: [data, table, columns]}
+  array-store: {title: "chunked N-d array store", tags: [data, array, chunks, store]}
+  sparse-matrix: {title: "sparse matrix, also weights", tags: [data, matrix, sparse]}
+  time-series: {title: "values along time", tags: [data, time, series]}
+  ensemble: {title: "ensemble members or samples", tags: [data, ensemble, members]}
+  # distribution: The shared bell with a broad round top. A narrow top read as an empty warn triangle at 16 px (C5), and status shapes are reserved.
+  distribution: {title: "distribution or summary statistics", tags: [data, distribution, density]}
+  # model: A forest plot of coefficients: one vertical zero line, three intervals of different length and place, each with a square estimate. Squares, the estimate mark of a forest plot: round knobs on stems read as sliders (C5). Limit: any dot-and-interval plot shares parts with a slider at 16 px. The zero line and the unequal intervals carry the difference.
+  model: {title: "fitted model or coefficients", tags: [data, model, coefficients]}
+  curve: {title: "curve or function", tags: [data, curve, function]}
+  config: {title: "configuration file", tags: [data, config, settings]}
+  # manifest: Kept with a reason: a chain of records. The spine that joins the cells is the device (lineage). Not the bullet-list pictogram, which has loose dots.
+  manifest: {title: "manifest or provenance record", tags: [data, manifest, provenance]}
+  # script: Kept with a reason: code is shown by its indentation structure, a form. No frame, no brackets, no prompt.
+  script: {title: "script or code", tags: [data, script, code]}
+  # archive: Shared pictogram (must, the one drawing of every pack): cylinder, the flowchart storage symbol. Squat, ry = rx / 2, no bands.
+  archive: {title: "archive or external service", tags: [data, archive, service, store]}
+  # document: Kept with a reason: the frame is the concept. Drawn as a plain portrait frame with a figure above text lines. No folded corner, which is the page pictogram of open.
+  document: {title: "document or figure", tags: [data, document, figure]}
+  # operation types
+  # load: Shared pictogram: small cylinder (rx 4.5) on the left, content leaves toward the right.
+  load: {title: "load or fetch", tags: [operation, load, read]}
+  # select: Form, not the funnel. The column family of reduce, rename and transform: the same column, an arrow, the rows kept in place with a gap where the others were. In the family the after part is 4.5 wide, half again the input, so the change carries the silhouette.
+  select: {title: "select or subset", tags: [operation, select, subset, filter]}
+  # rename: Form, not the tag: the column after the arrow is the same, only its header cell changes (solid). One piece.
+  rename: {title: "rename or relabel", tags: [operation, rename, label]}
+  # join: Two columns tied row by row: the row lines run from one frame to the other. Joined strokes, no loose dashes between the frames.
+  join: {title: "join or align", tags: [operation, join, align]}
+  intersect: {title: "intersect or overlay", tags: [operation, intersect, overlay]}
+  regrid: {title: "regrid or reproject", tags: [operation, regrid, reproject, grid]}
+  contract: {title: "weighted sum over an axis", tags: [operation, sum, contract]}
+  # reduce: The column family: the axis collapses to one open cell.
+  reduce: {title: "mean or sum over an axis", tags: [operation, reduce, aggregate]}
+  # statistic: The bell keeps its full width on top. The operation, an arrow to one filled value cell, goes below it. The filled cell stays visible at 16 px.
+  statistic: {title: "quantile, certainty equivalent", tags: [operation, statistic, quantile]}
+  resample: {title: "resample in time", tags: [operation, resample, window, time]}
+  # transform: The column family: the same header cell, every value below it changed (two solid cells). Three pieces, so it differs from rename.
+  transform: {title: "elementwise transform", tags: [operation, transform, map]}
+  # clip: A series under one bound line: the high peak runs flat along the bound with a corner at each side, and the low peak passes unchanged, which is min(Y, B). Two peaks, not one: a lone cut peak read as a table at 16 px, and a ramp into the bound as 7 or √. One bound, touched, so it differs from validate, whose series never touches its two bounds.
+  clip: {title: "clip or cap at a bound", tags: [operation, clip, cap, bound, winsorize]}
+  # fit: A straight model line and three large observations off it, above and below, at least 6 units from the line so they never touch it and never read as a dashed line.
+  fit: {title: "fit or estimate", tags: [operation, fit, estimate, regression]}
+  simulate: {title: "simulate or project", tags: [operation, simulate, project]}
+  difference: {title: "difference, pulse minus control", tags: [operation, difference, delta]}
+  discount: {title: "discount and integrate", tags: [operation, discount, present-value]}
+  # validate: No check mark: that is status ok. A series held between a lower and an upper bound.
+  validate: {title: "validate or check", tags: [operation, validate, check]}
+  # write: Shared pictogram: small cylinder (rx 4.5) on the right, content enters from the left.
+  write: {title: "write or serialize", tags: [operation, write, save]}
+  # publish: Form, allowed in every pack: a closed frame, a result cell inside it, the arrow leaves through the wall. Not the folder of the icon sets.
+  publish: {title: "publish", tags: [operation, publish, export]}
+  # domain concepts
+  impact-regions: {title: "impact regions, source geography", tags: [domain, regions, geography, source]}
+  # admin-units: Rectilinear outlines, unlike the irregular polygons of impact-regions: crisp at 16 px, and the inner unit sits off-centre, so no ring in a ring.
+  admin-units: {title: "administrative units, target geography", tags: [domain, admin, geography, target]}
+  basis-raster: {title: "population or area basis raster", tags: [domain, raster, basis, population]}
+  fragments: {title: "intersection fragments of sources and targets", tags: [domain, fragments, overlay]}
+  weights-per-source: {title: "weights that sum to 1 for each source", tags: [domain, weights, matrix, source]}
+  weights-per-destination: {title: "weights that sum to 1 for each target", tags: [domain, weights, matrix, target]}
+  # draws: Samples held in one round frame: five dots at different places in a circle. Round, so not a die and not the square frame of sparse-matrix.
+  draws: {title: "Monte Carlo draws or batches", tags: [domain, draws, samples, monte-carlo]}
+  # gcm-ensemble: The ensemble stack with the gmst thermometer on the front card instead of the curve. No globe: it read as a circled plus.
+  gcm-ensemble: {title: "climate model ensemble", tags: [domain, ensemble, climate, gcm]}
+  scenarios: {title: "scenarios (RCP, SSP, IAM)", tags: [domain, scenarios, pathways]}
+  # years: Ticks only, on the time axis. Four equal ticks 9 units tall (6 px at 16 px), so the glyph is not a thin strip.
+  years: {title: "years", tags: [domain, time, years]}
+  time-window: {title: "time window", tags: [domain, time, window]}
+  warming-levels: {title: "warming levels", tags: [domain, warming, levels, climate]}
+  quantiles: {title: "quantiles", tags: [domain, quantiles, distribution]}
+  # mean: A level line through a jagged series of values at several heights, at their mean. No row of loose dots, which read as a dashed line, and no arrow.
+  mean: {title: "mean", tags: [domain, mean, average]}
+  # model-weights: One column of the weights matrix: a frame cut into three rows, the sum-to-one bar under it. No loose cells: three cells in a tall frame read as a traffic light (C5).
+  model-weights: {title: "SMME model weights", tags: [domain, weights, models, smme]}
+  # cli-stage: Form, not the >_ prompt: a notched chevron, the step form of process diagrams.
+  cli-stage: {title: "CLI command or pipeline stage", tags: [domain, cli, stage, command]}
+  # sector-damages: No pie: damages are not shares and can be negative. Damage-function axes with three curves of different shape.
+  sector-damages: {title: "sector damages", tags: [domain, damages, sectors]}
+  # econ-vars: No rising bars: the quantities need not grow. GDP as an area, population along one axis, GDP per capita along the other.
+  econ-vars: {title: "GDP, population, GDP per capita", tags: [domain, economy, gdp, population]}
+  certainty-equivalent: {title: "certainty equivalent", tags: [domain, certainty-equivalent, risk]}
+  # recipe: A choice of how damages are aggregated and valued: three parts that curve into one line, a merge. The square bracket read as ∃ or a fork (C5). Many into one, the mirror of the scenarios fan, which splits one into many with straight branches. Not a workflow and not a bowl. The modifier slot stays empty.
+  recipe: {title: "recipe", tags: [domain, recipe, dscim]}
+  # recipe-adding-up: The recipe with one square split into three unequal parts that make the whole.
+  recipe-adding-up: {title: "recipe, adding-up", tags: [domain, recipe, adding-up]}
+  # recipe-risk-aversion: The recipe with a concave utility curve that fills the slot.
+  recipe-risk-aversion: {title: "recipe, risk aversion", tags: [domain, recipe, risk-aversion]}
+  # recipe-equity: The recipe with one frame split into two equal cells: equal weight. Not a balance (it closed up at 16 px) and not the comb of years.
+  recipe-equity: {title: "recipe, equity", tags: [domain, recipe, equity]}
+  damage-function: {title: "damage function", tags: [domain, damage, function]}
+  # gmst: Shared pictogram (must, the one drawing of every pack): thermometer with okasa's own construction. Square-topped tube, separate filled bulb, scale ticks on the left. Temperature has no form.
+  gmst: {title: "global mean surface temperature", tags: [domain, climate, temperature, gmst]}
+  # gmsl: Shared pictogram (may differ per pack): the water-level sign on a surface line, water waves below. No stacked shorter lines, which read as the ground symbol.
+  gmsl: {title: "global mean sea level", tags: [domain, climate, sea-level, gmsl]}
+  # climate-pulse: A spike on the control line: the pulse, one year of extra emissions, and the control run on either side. No arrow: an arrow down onto a line is the download tray.
+  climate-pulse: {title: "FaIR climate pulse and control", tags: [domain, climate, pulse, fair]}
+  # marginal-damages: A convex damage curve with a filled slope triangle under it: the change of damages per unit. No axes, so it differs from damage-function.
+  marginal-damages: {title: "marginal damages", tags: [domain, damages, marginal]}
+  # scc: A discounted sum of marginal damages after a pulse: a small spike, then the decaying area of discount, 3 units clear of it. No hatching: beside the spike it closed up at 16 px. Never the CO2 molecule.
+  scc: {title: "social cost of carbon", tags: [domain, scc, carbon, cost]}
+aliases:
+  vector-polygons: vector
+  discounting: discount
+  extrapolate: simulate
+  parquet: table
+  csv: table
+  zarr: array-store
+  nc: array-store
+  h5: array-store
+  tif: raster
+  shp: vector
+  toml: config
+  yaml: config
+  json: config
+  consumption: econ-vars
+  constant: config
+  discount-factors: time-series
+  file-tree: archive
+  cap: clip
+  clamp: clip
+  winsorize: clip
+  censor: clip

@@ -1,0 +1,5146 @@
+{
+  "format": "okasa.plan",
+  "format_version": 1,
+  "tool": {
+    "name": "dscim",
+    "version": "e900e00",
+    "follows": "dscim@e900e00",
+    "adapter": "dscim"
+  },
+  "config": {
+    "path": "run.synthetic.yaml",
+    "sha256": "2b810a1792c665f2cc5a997213507586b5857a82af2f1bf82aa34eee621be79c",
+    "format": "yaml"
+  },
+  "call": {
+    "path": "run.synthetic.call.yaml",
+    "sha256": "7e180e41e46eb7452b37cd5b3d2c28237daad657a5a26e7766da89b1c2ea847d",
+    "format": "yaml"
+  },
+  "okasa_version": "1.0.0",
+  "run_time": "2026-11-29T00:00:00Z",
+  "mode": "inspect",
+  "groups": [
+    {
+      "number": 1,
+      "title": "INGEST"
+    },
+    {
+      "number": 2,
+      "title": "PREPROCESS"
+    },
+    {
+      "number": 3,
+      "title": "RECIPE"
+    },
+    {
+      "number": 4,
+      "title": "DAMAGE FUNCTION"
+    },
+    {
+      "number": 5,
+      "title": "CLIMATE PULSE"
+    },
+    {
+      "number": 6,
+      "title": "SCC"
+    }
+  ],
+  "dims": [
+    {
+      "name": "batch",
+      "symbol": "b",
+      "meaning": "Monte Carlo batch",
+      "role": "ensemble",
+      "size": 2,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "rcp",
+      "symbol": "p",
+      "meaning": "scenario of the damages",
+      "role": "scenario",
+      "size": 2,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "gcm",
+      "symbol": "g",
+      "meaning": "climate model",
+      "role": "ensemble",
+      "size": 3,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "ssp",
+      "symbol": "s",
+      "meaning": "shared socioeconomic pathway (subset_dict: SSP2, SSP3, SSP4)",
+      "role": "scenario",
+      "size": 3,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "model",
+      "symbol": "m",
+      "meaning": "integrated assessment model",
+      "role": "scenario",
+      "size": 2,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "region",
+      "symbol": "r",
+      "meaning": "region",
+      "role": "spatial",
+      "size": 2000,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "year",
+      "symbol": "t",
+      "meaning": "year. The range depends on the pulse year",
+      "role": "time",
+      "size": 90,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "gas",
+      "symbol": "j",
+      "meaning": "gas",
+      "role": "scenario",
+      "size": 1,
+      "values": [
+        "CO2_Fossil"
+      ],
+      "key": "AR6_ssp_climate.gases"
+    },
+    {
+      "name": "discount_type",
+      "symbol": "d",
+      "meaning": "discount type, a label of length 1 per run",
+      "role": "scenario",
+      "size": 1,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "simulation",
+      "symbol": "n",
+      "meaning": "FaIR simulation",
+      "role": "ensemble",
+      "size": 2237,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "emission_scenario",
+      "symbol": "e",
+      "meaning": "FaIR emission scenario. The FaIR file calls this coordinate rcp",
+      "role": "scenario",
+      "size": 2,
+      "values": [
+        "ssp245",
+        "ssp370"
+      ],
+      "key": "AR6_ssp_climate.emission_scenarios"
+    },
+    {
+      "name": "pulse_year",
+      "symbol": "u",
+      "meaning": "pulse year of the FaIR pulse",
+      "role": "time",
+      "size": null,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "weitzman_parameter",
+      "symbol": "w",
+      "meaning": "Weitzman parameter",
+      "role": "scenario",
+      "size": 2,
+      "values": [
+        "0.1",
+        "0.5"
+      ],
+      "key": "global_parameters.weitzman_parameter"
+    },
+    {
+      "name": "fair_aggregation",
+      "symbol": "a",
+      "meaning": "FaIR aggregation",
+      "role": "statistic",
+      "size": 3,
+      "values": [
+        "ce",
+        "mean",
+        "median_params"
+      ],
+      "key": "global_parameters.fair_aggregation"
+    }
+  ],
+  "arrays": [
+    {
+      "name": "sector_damages",
+      "symbol": "D, H",
+      "meaning": "Sector damages · synthetic_sector",
+      "dtype": "float32"
+    },
+    {
+      "name": "socioec",
+      "symbol": "y",
+      "meaning": "Socioeconomics for preprocessing",
+      "dtype": null
+    },
+    {
+      "name": "econ",
+      "symbol": "Y, L",
+      "meaning": "Econ variables · integration-econ.zarr",
+      "dtype": "float64"
+    },
+    {
+      "name": "gmst",
+      "symbol": "T",
+      "meaning": "GMST anomaly · gmst.csv",
+      "dtype": "float64"
+    },
+    {
+      "name": "conversion",
+      "symbol": "κ",
+      "meaning": "Pulse conversion · conversion.nc4",
+      "dtype": "float64"
+    },
+    {
+      "name": "reduced",
+      "symbol": "c^cc, c^nc",
+      "meaning": "Reduced damages · cc and no_cc",
+      "dtype": "float32"
+    },
+    {
+      "name": "gc_agg",
+      "symbol": null,
+      "meaning": "result of global consumption: sum over region",
+      "dtype": "float64"
+    },
+    {
+      "name": "gc",
+      "symbol": "G",
+      "meaning": "global_consumption",
+      "dtype": "float64"
+    },
+    {
+      "name": "dfpts",
+      "symbol": null,
+      "meaning": "damage_function_points",
+      "dtype": "float64"
+    },
+    {
+      "name": "dfc",
+      "symbol": "β",
+      "meaning": "damage_function_coefficients",
+      "dtype": "float64"
+    },
+    {
+      "name": "dffit",
+      "symbol": "f(z, β)",
+      "meaning": "damage_function_fit",
+      "dtype": "float64"
+    },
+    {
+      "name": "fair",
+      "symbol": null,
+      "meaning": "FaIR temperatures · fair_temps_sims.nc4",
+      "dtype": "float32"
+    },
+    {
+      "name": "fair_prep",
+      "symbol": null,
+      "meaning": "result of rebase FaIR temperatures, select gas and scenario",
+      "dtype": "float32"
+    },
+    {
+      "name": "dam_fair",
+      "symbol": null,
+      "meaning": "result of damages at the FaIR temperatures",
+      "dtype": "float64"
+    },
+    {
+      "name": "c_ctl",
+      "symbol": "C^ctl",
+      "meaning": "global_consumption_no_pulse",
+      "dtype": "float64"
+    },
+    {
+      "name": "c_pulse",
+      "symbol": "C^pulse",
+      "meaning": "global_consumption_pulse",
+      "dtype": "float64"
+    },
+    {
+      "name": "mdo",
+      "symbol": "MD",
+      "meaning": "marginal_damages",
+      "dtype": "float64"
+    },
+    {
+      "name": "dfac",
+      "symbol": null,
+      "meaning": "result of discount factors of the discount type",
+      "dtype": "float64"
+    },
+    {
+      "name": "umd",
+      "symbol": null,
+      "meaning": "result of marginal damages per simulation",
+      "dtype": "float64"
+    },
+    {
+      "name": "udf",
+      "symbol": null,
+      "meaning": "uncollapsed_discount_factors",
+      "dtype": "float64"
+    },
+    {
+      "name": "usc",
+      "symbol": null,
+      "meaning": "uncollapsed_sccs",
+      "dtype": "float64"
+    },
+    {
+      "name": "scc",
+      "symbol": "SCC",
+      "meaning": "scc",
+      "dtype": "float64"
+    }
+  ],
+  "steps": [
+    {
+      "id": "sector_damages",
+      "number": "1.1",
+      "group": 1,
+      "op": "load",
+      "title": "Sector damages · synthetic_sector",
+      "formula": "D, H ← synthetic_sector.zarr",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "sector_damages",
+          "symbol": "D, H",
+          "dims": [
+            {
+              "name": "batch",
+              "size": 2
+            },
+            {
+              "name": "rcp",
+              "size": 2
+            },
+            {
+              "name": "gcm",
+              "size": 3
+            },
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "region",
+              "size": 2000
+            },
+            {
+              "name": "year",
+              "size": 90
+            }
+          ],
+          "dtype": "float32",
+          "bytes": 51840000,
+          "rows": null,
+          "file": "damages/synthetic_sector.zarr",
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "produced_by": [
+        {
+          "title": "made-up sector damages",
+          "source": "declared",
+          "by": "synthetic",
+          "note": "Made up for this example."
+        }
+      ],
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": "D1",
+      "config_keys": [
+        "sectors.synthetic_sector.sector_path",
+        "sectors.synthetic_sector.delta",
+        "sectors.synthetic_sector.histclim"
+      ],
+      "note": null
+    },
+    {
+      "id": "socioec",
+      "number": "1.2",
+      "group": 1,
+      "op": "load",
+      "title": "Socioeconomics for preprocessing",
+      "formula": "y ← ?",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "socioec",
+          "symbol": "y",
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "region",
+              "size": 2000
+            },
+            {
+              "name": "year",
+              "size": 90
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "produced_by": [
+        {
+          "title": "made-up socioeconomic variables",
+          "source": "declared",
+          "by": "synthetic",
+          "note": "Made up for this example."
+        }
+      ],
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": "D1",
+      "config_keys": [],
+      "note": "no file in the config"
+    },
+    {
+      "id": "econ",
+      "number": "1.3",
+      "group": 1,
+      "op": "load",
+      "title": "Econ variables · integration-econ.zarr",
+      "formula": "Y, L ← integration-econ.zarr",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "econ",
+          "symbol": "Y, L",
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "region",
+              "size": 2000
+            },
+            {
+              "name": "year",
+              "size": 90
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 8640000,
+          "rows": null,
+          "file": "econ/integration-econ.zarr",
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "produced_by": [
+        {
+          "title": "made-up GDP and population",
+          "source": "declared",
+          "by": "synthetic",
+          "note": "Made up for this example."
+        }
+      ],
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": "D1",
+      "config_keys": [
+        "econdata.global_ssp",
+        "global_parameters.subset_dict"
+      ],
+      "note": null
+    },
+    {
+      "id": "gmst",
+      "number": "1.4",
+      "group": 1,
+      "op": "load",
+      "title": "GMST anomaly · gmst.csv",
+      "formula": "T ← gmst.csv",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gmst",
+          "symbol": "T",
+          "dims": [
+            {
+              "name": "gcm",
+              "size": 3
+            },
+            {
+              "name": "rcp",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 90
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 4320,
+          "rows": 540,
+          "file": "climate/gmst.csv",
+          "sha256": "1e74975b703bbd22e46a8b6848a3a396d78bf6aae2c20f0c091120a69d9644bc"
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "produced_by": [
+        {
+          "title": "made-up GMST table",
+          "source": "declared",
+          "by": "synthetic",
+          "note": "Made up for this example."
+        }
+      ],
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": "D1",
+      "config_keys": [
+        "AR6_ssp_climate.gmst_path"
+      ],
+      "note": null
+    },
+    {
+      "id": "conversion",
+      "number": "1.5",
+      "group": 1,
+      "op": "load",
+      "title": "Pulse conversion · conversion.nc4",
+      "formula": "κ ← conversion.nc4",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "conversion",
+          "symbol": "κ",
+          "dims": [
+            {
+              "name": "gas",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 8,
+          "rows": null,
+          "file": "climate/conversion.nc4",
+          "sha256": "59a40c7e2d14039cba792b41c33e169c39fa0a469e83195419bb8f1c185df028"
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "produced_by": [
+        {
+          "title": "made-up pulse conversion",
+          "source": "declared",
+          "by": "synthetic",
+          "note": "Made up for this example."
+        }
+      ],
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": null,
+      "config_keys": [
+        "AR6_ssp_climate.damages_pulse_conversion_path"
+      ],
+      "note": null
+    },
+    {
+      "id": "reduce",
+      "number": "2.1",
+      "group": 2,
+      "op": "statistic",
+      "title": "certainty equivalent of consumption over batch",
+      "formula": "c^cc, c^nc = Rb(D, H, y)",
+      "formula_tex": [
+        "\\mathcal{R}_b(c) = \\operatorname{mean}_b c, preprocessing recipe adding_up",
+        "\\mathcal{R}_b(c) = \\operatorname{CE}_{\\eta;b}\\, c, preprocessing recipe risk_aversion",
+        "\\mathcal{R}_b(c) = c, quantreg: no reduction"
+      ],
+      "inputs": [
+        "sector_damages",
+        "socioec"
+      ],
+      "outputs": [
+        {
+          "name": "reduced",
+          "symbol": "c^cc, c^nc",
+          "dims": [
+            {
+              "name": "rcp",
+              "size": 2
+            },
+            {
+              "name": "gcm",
+              "size": 3
+            },
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "region",
+              "size": 2000
+            },
+            {
+              "name": "year",
+              "size": 90
+            }
+          ],
+          "dtype": "float32",
+          "bytes": 25920000,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "batch",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": false,
+      "commutes": "no",
+      "order_statistic": false,
+      "group_title": "PREPROCESS",
+      "level": "D1",
+      "config_keys": [],
+      "note": "does not commute with 3.3. The run takes it before 3.3"
+    },
+    {
+      "id": "gc_agg",
+      "number": "3.1",
+      "group": 3,
+      "op": "contract",
+      "title": "global consumption: sum over region",
+      "formula": "gc_agg = Gr(Y, L)",
+      "formula_tex": [
+        "G^{\\mathrm{agg}} = \\sum_r Y, adding_up or risk_aversion, family K",
+        "G^{\\mathrm{agg}} = \\operatorname{mean}_m \\sum_r Y, adding_up or risk_aversion, family M",
+        "G^{\\mathrm{agg}} = \\operatorname{mean}_{s,m} \\sum_r Y, adding_up, family G",
+        "G^{\\mathrm{agg}} = \\sum_r \\operatorname{CE}_{s,m}(y) \\operatorname{mean}_{s,m} L, risk_aversion, family G",
+        "G^{\\mathrm{agg}} = \\operatorname{CE}^{L}_r(y) \\sum_r L, equity, family K",
+        "G^{\\mathrm{agg}} = \\operatorname{mean}_m (\\operatorname{CE}^{L}_r(y) \\sum_r L), equity, family M",
+        "G^{\\mathrm{agg}} = \\operatorname{CE}_{s,m}(\\operatorname{CE}^{L}_r(y)) \\sum_r \\operatorname{mean}_{s,m} L, equity, family G"
+      ],
+      "inputs": [
+        "econ"
+      ],
+      "outputs": [
+        {
+          "name": "gc_agg",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 82
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 3936,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "region",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "year",
+          "kind": "select",
+          "into": null,
+          "size": 82,
+          "by": "labels"
+        }
+      ],
+      "linear": true,
+      "commutes": "yes",
+      "order_statistic": false,
+      "group_title": "RECIPE",
+      "level": "D2",
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "gc_ext",
+      "number": "3.2",
+      "group": 3,
+      "op": "extrapolate",
+      "title": "extrapolate consumption per capita after 2099",
+      "formula": "G = Et(gc_agg, Y, L)",
+      "formula_tex": [
+        "c_t = G^{\\mathrm{agg}}_t \\,/\\, P_t, t \\le 2099",
+        "c_t = c_{2099} (1 + g)^{t - 2099}, t > 2099"
+      ],
+      "inputs": [
+        "gc_agg",
+        "econ"
+      ],
+      "outputs": [
+        {
+          "name": "gc",
+          "symbol": "G",
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 283
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 13584,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "region",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "discount_type",
+          "kind": "introduce",
+          "into": null,
+          "size": 1
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": false,
+      "group_title": "RECIPE",
+      "level": "D2",
+      "config_keys": [
+        "global_parameters.ext_subset_end_year",
+        "global_parameters.ext_end_year"
+      ],
+      "note": null
+    },
+    {
+      "id": "global_damages",
+      "number": "3.3",
+      "group": 3,
+      "op": "contract",
+      "title": "damage points: sum over region, joined to GMST",
+      "formula": "dfpts = Dr(c^cc, c^nc, Y, L, T)",
+      "formula_tex": [
+        "D_{t,s,m,p,g} = \\sum_r (c^{\\mathrm{nc}} - c^{\\mathrm{cc}}) L, recipe adding_up",
+        "D_{t,s,m,p,g} = \\sum_r (c^{\\mathrm{nc}} - c^{\\mathrm{cc}}) L^{c}, recipe risk_aversion, files hold the certainty equivalents",
+        "D_{t,s,m,p,g} = (\\operatorname{CE}^{L}_r c^{\\mathrm{nc}} - \\operatorname{CE}^{L}_r c^{\\mathrm{cc}}) \\sum_r L^{c}, recipe equity"
+      ],
+      "inputs": [
+        "reduced",
+        "econ",
+        "gmst"
+      ],
+      "outputs": [
+        {
+          "name": "dfpts",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "year",
+              "size": 82
+            },
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "rcp",
+              "size": 2
+            },
+            {
+              "name": "gcm",
+              "size": 3
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 23616,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "region",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "year",
+          "kind": "select",
+          "into": null,
+          "size": 82,
+          "by": "labels"
+        }
+      ],
+      "linear": true,
+      "commutes": "yes",
+      "order_statistic": false,
+      "group_title": "RECIPE",
+      "level": "D2",
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "fit",
+      "number": "4.1",
+      "group": 4,
+      "op": "fit",
+      "title": "fit the damage function",
+      "formula": "β, f(z, β) = D ∼ f(T, β)(dfpts, G)",
+      "formula_tex": [
+        "\\beta_{d,s,m,\\tau} = \\operatorname{fit}(D_{t,\\ldots} \\sim f(T_{t,\\ldots})), t_0 \\le \\tau \\le 2099",
+        "\\beta_{d,s,m,\\tau} = \\beta_{d,s,m,2099} G_{d,s,m,\\tau} \\,/\\, G_{d,s,m,2099}, \\tau > 2099"
+      ],
+      "inputs": [
+        "dfpts",
+        "gc"
+      ],
+      "outputs": [
+        {
+          "name": "dfc",
+          "symbol": "β",
+          "dims": [
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 13488,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        },
+        {
+          "name": "dffit",
+          "symbol": "f(z, β)",
+          "dims": [
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 13488,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "year",
+          "kind": "select",
+          "into": null,
+          "size": 80,
+          "by": "labels"
+        },
+        {
+          "dim": "rcp",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "gcm",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": false,
+      "commutes": "no",
+      "order_statistic": false,
+      "group_title": "DAMAGE FUNCTION",
+      "level": "D2",
+      "config_keys": [
+        "global_parameters.fit_type",
+        "sectors.synthetic_sector.formula",
+        "global_parameters.ext_method",
+        "global_parameters.ext_subset_end_year"
+      ],
+      "note": "does not commute with 3.1 and 3.3. The run takes it after both"
+    },
+    {
+      "id": "fair",
+      "number": "5.1",
+      "group": 5,
+      "op": "load",
+      "title": "FaIR temperatures · fair_temps_sims.nc4",
+      "formula": "fair ← fair_temps_sims.nc4",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fair",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "simulation",
+              "size": 2237
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 301
+            },
+            {
+              "name": "pulse_year",
+              "size": null
+            }
+          ],
+          "dtype": "float32",
+          "bytes": null,
+          "rows": null,
+          "file": "climate/fair_temps_sims.nc4",
+          "sha256": "ca95db98295399410ed1c0b0b2ccb9731b593be3bffef6fbe5072e0a994d951f"
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "produced_by": [
+        {
+          "title": "made-up FaIR temperatures",
+          "source": "declared",
+          "by": "synthetic",
+          "note": "Made up for this example."
+        }
+      ],
+      "order_statistic": null,
+      "group_title": "CLIMATE PULSE",
+      "level": "D1",
+      "config_keys": [
+        "AR6_ssp_climate.gmst_fair_path"
+      ],
+      "note": null
+    },
+    {
+      "id": "fair_prep",
+      "number": "5.2",
+      "group": 5,
+      "op": "select",
+      "title": "rebase FaIR temperatures, select gas and scenario",
+      "formula": "fair_prep = T |[j,e](fair)",
+      "formula_tex": [],
+      "inputs": [
+        "fair"
+      ],
+      "outputs": [
+        {
+          "name": "fair_prep",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "simulation",
+              "size": 2237
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 281
+            }
+          ],
+          "dtype": "float32",
+          "bytes": 5028776,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "gas",
+          "kind": "select",
+          "into": null,
+          "size": 1,
+          "by": "labels"
+        },
+        {
+          "dim": "emission_scenario",
+          "kind": "select",
+          "into": null,
+          "size": 2,
+          "by": "labels"
+        },
+        {
+          "dim": "year",
+          "kind": "select",
+          "into": null,
+          "size": 281,
+          "by": "labels"
+        },
+        {
+          "dim": "pulse_year",
+          "kind": "select",
+          "into": null,
+          "size": null,
+          "by": "labels"
+        }
+      ],
+      "linear": true,
+      "commutes": "yes",
+      "order_statistic": false,
+      "group_title": "CLIMATE PULSE",
+      "level": "D1",
+      "config_keys": [
+        "AR6_ssp_climate.base_period",
+        "AR6_ssp_climate.gases",
+        "AR6_ssp_climate.emission_scenarios",
+        "call: pulse_years"
+      ],
+      "note": null
+    },
+    {
+      "id": "dam_fair",
+      "number": "5.3",
+      "group": 5,
+      "op": "map",
+      "title": "damages at the FaIR temperatures",
+      "formula": "dam_fair = f(T, β)(fair_prep, β)",
+      "formula_tex": [
+        "F^{\\pi}_{d,s,m,t,j,n,e} = f(T^{\\pi}_{j,n,e,t}, \\beta_{d,s,m,t})"
+      ],
+      "inputs": [
+        "fair_prep",
+        "dfc"
+      ],
+      "outputs": [
+        {
+          "name": "dam_fair",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "simulation",
+              "size": 2237
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 60345312,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": false,
+      "group_title": "CLIMATE PULSE",
+      "level": "D2",
+      "config_keys": [
+        "sectors.synthetic_sector.formula"
+      ],
+      "note": null
+    },
+    {
+      "id": "cons",
+      "number": "5.4",
+      "group": 5,
+      "op": "select",
+      "title": "consumption net of damages, Weitzman bottom code",
+      "formula": "C^ctl, C^pulse = Ww(G − F)(G, dam_fair)",
+      "formula_tex": [
+        "C^{\\pi}_{w,d,s,m,t,j,n,e} = W_w(G_{d,s,m,t} - F^{\\pi}_{d,s,m,t,j,n,e})"
+      ],
+      "inputs": [
+        "gc",
+        "dam_fair"
+      ],
+      "outputs": [
+        {
+          "name": "c_ctl",
+          "symbol": "C^ctl",
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            },
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "simulation",
+              "size": 2237
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "weitzman_parameter",
+              "size": 2
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 120690624,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        },
+        {
+          "name": "c_pulse",
+          "symbol": "C^pulse",
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            },
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "simulation",
+              "size": 2237
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "weitzman_parameter",
+              "size": 2
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 120690624,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "year",
+          "kind": "select",
+          "into": null,
+          "size": 281,
+          "by": "labels"
+        },
+        {
+          "dim": "weitzman_parameter",
+          "kind": "introduce",
+          "into": null,
+          "size": 2
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": false,
+      "group_title": "CLIMATE PULSE",
+      "level": "D2",
+      "config_keys": [
+        "global_parameters.weitzman_parameter"
+      ],
+      "note": null
+    },
+    {
+      "id": "md",
+      "number": "5.5",
+      "group": 5,
+      "op": "statistic",
+      "title": "marginal damages: control minus pulse, per tonne",
+      "formula": "MD = A[a;n](C^ctl, C^pulse, fair_prep, β, κ)",
+      "formula_tex": [
+        "\\mathrm{MD}_{a,w,d,s,m,t,j,e} = \\kappa_j (\\operatorname{CE}_n C^{\\mathrm{ctl}} - \\operatorname{CE}_n C^{\\mathrm{pulse}}), a = \\mathrm{ce}",
+        "\\mathrm{MD}_{a,w,d,s,m,t,j,e} = \\kappa_j (\\operatorname{mean}_n C^{\\mathrm{ctl}} - \\operatorname{mean}_n C^{\\mathrm{pulse}}), a \\in \\{\\mathrm{mean}\\}",
+        "\\mathrm{MD}_{a,w,d,s,m,t,j,e} = \\kappa_j (f(T^{\\mathrm{pulse,med}}, \\beta) - f(T^{\\mathrm{ctl,med}}, \\beta)), a = \\mathrm{median_params}"
+      ],
+      "inputs": [
+        "c_ctl",
+        "c_pulse",
+        "fair_prep",
+        "dfc",
+        "conversion"
+      ],
+      "outputs": [
+        {
+          "name": "mdo",
+          "symbol": "MD",
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            },
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "weitzman_parameter",
+              "size": 2
+            },
+            {
+              "name": "fair_aggregation",
+              "size": 3
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 161856,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "simulation",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "fair_aggregation",
+          "kind": "introduce",
+          "into": null,
+          "size": 3
+        }
+      ],
+      "linear": false,
+      "commutes": "no",
+      "order_statistic": false,
+      "group_title": "CLIMATE PULSE",
+      "level": "D3",
+      "config_keys": [
+        "global_parameters.fair_aggregation"
+      ],
+      "note": "does not commute with 3.1 and 3.3. The run takes it after both"
+    },
+    {
+      "id": "dfac",
+      "number": "6.1",
+      "group": 6,
+      "op": "discount",
+      "title": "discount factors of the discount type",
+      "formula": "dfac = δ(C^ctl, Y, L, G, β, fair_prep)",
+      "formula_tex": [
+        "\\delta_{a,t,\\ldots} = \\delta(c^{\\mathrm{nc}}), naive_ramsey, naive_gwr",
+        "\\delta_{a,t,\\ldots} = \\operatorname{mean}_{s,m} \\delta(c^{\\mathrm{nr}}), gwr_gwr",
+        "\\delta_{a,t,\\ldots} = \\delta(\\operatorname{CE}_n C^{\\mathrm{ctl}} \\,/\\, \\bar{P}), euler types, aggregation ce",
+        "\\delta_{a,t,\\ldots} = \\delta(\\operatorname{mean}_n C^{\\mathrm{ctl}} \\,/\\, \\bar{P}), euler types, aggregation mean",
+        "\\delta_{a,t,\\ldots} = \\operatorname{mean}_n \\delta(C^{\\mathrm{ctl}} \\,/\\, P), euler types, aggregation gwr_mean",
+        "\\delta_{a,t,\\ldots} = \\delta((G - f(T^{\\mathrm{ctl,med}}, \\beta)) \\,/\\, \\bar{P}), euler types, aggregation median_params"
+      ],
+      "inputs": [
+        "c_ctl",
+        "econ",
+        "gc",
+        "dfc",
+        "fair_prep"
+      ],
+      "outputs": [
+        {
+          "name": "dfac",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            },
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "weitzman_parameter",
+              "size": 2
+            },
+            {
+              "name": "fair_aggregation",
+              "size": 3
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 161856,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "year",
+          "kind": "select",
+          "into": null,
+          "size": 281,
+          "by": "labels"
+        },
+        {
+          "dim": "simulation",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "region",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "fair_aggregation",
+          "kind": "introduce",
+          "into": null,
+          "size": 3
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": false,
+      "group_title": "SCC",
+      "level": "D3",
+      "config_keys": [
+        "global_parameters.discrete_discounting",
+        "call: eta_rhos"
+      ],
+      "note": null
+    },
+    {
+      "id": "umd",
+      "number": "6.2",
+      "group": 6,
+      "op": "subtract",
+      "title": "marginal damages per simulation",
+      "formula": "umd = κ(C^ctl − C^pulse)",
+      "formula_tex": [
+        "\\mathrm{MD}^{\\mathrm{unc}}_{w,d,s,m,t,j,n,e} = \\kappa_j (C^{\\mathrm{ctl}} - C^{\\mathrm{pulse}})"
+      ],
+      "inputs": [
+        "c_ctl",
+        "c_pulse",
+        "conversion"
+      ],
+      "outputs": [
+        {
+          "name": "umd",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            },
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "simulation",
+              "size": 2237
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "weitzman_parameter",
+              "size": 2
+            },
+            {
+              "name": "fair_aggregation",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 120690624,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "fair_aggregation",
+          "kind": "introduce",
+          "into": null,
+          "size": 1
+        }
+      ],
+      "linear": true,
+      "commutes": "yes",
+      "order_statistic": false,
+      "group_title": "SCC",
+      "level": "D2",
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "udfac",
+      "number": "6.3",
+      "group": 6,
+      "op": "discount",
+      "title": "discount factors per simulation",
+      "formula": "udf = δ(C^ctl / P)(C^ctl, Y, L)",
+      "formula_tex": [
+        "\\delta^{\\mathrm{unc}}_{w,d,s,m,t,j,n,e} = \\delta(C^{\\mathrm{ctl}} \\,/\\, P)"
+      ],
+      "inputs": [
+        "c_ctl",
+        "econ"
+      ],
+      "outputs": [
+        {
+          "name": "udf",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "year",
+              "size": 281
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            },
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "simulation",
+              "size": 2237
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "weitzman_parameter",
+              "size": 2
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 120690624,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "region",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": false,
+      "group_title": "SCC",
+      "level": "D2",
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "upv",
+      "number": "6.4",
+      "group": 6,
+      "op": "discount",
+      "title": "discounted sum per simulation",
+      "formula": "usc = Σ[t ≥ t0] δ(C^ctl / Σr L) umd",
+      "formula_tex": [
+        "\\mathrm{SCC}^{\\mathrm{unc}}_{\\ldots} = \\sum_{t \\ge t_0} (1 + k)^{-(t - t_0)} \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}, constant types, discrete_discounting true",
+        "\\mathrm{SCC}^{\\mathrm{unc}}_{\\ldots} = \\sum_{t \\ge t_0} \\exp(-k (t - t_0)) \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}, constant types, discrete_discounting false",
+        "\\mathrm{SCC}^{\\mathrm{unc}}_{\\ldots} = \\sum_{t \\ge t_0} \\delta(c^{\\mathrm{nc}})_t \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}, naive_ramsey, naive_gwr",
+        "\\mathrm{SCC}^{\\mathrm{unc}}_{\\ldots} = \\sum_{t \\ge t_0} \\operatorname{mean}_{s,m} \\delta(c^{\\mathrm{nr}})_t \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}, gwr_gwr",
+        "\\mathrm{SCC}^{\\mathrm{unc}}_{\\ldots} = \\sum_{t \\ge t_0} \\delta(C^{\\mathrm{ctl}} \\,/\\, P)_t \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}, euler types, aggregation uncollapsed"
+      ],
+      "inputs": [
+        "umd",
+        "c_ctl",
+        "econ"
+      ],
+      "outputs": [
+        {
+          "name": "usc",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            },
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "simulation",
+              "size": 2237
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            },
+            {
+              "name": "weitzman_parameter",
+              "size": 2
+            },
+            {
+              "name": "fair_aggregation",
+              "size": 1
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 429504,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "year",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "region",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": false,
+      "group_title": "SCC",
+      "level": "D2",
+      "config_keys": [
+        "global_parameters.fit_type",
+        "global_parameters.fair_aggregation"
+      ],
+      "note": null
+    },
+    {
+      "id": "pv",
+      "number": "6.5",
+      "group": 6,
+      "op": "discount",
+      "title": "discounted sum of marginal damages",
+      "formula": "SCC = Σ[t ≥ t0] MD dfac",
+      "formula_tex": [
+        "\\mathrm{SCC}_{a,\\ldots} = \\sum_{t \\ge t_0} \\delta_{a,t,\\ldots} \\mathrm{MD}_{a,t,\\ldots}, Ramsey and GWR types",
+        "\\mathrm{SCC}_{a,\\ldots} = \\sum_{t \\ge t_0} (1 + k)^{-(t - t_0)} \\mathrm{MD}_{a,t,\\ldots}, constant types, discrete_discounting true",
+        "\\mathrm{SCC}_{a,\\ldots} = \\sum_{t \\ge t_0} \\exp(-k (t - t_0)) \\mathrm{MD}_{a,t,\\ldots}, constant types, discrete_discounting false"
+      ],
+      "inputs": [
+        "mdo",
+        "dfac"
+      ],
+      "outputs": [
+        {
+          "name": "scc",
+          "symbol": "SCC",
+          "dims": [
+            {
+              "name": "fair_aggregation",
+              "size": 3
+            },
+            {
+              "name": "weitzman_parameter",
+              "size": 2
+            },
+            {
+              "name": "discount_type",
+              "size": 1
+            },
+            {
+              "name": "ssp",
+              "size": 3
+            },
+            {
+              "name": "model",
+              "size": 2
+            },
+            {
+              "name": "gas",
+              "size": 1
+            },
+            {
+              "name": "emission_scenario",
+              "size": 2
+            }
+          ],
+          "dtype": "float64",
+          "bytes": 576,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "year",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": false,
+      "group_title": "SCC",
+      "level": "D3",
+      "config_keys": [
+        "global_parameters.fit_type",
+        "global_parameters.fair_aggregation"
+      ],
+      "note": null
+    }
+  ],
+  "spec": {
+    "schema_version": "0.6",
+    "kind": "flow",
+    "id": "plan_run.synthetic",
+    "title": "Plan of run.synthetic.yaml · DSCIM run_ssps",
+    "subtitle": "recipe risk_aversion · discount type euler_ramsey (family K) · fit ols · pulse 2020 · sector synthetic_sector",
+    "provenance": {
+      "repository": "ClimateImpactLab/dscim",
+      "commit": "e900e00f8081ab4f3e1f33f686d8c69840e2faac",
+      "paths": [
+        "run.synthetic.yaml",
+        "run.synthetic.call.yaml"
+      ],
+      "note": "Derived by okasa.adapters.dscim from the run file and the call file."
+    },
+    "dimensions": {
+      "batch": {
+        "role": "ensemble",
+        "label": "Monte Carlo batch",
+        "symbol": "b"
+      },
+      "gcm": {
+        "role": "ensemble",
+        "label": "climate model",
+        "symbol": "g"
+      },
+      "rcp": {
+        "role": "scenario",
+        "label": "scenario of the damages",
+        "symbol": "p"
+      },
+      "emission_scenario": {
+        "size": 2,
+        "role": "scenario",
+        "label": "FaIR emission scenario. The FaIR file calls this coordinate rcp",
+        "symbol": "e"
+      },
+      "ssp": {
+        "role": "scenario",
+        "label": "shared socioeconomic pathway (subset_dict: SSP2, SSP3, SSP4)",
+        "symbol": "s"
+      },
+      "model": {
+        "role": "scenario",
+        "label": "integrated assessment model",
+        "symbol": "m"
+      },
+      "region": {
+        "role": "spatial",
+        "label": "region",
+        "symbol": "r"
+      },
+      "year": {
+        "role": "time",
+        "label": "year. The range depends on the pulse year",
+        "symbol": "t"
+      },
+      "simulation": {
+        "role": "ensemble",
+        "label": "FaIR simulation",
+        "symbol": "n"
+      },
+      "gas": {
+        "size": 1,
+        "role": "scenario",
+        "label": "gas",
+        "symbol": "j"
+      },
+      "discount_type": {
+        "size": 1,
+        "role": "scenario",
+        "label": "discount type, a label of length 1 per run",
+        "symbol": "d"
+      },
+      "weitzman_parameter": {
+        "size": 2,
+        "role": "scenario",
+        "label": "Weitzman parameter",
+        "symbol": "w"
+      },
+      "fair_aggregation": {
+        "role": "statistic",
+        "label": "FaIR aggregation",
+        "symbol": "a"
+      },
+      "discrate": {
+        "size": 6,
+        "role": "scenario",
+        "label": "rate of the constant types",
+        "symbol": "k"
+      },
+      "anomaly": {
+        "size": 100,
+        "role": "physical",
+        "label": "prediction grid of the fit, 0 to 19.8 by 0.2",
+        "symbol": "z"
+      },
+      "pulse_year": {
+        "role": "time",
+        "label": "pulse year of the FaIR pulse",
+        "symbol": "u"
+      }
+    },
+    "symbols": [
+      {
+        "symbol": "\\eta",
+        "label": "risk aversion. call: eta_rhos",
+        "value": "1.421158116"
+      },
+      {
+        "symbol": "\\rho",
+        "label": "pure rate of time preference. call: eta_rhos",
+        "value": "0.00461878399"
+      },
+      {
+        "symbol": "t_0",
+        "label": "pulse year. call: pulse_years",
+        "value": "2020"
+      },
+      {
+        "symbol": "B",
+        "label": "bottom code of GDP per capita",
+        "value": "39.39265060424805"
+      },
+      {
+        "symbol": "\\kappa",
+        "label": "damages per pulse unit, per gas"
+      },
+      {
+        "symbol": "\\pi",
+        "label": "FaIR run: control or pulse"
+      },
+      {
+        "symbol": "K",
+        "label": "family constant, naive_ramsey, euler_ramsey"
+      },
+      {
+        "symbol": "M",
+        "label": "family constant_model_collapsed"
+      },
+      {
+        "symbol": "G",
+        "label": "family constant_gwr, naive_gwr, euler_gwr, gwr_gwr"
+      }
+    ],
+    "notes": [
+      "Dimension orders and year joins are inferred (note 2.15).",
+      "Level scale: fits DSCIM poorly. The CE over b comes before the sum over region. GMST, FaIR and κ are global from the start. MD under median_params is not a statistic over n. The SCC is a sum over time. β is a model, not regional data."
+    ],
+    "caveats": [
+      "The config is synthetic. It is not a real run.",
+      "menu_discs selects the recipe and the discount type. eta_rhos, pulse_years and sectors select eta, rho, the pulse year and the sector.",
+      "Dimensions are inferred. Sizes are unknown unless the config fixes them."
+    ],
+    "meta": {
+      "plan": {
+        "adapter": "dscim",
+        "follows": "dscim@e900e00",
+        "entry": "run_ssps",
+        "complete": true,
+        "gaps": [],
+        "inspect": true
+      }
+    },
+    "nodes": [
+      {
+        "id": "sector_damages",
+        "kind": "data",
+        "concept": "sector-damages",
+        "label": "Sector damages · synthetic_sector",
+        "short": "sector damages",
+        "notes": [
+          "Dimension order is inferred. Coastal runs have slr for gcm (not traced)."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "sectors.synthetic_sector.sector_path",
+            "line": 43,
+            "value": "damages/synthetic_sector.zarr"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "sectors.synthetic_sector.delta",
+            "line": 44,
+            "value": "delta",
+            "dim": "delta"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "sectors.synthetic_sector.histclim",
+            "line": 45,
+            "value": "histclim",
+            "dim": "histclim"
+          }
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "level": "D1",
+        "dims": [
+          "batch",
+          "rcp",
+          "gcm",
+          "ssp",
+          "model",
+          "region",
+          "year"
+        ],
+        "symbol": "D,\\ H",
+        "variables": {
+          "delta": {
+            "label": "sectors.synthetic_sector.delta",
+            "symbol": "D"
+          },
+          "histclim": {
+            "label": "sectors.synthetic_sector.histclim",
+            "symbol": "H"
+          }
+        },
+        "produced_by": [
+          {
+            "title": "made-up sector damages",
+            "by": "synthetic",
+            "note": "Made up for this example."
+          }
+        ],
+        "format": "zarr"
+      },
+      {
+        "id": "socioec",
+        "kind": "data",
+        "concept": "econ-vars",
+        "label": "Socioeconomics for preprocessing",
+        "short": "socioec",
+        "notes": [
+          "gdppc comes from the socioec zarr, an argument of reduce_damages. It is not a key of the run file or an argument of run_ssps. Dimensions inferred."
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "level": "D1",
+        "dims": [
+          "ssp",
+          "model",
+          "region",
+          "year"
+        ],
+        "symbol": "y",
+        "variables": {
+          "gdppc": {
+            "symbol": "y"
+          }
+        },
+        "produced_by": [
+          {
+            "title": "made-up socioeconomic variables",
+            "by": "synthetic",
+            "note": "Made up for this example."
+          }
+        ],
+        "format": "zarr"
+      },
+      {
+        "id": "reduce",
+        "kind": "op",
+        "concept": "certainty-equivalent",
+        "label": "certainty equivalent of consumption over batch",
+        "short": "reduce",
+        "notes": [
+          "$c^{\\mathrm{cc}} = \\max(y - D, B)$ and $c^{\\mathrm{nc}} = \\max(y + \\operatorname{mean}_b H - H, B)$.",
+          "Keeps the regions common to both inputs. zero=True sets histclim to 0.",
+          "Arguments of reduce_damages, not of run_ssps: recipe, reduction (cc or no_cc), eta, bottom_coding_gdppc, zero and quantreg.",
+          "Equity has no branch here. It reads the risk_aversion files."
+        ],
+        "group": "2.0",
+        "group_title": "Preprocess",
+        "level": "D1",
+        "symbol": "\\mathcal{R}_b",
+        "op": "bottom code, then the mean or the certainty equivalent over batch",
+        "transform": {
+          "reduce": [
+            "batch"
+          ]
+        },
+        "formula": {
+          "lhs": "\\mathcal{R}_b(c)",
+          "cases": [
+            {
+              "value": "\\operatorname{mean}_b c",
+              "when": "preprocessing recipe adding_up"
+            },
+            {
+              "value": "\\operatorname{CE}_{\\eta;b}\\, c",
+              "when": "preprocessing recipe risk_aversion"
+            },
+            {
+              "value": "c",
+              "when": "quantreg: no reduction"
+            }
+          ]
+        }
+      },
+      {
+        "id": "reduced",
+        "kind": "data",
+        "concept": "array-store",
+        "label": "Reduced damages · cc and no_cc",
+        "short": "reduced",
+        "notes": [
+          "adding_up reads reduced_damages/synthetic_sector/adding_up_{cc,no_cc}.zarr.",
+          "risk_aversion and equity read reduced_damages/synthetic_sector/risk_aversion_{cc,no_cc}_eta1.421158116.zarr.",
+          "The variable in each file is named after the reduction."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "paths.reduced_damages_library",
+            "line": 31,
+            "value": "reduced_damages"
+          }
+        ],
+        "group": "2.0",
+        "group_title": "Preprocess",
+        "level": "D1",
+        "symbol": "c^{\\mathrm{cc}},\\ c^{\\mathrm{nc}}",
+        "format": "zarr"
+      },
+      {
+        "id": "econ",
+        "kind": "data",
+        "concept": "econ-vars",
+        "label": "Econ variables · integration-econ.zarr",
+        "short": "econ · gdp, pop",
+        "notes": [
+          "Cut to the years pulse year − 2 to 2099 and to global_parameters.subset_dict.",
+          "A path that ends in arr opens as zarr. It needs gdp and pop."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "econdata.global_ssp",
+            "line": 28,
+            "value": "econ/integration-econ.zarr"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.subset_dict",
+            "line": 13,
+            "value": "{ssp = [SSP2, SSP3, SSP4]}"
+          }
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "level": "D1",
+        "dims": [
+          "ssp",
+          "model",
+          "region",
+          "year"
+        ],
+        "symbol": "Y,\\ L",
+        "variables": {
+          "gdp": {
+            "symbol": "Y"
+          },
+          "pop": {
+            "symbol": "L"
+          }
+        },
+        "produced_by": [
+          {
+            "title": "made-up GDP and population",
+            "by": "synthetic",
+            "note": "Made up for this example."
+          }
+        ],
+        "format": "zarr"
+      },
+      {
+        "id": "global_damages",
+        "kind": "op",
+        "concept": "contract",
+        "label": "damage points: sum over region, joined to GMST",
+        "short": "global damages",
+        "notes": [
+          "Under family G, risk_aversion takes the certainty equivalent over ssp and model first. Equity takes one joint population-weighted certainty equivalent over ssp, model and region. ssp and model become one string label each.",
+          "adding_up uses the population of econ. risk_aversion and equity use the collapsed population. Equity fills missing regions with gdppc."
+        ],
+        "group": "3.0",
+        "group_title": "Recipe",
+        "level": "D2",
+        "symbol": "\\mathcal{D}_r",
+        "op": "recipe aggregation of damages over regions",
+        "transform": {
+          "select": {
+            "year": [
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035,
+              2036,
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046,
+              2047,
+              2048,
+              2049,
+              2050,
+              2051,
+              2052,
+              2053,
+              2054,
+              2055,
+              2056,
+              2057,
+              2058,
+              2059,
+              2060,
+              2061,
+              2062,
+              2063,
+              2064,
+              2065,
+              2066,
+              2067,
+              2068,
+              2069,
+              2070,
+              2071,
+              2072,
+              2073,
+              2074,
+              2075,
+              2076,
+              2077,
+              2078,
+              2079,
+              2080,
+              2081,
+              2082,
+              2083,
+              2084,
+              2085,
+              2086,
+              2087,
+              2088,
+              2089,
+              2090,
+              2091,
+              2092,
+              2093,
+              2094,
+              2095,
+              2096,
+              2097,
+              2098,
+              2099
+            ]
+          },
+          "reduce": [
+            "region"
+          ]
+        },
+        "formula": {
+          "lhs": "D_{t,s,m,p,g}",
+          "cases": [
+            {
+              "value": "\\sum_r (c^{\\mathrm{nc}} - c^{\\mathrm{cc}}) L",
+              "when": "recipe adding_up"
+            },
+            {
+              "value": "\\sum_r (c^{\\mathrm{nc}} - c^{\\mathrm{cc}}) L^{c}",
+              "when": "recipe risk_aversion, files hold the certainty equivalents"
+            },
+            {
+              "value": "(\\operatorname{CE}^{L}_r c^{\\mathrm{nc}} - \\operatorname{CE}^{L}_r c^{\\mathrm{cc}}) \\sum_r L^{c}",
+              "when": "recipe equity"
+            }
+          ]
+        }
+      },
+      {
+        "id": "gmst",
+        "kind": "data",
+        "concept": "gmst",
+        "label": "GMST anomaly · gmst.csv",
+        "short": "GMST",
+        "notes": [
+          "rcp here is the scenario of the damages."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "AR6_ssp_climate.gmst_path",
+            "line": 33,
+            "value": "climate/gmst.csv"
+          }
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "level": "D1",
+        "dims": [
+          "gcm",
+          "rcp",
+          "year"
+        ],
+        "symbol": "T",
+        "variables": {
+          "anomaly": {
+            "symbol": "T"
+          }
+        },
+        "produced_by": [
+          {
+            "title": "made-up GMST table",
+            "by": "synthetic",
+            "note": "Made up for this example."
+          }
+        ],
+        "format": "csv"
+      },
+      {
+        "id": "dfpts",
+        "kind": "data",
+        "concept": "table",
+        "label": "damage_function_points",
+        "short": "DF points",
+        "notes": [
+          "Global damages merged with GMST on year, gcm and rcp.",
+          "Anomaly is NaN for SSP1 × rcp85 and SSP5 × rcp45, and for agriculture ACCESS1-0 × rcp85. Under G, risk_aversion and equity write a list string into the ssp column, so the SSP rule cannot fire there. adding_up keeps the ssp values.",
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_damage_function_points.csv."
+        ],
+        "group": "3.0",
+        "group_title": "Recipe",
+        "level": "D2",
+        "dims": [
+          "year",
+          "ssp",
+          "model",
+          "rcp",
+          "gcm"
+        ],
+        "sizes": {
+          "year": 82
+        },
+        "variables": {
+          "anomaly": {
+            "symbol": "T"
+          }
+        },
+        "format": "csv"
+      },
+      {
+        "id": "gc_agg",
+        "kind": "op",
+        "concept": "contract",
+        "label": "global consumption: sum over region",
+        "short": "aggregate GC",
+        "group": "3.0",
+        "group_title": "Recipe",
+        "level": "D2",
+        "symbol": "\\mathcal{G}_r",
+        "op": "aggregate consumption by recipe and family",
+        "transform": {
+          "select": {
+            "year": [
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035,
+              2036,
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046,
+              2047,
+              2048,
+              2049,
+              2050,
+              2051,
+              2052,
+              2053,
+              2054,
+              2055,
+              2056,
+              2057,
+              2058,
+              2059,
+              2060,
+              2061,
+              2062,
+              2063,
+              2064,
+              2065,
+              2066,
+              2067,
+              2068,
+              2069,
+              2070,
+              2071,
+              2072,
+              2073,
+              2074,
+              2075,
+              2076,
+              2077,
+              2078,
+              2079,
+              2080,
+              2081,
+              2082,
+              2083,
+              2084,
+              2085,
+              2086,
+              2087,
+              2088,
+              2089,
+              2090,
+              2091,
+              2092,
+              2093,
+              2094,
+              2095,
+              2096,
+              2097,
+              2098,
+              2099
+            ]
+          },
+          "reduce": [
+            "region"
+          ]
+        },
+        "formula": {
+          "lhs": "G^{\\mathrm{agg}}",
+          "cases": [
+            {
+              "value": "\\sum_r Y",
+              "when": "adding_up or risk_aversion, family K"
+            },
+            {
+              "value": "\\operatorname{mean}_m \\sum_r Y",
+              "when": "adding_up or risk_aversion, family M"
+            },
+            {
+              "value": "\\operatorname{mean}_{s,m} \\sum_r Y",
+              "when": "adding_up, family G"
+            },
+            {
+              "value": "\\sum_r \\operatorname{CE}_{s,m}(y) \\operatorname{mean}_{s,m} L",
+              "when": "risk_aversion, family G"
+            },
+            {
+              "value": "\\operatorname{CE}^{L}_r(y) \\sum_r L",
+              "when": "equity, family K"
+            },
+            {
+              "value": "\\operatorname{mean}_m (\\operatorname{CE}^{L}_r(y) \\sum_r L)",
+              "when": "equity, family M"
+            },
+            {
+              "value": "\\operatorname{CE}_{s,m}(\\operatorname{CE}^{L}_r(y)) \\sum_r \\operatorname{mean}_{s,m} L",
+              "when": "equity, family G"
+            }
+          ]
+        }
+      },
+      {
+        "id": "gc_ext",
+        "kind": "op",
+        "concept": "extrapolate",
+        "label": "extrapolate consumption per capita after 2099",
+        "short": "extrapolate GC",
+        "notes": [
+          "$P_t = \\sum_r L^{c}_{r,t}$, held at its 2099 value. GC is $c_t P_t$ with a discount_type label of length 1.",
+          "$g = c_{2099} / c_{2098} - 1$ (growth_constant), with 2099 the ext_subset_end_year, capped at the last year of the series. ext_subset_start_year is not read by this method.",
+          "Equity: g is capped by the risk-aversion growth rate of the same discount type, at ext_subset_end_year only.",
+          "If gdp reaches 2300, GC is the sum of gdp over regions for every recipe and type."
+        ],
+        "caveats": [
+          "The growth of consumption under equity is capped.",
+          "extrapolated after 2099"
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.ext_subset_end_year",
+            "line": 8,
+            "value": "2099"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.ext_end_year",
+            "line": 9,
+            "value": "2300"
+          }
+        ],
+        "group": "3.0",
+        "group_title": "Recipe",
+        "symbol": "\\mathcal{E}_t",
+        "op": "divide by the collapsed population, extrapolate, multiply back",
+        "transform": {
+          "reduce": [
+            "region"
+          ],
+          "introduce": {
+            "discount_type": 1
+          }
+        },
+        "formula": {
+          "lhs": "c_t",
+          "cases": [
+            {
+              "value": "G^{\\mathrm{agg}}_t \\,/\\, P_t",
+              "when": "t \\le 2099"
+            },
+            {
+              "value": "c_{2099} (1 + g)^{t - 2099}",
+              "when": "t > 2099"
+            }
+          ]
+        }
+      },
+      {
+        "id": "gc",
+        "kind": "data",
+        "concept": "time-series",
+        "label": "global_consumption",
+        "short": "GC",
+        "notes": [
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_global_consumption.nc4."
+        ],
+        "caveats": [
+          "Global consumption depends on the recipe and on the discount type."
+        ],
+        "group": "3.0",
+        "group_title": "Recipe",
+        "level": "D2",
+        "dims": [
+          "ssp",
+          "model",
+          "year",
+          "discount_type"
+        ],
+        "sizes": {
+          "year": 283
+        },
+        "symbol": "G"
+      },
+      {
+        "id": "fit",
+        "kind": "op",
+        "concept": "fit",
+        "label": "fit the damage function",
+        "short": "fit",
+        "notes": [
+          "Formula of synthetic_sector: damages ~ -1 + anomaly + np.power(anomaly, 2) (one of 12 exact strings).",
+          "Pooling: K fits per ssp and model and pools rcp and gcm. M fits per ssp and pools model too. G pools ssp and model too: one fit.",
+          "Global consumption enters through the extrapolation after the last fit year."
+        ],
+        "caveats": [
+          "emission_scenario is the FaIR file's rcp, not the damage rcp."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.fit_type",
+            "line": 4,
+            "value": "ols"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "sectors.synthetic_sector.formula",
+            "line": 42,
+            "value": "damages ~ -1 + anomaly + np.power(anomaly, 2)"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.ext_method",
+            "line": 6,
+            "value": "global_c_ratio"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.ext_subset_end_year",
+            "line": 8,
+            "value": "2099"
+          }
+        ],
+        "group": "4.0",
+        "group_title": "Damage function",
+        "level": "D2",
+        "symbol": "D \\sim f(T, \\beta)",
+        "op": "one fit per year τ on the years τ − 2 to τ + 2",
+        "transform": {
+          "select": {
+            "year": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035,
+              2036,
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046,
+              2047,
+              2048,
+              2049,
+              2050,
+              2051,
+              2052,
+              2053,
+              2054,
+              2055,
+              2056,
+              2057,
+              2058,
+              2059,
+              2060,
+              2061,
+              2062,
+              2063,
+              2064,
+              2065,
+              2066,
+              2067,
+              2068,
+              2069,
+              2070,
+              2071,
+              2072,
+              2073,
+              2074,
+              2075,
+              2076,
+              2077,
+              2078,
+              2079,
+              2080,
+              2081,
+              2082,
+              2083,
+              2084,
+              2085,
+              2086,
+              2087,
+              2088,
+              2089,
+              2090,
+              2091,
+              2092,
+              2093,
+              2094,
+              2095,
+              2096,
+              2097,
+              2098,
+              2099
+            ]
+          },
+          "reduce": [
+            "rcp",
+            "gcm"
+          ]
+        },
+        "formula": {
+          "lhs": "\\beta_{d,s,m,\\tau}",
+          "cases": [
+            {
+              "value": "\\operatorname{fit}(D_{t,\\ldots} \\sim f(T_{t,\\ldots}))",
+              "when": "t_0 \\le \\tau \\le 2099"
+            },
+            {
+              "value": "\\beta_{d,s,m,2099} G_{d,s,m,\\tau} \\,/\\, G_{d,s,m,2099}",
+              "when": "\\tau > 2099"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dfc",
+        "kind": "data",
+        "concept": "model",
+        "label": "damage_function_coefficients",
+        "short": "DF coefficients",
+        "notes": [
+          "One variable per term of the formula.",
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_damage_function_coefficients.nc4."
+        ],
+        "caveats": [
+          "The damage function coefficients depend on the discount type and on the recipe."
+        ],
+        "group": "4.0",
+        "group_title": "Damage function",
+        "level": "D2",
+        "dims": [
+          "year",
+          "ssp",
+          "model",
+          "discount_type"
+        ],
+        "sizes": {
+          "year": 281
+        },
+        "symbol": "\\beta",
+        "format": "nc4"
+      },
+      {
+        "id": "dffit",
+        "kind": "data",
+        "concept": "damage-function",
+        "label": "damage_function_fit",
+        "short": "DF fit",
+        "notes": [
+          "A second output of the fit: f on a grid of anomalies, 100 points. It is not computed from the coefficients in a separate step.",
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_damage_function_fit.nc4."
+        ],
+        "group": "4.0",
+        "group_title": "Damage function",
+        "level": "D2",
+        "dims": [
+          "year",
+          "ssp",
+          "model",
+          "discount_type"
+        ],
+        "sizes": {
+          "year": 281
+        },
+        "symbol": "f(z, \\beta)",
+        "format": "nc4"
+      },
+      {
+        "id": "fair",
+        "kind": "external",
+        "concept": "climate-pulse",
+        "label": "FaIR temperatures · fair_temps_sims.nc4",
+        "short": "FaIR",
+        "notes": [
+          "pulse_temperature has pulse_year. medianparams_{control,pulse}_* have no simulation. *_gmsl analogues come with gmsl_fair_path.",
+          "The FaIR file calls the emission scenario rcp. The plan calls it emission_scenario. It is not the rcp of the damages."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "AR6_ssp_climate.gmst_fair_path",
+            "line": 35,
+            "value": "climate/fair_temps_sims.nc4"
+          }
+        ],
+        "group": "5.0",
+        "group_title": "Climate pulse",
+        "level": "D1",
+        "dims": [
+          "gas",
+          "simulation",
+          "emission_scenario",
+          "year",
+          "pulse_year"
+        ],
+        "variables": [
+          "control_temperature",
+          "pulse_temperature"
+        ],
+        "produced_by": [
+          {
+            "title": "made-up FaIR temperatures",
+            "by": "synthetic",
+            "note": "Made up for this example."
+          }
+        ],
+        "system": "FaIR"
+      },
+      {
+        "id": "fair_prep",
+        "kind": "op",
+        "concept": "select",
+        "label": "rebase FaIR temperatures, select gas and scenario",
+        "short": "FaIR selection",
+        "notes": [
+          "The pulse year is selected and the dimension is removed. Years are cut to the pulse year to 2300."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "AR6_ssp_climate.base_period",
+            "line": 37,
+            "value": "[2001, 2010]"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "AR6_ssp_climate.gases",
+            "line": 39,
+            "value": "[CO2_Fossil]",
+            "dim": "gas"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "AR6_ssp_climate.emission_scenarios",
+            "line": 38,
+            "value": "[ssp245, ssp370]",
+            "dim": "emission_scenario"
+          },
+          {
+            "file": "run.synthetic.call.yaml",
+            "key": "pulse_years",
+            "line": 4,
+            "value": "[2020]",
+            "argument": true
+          }
+        ],
+        "group": "5.0",
+        "group_title": "Climate pulse",
+        "level": "D1",
+        "symbol": "T \\mid_{j,\\,e}",
+        "op": "rebase to base_period, cut to the pulse year to 2300, select gases, scenarios and the pulse year",
+        "transform": {
+          "select": {
+            "pulse_year": 2020,
+            "year": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035,
+              2036,
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046,
+              2047,
+              2048,
+              2049,
+              2050,
+              2051,
+              2052,
+              2053,
+              2054,
+              2055,
+              2056,
+              2057,
+              2058,
+              2059,
+              2060,
+              2061,
+              2062,
+              2063,
+              2064,
+              2065,
+              2066,
+              2067,
+              2068,
+              2069,
+              2070,
+              2071,
+              2072,
+              2073,
+              2074,
+              2075,
+              2076,
+              2077,
+              2078,
+              2079,
+              2080,
+              2081,
+              2082,
+              2083,
+              2084,
+              2085,
+              2086,
+              2087,
+              2088,
+              2089,
+              2090,
+              2091,
+              2092,
+              2093,
+              2094,
+              2095,
+              2096,
+              2097,
+              2098,
+              2099,
+              2100,
+              2101,
+              2102,
+              2103,
+              2104,
+              2105,
+              2106,
+              2107,
+              2108,
+              2109,
+              2110,
+              2111,
+              2112,
+              2113,
+              2114,
+              2115,
+              2116,
+              2117,
+              2118,
+              2119,
+              2120,
+              2121,
+              2122,
+              2123,
+              2124,
+              2125,
+              2126,
+              2127,
+              2128,
+              2129,
+              2130,
+              2131,
+              2132,
+              2133,
+              2134,
+              2135,
+              2136,
+              2137,
+              2138,
+              2139,
+              2140,
+              2141,
+              2142,
+              2143,
+              2144,
+              2145,
+              2146,
+              2147,
+              2148,
+              2149,
+              2150,
+              2151,
+              2152,
+              2153,
+              2154,
+              2155,
+              2156,
+              2157,
+              2158,
+              2159,
+              2160,
+              2161,
+              2162,
+              2163,
+              2164,
+              2165,
+              2166,
+              2167,
+              2168,
+              2169,
+              2170,
+              2171,
+              2172,
+              2173,
+              2174,
+              2175,
+              2176,
+              2177,
+              2178,
+              2179,
+              2180,
+              2181,
+              2182,
+              2183,
+              2184,
+              2185,
+              2186,
+              2187,
+              2188,
+              2189,
+              2190,
+              2191,
+              2192,
+              2193,
+              2194,
+              2195,
+              2196,
+              2197,
+              2198,
+              2199,
+              2200,
+              2201,
+              2202,
+              2203,
+              2204,
+              2205,
+              2206,
+              2207,
+              2208,
+              2209,
+              2210,
+              2211,
+              2212,
+              2213,
+              2214,
+              2215,
+              2216,
+              2217,
+              2218,
+              2219,
+              2220,
+              2221,
+              2222,
+              2223,
+              2224,
+              2225,
+              2226,
+              2227,
+              2228,
+              2229,
+              2230,
+              2231,
+              2232,
+              2233,
+              2234,
+              2235,
+              2236,
+              2237,
+              2238,
+              2239,
+              2240,
+              2241,
+              2242,
+              2243,
+              2244,
+              2245,
+              2246,
+              2247,
+              2248,
+              2249,
+              2250,
+              2251,
+              2252,
+              2253,
+              2254,
+              2255,
+              2256,
+              2257,
+              2258,
+              2259,
+              2260,
+              2261,
+              2262,
+              2263,
+              2264,
+              2265,
+              2266,
+              2267,
+              2268,
+              2269,
+              2270,
+              2271,
+              2272,
+              2273,
+              2274,
+              2275,
+              2276,
+              2277,
+              2278,
+              2279,
+              2280,
+              2281,
+              2282,
+              2283,
+              2284,
+              2285,
+              2286,
+              2287,
+              2288,
+              2289,
+              2290,
+              2291,
+              2292,
+              2293,
+              2294,
+              2295,
+              2296,
+              2297,
+              2298,
+              2299,
+              2300
+            ],
+            "gas": [
+              "CO2_Fossil"
+            ],
+            "emission_scenario": [
+              "ssp245",
+              "ssp370"
+            ]
+          }
+        }
+      },
+      {
+        "id": "conversion",
+        "kind": "data",
+        "concept": "array-store",
+        "label": "Pulse conversion · conversion.nc4",
+        "short": "conversion",
+        "notes": [
+          "Damages per pulse unit. In the test file it is 1/1e9 · 12.011/44.0098, an attribute."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "AR6_ssp_climate.damages_pulse_conversion_path",
+            "line": 36,
+            "value": "climate/conversion.nc4"
+          }
+        ],
+        "group": "1.0",
+        "group_title": "Ingest",
+        "dims": [
+          "gas"
+        ],
+        "symbol": "\\kappa",
+        "produced_by": [
+          {
+            "title": "made-up pulse conversion",
+            "by": "synthetic",
+            "note": "Made up for this example."
+          }
+        ]
+      },
+      {
+        "id": "dam_fair",
+        "kind": "op",
+        "concept": "transform",
+        "label": "damages at the FaIR temperatures",
+        "short": "damages under FaIR",
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "sectors.synthetic_sector.formula",
+            "line": 42,
+            "value": "damages ~ -1 + anomaly + np.power(anomaly, 2)"
+          }
+        ],
+        "group": "5.0",
+        "group_title": "Climate pulse",
+        "level": "D2",
+        "symbol": "f(T, \\beta)",
+        "op": "the damage function at the control and pulse temperatures",
+        "formula": "F^{\\pi}_{d,s,m,t,j,n,e} = f(T^{\\pi}_{j,n,e,t}, \\beta_{d,s,m,t})"
+      },
+      {
+        "id": "cons",
+        "kind": "op",
+        "concept": "transform",
+        "label": "consumption net of damages, Weitzman bottom code",
+        "short": "consumption",
+        "notes": [
+          "Weitzman bottom coding: the threshold is p · GC if p ≤ 1, and p otherwise, with p the weitzman_parameter value. The power keeps the sign.",
+          "Years from the pulse year to 2300. For M, model is one string label. For G, ssp and model are one string label each (inferred)."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.weitzman_parameter",
+            "line": 11,
+            "value": "[0.1, 0.5]",
+            "dim": "weitzman_parameter"
+          }
+        ],
+        "group": "5.0",
+        "group_title": "Climate pulse",
+        "level": "D2",
+        "symbol": "W_w(G - F)",
+        "op": "global consumption minus damages, Weitzman bottom coding",
+        "transform": {
+          "select": {
+            "year": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035,
+              2036,
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046,
+              2047,
+              2048,
+              2049,
+              2050,
+              2051,
+              2052,
+              2053,
+              2054,
+              2055,
+              2056,
+              2057,
+              2058,
+              2059,
+              2060,
+              2061,
+              2062,
+              2063,
+              2064,
+              2065,
+              2066,
+              2067,
+              2068,
+              2069,
+              2070,
+              2071,
+              2072,
+              2073,
+              2074,
+              2075,
+              2076,
+              2077,
+              2078,
+              2079,
+              2080,
+              2081,
+              2082,
+              2083,
+              2084,
+              2085,
+              2086,
+              2087,
+              2088,
+              2089,
+              2090,
+              2091,
+              2092,
+              2093,
+              2094,
+              2095,
+              2096,
+              2097,
+              2098,
+              2099,
+              2100,
+              2101,
+              2102,
+              2103,
+              2104,
+              2105,
+              2106,
+              2107,
+              2108,
+              2109,
+              2110,
+              2111,
+              2112,
+              2113,
+              2114,
+              2115,
+              2116,
+              2117,
+              2118,
+              2119,
+              2120,
+              2121,
+              2122,
+              2123,
+              2124,
+              2125,
+              2126,
+              2127,
+              2128,
+              2129,
+              2130,
+              2131,
+              2132,
+              2133,
+              2134,
+              2135,
+              2136,
+              2137,
+              2138,
+              2139,
+              2140,
+              2141,
+              2142,
+              2143,
+              2144,
+              2145,
+              2146,
+              2147,
+              2148,
+              2149,
+              2150,
+              2151,
+              2152,
+              2153,
+              2154,
+              2155,
+              2156,
+              2157,
+              2158,
+              2159,
+              2160,
+              2161,
+              2162,
+              2163,
+              2164,
+              2165,
+              2166,
+              2167,
+              2168,
+              2169,
+              2170,
+              2171,
+              2172,
+              2173,
+              2174,
+              2175,
+              2176,
+              2177,
+              2178,
+              2179,
+              2180,
+              2181,
+              2182,
+              2183,
+              2184,
+              2185,
+              2186,
+              2187,
+              2188,
+              2189,
+              2190,
+              2191,
+              2192,
+              2193,
+              2194,
+              2195,
+              2196,
+              2197,
+              2198,
+              2199,
+              2200,
+              2201,
+              2202,
+              2203,
+              2204,
+              2205,
+              2206,
+              2207,
+              2208,
+              2209,
+              2210,
+              2211,
+              2212,
+              2213,
+              2214,
+              2215,
+              2216,
+              2217,
+              2218,
+              2219,
+              2220,
+              2221,
+              2222,
+              2223,
+              2224,
+              2225,
+              2226,
+              2227,
+              2228,
+              2229,
+              2230,
+              2231,
+              2232,
+              2233,
+              2234,
+              2235,
+              2236,
+              2237,
+              2238,
+              2239,
+              2240,
+              2241,
+              2242,
+              2243,
+              2244,
+              2245,
+              2246,
+              2247,
+              2248,
+              2249,
+              2250,
+              2251,
+              2252,
+              2253,
+              2254,
+              2255,
+              2256,
+              2257,
+              2258,
+              2259,
+              2260,
+              2261,
+              2262,
+              2263,
+              2264,
+              2265,
+              2266,
+              2267,
+              2268,
+              2269,
+              2270,
+              2271,
+              2272,
+              2273,
+              2274,
+              2275,
+              2276,
+              2277,
+              2278,
+              2279,
+              2280,
+              2281,
+              2282,
+              2283,
+              2284,
+              2285,
+              2286,
+              2287,
+              2288,
+              2289,
+              2290,
+              2291,
+              2292,
+              2293,
+              2294,
+              2295,
+              2296,
+              2297,
+              2298,
+              2299,
+              2300
+            ]
+          },
+          "introduce": {
+            "weitzman_parameter": 2
+          }
+        },
+        "formula": "C^{\\pi}_{w,d,s,m,t,j,n,e} = W_w(G_{d,s,m,t} - F^{\\pi}_{d,s,m,t,j,n,e})"
+      },
+      {
+        "id": "c_ctl",
+        "kind": "data",
+        "concept": "array-store",
+        "label": "global_consumption_no_pulse",
+        "short": "C ctl",
+        "notes": [
+          "no_pulse means the FaIR control. It includes climate damages.",
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_global_consumption_no_pulse.nc4."
+        ],
+        "group": "5.0",
+        "group_title": "Climate pulse",
+        "level": "D2",
+        "symbol": "C^{\\mathrm{ctl}}",
+        "format": "nc4"
+      },
+      {
+        "id": "c_pulse",
+        "kind": "data",
+        "concept": "array-store",
+        "label": "global_consumption_pulse",
+        "short": "C pulse",
+        "notes": [
+          "Not written: global_consumption_pulse is not in global_parameters.save_files."
+        ],
+        "group": "5.0",
+        "group_title": "Climate pulse",
+        "level": "D2",
+        "symbol": "C^{\\mathrm{pulse}}",
+        "format": "nc4"
+      },
+      {
+        "id": "md",
+        "kind": "op",
+        "concept": "statistic",
+        "label": "marginal damages: control minus pulse, per tonne",
+        "short": "marginal damages",
+        "notes": [
+          "fair_dims is the set of FaIR dimensions aggregated, default simulation.",
+          "median_params reads medianparams_{control,pulse}_*. With more than one fair dimension the code takes a mean over them, although the docstring forbids it. The result is copied over w.",
+          "median is not part of this step."
+        ],
+        "caveats": [
+          "ce takes the certainty equivalent first and the difference second.",
+          "median_params uses no consumption and no Weitzman step."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.fair_aggregation",
+            "line": 12,
+            "value": "[ce, mean, median_params]",
+            "dim": "fair_aggregation"
+          }
+        ],
+        "group": "5.0",
+        "group_title": "Climate pulse",
+        "level": "D3",
+        "symbol": "\\mathcal{A}_{a;n}",
+        "op": "aggregate over the FaIR simulations, one case per fair_aggregation",
+        "transform": {
+          "reduce": [
+            "simulation"
+          ],
+          "introduce": {
+            "fair_aggregation": 3
+          }
+        },
+        "formula": {
+          "lhs": "\\mathrm{MD}_{a,w,d,s,m,t,j,e}",
+          "cases": [
+            {
+              "value": "\\kappa_j (\\operatorname{CE}_n C^{\\mathrm{ctl}} - \\operatorname{CE}_n C^{\\mathrm{pulse}})",
+              "when": "a = \\mathrm{ce}"
+            },
+            {
+              "value": "\\kappa_j (\\operatorname{mean}_n C^{\\mathrm{ctl}} - \\operatorname{mean}_n C^{\\mathrm{pulse}})",
+              "when": "a \\in \\{\\mathrm{mean}\\}"
+            },
+            {
+              "value": "\\kappa_j (f(T^{\\mathrm{pulse,med}}, \\beta) - f(T^{\\mathrm{ctl,med}}, \\beta))",
+              "when": "a = \\mathrm{median_params}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mdo",
+        "kind": "data",
+        "concept": "marginal-damages",
+        "label": "marginal_damages",
+        "short": "marginal damages",
+        "notes": [
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_marginal_damages.nc4."
+        ],
+        "group": "5.0",
+        "group_title": "Climate pulse",
+        "level": "D3",
+        "symbol": "\\mathrm{MD}",
+        "format": "nc4"
+      },
+      {
+        "id": "dfac",
+        "kind": "op",
+        "concept": "discount",
+        "label": "discount factors of the discount type",
+        "short": "discount factors",
+        "notes": [
+          "$\\delta(c)_t = (c_{t_0} / c_t)^{\\eta} / \\prod_{u=t_0}^{t} (1 + \\rho')$ for t from the pulse year to ext_end_year. $\\rho' = \\rho$ when discrete_discounting, else $\\exp(\\rho) - 1$.",
+          "$P = \\sum_r L^{c}$, held after 2099. $\\bar{P}$ is its mean over fair_dims when there is more than one. $c^{\\mathrm{nr}}$ is the naive_ramsey series.",
+          "Constant types have no factor array. The SCC step recomputes the factors with the aggregation of the marginal damages.",
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_discount_factors.nc4."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.discrete_discounting",
+            "line": 5,
+            "value": "true"
+          },
+          {
+            "file": "run.synthetic.call.yaml",
+            "key": "eta_rhos",
+            "line": 7,
+            "value": "[[1.421158116, 0.00461878399]]",
+            "argument": true
+          }
+        ],
+        "group": "6.0",
+        "group_title": "SCC",
+        "level": "D3",
+        "symbol": "\\delta",
+        "op": "discount factors of the Ramsey and GWR types",
+        "transform": {
+          "select": {
+            "year": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035,
+              2036,
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046,
+              2047,
+              2048,
+              2049,
+              2050,
+              2051,
+              2052,
+              2053,
+              2054,
+              2055,
+              2056,
+              2057,
+              2058,
+              2059,
+              2060,
+              2061,
+              2062,
+              2063,
+              2064,
+              2065,
+              2066,
+              2067,
+              2068,
+              2069,
+              2070,
+              2071,
+              2072,
+              2073,
+              2074,
+              2075,
+              2076,
+              2077,
+              2078,
+              2079,
+              2080,
+              2081,
+              2082,
+              2083,
+              2084,
+              2085,
+              2086,
+              2087,
+              2088,
+              2089,
+              2090,
+              2091,
+              2092,
+              2093,
+              2094,
+              2095,
+              2096,
+              2097,
+              2098,
+              2099,
+              2100,
+              2101,
+              2102,
+              2103,
+              2104,
+              2105,
+              2106,
+              2107,
+              2108,
+              2109,
+              2110,
+              2111,
+              2112,
+              2113,
+              2114,
+              2115,
+              2116,
+              2117,
+              2118,
+              2119,
+              2120,
+              2121,
+              2122,
+              2123,
+              2124,
+              2125,
+              2126,
+              2127,
+              2128,
+              2129,
+              2130,
+              2131,
+              2132,
+              2133,
+              2134,
+              2135,
+              2136,
+              2137,
+              2138,
+              2139,
+              2140,
+              2141,
+              2142,
+              2143,
+              2144,
+              2145,
+              2146,
+              2147,
+              2148,
+              2149,
+              2150,
+              2151,
+              2152,
+              2153,
+              2154,
+              2155,
+              2156,
+              2157,
+              2158,
+              2159,
+              2160,
+              2161,
+              2162,
+              2163,
+              2164,
+              2165,
+              2166,
+              2167,
+              2168,
+              2169,
+              2170,
+              2171,
+              2172,
+              2173,
+              2174,
+              2175,
+              2176,
+              2177,
+              2178,
+              2179,
+              2180,
+              2181,
+              2182,
+              2183,
+              2184,
+              2185,
+              2186,
+              2187,
+              2188,
+              2189,
+              2190,
+              2191,
+              2192,
+              2193,
+              2194,
+              2195,
+              2196,
+              2197,
+              2198,
+              2199,
+              2200,
+              2201,
+              2202,
+              2203,
+              2204,
+              2205,
+              2206,
+              2207,
+              2208,
+              2209,
+              2210,
+              2211,
+              2212,
+              2213,
+              2214,
+              2215,
+              2216,
+              2217,
+              2218,
+              2219,
+              2220,
+              2221,
+              2222,
+              2223,
+              2224,
+              2225,
+              2226,
+              2227,
+              2228,
+              2229,
+              2230,
+              2231,
+              2232,
+              2233,
+              2234,
+              2235,
+              2236,
+              2237,
+              2238,
+              2239,
+              2240,
+              2241,
+              2242,
+              2243,
+              2244,
+              2245,
+              2246,
+              2247,
+              2248,
+              2249,
+              2250,
+              2251,
+              2252,
+              2253,
+              2254,
+              2255,
+              2256,
+              2257,
+              2258,
+              2259,
+              2260,
+              2261,
+              2262,
+              2263,
+              2264,
+              2265,
+              2266,
+              2267,
+              2268,
+              2269,
+              2270,
+              2271,
+              2272,
+              2273,
+              2274,
+              2275,
+              2276,
+              2277,
+              2278,
+              2279,
+              2280,
+              2281,
+              2282,
+              2283,
+              2284,
+              2285,
+              2286,
+              2287,
+              2288,
+              2289,
+              2290,
+              2291,
+              2292,
+              2293,
+              2294,
+              2295,
+              2296,
+              2297,
+              2298,
+              2299,
+              2300
+            ]
+          },
+          "reduce": [
+            "region",
+            "simulation"
+          ],
+          "introduce": {
+            "fair_aggregation": 3
+          }
+        },
+        "formula": {
+          "lhs": "\\delta_{a,t,\\ldots}",
+          "cases": [
+            {
+              "value": "\\delta(c^{\\mathrm{nc}})",
+              "when": "naive_ramsey, naive_gwr"
+            },
+            {
+              "value": "\\operatorname{mean}_{s,m} \\delta(c^{\\mathrm{nr}})",
+              "when": "gwr_gwr"
+            },
+            {
+              "value": "\\delta(\\operatorname{CE}_n C^{\\mathrm{ctl}} \\,/\\, \\bar{P})",
+              "when": "euler types, aggregation ce"
+            },
+            {
+              "value": "\\delta(\\operatorname{mean}_n C^{\\mathrm{ctl}} \\,/\\, \\bar{P})",
+              "when": "euler types, aggregation mean"
+            },
+            {
+              "value": "\\operatorname{mean}_n \\delta(C^{\\mathrm{ctl}} \\,/\\, P)",
+              "when": "euler types, aggregation gwr_mean"
+            },
+            {
+              "value": "\\delta((G - f(T^{\\mathrm{ctl,med}}, \\beta)) \\,/\\, \\bar{P})",
+              "when": "euler types, aggregation median_params"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pv",
+        "kind": "op",
+        "concept": "discount",
+        "label": "discounted sum of marginal damages",
+        "short": "present value",
+        "notes": [
+          "k is one of 0.01, 0.015, 0.02, 0.025, 0.03, 0.05.",
+          "Runs when order is scc and global_parameters.fair_aggregation is not empty, under both fit types (main_recipe.py:324-331). It runs next to the uncollapsed SCCs. It does not replace them."
+        ],
+        "caveats": [
+          "Constant types add discrate (6 values) and have no factor file."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.fit_type",
+            "line": 4,
+            "value": "ols"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.fair_aggregation",
+            "line": 12,
+            "value": "[ce, mean, median_params]"
+          }
+        ],
+        "group": "6.0",
+        "group_title": "SCC",
+        "level": "D3",
+        "symbol": "\\sum_{t \\ge t_0}",
+        "op": "sum over years of factor times marginal damages",
+        "transform": {
+          "reduce": [
+            "year"
+          ]
+        },
+        "formula": {
+          "lhs": "\\mathrm{SCC}_{a,\\ldots}",
+          "cases": [
+            {
+              "value": "\\sum_{t \\ge t_0} \\delta_{a,t,\\ldots} \\mathrm{MD}_{a,t,\\ldots}",
+              "when": "Ramsey and GWR types"
+            },
+            {
+              "value": "\\sum_{t \\ge t_0} (1 + k)^{-(t - t_0)} \\mathrm{MD}_{a,t,\\ldots}",
+              "when": "constant types, discrete_discounting true"
+            },
+            {
+              "value": "\\sum_{t \\ge t_0} \\exp(-k (t - t_0)) \\mathrm{MD}_{a,t,\\ldots}",
+              "when": "constant types, discrete_discounting false"
+            }
+          ]
+        }
+      },
+      {
+        "id": "scc",
+        "kind": "data",
+        "concept": "scc",
+        "label": "scc",
+        "short": "SCC",
+        "notes": [
+          "The marginal-damage aggregations. fair_aggregation does not list median, so the median of the uncollapsed SCCs is not computed.",
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_scc.nc4."
+        ],
+        "group": "6.0",
+        "group_title": "SCC",
+        "level": "D3",
+        "dims": [
+          "fair_aggregation",
+          "weitzman_parameter",
+          "discount_type",
+          "ssp",
+          "model",
+          "gas",
+          "emission_scenario"
+        ],
+        "sizes": {
+          "fair_aggregation": 3
+        },
+        "symbol": "\\mathrm{SCC}",
+        "format": "nc4"
+      },
+      {
+        "id": "umd",
+        "kind": "op",
+        "concept": "difference",
+        "label": "marginal damages per simulation",
+        "short": "uncollapsed MD",
+        "notes": [
+          "fair_aggregation is uncollapsed.",
+          "Runs unless global_parameters.fit_type is quantreg (main_recipe.py:324, 332-335).",
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_uncollapsed_marginal_damages.nc4."
+        ],
+        "group": "6.0",
+        "group_title": "SCC",
+        "level": "D2",
+        "symbol": "\\kappa(C^{\\mathrm{ctl}} - C^{\\mathrm{pulse}})",
+        "op": "difference per FaIR simulation, times the conversion",
+        "transform": {
+          "introduce": {
+            "fair_aggregation": 1
+          }
+        },
+        "formula": "\\mathrm{MD}^{\\mathrm{unc}}_{w,d,s,m,t,j,n,e} = \\kappa_j (C^{\\mathrm{ctl}} - C^{\\mathrm{pulse}})"
+      },
+      {
+        "id": "udfac",
+        "kind": "op",
+        "concept": "discount",
+        "label": "discount factors per simulation",
+        "short": "uncollapsed factors",
+        "notes": [
+          "Written for every type, also the constant and naive types.",
+          "Added by the plan. The note draws these factors as a mode of the discount factors."
+        ],
+        "group": "6.0",
+        "group_title": "SCC",
+        "level": "D2",
+        "symbol": "\\delta(C^{\\mathrm{ctl}} \\,/\\, P)",
+        "op": "discount factors of consumption per simulation",
+        "transform": {
+          "reduce": [
+            "region"
+          ]
+        },
+        "formula": "\\delta^{\\mathrm{unc}}_{w,d,s,m,t,j,n,e} = \\delta(C^{\\mathrm{ctl}} \\,/\\, P)"
+      },
+      {
+        "id": "udf",
+        "kind": "data",
+        "concept": "array-store",
+        "label": "uncollapsed_discount_factors",
+        "short": "uncollapsed DF",
+        "notes": [
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_uncollapsed_discount_factors.nc4."
+        ],
+        "group": "6.0",
+        "group_title": "SCC",
+        "level": "D2",
+        "format": "nc4"
+      },
+      {
+        "id": "upv",
+        "kind": "op",
+        "concept": "discount",
+        "label": "discounted sum per simulation",
+        "short": "uncollapsed PV",
+        "notes": [
+          "The factor is computed for the case uncollapsed. It is not read from the uncollapsed discount factors.",
+          "Added by the plan. The note writes the uncollapsed SCCs as a data node that reduces t.",
+          "Runs unless global_parameters.fit_type is quantreg. Under quantreg it runs only when median is in global_parameters.fair_aggregation, for the median (main_recipe.py:324, 326, 1080-1081). It runs next to calculate_scc."
+        ],
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.fit_type",
+            "line": 4,
+            "value": "ols"
+          },
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.fair_aggregation",
+            "line": 12,
+            "value": "[ce, mean, median_params]"
+          }
+        ],
+        "group": "6.0",
+        "group_title": "SCC",
+        "level": "D2",
+        "symbol": "\\sum_{t \\ge t_0} \\delta(C^{\\mathrm{ctl}} / \\sum_r L)\\, \\mathrm{umd}",
+        "op": "sum over years per simulation of the factor of the type times marginal damages",
+        "transform": {
+          "select": {
+            "year": [
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035,
+              2036,
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046,
+              2047,
+              2048,
+              2049,
+              2050,
+              2051,
+              2052,
+              2053,
+              2054,
+              2055,
+              2056,
+              2057,
+              2058,
+              2059,
+              2060,
+              2061,
+              2062,
+              2063,
+              2064,
+              2065,
+              2066,
+              2067,
+              2068,
+              2069,
+              2070,
+              2071,
+              2072,
+              2073,
+              2074,
+              2075,
+              2076,
+              2077,
+              2078,
+              2079,
+              2080,
+              2081,
+              2082,
+              2083,
+              2084,
+              2085,
+              2086,
+              2087,
+              2088,
+              2089,
+              2090,
+              2091,
+              2092,
+              2093,
+              2094,
+              2095,
+              2096,
+              2097,
+              2098,
+              2099,
+              2100,
+              2101,
+              2102,
+              2103,
+              2104,
+              2105,
+              2106,
+              2107,
+              2108,
+              2109,
+              2110,
+              2111,
+              2112,
+              2113,
+              2114,
+              2115,
+              2116,
+              2117,
+              2118,
+              2119,
+              2120,
+              2121,
+              2122,
+              2123,
+              2124,
+              2125,
+              2126,
+              2127,
+              2128,
+              2129,
+              2130,
+              2131,
+              2132,
+              2133,
+              2134,
+              2135,
+              2136,
+              2137,
+              2138,
+              2139,
+              2140,
+              2141,
+              2142,
+              2143,
+              2144,
+              2145,
+              2146,
+              2147,
+              2148,
+              2149,
+              2150,
+              2151,
+              2152,
+              2153,
+              2154,
+              2155,
+              2156,
+              2157,
+              2158,
+              2159,
+              2160,
+              2161,
+              2162,
+              2163,
+              2164,
+              2165,
+              2166,
+              2167,
+              2168,
+              2169,
+              2170,
+              2171,
+              2172,
+              2173,
+              2174,
+              2175,
+              2176,
+              2177,
+              2178,
+              2179,
+              2180,
+              2181,
+              2182,
+              2183,
+              2184,
+              2185,
+              2186,
+              2187,
+              2188,
+              2189,
+              2190,
+              2191,
+              2192,
+              2193,
+              2194,
+              2195,
+              2196,
+              2197,
+              2198,
+              2199,
+              2200,
+              2201,
+              2202,
+              2203,
+              2204,
+              2205,
+              2206,
+              2207,
+              2208,
+              2209,
+              2210,
+              2211,
+              2212,
+              2213,
+              2214,
+              2215,
+              2216,
+              2217,
+              2218,
+              2219,
+              2220,
+              2221,
+              2222,
+              2223,
+              2224,
+              2225,
+              2226,
+              2227,
+              2228,
+              2229,
+              2230,
+              2231,
+              2232,
+              2233,
+              2234,
+              2235,
+              2236,
+              2237,
+              2238,
+              2239,
+              2240,
+              2241,
+              2242,
+              2243,
+              2244,
+              2245,
+              2246,
+              2247,
+              2248,
+              2249,
+              2250,
+              2251,
+              2252,
+              2253,
+              2254,
+              2255,
+              2256,
+              2257,
+              2258,
+              2259,
+              2260,
+              2261,
+              2262,
+              2263,
+              2264,
+              2265,
+              2266,
+              2267,
+              2268,
+              2269,
+              2270,
+              2271,
+              2272,
+              2273,
+              2274,
+              2275,
+              2276,
+              2277,
+              2278,
+              2279,
+              2280,
+              2281,
+              2282,
+              2283,
+              2284,
+              2285,
+              2286,
+              2287,
+              2288,
+              2289,
+              2290,
+              2291,
+              2292,
+              2293,
+              2294,
+              2295,
+              2296,
+              2297,
+              2298,
+              2299,
+              2300
+            ]
+          },
+          "reduce": [
+            "year",
+            "region"
+          ]
+        },
+        "formula": {
+          "lhs": "\\mathrm{SCC}^{\\mathrm{unc}}_{\\ldots}",
+          "cases": [
+            {
+              "value": "\\sum_{t \\ge t_0} (1 + k)^{-(t - t_0)} \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}",
+              "when": "constant types, discrete_discounting true"
+            },
+            {
+              "value": "\\sum_{t \\ge t_0} \\exp(-k (t - t_0)) \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}",
+              "when": "constant types, discrete_discounting false"
+            },
+            {
+              "value": "\\sum_{t \\ge t_0} \\delta(c^{\\mathrm{nc}})_t \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}",
+              "when": "naive_ramsey, naive_gwr"
+            },
+            {
+              "value": "\\sum_{t \\ge t_0} \\operatorname{mean}_{s,m} \\delta(c^{\\mathrm{nr}})_t \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}",
+              "when": "gwr_gwr"
+            },
+            {
+              "value": "\\sum_{t \\ge t_0} \\delta(C^{\\mathrm{ctl}} \\,/\\, P)_t \\mathrm{MD}^{\\mathrm{unc}}_{t,\\ldots}",
+              "when": "euler types, aggregation uncollapsed"
+            }
+          ]
+        }
+      },
+      {
+        "id": "usc",
+        "kind": "data",
+        "concept": "scc",
+        "label": "uncollapsed_sccs",
+        "short": "uncollapsed SCC",
+        "notes": [
+          "Written as results/AR6_ssp/synthetic_sector/2020/unmasked[/fair_collapsed_<dims>]/risk_aversion_euler_ramsey_eta1.421158116_rho0.00461878399_uncollapsed_sccs.nc4."
+        ],
+        "group": "6.0",
+        "group_title": "SCC",
+        "level": "D2",
+        "format": "nc4"
+      },
+      {
+        "id": "recipe_adding_up",
+        "kind": "op",
+        "concept": "recipe-adding-up",
+        "label": "recipe adding_up",
+        "short": "adding_up",
+        "symbol": "\\mathcal{D}_r",
+        "op": "Baseline",
+        "needs": [
+          "the adding_up cc and no_cc reduced files, made with eta None"
+        ]
+      },
+      {
+        "id": "recipe_risk_aversion",
+        "kind": "op",
+        "concept": "recipe-risk-aversion",
+        "label": "recipe risk_aversion",
+        "short": "risk_aversion",
+        "config": [
+          {
+            "file": "run.synthetic.call.yaml",
+            "key": "menu_discs",
+            "line": 5,
+            "value": "risk_aversion",
+            "argument": true
+          }
+        ],
+        "symbol": "\\mathcal{D}_r",
+        "op": "RiskAversionRecipe",
+        "needs": [
+          "the risk_aversion cc and no_cc reduced files at this eta"
+        ]
+      },
+      {
+        "id": "recipe_equity",
+        "kind": "op",
+        "concept": "recipe-equity",
+        "label": "recipe equity",
+        "short": "equity",
+        "symbol": "\\mathcal{D}_r",
+        "op": "EquityRecipe",
+        "needs": [
+          "the risk_aversion cc and no_cc reduced files at this eta"
+        ]
+      },
+      {
+        "id": "prep_adding_up",
+        "kind": "op",
+        "concept": "recipe-adding-up",
+        "label": "reduce_damages · adding_up",
+        "short": "adding_up",
+        "symbol": "\\mathcal{R}_b",
+        "needs": [
+          "eta None"
+        ]
+      },
+      {
+        "id": "prep_risk_aversion",
+        "kind": "op",
+        "concept": "recipe-risk-aversion",
+        "label": "reduce_damages · risk_aversion",
+        "short": "risk_aversion",
+        "symbol": "\\mathcal{R}_b",
+        "needs": [
+          "no quantreg",
+          "the eta of the menu run"
+        ]
+      },
+      {
+        "id": "dt_constant",
+        "kind": "op",
+        "concept": "discount",
+        "label": "constant",
+        "short": "constant · K",
+        "notes": [
+          "No factor array. Adds discrate with six rates."
+        ],
+        "symbol": "\\delta"
+      },
+      {
+        "id": "dt_constant_model_collapsed",
+        "kind": "op",
+        "concept": "discount",
+        "label": "constant_model_collapsed",
+        "short": "constant_model_collapsed · M",
+        "notes": [
+          "No factor array. Adds discrate with six rates."
+        ],
+        "symbol": "\\delta"
+      },
+      {
+        "id": "dt_constant_gwr",
+        "kind": "op",
+        "concept": "discount",
+        "label": "constant_gwr",
+        "short": "constant_gwr · G",
+        "notes": [
+          "No factor array. Adds discrate with six rates.",
+          "Collapses like the gwr types, since its name contains gwr."
+        ],
+        "symbol": "\\delta"
+      },
+      {
+        "id": "dt_naive_ramsey",
+        "kind": "op",
+        "concept": "discount",
+        "label": "naive_ramsey",
+        "short": "naive_ramsey · K",
+        "symbol": "\\delta"
+      },
+      {
+        "id": "dt_euler_ramsey",
+        "kind": "op",
+        "concept": "discount",
+        "label": "euler_ramsey",
+        "short": "euler_ramsey · K",
+        "config": [
+          {
+            "file": "run.synthetic.call.yaml",
+            "key": "menu_discs",
+            "line": 5,
+            "value": "euler_ramsey",
+            "argument": true
+          }
+        ],
+        "symbol": "\\delta"
+      },
+      {
+        "id": "dt_naive_gwr",
+        "kind": "op",
+        "concept": "discount",
+        "label": "naive_gwr",
+        "short": "naive_gwr · G",
+        "symbol": "\\delta"
+      },
+      {
+        "id": "dt_euler_gwr",
+        "kind": "op",
+        "concept": "discount",
+        "label": "euler_gwr",
+        "short": "euler_gwr · G",
+        "symbol": "\\delta"
+      },
+      {
+        "id": "dt_gwr_gwr",
+        "kind": "op",
+        "concept": "discount",
+        "label": "gwr_gwr",
+        "short": "gwr_gwr · G",
+        "symbol": "\\delta"
+      },
+      {
+        "id": "fit_ols",
+        "kind": "op",
+        "concept": "fit",
+        "label": "fit_type ols",
+        "short": "ols",
+        "config": [
+          {
+            "file": "run.synthetic.yaml",
+            "key": "global_parameters.fit_type",
+            "line": 4,
+            "value": "ols"
+          }
+        ],
+        "symbol": "\\operatorname{fit}",
+        "op": "ordinary least squares"
+      },
+      {
+        "id": "fit_quantreg",
+        "kind": "op",
+        "concept": "fit",
+        "label": "fit_type quantreg",
+        "short": "quantreg",
+        "notes": [
+          "Changes the SCC path: full_uncertainty_iqr, calculate_scc, stat_uncertainty_iqr."
+        ],
+        "symbol": "\\operatorname{fit}",
+        "op": "quantile regression",
+        "needs": [
+          "adding_up preprocessed with quantreg (inferred)"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "sector_damages",
+        "target": "reduce"
+      },
+      {
+        "source": "socioec",
+        "target": "reduce",
+        "port": "socioec"
+      },
+      {
+        "source": "reduce",
+        "target": "reduced"
+      },
+      {
+        "source": "reduced",
+        "target": "global_damages"
+      },
+      {
+        "source": "econ",
+        "target": "global_damages",
+        "port": "pop"
+      },
+      {
+        "source": "gmst",
+        "target": "global_damages"
+      },
+      {
+        "source": "global_damages",
+        "target": "dfpts"
+      },
+      {
+        "source": "econ",
+        "target": "gc_agg"
+      },
+      {
+        "source": "gc_agg",
+        "target": "gc_ext"
+      },
+      {
+        "source": "econ",
+        "target": "gc_ext",
+        "port": "pop"
+      },
+      {
+        "source": "gc_ext",
+        "target": "gc"
+      },
+      {
+        "source": "dfpts",
+        "target": "fit"
+      },
+      {
+        "source": "gc",
+        "target": "fit"
+      },
+      {
+        "source": "fit",
+        "target": "dfc"
+      },
+      {
+        "source": "fit",
+        "target": "dffit"
+      },
+      {
+        "source": "fair",
+        "target": "fair_prep"
+      },
+      {
+        "source": "fair_prep",
+        "target": "dam_fair"
+      },
+      {
+        "source": "dfc",
+        "target": "dam_fair"
+      },
+      {
+        "source": "gc",
+        "target": "cons"
+      },
+      {
+        "source": "dam_fair",
+        "target": "cons"
+      },
+      {
+        "source": "cons",
+        "target": "c_ctl"
+      },
+      {
+        "source": "cons",
+        "target": "c_pulse"
+      },
+      {
+        "source": "c_ctl",
+        "target": "md"
+      },
+      {
+        "source": "c_pulse",
+        "target": "md"
+      },
+      {
+        "source": "fair_prep",
+        "target": "md"
+      },
+      {
+        "source": "dfc",
+        "target": "md"
+      },
+      {
+        "source": "conversion",
+        "target": "md"
+      },
+      {
+        "source": "md",
+        "target": "mdo"
+      },
+      {
+        "source": "c_ctl",
+        "target": "dfac"
+      },
+      {
+        "source": "econ",
+        "target": "dfac",
+        "port": "pop"
+      },
+      {
+        "source": "gc",
+        "target": "dfac"
+      },
+      {
+        "source": "dfc",
+        "target": "dfac"
+      },
+      {
+        "source": "fair_prep",
+        "target": "dfac"
+      },
+      {
+        "source": "mdo",
+        "target": "pv"
+      },
+      {
+        "source": "dfac",
+        "target": "pv"
+      },
+      {
+        "source": "pv",
+        "target": "scc"
+      },
+      {
+        "source": "c_ctl",
+        "target": "umd"
+      },
+      {
+        "source": "c_pulse",
+        "target": "umd"
+      },
+      {
+        "source": "conversion",
+        "target": "umd"
+      },
+      {
+        "source": "c_ctl",
+        "target": "udfac"
+      },
+      {
+        "source": "econ",
+        "target": "udfac",
+        "port": "pop"
+      },
+      {
+        "source": "udfac",
+        "target": "udf"
+      },
+      {
+        "source": "umd",
+        "target": "upv"
+      },
+      {
+        "source": "c_ctl",
+        "target": "upv"
+      },
+      {
+        "source": "econ",
+        "target": "upv"
+      },
+      {
+        "source": "upv",
+        "target": "usc"
+      },
+      {
+        "source": "recipe_adding_up",
+        "target": "global_damages",
+        "kind": "control"
+      },
+      {
+        "source": "recipe_risk_aversion",
+        "target": "global_damages",
+        "kind": "control"
+      },
+      {
+        "source": "recipe_equity",
+        "target": "global_damages",
+        "kind": "control"
+      },
+      {
+        "source": "prep_adding_up",
+        "target": "reduce",
+        "kind": "control"
+      },
+      {
+        "source": "prep_risk_aversion",
+        "target": "reduce",
+        "kind": "control"
+      },
+      {
+        "source": "dt_constant",
+        "target": "dfac",
+        "kind": "control"
+      },
+      {
+        "source": "dt_constant_model_collapsed",
+        "target": "dfac",
+        "kind": "control"
+      },
+      {
+        "source": "dt_constant_gwr",
+        "target": "dfac",
+        "kind": "control"
+      },
+      {
+        "source": "dt_naive_ramsey",
+        "target": "dfac",
+        "kind": "control"
+      },
+      {
+        "source": "dt_euler_ramsey",
+        "target": "dfac",
+        "kind": "control"
+      },
+      {
+        "source": "dt_naive_gwr",
+        "target": "dfac",
+        "kind": "control"
+      },
+      {
+        "source": "dt_euler_gwr",
+        "target": "dfac",
+        "kind": "control"
+      },
+      {
+        "source": "dt_gwr_gwr",
+        "target": "dfac",
+        "kind": "control"
+      },
+      {
+        "source": "fit_ols",
+        "target": "fit",
+        "kind": "control"
+      },
+      {
+        "source": "fit_quantreg",
+        "target": "fit",
+        "kind": "control"
+      }
+    ],
+    "groups": [
+      {
+        "id": "preprocess",
+        "kind": "stage",
+        "label": "Preprocess",
+        "sublabel": "reduce_damages · sectors · paths.reduced_damages_library",
+        "members": [
+          "sector_damages",
+          "socioec",
+          "prep_adding_up",
+          "prep_risk_aversion",
+          "reduce",
+          "reduced"
+        ],
+        "tag": "a"
+      },
+      {
+        "id": "recipe_stage",
+        "kind": "stage",
+        "label": "Recipe",
+        "sublabel": "econdata · call: menu_discs",
+        "members": [
+          "econ",
+          "dt_constant",
+          "dt_constant_model_collapsed",
+          "dt_constant_gwr",
+          "dt_naive_ramsey",
+          "dt_euler_ramsey",
+          "dt_naive_gwr",
+          "dt_euler_gwr",
+          "dt_gwr_gwr",
+          "recipe_adding_up",
+          "recipe_risk_aversion",
+          "recipe_equity",
+          "global_damages",
+          "gc_agg",
+          "gc_ext",
+          "gc"
+        ],
+        "tag": "b"
+      },
+      {
+        "id": "damage_function",
+        "kind": "stage",
+        "label": "Damage function",
+        "sublabel": "global_parameters · sectors",
+        "members": [
+          "gmst",
+          "dfpts",
+          "fit_ols",
+          "fit_quantreg",
+          "fit",
+          "dfc",
+          "dffit"
+        ],
+        "tag": "c"
+      },
+      {
+        "id": "pulse",
+        "kind": "stage",
+        "label": "Climate pulse",
+        "sublabel": "AR6_ssp_climate · call: pulse_years",
+        "members": [
+          "fair",
+          "fair_prep",
+          "conversion",
+          "dam_fair",
+          "cons",
+          "c_ctl",
+          "c_pulse",
+          "md",
+          "mdo"
+        ],
+        "tag": "d"
+      },
+      {
+        "id": "discounting",
+        "kind": "stage",
+        "label": "Discounting and SCC",
+        "sublabel": "call: eta_rhos",
+        "members": [
+          "dfac",
+          "pv",
+          "umd",
+          "udfac",
+          "udf",
+          "upv",
+          "usc",
+          "scc"
+        ],
+        "tag": "e"
+      },
+      {
+        "id": "recipe",
+        "kind": "one_of",
+        "label": "recipe",
+        "sublabel": "call: menu_discs",
+        "members": [
+          "recipe_adding_up",
+          "recipe_risk_aversion",
+          "recipe_equity"
+        ],
+        "default": "recipe_risk_aversion"
+      },
+      {
+        "id": "discount_type",
+        "kind": "one_of",
+        "label": "discount type",
+        "sublabel": "call: menu_discs. Families K, M, G",
+        "members": [
+          "dt_constant",
+          "dt_constant_model_collapsed",
+          "dt_constant_gwr",
+          "dt_naive_ramsey",
+          "dt_euler_ramsey",
+          "dt_naive_gwr",
+          "dt_euler_gwr",
+          "dt_gwr_gwr"
+        ],
+        "default": "dt_euler_ramsey"
+      },
+      {
+        "id": "fit_type",
+        "kind": "one_of",
+        "label": "fit type",
+        "sublabel": "global_parameters.fit_type",
+        "members": [
+          "fit_ols",
+          "fit_quantreg"
+        ],
+        "default": "fit_ols"
+      },
+      {
+        "id": "prep_recipe",
+        "kind": "one_of",
+        "label": "preprocessing recipe",
+        "sublabel": "not selected: recipe is an argument of reduce_damages, not of run_ssps",
+        "members": [
+          "prep_adding_up",
+          "prep_risk_aversion"
+        ]
+      }
+    ],
+    "main_path": [
+      "sector_damages",
+      "reduce",
+      "reduced",
+      "global_damages",
+      "dfpts",
+      "fit",
+      "dfc",
+      "dam_fair",
+      "cons",
+      "c_ctl",
+      "md",
+      "mdo",
+      "pv",
+      "scc"
+    ]
+  },
+  "complete": true,
+  "gaps": []
+}

@@ -1,0 +1,73 @@
+# Synthetic test flow. Made up. Nothing was run.
+schema_version: '0.6'
+kind: flow
+id: market_step
+title: Market model before aggregation · synthetic
+subtitle: Yields enter a market model that couples regions and crops. Then the library aggregates in space.
+caveats:
+  - The config is synthetic. It is not a real run.
+notes:
+  - The market model trades across regions and crops. Each value may depend on every yield along both.
+  - The plan draws the market model as a box and claims nothing about its inside, nor about its order against any other step.
+dimensions:
+  region: {role: spatial, label: impact region, symbol: r}
+  target: {role: target, label: target region, symbol: a}
+  crop: {role: other, label: crop, symbol: c}
+  year: {role: time, label: year, symbol: t}
+nodes:
+  - id: yields
+    kind: data
+    label: Yields per region and crop
+    short: Y · yields
+    dims: [region, crop, year]
+    symbol: Y
+    concept: draws
+  - id: market
+    kind: op
+    label: market model
+    short: market
+    concept: simulate
+    commutes: unknown
+    couples: [region, crop]
+    symbol: \mathcal{M}
+    op: trading-partner markets across regions and crops
+    formula: V_{r,c,t} = \mathcal{M}(Y_{\cdot,\cdot,t})_{r,c}
+    group: '1.0'
+    group_title: market
+  - id: values
+    kind: data
+    label: Values per region and crop
+    short: V · values
+    dims: [region, crop, year]
+    symbol: V
+  - id: wts
+    kind: data
+    label: Cropped-area weights
+    short: W
+    dims: [region, target, crop]
+    symbol: W
+    concept: sparse-matrix
+  - id: aggregate
+    kind: op
+    label: weighted mean over the sources with a value
+    short: Σr W V
+    concept: contract
+    commutes: when
+    conditions: [same-missing]
+    symbol: \sum_r
+    transform: {contract: {region: target}}
+    formula: Z_{a,c,t} = \sum_r W_{r,a,c} V_{r,c,t} \,/\, \sum_{r:\, V_r \ne \mathrm{NaN}} W_{r,a,c}
+    group: '2.0'
+    group_title: library
+  - id: out
+    kind: data
+    label: Values per target region
+    short: Z
+    dims: [target, crop, year]
+    symbol: Z
+edges:
+  - {source: yields, target: market}
+  - {source: market, target: values}
+  - {source: values, target: aggregate, port: values}
+  - {source: wts, target: aggregate, port: weights}
+  - {source: aggregate, target: out}

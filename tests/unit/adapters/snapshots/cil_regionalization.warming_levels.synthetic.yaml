@@ -1,0 +1,630 @@
+schema_version: '0.6'
+kind: flow
+id: plan_config.warming_levels.synthetic
+title: Plan of config.warming_levels.synthetic.toml · cil_regionalization
+subtitle: intensive · warming levels · 8 leaves · pooled over batch, gcm, rcp · drawn for stage all
+provenance:
+  repository: ClimateImpactLab/cil_regionalization
+  commit: 70c4ab5577878ffe2df7a7d3d191c8a35e5e8503
+  paths: [tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml]
+  note: Derived by okasa.adapters.cil_regionalization from the config file. Schema facts from the library
+    at 70c4ab5.
+dimensions:
+  hierid: {role: spatial, label: impact region (source). hierid is the plan's name. The tool uses the
+      source key column of the weights manifest, symbol: r}
+  year: {role: time, label: year, symbol: t}
+  target: {role: target, label: target region. Set by manifest id_fields, symbol: a}
+  batch: {role: ensemble, label: batch of Monte Carlo draws, symbol: b}
+  rcp: {role: scenario, label: emissions scenario (RCP), symbol: p}
+  gcm: {role: ensemble, label: climate model, symbol: g}
+  iam: {role: scenario, label: economic model, symbol: i}
+  ssp: {role: scenario, label: socioeconomic scenario (SSP), symbol: s}
+  window: {role: time, label: impact span of a period, symbol: w}
+  warming_level: {role: physical, label: warming level, symbol: l}
+  statistic: {size: 4, role: statistic, label: 'statistic: mean, q05, q50, q95', symbol: q}
+symbols:
+- {symbol: W, label: weights of the artifact}
+- {symbol: m, label: 'member: one value of each of batch, gcm, rcp'}
+- {symbol: \theta, label: a warming level, value: '[1.5, 2.0, 3.0]'}
+- {symbol: h, label: half width of a level band, value: '0.25'}
+- {symbol: \delta, label: offset, value: '0.61'}
+- {symbol: R, label: reference period, value: '[1986, 2005]'}
+- {symbol: G_p, label: gmst_span of period p}
+- {symbol: I_p, label: impact_span of period p}
+notes: ['The meaning of iam is okasa''s reading of the name. The guide of the library names the batch,
+    the RCP, the climate model and the socioeconomic scenario as levels, and not this one (docs/guide/pipeline.md:3-5).']
+caveats: [The config is synthetic. It is not a real run.]
+meta:
+  plan:
+    adapter: cil_regionalization
+    follows: cil_regionalization@70c4ab5
+    stage: all
+    complete: false
+    gaps:
+    - {kind: not-modelled, text: 'The plan draws the level assignment and the span mean as one step, and
+        they run at different times. The run assigns the levels before pass 1, from the GMST table, gives
+        each leaf the windows where its member is at a level, and takes the span mean in pass 2, by blocks.
+        The step states no change of dimensions.', step: warming, key: stats.warming_levels, cite: 'cil_regionalization@70c4ab5:cil_regionalization/pipelines/montecarlo.py:1151,
+        2459-2477, 2270-2283, 2310, 1144, 1351-1362'}
+    - {kind: not-modelled, text: 'The sample pooled at a (period, level) is only the members at that level,
+        and n_bin_members is always written. The plan cannot draw a sample that changes with the level
+        yet, so the statistics state no change of dimensions.', step: quantiles, key: stats.warming_levels,
+      cite: 'cil_regionalization@70c4ab5:cil_regionalization/pipelines/montecarlo.py:2380-2389, 2270-2283,
+        2310'}
+    - {kind: upstream, text: The leaves were made by steps this plan does not show., step: tree}
+    - {kind: upstream, text: The sibling leaves were made by steps this plan does not show., step: hist}
+nodes:
+- id: tree
+  kind: data
+  concept: draws
+  label: Monte Carlo tree leaves · synthetic_rate-levels.nc4
+  short: tree · 8 leaves
+  notes: ['Leaf path: /synthetic/montecarlo/<batch>/<rcp>/<gcm>/<iam>/<ssp>/synthetic_rate-levels.nc4.',
+    'A leaf that holds statistics is refused at every read (statistics_input.py:27-63, montecarlo.py:2961-2974).',
+    '8 leaves: 2 × 2 × 2 × 1 × 1 declared, 0 excluded (tree.exclude).', 'NetCDF leaves: variable rebased
+      on dimension region (data.region_dim). The region dimension becomes the artifact''s single source
+      key column. Other dimensions pass through. The config does not name them.']
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.root,
+    line: 10, value: /synthetic/montecarlo}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.levels,
+    line: 11, value: '[batch, rcp, gcm, iam, ssp]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.filename,
+    line: 12, value: synthetic_rate-levels.nc4}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.expect.batch,
+    line: 16, value: '[batch0, batch1]', dim: batch}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.expect.rcp,
+    line: 17, value: '[rcp45, rcp85]', dim: rcp}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.expect.gcm,
+    line: 18, value: '[gcm-a, gcm-b]', dim: gcm}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.expect.iam,
+    line: 19, value: '[low]', dim: iam}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.expect.ssp,
+    line: 20, value: '[SSP3]', dim: ssp}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: data.format,
+    line: 23, value: netcdf}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: data.value_col,
+    line: 26, value: rebased, dim: rebased}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: data.region_dim,
+    line: 24, value: region, dim: hierid}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: data.region_labels,
+    line: 25, value: regions}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: data.version,
+    line: 28, value: world-combo-201710}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.time_col,
+    line: 32, value: year, dim: year}
+  group: '1.0'
+  group_title: Ingest
+  level: D1
+  dims: [hierid, year, batch, rcp, gcm, iam, ssp]
+  sizes: {batch: 2, rcp: 2, gcm: 2, iam: 1, ssp: 1}
+  symbol: V
+  variables:
+    rebased: {label: value column (data.value_col), symbol: V}
+  format: netcdf
+- id: hist
+  kind: data
+  concept: draws
+  label: Sibling leaves · synthetic_rate-histclim-levels.nc4
+  short: siblings
+  notes: ['One sibling per leaf: …/<ssp>/synthetic_rate-histclim-levels.nc4. A sibling that holds statistics
+      is refused (statistics_input.py:27-63, montecarlo.py:3033, 2961-2974).']
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.subtract_filename,
+    line: 13, value: synthetic_rate-histclim-levels.nc4}
+  group: '1.0'
+  group_title: Ingest
+  level: D1
+  dims: [hierid, year, batch, rcp, gcm, iam, ssp]
+  sizes: {batch: 2, rcp: 2, gcm: 2, iam: 1, ssp: 1}
+  symbol: V^{\mathrm{hist}}
+  variables:
+    rebased: {symbol: 'V^{\mathrm{hist}}'}
+  format: netcdf
+- id: subtract
+  kind: op
+  concept: difference
+  label: subtract siblings
+  short: subtract
+  notes: ['Rows match one to one on every non-value column. The columns must be equal. A row of the leaf
+      with no match raises, and so does a row of the sibling that the leaf lacks, so the two files cover
+      the same regions and years (montecarlo.py:3050-3071). A sibling that holds statistics is refused
+      (statistics_input.py:27-63).']
+  caveats: [not with data.denominator_col]
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: tree.subtract_filename,
+    line: 13, value: synthetic_rate-histclim-levels.nc4}
+  group: '2.0'
+  group_title: Aggregate
+  level: D1
+  symbol: V - V^{\mathrm{hist}}
+  op: row-for-row difference before any weighting
+  formula: X_{r,t,\ldots} = V_{r,t,\ldots} - V^{\mathrm{hist}}_{r,t,\ldots}
+  commutes: when
+  conditions: [same-missing]
+- id: diff
+  kind: data
+  concept: draws
+  label: Leaf minus its sibling, per leaf
+  short: leaf values
+  group: '2.0'
+  group_title: Aggregate
+  level: D1
+  symbol: X
+  variables:
+    rebased: {symbol: X}
+- id: wts
+  kind: data
+  concept: sparse-matrix
+  label: Weights W · weights.parquet + weights.manifest.json
+  short: W
+  notes: ['Loaded from /synthetic/weights/ir_adm1_per_destination/weights.parquet and weights.manifest.json.
+      The pipeline never fetches. Build the artifact with cilreg run, or fetch it with cilreg fetch and
+      point weights.dir at the cache folder.', 'The manifest must record normalization, source_version,
+      id_fields, source_key_columns and weight_names.', Rows with weight NaN or 0 are dropped when the
+      weights are applied.]
+  caveats: ['normalization ? until the manifest is read']
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: weights.dir,
+    line: 6, value: /synthetic/weights/ir_adm1_per_destination}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: weights.stem,
+    value: weights (default)}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: weights.weight,
+    line: 7, value: pop, dim: pop}
+  group: '1.0'
+  group_title: Ingest
+  dims: [hierid, target]
+  symbol: W
+  variables:
+    pop: {label: weight column (weights.weight)}
+  format: parquet
+- id: apply
+  kind: op
+  concept: contract
+  label: apply weights (extensive)
+  short: apply · extensive
+  notes: [Mass balance is checked., 'Writes the column weight_share on the same rows as the value: 1 where
+      every source row of the target that carries basis contributed, else the basis of the sources that
+      contributed over the whole basis of the target (apply.py:699-704). The rows keep it, and so does
+      the leaf file (montecarlo.py:3204-3206).']
+  group: '2.0'
+  group_title: Aggregate
+  level: D2
+  symbol: \sum_r
+  op: weighted sum
+  transform:
+    contract: {hierid: target}
+  formula: Y_{a,\ldots} = \sum_r W_{r,a} X_{r,\ldots}
+  needs_normalization: per_source
+  commutes: when
+  conditions: [same-missing]
+- id: apply_intensive
+  kind: op
+  concept: contract
+  label: apply weights (intensive)
+  short: apply · intensive
+  notes: [Only sources with a value count in the denominator., 'Writes the column weight_share on the
+      same rows as the value: 1 where every source row of the target that carries basis contributed, else
+      the basis of the sources that contributed over the whole basis of the target (apply.py:699-704).
+      The rows keep it, and so does the leaf file (montecarlo.py:3204-3206).']
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: data.kind,
+    line: 27, value: intensive}
+  group: '2.0'
+  group_title: Aggregate
+  level: D2
+  symbol: \sum_r
+  op: weighted mean over the sources with a value
+  transform:
+    contract: {hierid: target}
+  formula: Y_{a,\ldots} = \sum_r W_{r,a} X_{r,\ldots} \,/\, \sum_{r:\, X_r \ne \mathrm{NaN}} W_{r,a}
+  needs_normalization: per_destination
+  commutes: when
+  conditions: [same-missing]
+- id: apply_ratio
+  kind: op
+  concept: contract
+  label: apply weights (ratio)
+  short: apply · ratio
+  notes: ['N is data.value_col and D is data.denominator_col. C is the set of sources of the target whose
+      N and D both have a value. Both sums run over the same sources C (apply.py:670, 678-682).', 'A row
+      whose denominator sums to 0 is dropped, and a target left with no row is left out as ''zero denominator''.
+      This is not a refusal (apply.py:698, 707-710, 724-725).', Mass balance is checked on each part.,
+    A ratio of two sums does not commute with a sum over another axis., 'Writes the column weight_share
+      on the same rows as the value: 1 where every source row of the target that carries basis contributed,
+      else the basis of the sources that contributed over the whole basis of the target (apply.py:699-704).
+      The rows keep it, and so does the leaf file (montecarlo.py:3204-3206).']
+  group: '2.0'
+  group_title: Aggregate
+  level: D2
+  symbol: \sum_r N/\sum_r D
+  op: ratio of two weighted sums, over the sources with both sides
+  transform:
+    contract: {hierid: target}
+  formula: Y_{a,\ldots} = \sum_{r \in C_{a,\ldots}} W_{r,a} N_{r,\ldots} \,/\, \sum_{r \in C_{a,\ldots}}
+    W_{r,a} D_{r,\ldots}
+  needs: [no subtract_filename, denominator_col]
+  needs_normalization: per_source
+  commutes: 'no'
+- id: leaves
+  kind: data
+  concept: table
+  label: Aggregated leaves
+  short: Y · per leaf
+  notes: [Written to /synthetic/out/adm1_wl/leaves/<batch>/<rcp>/<gcm>/<iam>/<ssp>/synthetic_rate-levels.aggregated.parquet.,
+    'Leaves manifest: /synthetic/out/adm1_wl/leaves/synthetic_intensive_wl.leaves.manifest.json.', 'Each
+      row holds the column weight_share beside the value, written by the weights step. The rows keep it,
+      and so does the leaf file (apply.py:699-704, montecarlo.py:3204-3206).']
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: output.write_leaves,
+    line: 63, value: 'true'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: policies.on_unmatched,
+    value: error (default)}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: policies.on_zero_weight,
+    value: error (default)}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: policies.on_absent_from_data,
+    value: error (default)}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: run.n_workers,
+    line: 67, value: '1'}
+  group: '2.0'
+  group_title: Aggregate
+  level: D2
+  dims: [target, year, batch, rcp, gcm, iam, ssp]
+  sizes: {batch: 2, rcp: 2, gcm: 2, iam: 1, ssp: 1}
+  symbol: Y
+  variables:
+    weight_share: {label: share of the weight basis behind the value of the row, symbol: \sigma}
+  format: parquet
+- id: gmst
+  kind: data
+  concept: gmst
+  label: GMST table · synthetic_gmst.csv
+  short: GMST table
+  notes: [One temperature series per member. The table decides which level a member reaches.]
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.gmst,
+    line: 41, value: /synthetic/gmst/synthetic_gmst.csv}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.time_col,
+    line: 43, value: year, dim: year}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.value_col,
+    line: 44, value: temp}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.sep,
+    value: ', (default)'}
+  group: '1.0'
+  group_title: Ingest
+  dims: [gcm, rcp, year]
+  symbol: T
+  variables:
+    temp: {symbol: T}
+  format: csv
+- id: warming
+  kind: op
+  concept: warming-levels
+  label: warming levels
+  short: level per member
+  notes: [The level is the first declared level whose band holds the mean. Bands may not overlap., 'Output
+      columns: window holds the impact span label, warming_level the level.', join filters the members
+      by their values. The GMST columns are named by member., 'Not modelled. The run assigns the levels
+      before pass 1, from the GMST table (montecarlo.py:1151, 2459-2477). Each leaf gets the windows where
+      its member is at a level (montecarlo.py:2270-2283, 2310). The span is taken in pass 2, per block
+      of targets (montecarlo.py:1144, 1351-1362). A leaf with no row for a year of a span is refused (montecarlo.py:2318-2321,
+      2395-2408). A group with no value in a year of a span is refused too, a NaN included (pandas_blocks.py:899-926,
+      1059-1060). The plan draws these as one step.']
+  caveats: [which member reaches which level depends on the GMST table]
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels,
+    line: 40, value: '{gmst = /synthetic/gmst/synthetic_gmst.csv, member = [gcm, rcp], time_col = year,
+      value_col = temp, reference_period = [1986, 2005], offset = 0.61, levels = [1.5, 2.0, 3.0], half_width
+      = 0.25, smooth…'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.member,
+    line: 42, value: '[gcm, rcp]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.reference_period,
+    line: 45, value: '[1986, 2005]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.offset,
+    line: 46, value: '0.61'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.levels,
+    line: 47, value: '[1.5, 2.0, 3.0]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.half_width,
+    line: 48, value: '0.25'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.smoothing,
+    line: 49, value: unknown}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.join,
+    line: 50, value: declared}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.periods,
+    line: 52, value: '[{gmst_span = [2040, 2059], impact_span = [2040, 2059]}, {gmst_span = [2080, 2099],
+      impact_span = [2080, 2099]}]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.time_reduction,
+    line: 35, value: window_mean}
+  group: '3.0'
+  group_title: Statistics
+  level: D2
+  symbol: \operatorname{mean}_{t \in I_p}
+  op: mean over the impact span of the period where a member reaches a level
+  transform: {unknown: true}
+  formula: ['\bar{T}_{g,p,p} = \operatorname{mean}_{y \in G_p} (T_{g,p,y} - \operatorname{mean}_{u \in
+      R} T_{g,p,u} + \delta)', '\theta_{g,p,p} \in \Theta,\ \lvert \bar{T}_{g,p,p} - \theta_{g,p,p} \rvert
+      \le h', 'M_{a,w,\ldots} = \operatorname{mean}_{t \in I_p} Y_{a,t,\ldots}']
+  commutes: unknown
+- id: means
+  kind: data
+  concept: table
+  label: Means over the impact span at each level
+  short: level means
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.levels,
+    line: 47, value: '[1.5, 2.0, 3.0]', dim: warming_level}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.warming_levels.periods,
+    line: 52, value: '[{gmst_span = [2040, 2059], impact_span = [2040, 2059]}, {gmst_span = [2080, 2099],
+      impact_span = [2080, 2099]}]', dim: window}
+  group: '3.0'
+  group_title: Statistics
+  level: D2
+  dims: [target, window, warming_level, batch, rcp, gcm, iam, ssp]
+  symbol: M
+  variables:
+    weight_share: {label: share of the weight basis. The smallest over the years of the window that have
+        a value, symbol: \sigma}
+- id: mean
+  kind: op
+  concept: mean
+  label: mean over the sample
+  short: mean
+  notes: ['Identity is every column except sample_dims, the value, the model weight and weight_share.
+      Only sample_dims are pooled (stats.py:1461-1467).', 'Every member counts equally: no model weights
+      are set.', 'A member whose whole window is NaN drops out of the statistics (stats.py:13-15).', 'The
+      run takes the weights, then the window means, then the statistics (montecarlo.py:3191-3202, 3266-3272,
+      1379-1390).', 'Statistics handed back as input are refused here too (stats.py:1433, statistics_input.py:27-63).',
+    'Also refused, with an error: infinite values in a window or in the pooled sample (stats.py:1302,
+      1460, 1505), duplicate rows (stats.py:1309-1318, 1472-1477; apply.py:627-632) and a window that
+      selects no rows (stats.py:1337-1341; montecarlo.py:2311-2317). These are facts of the data.']
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.sample_dims,
+    line: 31, value: '[batch, gcm, rcp]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.include_mean,
+    line: 37, value: 'true'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.include_n_members,
+    value: false (default)}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.model_dims,
+    line: 38, value: '[gcm]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: reduce.pandas.memory_gb,
+    line: 70, value: '4'}
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  symbol: \bar{M}_{b,g,p}
+  op: mean over batch, gcm, rcp
+  transform: {unknown: true}
+  formula: z_{a,w,\mathrm{mean},\ldots} = \operatorname{mean}_{b,g,p} M_{a,w,b,g,p,\ldots}
+  commutes: unknown
+- id: quantiles
+  kind: op
+  concept: quantiles
+  label: quantiles over the sample
+  short: quantiles
+  notes: ['Identity is every column except sample_dims, the value, the model weight and weight_share.
+      Only sample_dims are pooled (stats.py:1461-1467).', '$F_k$ is the cumulative weight share of the
+      sorted values $M_{(k)}$.', 'The run takes the weights, then the window means, then the statistics
+      (montecarlo.py:3191-3202, 3266-3272, 1379-1390).', 'Statistics handed back as input are refused
+      here too (stats.py:1433, statistics_input.py:27-63).', 'Also refused, with an error: infinite values
+      in a window or in the pooled sample (stats.py:1302, 1460, 1505), duplicate rows (stats.py:1309-1318,
+      1472-1477; apply.py:627-632) and a window that selects no rows (stats.py:1337-1341; montecarlo.py:2311-2317).
+      These are facts of the data.', 'Quantiles are order statistics: they do not commute with a sum over
+      another axis.']
+  caveats: ['pointwise, not additive']
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.sample_dims,
+    line: 31, value: '[batch, gcm, rcp]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.quantiles,
+    line: 36, value: '[0.05, 0.5, 0.95]'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.quantile_method,
+    line: 33, value: inverted_cdf}
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  symbol: Q_{q;\,b,g,p}
+  op: quantiles over batch, gcm, rcp
+  transform: {unknown: true}
+  formula:
+    lhs: z_{a,w,q,\ldots}
+    cases:
+    - {value: '\min \{ M_{(k)} : F_k \ge q \}', when: 'q a quantile, method inverted_cdf'}
+  commutes: unknown
+- id: stat_mean
+  kind: data
+  concept: table
+  label: Mean per target
+  short: mean per target
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  dims: [target, iam, ssp, window, warming_level, statistic]
+  symbol: z_{\mathrm{mean}}
+- id: stat_quantiles
+  kind: data
+  concept: table
+  label: Quantiles per target
+  short: quantiles per target
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  dims: [target, iam, ssp, window, warming_level, statistic]
+  symbol: z_{q}
+- id: stack
+  kind: op
+  concept: join
+  label: stack the statistic rows
+  short: stack rows
+  notes: ['The library concatenates the pieces of the statistics into one frame (stats.py:1497, column
+      order 1498, and pandas_blocks.py:373 in pass 2), before the check of the quantile order (stats.py:1506).
+      The plan draws the mean and the quantiles as siblings, so this step joins them.', 'Quantiles that
+      cross are refused (stats.py:916-978, called at 1506-1513).']
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  symbol: \operatorname{stack}
+  op: the mean rows and the quantile rows are one table, one row for each statistic
+  transform:
+    select:
+      statistic: [mean, q05, q50, q95]
+  commutes: 'yes'
+- id: statistics
+  kind: data
+  concept: table
+  label: Statistics before the share column
+  short: statistics
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  dims: [target, iam, ssp, window, warming_level, statistic]
+  sizes: {statistic: 4}
+  symbol: z
+- id: share
+  kind: data
+  concept: table
+  label: Share of the weight basis per group of the statistics
+  short: share
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  dims: [target, iam, ssp, window, warming_level]
+  symbol: \phi
+- id: weight_share
+  kind: op
+  concept: statistic
+  label: share of the weight basis
+  short: weight_share
+  notes: ['Reads the share that the window means carry. For each group of the identity columns it keeps
+      the smallest share over the members behind it, those with a value (stats.py:1113-1122, 1146-1169).
+      The members are the values of the sample dimensions. Nothing else is reduced.', 'The identity is
+      every column except the sample dimensions, the value, the model weight and the share (stats.py:1461-1467).
+      So it holds the target, the kept tree levels, the window, and the columns of the leaf that are not
+      sample dimensions. The plan does not name those last ones.', 'The run stacks the statistic rows
+      and counts n_members and n_models first, then sets the share, and then checks the quantile order
+      (stats.py:1497-1513). Under pooled and warming levels the other counts follow the checks (pandas_blocks.py:854-896,
+      1148-1149). The check reads values only. A group with no member behind it gets NaN, and the manifest
+      writes null. A minimum does not commute with a sum.', 'Per block of targets, in the workers (pandas_blocks.py:1133-1149).',
+    'Under warming levels the members are the leaves whose GMST member is at that level in that period,
+      and there is no model weight. After the split of the label the identity holds warming_level and
+      window (montecarlo.py:2630-2643).']
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  symbol: \min_{b,g,p}\,\sigma
+  op: the smallest share over the members behind each statistic, taken over the sample dimensions only
+  transform: {unknown: true}
+  formula: \phi_{a,w,\ldots} = \min_{(b,g,p):\, M_{a,w,\ldots,b,g,p} \ne \mathrm{NaN}} \sigma_{a,w,\ldots,b,g,p}
+  commutes: unknown
+- id: attach_share
+  kind: op
+  concept: join
+  label: write the share as the column weight_share
+  short: attach share
+  notes: ['The share of a group is merged onto the statistic rows on the identity columns, which do not
+      hold the statistic (stats.py:1162-1169). The column weight_share holds it on each row. It does not
+      change a statistic.']
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  symbol: \operatorname{attach}
+  op: every statistic of a group has the same share
+  transform:
+    broadcast: [statistic]
+  commutes: 'yes'
+- id: out
+  kind: data
+  concept: table
+  label: synthetic_intensive_wl.parquet + synthetic_intensive_wl.manifest.json
+  short: statistics
+  notes: [Written to /synthetic/out/adm1_wl/synthetic_intensive_wl.parquet and synthetic_intensive_wl.manifest.json.,
+    'Columns: the target id fields of the weights manifest, iam, ssp, warming_level, window, statistic,
+      rebased, plain_median, n_members, n_models, n_bin_members, weight_share. Statistic labels: mean,
+      q05, q50, q95 (stats.py:1069-1073). plain_median is True on a q50 that lower_step gives as the plain
+      median of members that count equally, and False on every other row (stats.py:199-207, 671-683).
+      weight_share is the smallest share of the weight basis over the members behind the statistic, the
+      same for every statistic of a group (stats.py:1146-1169, 1501-1502). The order of the columns is
+      reduce/base.py:203-224, reduce/pandas_blocks.py:863-864 and montecarlo.py:2630-2643. n_members and
+      n_models count the members behind a statistic. They are always written under warming levels (montecarlo.py:2380-2389).']
+  config:
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: output.dir,
+    line: 61, value: /synthetic/out/adm1_wl}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: output.stem,
+    line: 62, value: synthetic_intensive_wl}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: output.write_reduced,
+    line: 64, value: 'false'}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.quantiles,
+    line: 36, value: '[0.05, 0.5, 0.95]', dim: statistic}
+  - {file: tests/fixtures/adapters/cil_regionalization/config.warming_levels.synthetic.toml, key: stats.include_mean,
+    line: 37, value: 'true', dim: statistic}
+  group: '3.0'
+  group_title: Statistics
+  level: D3
+  dims: [target, iam, ssp, window, warming_level, statistic]
+  sizes: {statistic: 4}
+  symbol: z
+  variables:
+    weight_share: {label: share of the weight basis. The smallest over the members behind the statistic,
+      symbol: \sigma}
+  format: parquet
+edges:
+- {source: tree, target: subtract}
+- {source: hist, target: subtract}
+- {source: subtract, target: diff}
+- {source: diff, target: apply, port: values}
+- {source: wts, target: apply, port: weights}
+- {source: apply, target: leaves}
+- {source: diff, target: apply_intensive, port: values}
+- {source: wts, target: apply_intensive, port: weights}
+- {source: apply_intensive, target: leaves}
+- {source: diff, target: apply_ratio, port: values}
+- {source: wts, target: apply_ratio, port: weights}
+- {source: apply_ratio, target: leaves}
+- {source: leaves, target: warming, port: values}
+- {source: gmst, target: warming}
+- {source: warming, target: means}
+- {source: means, target: mean, port: values}
+- {source: mean, target: stat_mean}
+- {source: means, target: quantiles, port: values}
+- {source: quantiles, target: stat_quantiles}
+- {source: stat_mean, target: stack, port: mean}
+- {source: stat_quantiles, target: stack, port: quantiles}
+- {source: stack, target: statistics}
+- {source: means, target: weight_share, port: values}
+- {source: weight_share, target: share}
+- {source: stack, target: weight_share, kind: control}
+- {source: statistics, target: attach_share, port: values}
+- {source: share, target: attach_share, port: operand}
+- {source: attach_share, target: out}
+groups:
+- id: levels
+  kind: stage
+  label: Before pass 1 · levels from the GMST table
+  sublabel: '[stats.warming_levels]'
+  members: [gmst]
+  tag: a
+- id: apply_stage
+  kind: stage
+  label: Pass 1 · per leaf, in workers
+  sublabel: '[tree] [data] [weights] [policies] [stats] time_reduction'
+  members: [wts, tree, hist, subtract, diff, apply, apply_intensive, apply_ratio, leaves]
+  tag: a
+- id: pass2
+  kind: stage
+  label: Pass 2 · per block of targets, from the leaf files
+  sublabel: '[stats] [reduce] time_reduction'
+  members: [warming, means, mean, quantiles, stat_mean, stat_quantiles, stack, statistics, weight_share,
+    share, attach_share]
+  tag: b
+- id: summarize
+  kind: stage
+  label: Per run · in the parent
+  sublabel: '[output]'
+  members: [out]
+  tag: c
+- id: kind
+  kind: one_of
+  label: kind
+  sublabel: a normalization mismatch raises
+  members: [apply, apply_intensive, apply_ratio]
+  default: apply_intensive
+main_path: [tree, subtract, diff, apply_intensive, leaves, warming, means, mean, stat_mean, stack, statistics,
+  attach_share, out]

@@ -1,0 +1,42 @@
+# Synthetic data. Values are illustrative.
+schema_version: "0.6"
+kind: flow
+id: hospital_admissions
+title: Weekly hospital admissions by district
+subtitle: Synthetic data. Values are illustrative.
+dimensions:
+  hospital: {size: 4, role: spatial, symbol: h}
+  day: {size: 14, role: time, symbol: t}
+  district: {size: 2, role: spatial, symbol: d}
+  week: {size: 2, role: time, symbol: w}
+nodes:
+  - id: daily
+    kind: data
+    label: admissions per hospital and day
+    symbol: A
+    dims: [hospital, day]
+  - id: lookup
+    kind: data
+    label: district of each hospital
+    symbol: M
+    dims: [hospital, district]
+  - id: calendar
+    kind: data
+    label: week of each day
+    symbol: C
+    dims: [day, week]
+  - id: roll_up
+    kind: op
+    label: sum per week and district
+    symbol: "Σ_{h,t}"
+    transform: {contract: {day: week, hospital: district}}
+  - id: weekly
+    kind: data
+    label: admissions per district and week
+    symbol: B
+    dims: [district, week]
+edges:
+  - {source: daily, target: roll_up}
+  - {source: lookup, target: roll_up, port: weights}
+  - {source: calendar, target: roll_up, port: weights}
+  - {source: roll_up, target: weekly}

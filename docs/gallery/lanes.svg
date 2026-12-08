@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="907.75" viewBox="0 0 700 907.75" role="img" aria-labelledby="dn0ad09c75-title dn0ad09c75-desc">
+  <title id="dn0ad09c75-title">July temperature by region, weighted by population</title>
+  <desc id="dn0ad09c75-desc">Dimension lanes of July temperature by region, weighted by population: 2 dimensions, 7 data nodes and 4 operations.</desc>
+  <defs>
+    <path id="dn0ad09c75g2f" d="M351 -709L296 -709L35 89L91 89Z"/>
+    <path id="dn0ad09c75g2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dn0ad09c75g22c5" d="M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z"/>
+    <path id="dn0ad09c75g1d441" d="M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z"/>
+    <path id="dn0ad09c75g1d446" d="M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z"/>
+    <path id="dn0ad09c75g1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dn0ad09c75g1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dn0ad09c75g1d461" d="M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z"/>
+  </defs>
+  <rect width="700" height="907.75" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">July temperature by region, weighted by</text>
+    <text x="32" y="62.5" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">population</text>
+    <text x="32" y="82.5" font-size="12.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Synthetic data. Values are illustrative.</text>
+    <rect x="488.71" y="24" width="179.29" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="495.71" y="39" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · no data attached</text>
+  </g>
+  <g class="dn-lanes">
+    <line x1="133.79" y1="228.5" x2="562.36" y2="228.5" stroke="#D3D8DE" stroke-width="1" stroke-dasharray="1 5"/>
+    <line x1="32" y1="228.5" x2="50" y2="228.5" stroke="#707062" stroke-width="3" stroke-dasharray="6 3"/>
+    <text x="57" y="232.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" font-weight="600">t town</text>
+    <line x1="133.79" y1="258.5" x2="562.36" y2="258.5" stroke="#D3D8DE" stroke-width="1" stroke-dasharray="1 5"/>
+    <line x1="32" y1="258.5" x2="50" y2="258.5" stroke="#027992" stroke-width="3"/>
+    <text x="57" y="262.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#027992" font-weight="600">r region</text>
+  </g>
+  <g class="dn-lanes">
+    <line x1="192.61" y1="228.5" x2="298.25" y2="228.5" stroke="#707062" stroke-width="3" stroke-dasharray="6 3" stroke-dashoffset="192.61"/>
+    <line x1="298.25" y1="228.5" x2="403.9" y2="228.5" stroke="#707062" stroke-width="3" stroke-dasharray="6 3" stroke-dashoffset="298.25"/>
+    <line x1="475.54" y1="258.5" x2="509.54" y2="258.5" stroke="#027992" stroke-width="3"/>
+    <line x1="403.9" y1="228.5" x2="503.54" y2="228.5" stroke="#707062" stroke-width="3" stroke-dasharray="6 3" stroke-dashoffset="403.9"/>
+    <line x1="509.54" y1="258.5" x2="562.36" y2="258.5" stroke="#027992" stroke-width="3"/>
+  </g>
+  <g class="dn-lanes">
+    <text x="205.61" y="222.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">10</text>
+    <text x="465.54" y="252.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="end">2</text>
+    <text x="564.36" y="212.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">…</text>
+  </g>
+  <g class="dn-node" data-node="temperature">
+    <title>mean July temperature per town</title>
+    <line x1="192.61" y1="174.5" x2="192.61" y2="215.5" stroke="#D3D8DE" stroke-width="1"/>
+    <rect x="183.61" y="216.5" width="18" height="24" rx="9" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="192.61" cy="228.5" r="4.2" fill="#707062"/>
+  </g>
+  <g class="dn-node" data-node="population">
+    <title>population per town</title>
+    <rect x="257.25" y="216.5" width="14" height="24" rx="7" fill="#FFFFFF" stroke="#55636F" stroke-width="1"/>
+    <circle cx="264.25" cy="228.5" r="3.4" fill="#707062"/>
+  </g>
+  <g class="dn-node" data-node="weigh">
+    <title>multiply by the weight</title>
+    <line x1="298.25" y1="204.5" x2="298.25" y2="218.5" stroke="#1F2D3D" stroke-width="1.5"/>
+    <rect x="273.95" y="176.5" width="48.6" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X · W">
+      <title>X · W</title>
+      <use href="#dn0ad09c75g1d44b" transform="translate(279.95 195.3) scale(0.016)"/>
+      <use href="#dn0ad09c75g22c5" transform="translate(293.7 195.3) scale(0.016)"/>
+      <use href="#dn0ad09c75g1d44a" transform="translate(301.95 195.3) scale(0.016)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="weighted">
+    <title>temperature times population</title>
+    <line x1="403.9" y1="174.5" x2="403.9" y2="215.5" stroke="#D3D8DE" stroke-width="1"/>
+    <rect x="394.9" y="216.5" width="18" height="24" rx="9" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="403.9" cy="228.5" r="4.2" fill="#707062"/>
+  </g>
+  <g class="dn-node" data-node="membership">
+    <title>region of each town</title>
+    <rect x="468.54" y="216.5" width="14" height="54" rx="7" fill="#FFFFFF" stroke="#55636F" stroke-width="1"/>
+    <circle cx="475.54" cy="228.5" r="3.4" fill="#707062"/>
+    <circle cx="475.54" cy="258.5" r="3.4" fill="#027992"/>
+  </g>
+  <g class="dn-node" data-node="sum_z">
+    <title>sum Z over the towns</title>
+    <line x1="509.54" y1="204.5" x2="509.54" y2="258.5" stroke="#1F2D3D" stroke-width="1.5"/>
+    <rect x="493.84" y="176.5" width="31.4" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σ_t">
+      <title>Σ_t</title>
+      <use href="#dn0ad09c75g2211" transform="translate(499.84 195.3) scale(0.016)"/>
+      <use href="#dn0ad09c75g1d461" transform="translate(514.81 201.06) scale(0.0112)"/>
+    </g>
+    <line x1="503.54" y1="222.5" x2="503.54" y2="234.5" stroke="#1F2D3D" stroke-width="2"/>
+    <circle cx="509.54" cy="258.5" r="4.5" fill="#027992" stroke="#FFFFFF" stroke-width="1"/>
+    <polygon points="509.54,253.5 512.06,247.5 507.02,247.5" fill="#1F2D3D"/>
+  </g>
+  <g class="dn-node" data-node="temperature">
+    <title>mean July temperature per town</title>
+    <text x="192.61" y="118.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">X</tspan><tspan> mean July</tspan></text>
+    <text x="192.61" y="133.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">temperature per</text>
+    <text x="192.61" y="148.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">town</text>
+  </g>
+  <g class="dn-node" data-node="weigh">
+    <title>multiply by the weight</title>
+    <text x="298.25" y="118.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">multiply by the</text>
+    <text x="298.25" y="133.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">weight</text>
+    <text x="298.25" y="284.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-style="italic">with population per town</text>
+  </g>
+  <g class="dn-node" data-node="weighted">
+    <title>temperature times population</title>
+    <text x="403.9" y="118.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">Z</tspan><tspan> temperature</tspan></text>
+    <text x="403.9" y="133.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">times population</text>
+  </g>
+  <g class="dn-node" data-node="sum_z">
+    <title>sum Z over the towns</title>
+    <text x="509.54" y="118.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">sum Z over the</text>
+    <text x="509.54" y="133.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">towns</text>
+    <text x="509.54" y="284.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle" xml:space="preserve"><tspan fill="#707062" font-weight="600">town</tspan><tspan fill="#55636F"> → </tspan><tspan fill="#027992" font-weight="600">region</tspan></text>
+    <text x="509.54" y="299.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-style="italic">with region of each town</text>
+  </g>
+  <g class="dn-lanes">
+    <line x1="133.79" y1="471.35" x2="456.72" y2="471.35" stroke="#D3D8DE" stroke-width="1" stroke-dasharray="1 5"/>
+    <line x1="32" y1="471.35" x2="50" y2="471.35" stroke="#027992" stroke-width="3"/>
+    <text x="57" y="475.35" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#027992" font-weight="600">r region</text>
+  </g>
+  <g class="dn-lanes">
+    <line x1="141.79" y1="471.35" x2="192.61" y2="471.35" stroke="#027992" stroke-width="3"/>
+    <line x1="192.61" y1="471.35" x2="298.25" y2="471.35" stroke="#027992" stroke-width="3"/>
+    <line x1="298.25" y1="471.35" x2="403.9" y2="471.35" stroke="#027992" stroke-width="3"/>
+  </g>
+  <g class="dn-lanes">
+    <text x="139.79" y="455.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">…</text>
+    <text x="205.61" y="465.35" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2</text>
+  </g>
+  <g class="dn-node" data-node="total_z">
+    <title>sum of Z per region</title>
+    <line x1="192.61" y1="417.35" x2="192.61" y2="458.35" stroke="#D3D8DE" stroke-width="1"/>
+    <rect x="183.61" y="459.35" width="18" height="24" rx="9" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="192.61" cy="471.35" r="4.2" fill="#027992"/>
+  </g>
+  <g class="dn-node" data-node="total_w">
+    <title>population per region</title>
+    <rect x="257.25" y="459.35" width="14" height="24" rx="7" fill="#FFFFFF" stroke="#55636F" stroke-width="1"/>
+    <circle cx="264.25" cy="471.35" r="3.4" fill="#027992"/>
+  </g>
+  <g class="dn-node" data-node="divide">
+    <title>divide by the population</title>
+    <line x1="298.25" y1="447.35" x2="298.25" y2="461.35" stroke="#1F2D3D" stroke-width="1.5"/>
+    <rect x="279.18" y="419.35" width="38.14" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="S / N">
+      <title>S / N</title>
+      <use href="#dn0ad09c75g1d446" transform="translate(285.18 438.15) scale(0.016)"/>
+      <use href="#dn0ad09c75g2f" transform="translate(293.73 438.15) scale(0.016)"/>
+      <use href="#dn0ad09c75g1d441" transform="translate(299.9 438.15) scale(0.016)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="regional">
+    <title>weighted mean July temperature per region</title>
+    <line x1="403.9" y1="417.35" x2="403.9" y2="458.35" stroke="#D3D8DE" stroke-width="1"/>
+    <rect x="394.9" y="459.35" width="18" height="24" rx="9" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="403.9" cy="471.35" r="4.2" fill="#027992"/>
+  </g>
+  <g class="dn-node" data-node="total_z">
+    <title>sum of Z per region</title>
+    <text x="192.61" y="346.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">S</tspan><tspan> sum of Z per</tspan></text>
+    <text x="192.61" y="361.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">region</text>
+  </g>
+  <g class="dn-node" data-node="divide">
+    <title>divide by the population</title>
+    <text x="298.25" y="346.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">divide by the</text>
+    <text x="298.25" y="361.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">population</text>
+    <text x="298.25" y="497.35" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-style="italic">with population per region</text>
+  </g>
+  <g class="dn-node" data-node="regional">
+    <title>weighted mean July temperature per region</title>
+    <text x="403.9" y="346.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">Y</tspan><tspan> weighted</tspan></text>
+    <text x="403.9" y="361.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">mean July</text>
+    <text x="403.9" y="376.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">temperature per</text>
+    <text x="403.9" y="391.35" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">region</text>
+  </g>
+  <line x1="32" y1="530.2" x2="668" y2="530.2" stroke="#D3D8DE" stroke-width="1"/>
+  <text x="32" y="550.2" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Input to divide by the population · population per region</text>
+  <g class="dn-lanes">
+    <line x1="133.79" y1="673.2" x2="410.5" y2="673.2" stroke="#D3D8DE" stroke-width="1" stroke-dasharray="1 5"/>
+    <line x1="32" y1="673.2" x2="50" y2="673.2" stroke="#707062" stroke-width="3" stroke-dasharray="6 3"/>
+    <text x="57" y="677.2" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#707062" font-weight="600">t town</text>
+    <line x1="133.79" y1="703.2" x2="410.5" y2="703.2" stroke="#D3D8DE" stroke-width="1" stroke-dasharray="1 5"/>
+    <line x1="32" y1="703.2" x2="50" y2="703.2" stroke="#027992" stroke-width="3"/>
+    <text x="57" y="707.2" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#027992" font-weight="600">r region</text>
+  </g>
+  <g class="dn-lanes">
+    <line x1="218.04" y1="673.2" x2="252.04" y2="673.2" stroke="#707062" stroke-width="3" stroke-dasharray="6 3" stroke-dashoffset="218.04"/>
+    <line x1="176.79" y1="673.2" x2="252.04" y2="673.2" stroke="#707062" stroke-width="3" stroke-dasharray="6 3" stroke-dashoffset="176.79"/>
+    <line x1="176.79" y1="703.2" x2="252.04" y2="703.2" stroke="#027992" stroke-width="3"/>
+    <line x1="252.04" y1="703.2" x2="357.68" y2="703.2" stroke="#027992" stroke-width="3"/>
+  </g>
+  <g class="dn-lanes">
+    <text x="208.04" y="667.2" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="end">10</text>
+    <text x="166.79" y="697.2" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="end">2</text>
+  </g>
+  <g class="dn-node" data-node="population">
+    <title>population per town</title>
+    <text x="218.04" y="656.2" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">W</text>
+    <rect x="211.04" y="661.2" width="14" height="24" rx="7" fill="#FFFFFF" stroke="#55636F" stroke-width="1"/>
+    <circle cx="218.04" cy="673.2" r="3.4" fill="#707062"/>
+  </g>
+  <g class="dn-node" data-node="membership">
+    <title>region of each town</title>
+    <text x="176.79" y="656.2" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-weight="600">M</text>
+    <rect x="169.79" y="661.2" width="14" height="54" rx="7" fill="#FFFFFF" stroke="#55636F" stroke-width="1"/>
+    <circle cx="176.79" cy="673.2" r="3.4" fill="#707062"/>
+    <circle cx="176.79" cy="703.2" r="3.4" fill="#027992"/>
+  </g>
+  <g class="dn-node" data-node="sum_w">
+    <title>sum W over the towns</title>
+    <line x1="252.04" y1="649.2" x2="252.04" y2="703.2" stroke="#1F2D3D" stroke-width="1.5"/>
+    <rect x="236.34" y="621.2" width="31.4" height="28" rx="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σ_t">
+      <title>Σ_t</title>
+      <use href="#dn0ad09c75g2211" transform="translate(242.34 640) scale(0.016)"/>
+      <use href="#dn0ad09c75g1d461" transform="translate(257.31 645.76) scale(0.0112)"/>
+    </g>
+    <line x1="246.04" y1="667.2" x2="246.04" y2="679.2" stroke="#1F2D3D" stroke-width="2"/>
+    <circle cx="252.04" cy="703.2" r="4.5" fill="#027992" stroke="#FFFFFF" stroke-width="1"/>
+    <polygon points="252.04,698.2 254.56,692.2 249.52,692.2" fill="#1F2D3D"/>
+  </g>
+  <g class="dn-node" data-node="total_w">
+    <title>population per region</title>
+    <line x1="357.68" y1="619.2" x2="357.68" y2="690.2" stroke="#D3D8DE" stroke-width="1"/>
+    <rect x="348.68" y="691.2" width="18" height="24" rx="9" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="357.68" cy="703.2" r="4.2" fill="#027992"/>
+  </g>
+  <g class="dn-node" data-node="sum_w">
+    <title>sum W over the towns</title>
+    <text x="252.04" y="578.2" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">sum W over the</text>
+    <text x="252.04" y="593.2" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">towns</text>
+    <text x="252.04" y="729.2" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle" xml:space="preserve"><tspan fill="#707062" font-weight="600">town</tspan><tspan fill="#55636F"> → </tspan><tspan fill="#027992" font-weight="600">region</tspan></text>
+    <text x="252.04" y="744.2" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-style="italic">with W population per town, M region</text>
+    <text x="252.04" y="759.05" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" font-style="italic">of each town</text>
+  </g>
+  <g class="dn-node" data-node="total_w">
+    <title>population per region</title>
+    <text x="357.68" y="578.2" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">N</tspan><tspan> population per</tspan></text>
+    <text x="357.68" y="593.2" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">region</text>
+  </g>
+  <line x1="32" y1="791.9" x2="668" y2="791.9" stroke="#D3D8DE" stroke-width="1"/>
+  <g class="dn-legend">
+    <line x1="32" y1="809.9" x2="48" y2="809.9" stroke="#55636F" stroke-width="3"/>
+    <line x1="50" y1="803.9" x2="50" y2="815.9" stroke="#1F2D3D" stroke-width="2"/>
+    <text x="62" y="813.9" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">lane ends: contracted</text>
+    <rect x="196.34" y="801.9" width="14" height="16" rx="7" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.4"/>
+    <circle cx="203.34" cy="809.9" r="3.2" fill="#55636F"/>
+    <text x="223.34" y="813.9" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">data node, one dot per dimension</text>
+  </g>
+  <g class="dn-legend">
+    <text x="32" y="833.9" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" font-weight="700">Roles</text>
+    <line x1="74.72" y1="829.9" x2="96.72" y2="829.9" stroke="#027992" stroke-width="3"/>
+    <text x="102.72" y="833.9" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">spatial, inferred</text>
+    <line x1="197.7" y1="829.9" x2="219.7" y2="829.9" stroke="#707062" stroke-width="3" stroke-dasharray="6 3"/>
+    <text x="225.7" y="833.9" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">other</text>
+    <circle cx="276.78" cy="829.9" r="7" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.2"/>
+    <text x="294.78" y="833.9" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">operation</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="858.9" x2="668" y2="858.9" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="878.9" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+  </g>
+</svg>

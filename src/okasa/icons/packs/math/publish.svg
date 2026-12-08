@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>publish</title>
+  <circle cx="8.25" cy="11.25" r="6"/>
+  <line x1="14.25" y1="11.25" x2="21.75" y2="11.25"/>
+  <polyline points="17.25,6.75 21.75,11.25 17.25,15.75"/>
+</svg>

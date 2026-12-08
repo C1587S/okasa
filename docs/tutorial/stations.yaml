@@ -1,0 +1,43 @@
+# Synthetic data. Values are illustrative.
+schema_version: "0.6"
+kind: flow
+id: stations
+title: July temperature from stations to regions
+subtitle: Synthetic data. Values are illustrative.
+dimensions:
+  station: {size: 12}
+  region: {size: 2}
+meta:
+  plan:
+    coverage:
+      - step: region_mean
+        dim: station
+        noun: stations
+        total: 12
+        left_out:
+          - {count: 2, reason: no region in the lookup table}
+nodes:
+  - id: readings
+    kind: data
+    label: mean July temperature per station
+    symbol: X
+    dims: [station]
+  - id: lookup
+    kind: data
+    label: region of each station
+    symbol: M
+    dims: [station, region]
+  - id: region_mean
+    kind: op
+    label: region mean
+    symbol: "mean[s ∈ r]"
+    transform: {contract: {station: region}}
+  - id: regional
+    kind: data
+    label: mean July temperature per region
+    symbol: Y
+    dims: [region]
+edges:
+  - {source: readings, target: region_mean}
+  - {source: lookup, target: region_mean}
+  - {source: region_mean, target: regional}

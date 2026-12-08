@@ -1,0 +1,74 @@
+schema_version: '0.3'
+kind: flow
+id: slurm_followup
+title: Storm surge array and its annotate job · synthetic
+subtitle: A job array of four made-up storms, and a follow-up job that annotates the plan when every task
+  has ended. All jobs, resources and paths are synthetic.
+provenance: {url: 'https://slurm.schedmd.com/job_array.html', note: Everything is synthetic. The follow-up
+    job follows docs/slurm-records.md. Nothing was run.}
+dimensions:
+  storm: {size: 4, role: ensemble, label: synthetic storm}
+  time: {symbol: t}
+notation: ['sbatch --array=0-3%2 --cpus-per-task=8 --mem=16G --time=04:00:00 surge.sh', 'sbatch --dependency=afterany:<surge>
+    annotate.sbatch']
+notes: ['Slurm options: slurm.schedmd.com/sbatch.html and job_array.html.']
+caveats: ['Synthetic example. Jobs, resources, paths and run records are made up.', 'afterany starts the
+    follow-up job once every task of the array has ended, however each task ended.']
+nodes:
+- id: tracks
+  kind: data
+  label: Synthetic storm tracks
+  short: Storm tracks
+  notes: [Made up. One track file for each storm.]
+  dims: [storm, time]
+  glyph: track
+  storage: {tier: project, path: /project/surge/tracks}
+- id: surge
+  kind: op
+  label: Run the surge model
+  short: Surge model
+  meta: {source: 'https://slurm.schedmd.com/job_array.html'}
+  symbol: ∂t
+  op: one storm for each array task
+  exec:
+    engine: slurm
+    job: surge
+    array: {range: 0-3, throttle: 2, over: storm}
+    resources: {cpus_per_task: 8, mem: 16G, time: '04:00:00'}
+    workdir: scratch
+    command: sh surge.sh
+- id: series
+  kind: data
+  label: Gauge series
+  dims: [storm, time]
+  glyph: gauge
+  storage: {tier: scratch, path: $SCRATCH/surge/storm_N/_output}
+- id: annotate
+  kind: op
+  label: Annotate the plan
+  short: annotate
+  meta: {source: 'https://slurm.schedmd.com/sbatch.html'}
+  symbol: '&'
+  op: read the accounting records into the plan
+  transform: {unknown: true}
+  exec:
+    engine: slurm
+    job: annotate
+    resources: {cpus_per_task: 1, mem: 1G, time: '00:05:00'}
+    workdir: scratch
+    command: okasa annotate plan.json --slurm auto --slurm-retries 10 --slurm-wait 30
+    note: Submitted with --dependency=afterany, so it starts after every task ended.
+- id: plan
+  kind: data
+  label: Plan with Slurm records
+  dims: []
+  glyph: file
+  format: json
+  storage: {tier: project, path: /project/surge/plan.json}
+edges:
+- {source: tracks, target: surge}
+- {source: surge, target: series}
+- {source: series, target: annotate}
+- {source: annotate, target: plan}
+- {source: surge, target: annotate, kind: control, dependency: afterany}
+main_path: [tracks, surge, series, annotate, plan]

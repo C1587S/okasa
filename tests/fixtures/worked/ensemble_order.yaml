@@ -1,0 +1,42 @@
+# Illustrative toy values, a draft for tests. The tutorial replaces them.
+schema_version: "0.1"
+kind: worked-example
+id: ensemble_order_toy
+title: Order matters, a model ensemble
+subtitle: Each square takes the same values two ways. Sum the years first, or summarise the models first.
+dimensions:
+  m: {name: model, role: ensemble, labels: [m1, m2, m3, m4, m5]}
+  y: {name: year, role: time, labels: [y1, y2, y3, y4, y5, y6, y7, y8, y9, y10]}
+arrays:
+  X: {dims: [m, y], quantity: value,
+      values: [[1, 2, 3, 2, 5, 6, 2, 1, 4, 3],
+               [2, 5, 1, 4, 3, 2, 6, 3, 2, 5],
+               [6, 1, 2, 1, 2, 9, 1, 5, 1, 2],
+               [3, 4, 2, 6, 1, 3, 2, 2, 7, 1],
+               [2, 3, 8, 1, 2, 4, 3, 6, 2, 4]]}
+  S: {dims: [m], quantity: value,
+      result: {op: sum, input: X, over: y}, values: [29, 33, 30, 31, 35]}
+  Qx: {symbol: Q, dims: [y], quantity: value,
+       result: {op: quantile, input: X, over: m, q: "0.5", method: inverted_cdf},
+       values: [2, 3, 2, 2, 2, 4, 2, 3, 2, 3]}
+  Qs: {dims: [], quantity: value,
+       result: {op: quantile, input: S, over: m, q: "0.5", method: inverted_cdf}, values: 31}
+  Qxs: {dims: [], quantity: value,
+        result: {op: sum, input: Qx, over: y}, values: 25}
+  Mx: {symbol: M, dims: [y], quantity: value,
+       result: {op: mean, input: X, over: m},
+       values: ["2.8", 3, "3.2", "2.8", "2.6", "4.8", "2.8", "3.4", "3.2", 3]}
+  Ms: {dims: [], quantity: value,
+       result: {op: mean, input: S, over: m}, values: "31.6"}
+  Mxs: {dims: [], quantity: value,
+        result: {op: sum, input: Mx, over: y}, values: "31.6"}
+invariants:
+  - {kind: differ, arrays: [Qs, Qxs]}
+  - {kind: agree, arrays: [Ms, Mxs]}
+arrange:
+  kind: squares
+  squares:
+    - {title: "Median, q = 0.5", input: X, total: S, summary: Qx, sum_first: Qs, summary_first: Qxs}
+    - {title: Mean, input: X, total: S, summary: Mx, sum_first: Ms, summary_first: Mxs}
+highlight: {array: Qs, cell: {}}
+caption: The median of a sum is not the sum of the medians, while the mean gives the same value in either order. The values are illustrative.

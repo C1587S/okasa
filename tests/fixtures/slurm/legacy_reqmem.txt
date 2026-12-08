@@ -1,0 +1,4 @@
+# synthetic: legacy ReqMem per CPU, times without a zone
+JobID|State|ExitCode|Partition|NNodes|AllocCPUS|Start|End|ElapsedRaw|TotalCPU|CPUTimeRAW|MaxRSS|ReqMem
+900400|COMPLETED|0:0|demo-short|1|4|2026-11-22T12:00:00|2026-11-22T12:10:00|600|00:20:00|2400||4000Mc
+900400.batch|COMPLETED|0:0||1|4|2026-11-22T12:00:00|2026-11-22T12:10:00|600|00:20:00|2400|819200K|

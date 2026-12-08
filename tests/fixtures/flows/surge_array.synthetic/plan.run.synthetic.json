@@ -1,0 +1,1153 @@
+{
+  "format": "okasa.plan",
+  "format_version": 1,
+  "tool": {
+    "name": "surge_array",
+    "version": "spec 0.6",
+    "follows": "surge_array@spec 0.6",
+    "adapter": "spec"
+  },
+  "config": {
+    "path": "surge_array.spec.yaml",
+    "sha256": "e0f783f48f7df4fd5925fc858ea16eea57877dafe9546d52b93776cad47b7d20",
+    "format": "yaml"
+  },
+  "call": null,
+  "okasa_version": "1.0.0",
+  "run_time": "",
+  "mode": "concept",
+  "groups": [
+    {
+      "number": 1,
+      "title": "INGEST"
+    },
+    {
+      "number": 2,
+      "title": "PREPARE"
+    },
+    {
+      "number": 3,
+      "title": "SIMULATE"
+    },
+    {
+      "number": 4,
+      "title": "REDUCE"
+    },
+    {
+      "number": 5,
+      "title": "PUBLISH"
+    }
+  ],
+  "dims": [
+    {
+      "name": "storm",
+      "symbol": null,
+      "meaning": "synthetic storm",
+      "role": "ensemble",
+      "size": null,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "time",
+      "symbol": "t",
+      "meaning": null,
+      "role": "other",
+      "size": null,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "x",
+      "symbol": null,
+      "meaning": null,
+      "role": "other",
+      "size": null,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "y",
+      "symbol": null,
+      "meaning": null,
+      "role": "other",
+      "size": null,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "gauge",
+      "symbol": null,
+      "meaning": "gauge (fixed point)",
+      "role": "target",
+      "size": null,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "failed_storm",
+      "symbol": null,
+      "meaning": "storm whose task failed",
+      "role": "ensemble",
+      "size": null,
+      "values": null,
+      "key": null
+    },
+    {
+      "name": "return_period",
+      "symbol": null,
+      "meaning": "return period",
+      "role": "statistic",
+      "size": null,
+      "values": null,
+      "key": null
+    }
+  ],
+  "arrays": [
+    {
+      "name": "tracks",
+      "symbol": null,
+      "meaning": "Synthetic storm tracks",
+      "dtype": null
+    },
+    {
+      "name": "topo",
+      "symbol": null,
+      "meaning": "Topography",
+      "dtype": null
+    },
+    {
+      "name": "rundirs",
+      "symbol": null,
+      "meaning": "Run directories",
+      "dtype": null
+    },
+    {
+      "name": "series",
+      "symbol": null,
+      "meaning": "Gauge series",
+      "dtype": null
+    },
+    {
+      "name": "failed",
+      "symbol": null,
+      "meaning": "Failed task ids",
+      "dtype": null
+    },
+    {
+      "name": "peaks",
+      "symbol": null,
+      "meaning": "Peak surge",
+      "dtype": null
+    },
+    {
+      "name": "levels",
+      "symbol": null,
+      "meaning": "Return levels",
+      "dtype": null
+    },
+    {
+      "name": "results",
+      "symbol": null,
+      "meaning": "Results",
+      "dtype": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "tracks",
+      "number": "1.1",
+      "group": 1,
+      "op": "load",
+      "title": "Synthetic storm tracks",
+      "formula": "tracks ← ?",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "tracks",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "storm",
+              "size": null
+            },
+            {
+              "name": "time",
+              "size": null
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "produced_by": [
+        {
+          "title": "made-up storm tracks",
+          "source": "declared",
+          "by": "synthetic example, no storm model",
+          "note": "The tracks are made up. No real storm or storm model is behind them."
+        }
+      ],
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": null,
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "topo",
+      "number": "1.2",
+      "group": 1,
+      "op": "load",
+      "title": "Topography",
+      "formula": "topo ← ?",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "topo",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "x",
+              "size": null
+            },
+            {
+              "name": "y",
+              "size": null
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "order_statistic": null,
+      "group_title": "INGEST",
+      "level": null,
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "prep",
+      "number": "2.1",
+      "group": 2,
+      "op": "?",
+      "title": "Prepare inputs",
+      "formula": "rundirs = ⋈(tracks, topo)",
+      "formula_tex": [],
+      "inputs": [
+        "tracks",
+        "topo"
+      ],
+      "outputs": [
+        {
+          "name": "rundirs",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "storm",
+              "size": null
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": null,
+      "group_title": "PREPARE",
+      "level": null,
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "surge",
+      "number": "3.1",
+      "group": 3,
+      "op": "expand",
+      "title": "Run solver",
+      "formula": "series = ∂t(rundirs)",
+      "formula_tex": [],
+      "inputs": [
+        "rundirs"
+      ],
+      "outputs": [
+        {
+          "name": "series",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "storm",
+              "size": null
+            },
+            {
+              "name": "gauge",
+              "size": null
+            },
+            {
+              "name": "time",
+              "size": null
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "gauge",
+          "kind": "introduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "time",
+          "kind": "introduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": null,
+      "group_title": "SIMULATE",
+      "level": null,
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "triage",
+      "number": "3.2",
+      "group": 3,
+      "op": "?",
+      "title": "List failed storms",
+      "formula": "failed = !()",
+      "formula_tex": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "failed",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "failed_storm",
+              "size": null
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": null,
+      "group_title": "SIMULATE",
+      "level": null,
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "post",
+      "number": "4.1",
+      "group": 4,
+      "op": "reduce",
+      "title": "Maximum surge per gauge",
+      "formula": "peaks = max(series)",
+      "formula_tex": [],
+      "inputs": [
+        "series"
+      ],
+      "outputs": [
+        {
+          "name": "peaks",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "storm",
+              "size": null
+            },
+            {
+              "name": "gauge",
+              "size": null
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "time",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": null,
+      "group_title": "REDUCE",
+      "level": null,
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "aggregate",
+      "number": "4.2",
+      "group": 4,
+      "op": "reduce",
+      "title": "Return periods",
+      "formula": "levels = Q(peaks)",
+      "formula_tex": [],
+      "inputs": [
+        "peaks"
+      ],
+      "outputs": [
+        {
+          "name": "levels",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "gauge",
+              "size": null
+            },
+            {
+              "name": "return_period",
+              "size": null
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [
+        {
+          "dim": "storm",
+          "kind": "reduce",
+          "into": null,
+          "size": null
+        },
+        {
+          "dim": "return_period",
+          "kind": "introduce",
+          "into": null,
+          "size": null
+        }
+      ],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": null,
+      "group_title": "REDUCE",
+      "level": null,
+      "config_keys": [],
+      "note": null
+    },
+    {
+      "id": "copy",
+      "number": "5.1",
+      "group": 5,
+      "op": "map",
+      "title": "Copy to project storage",
+      "formula": "results = →(levels)",
+      "formula_tex": [],
+      "inputs": [
+        "levels"
+      ],
+      "outputs": [
+        {
+          "name": "results",
+          "symbol": null,
+          "dims": [
+            {
+              "name": "gauge",
+              "size": null
+            },
+            {
+              "name": "return_period",
+              "size": null
+            }
+          ],
+          "dtype": null,
+          "bytes": null,
+          "rows": null,
+          "file": null,
+          "sha256": null
+        }
+      ],
+      "transform": [],
+      "linear": null,
+      "commutes": "unknown",
+      "order_statistic": null,
+      "group_title": "PUBLISH",
+      "level": null,
+      "config_keys": [],
+      "note": null
+    }
+  ],
+  "spec": {
+    "schema_version": "0.6",
+    "kind": "flow",
+    "id": "surge_array",
+    "title": "Storm surge ensemble on a cluster · synthetic",
+    "subtitle": "200 made-up storms. One solver run for each storm in a Slurm job array. All jobs, resources and paths are synthetic.",
+    "dimensions": {
+      "storm": {
+        "size": 200,
+        "role": "ensemble",
+        "label": "synthetic storm"
+      },
+      "gauge": {
+        "size": 12,
+        "role": "target",
+        "label": "gauge (fixed point)"
+      },
+      "time": {
+        "symbol": "t"
+      },
+      "x": {},
+      "y": {},
+      "return_period": {
+        "size": 5,
+        "role": "statistic",
+        "label": "return period"
+      },
+      "failed_storm": {
+        "role": "ensemble",
+        "label": "storm whose task failed"
+      }
+    },
+    "notation": [
+      "sbatch --dependency=afterok:<prep> --array=0-199%20 --cpus-per-task=8 --mem=16G --time=12:00:00 surge.sh",
+      "sbatch --dependency=afterok:<surge> post.sh",
+      "sbatch --dependency=afternotok:<surge> --kill-on-invalid-dep=yes triage.sh"
+    ],
+    "notes": [
+      "Slurm options: slurm.schedmd.com/sbatch.html and job_array.html.",
+      "Storage tiers are site policy. They are not Slurm terms.",
+      "max RSS: peak of one task, sampled."
+    ],
+    "caveats": [
+      "Synthetic example. Jobs, resources, paths and run records are made up.",
+      "afterok on an array uses the highest exit code of any task. One failed storm leaves post, aggregate and copy pending for good (DependencyNeverSatisfied), even after a requeue."
+    ],
+    "meta": {
+      "plan": {
+        "complete": false,
+        "gaps": [
+          {
+            "kind": "upstream",
+            "step": "topo",
+            "text": "The topography was made by steps this spec does not show."
+          }
+        ]
+      }
+    },
+    "nodes": [
+      {
+        "id": "tracks",
+        "kind": "data",
+        "label": "Synthetic storm tracks",
+        "short": "Storm tracks",
+        "notes": [
+          "Made up. One track file for each storm."
+        ],
+        "dims": [
+          "storm",
+          "time"
+        ],
+        "produced_by": [
+          {
+            "title": "made-up storm tracks",
+            "by": "synthetic example, no storm model",
+            "note": "The tracks are made up. No real storm or storm model is behind them."
+          }
+        ],
+        "glyph": "track",
+        "storage": {
+          "tier": "project",
+          "path": "/project/surge/tracks",
+          "external": true
+        }
+      },
+      {
+        "id": "topo",
+        "kind": "data",
+        "label": "Topography",
+        "dims": [
+          "x",
+          "y"
+        ],
+        "glyph": "topo",
+        "storage": {
+          "tier": "project",
+          "path": "/project/surge/topo",
+          "external": true
+        }
+      },
+      {
+        "id": "prep",
+        "kind": "op",
+        "label": "Prepare inputs",
+        "short": "prepare",
+        "meta": {
+          "source": "https://slurm.schedmd.com/sbatch.html"
+        },
+        "symbol": "⋈",
+        "op": "write one run directory for each storm",
+        "transform": {
+          "unknown": true
+        },
+        "exec": {
+          "engine": "slurm",
+          "job": "prep",
+          "resources": {
+            "cpus_per_task": 1,
+            "mem": "4G",
+            "time": "00:30:00"
+          },
+          "workdir": "scratch",
+          "command": "python make_rundirs.py"
+        }
+      },
+      {
+        "id": "rundirs",
+        "kind": "data",
+        "label": "Run directories",
+        "notes": [
+          "setrun.py, the storm file and links to the topography."
+        ],
+        "dims": [
+          "storm"
+        ],
+        "glyph": "file",
+        "storage": {
+          "tier": "scratch",
+          "path": "$SCRATCH/surge/storm_NNN",
+          "external": true,
+          "retention": "not kept (site policy, synthetic)"
+        }
+      },
+      {
+        "id": "surge",
+        "kind": "op",
+        "label": "Run solver",
+        "short": "solver",
+        "notes": [
+          "Each task reads SLURM_ARRAY_TASK_ID and runs one storm.",
+          "The job script sets OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK. Slurm does not set it.",
+          "Apptainer passes it on unless --cleanenv. The solver must be built with OpenMP.",
+          "Apptainer binds $HOME, /tmp and the working directory by default. Other scratch paths need --bind unless the site binds them."
+        ],
+        "meta": {
+          "source": "https://slurm.schedmd.com/job_array.html, https://slurm.schedmd.com/sbatch.html, https://apptainer.org/docs/user/latest/bind_paths_and_mounts.html, https://apptainer.org/docs/user/latest/cli/apptainer_exec.html, https://apptainer.org/docs/user/latest/environment_and_metadata.html, https://example.org/solver/openmp.html, solver@synthetic:examples/surge/case/setrun.py:L237"
+        },
+        "symbol": "∂t",
+        "op": "one storm for each array task",
+        "transform": {
+          "introduce": [
+            "gauge",
+            "time"
+          ]
+        },
+        "exec": {
+          "engine": "slurm",
+          "job": "surge",
+          "array": {
+            "range": "0-199",
+            "throttle": 20,
+            "over": "storm"
+          },
+          "resources": {
+            "cpus_per_task": 8,
+            "mem": "16G",
+            "time": "12:00:00"
+          },
+          "container": {
+            "runtime": "apptainer",
+            "image": "solver.sif",
+            "binds": [
+              "$SCRATCH/surge:/work"
+            ]
+          },
+          "workdir": "scratch",
+          "command": "apptainer exec --bind $SCRATCH/surge:/work --pwd /work/storm_$(printf %03d $SLURM_ARRAY_TASK_ID) solver.sif make .output",
+          "checkpoint": true,
+          "note": "Checkpoints need clawdata.checkpt_style > 0. The Ike example sets 0."
+        }
+      },
+      {
+        "id": "series",
+        "kind": "data",
+        "label": "Gauge series",
+        "notes": [
+          "Depth, momentum and surface eta at each gauge."
+        ],
+        "dims": [
+          "storm",
+          "gauge",
+          "time"
+        ],
+        "glyph": "gauge",
+        "format": "gaugeNNNNN.txt",
+        "storage": {
+          "tier": "scratch",
+          "path": "$SCRATCH/surge/storm_NNN/_output",
+          "external": true
+        }
+      },
+      {
+        "id": "post",
+        "kind": "op",
+        "label": "Maximum surge per gauge",
+        "short": "post-process",
+        "symbol": "max",
+        "op": "maximum of eta over time",
+        "transform": {
+          "reduce": [
+            "time"
+          ]
+        },
+        "exec": {
+          "engine": "slurm",
+          "job": "post",
+          "resources": {
+            "cpus_per_task": 4,
+            "mem": "32G",
+            "time": "02:00:00"
+          },
+          "workdir": "scratch",
+          "command": "python max_surge.py"
+        }
+      },
+      {
+        "id": "peaks",
+        "kind": "data",
+        "label": "Peak surge",
+        "dims": [
+          "storm",
+          "gauge"
+        ],
+        "glyph": "table",
+        "format": "netcdf",
+        "storage": {
+          "tier": "scratch",
+          "path": "$SCRATCH/surge/results/peaks.nc",
+          "external": true
+        }
+      },
+      {
+        "id": "aggregate",
+        "kind": "op",
+        "label": "Return periods",
+        "short": "aggregate",
+        "symbol": "Q",
+        "op": "empirical exceedance rate",
+        "transform": {
+          "reduce": [
+            "storm"
+          ],
+          "introduce": {
+            "return_period": 5
+          }
+        },
+        "exec": {
+          "engine": "slurm",
+          "job": "aggregate",
+          "resources": {
+            "cpus_per_task": 1,
+            "mem": "8G",
+            "time": "00:30:00"
+          },
+          "workdir": "scratch",
+          "command": "python return_periods.py"
+        }
+      },
+      {
+        "id": "levels",
+        "kind": "data",
+        "label": "Return levels",
+        "dims": [
+          "gauge",
+          "return_period"
+        ],
+        "glyph": "curve",
+        "format": "netcdf",
+        "storage": {
+          "tier": "scratch",
+          "path": "$SCRATCH/surge/results/return_levels.nc",
+          "external": true
+        }
+      },
+      {
+        "id": "copy",
+        "kind": "op",
+        "label": "Copy to project storage",
+        "short": "copy",
+        "symbol": "→",
+        "op": "copy results",
+        "exec": {
+          "engine": "slurm",
+          "job": "copy",
+          "resources": {
+            "cpus_per_task": 1,
+            "mem": "2G",
+            "time": "01:00:00"
+          },
+          "workdir": "scratch",
+          "command": "rsync -a $SCRATCH/surge/results/ /project/surge/results/"
+        }
+      },
+      {
+        "id": "results",
+        "kind": "data",
+        "label": "Results",
+        "dims": [
+          "gauge",
+          "return_period"
+        ],
+        "glyph": "curve",
+        "format": "netcdf",
+        "storage": {
+          "tier": "project",
+          "path": "/project/surge/results",
+          "external": true,
+          "retention": "kept"
+        }
+      },
+      {
+        "id": "triage",
+        "kind": "op",
+        "label": "List failed storms",
+        "short": "triage",
+        "notes": [
+          "Runs only when the array failed (afternotok)."
+        ],
+        "meta": {
+          "source": "https://slurm.schedmd.com/sbatch.html, https://slurm.schedmd.com/sacct.html"
+        },
+        "symbol": "!",
+        "op": "read the accounting records",
+        "transform": {
+          "unknown": true
+        },
+        "exec": {
+          "engine": "slurm",
+          "job": "triage",
+          "resources": {
+            "cpus_per_task": 1,
+            "mem": "1G",
+            "time": "00:10:00"
+          },
+          "workdir": "scratch",
+          "command": "sacct -j $ARRAY_JOB -X -n -P --state=FAILED,TIMEOUT,OUT_OF_MEMORY,NODE_FAIL --format=JobID,State,ExitCode > $SCRATCH/surge/failed.txt",
+          "note": "Submitted with --kill-on-invalid-dep=yes. Without it the job stays PENDING. $ARRAY_JOB is set by the submit script, not by Slurm."
+        }
+      },
+      {
+        "id": "failed",
+        "kind": "data",
+        "label": "Failed task ids",
+        "notes": [
+          "A subset of the storms. Its size is not known before the run."
+        ],
+        "dims": [
+          "failed_storm"
+        ],
+        "glyph": "table",
+        "storage": {
+          "tier": "scratch",
+          "path": "$SCRATCH/surge/failed.txt",
+          "external": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "tracks",
+        "target": "prep"
+      },
+      {
+        "source": "topo",
+        "target": "prep"
+      },
+      {
+        "source": "prep",
+        "target": "rundirs"
+      },
+      {
+        "source": "rundirs",
+        "target": "surge"
+      },
+      {
+        "source": "surge",
+        "target": "series"
+      },
+      {
+        "source": "series",
+        "target": "post"
+      },
+      {
+        "source": "post",
+        "target": "peaks"
+      },
+      {
+        "source": "peaks",
+        "target": "aggregate"
+      },
+      {
+        "source": "aggregate",
+        "target": "levels"
+      },
+      {
+        "source": "levels",
+        "target": "copy"
+      },
+      {
+        "source": "copy",
+        "target": "results"
+      },
+      {
+        "source": "triage",
+        "target": "failed"
+      },
+      {
+        "source": "prep",
+        "target": "surge",
+        "kind": "control",
+        "dependency": "afterok"
+      },
+      {
+        "source": "surge",
+        "target": "post",
+        "kind": "control",
+        "dependency": "afterok"
+      },
+      {
+        "source": "post",
+        "target": "aggregate",
+        "kind": "control",
+        "dependency": "afterok"
+      },
+      {
+        "source": "aggregate",
+        "target": "copy",
+        "kind": "control",
+        "dependency": "afterok"
+      },
+      {
+        "source": "surge",
+        "target": "triage",
+        "kind": "control",
+        "dependency": "afternotok"
+      }
+    ],
+    "groups": [
+      {
+        "id": "inputs",
+        "kind": "stage",
+        "label": "Inputs",
+        "members": [
+          "tracks",
+          "topo"
+        ],
+        "tag": "1"
+      },
+      {
+        "id": "prepare",
+        "kind": "stage",
+        "label": "Prepare",
+        "members": [
+          "prep",
+          "rundirs"
+        ],
+        "tag": "2"
+      },
+      {
+        "id": "simulate",
+        "kind": "stage",
+        "label": "Simulate",
+        "sublabel": "job array",
+        "members": [
+          "surge",
+          "series",
+          "triage",
+          "failed"
+        ],
+        "tag": "3"
+      },
+      {
+        "id": "reduce",
+        "kind": "stage",
+        "label": "Reduce",
+        "members": [
+          "post",
+          "peaks",
+          "aggregate",
+          "levels"
+        ],
+        "tag": "4"
+      },
+      {
+        "id": "publish",
+        "kind": "stage",
+        "label": "Publish",
+        "members": [
+          "copy",
+          "results"
+        ],
+        "tag": "5"
+      }
+    ],
+    "main_path": [
+      "tracks",
+      "prep",
+      "rundirs",
+      "surge",
+      "series",
+      "post",
+      "peaks",
+      "aggregate",
+      "levels",
+      "copy",
+      "results"
+    ]
+  },
+  "annotations": {
+    "run": {
+      "user.purpose": "storm ensemble with one failed task"
+    },
+    "steps": {
+      "prep": {
+        "slurm.job_id": "7403301",
+        "slurm.state": "COMPLETED",
+        "slurm.exit_code": "0:0",
+        "slurm.partition": "demo-cpu",
+        "slurm.nodes": 1,
+        "slurm.cpus": 1,
+        "slurm.start": "2026-11-28T08:00:40",
+        "slurm.end": "2026-11-28T08:12:10",
+        "slurm.elapsed_s": 690,
+        "slurm.cpu_used_s": 640,
+        "slurm.cpu_hours": 0.191667,
+        "slurm.max_rss_bytes": 1288489984,
+        "slurm.req_mem_bytes": 4294967296,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true
+      },
+      "surge": {
+        "slurm.job_id": "7403302",
+        "slurm.task_ids": {
+          "COMPLETED": "0-3,5-7",
+          "FAILED": "4"
+        },
+        "slurm.array_task": "0-7",
+        "slurm.tasks": 8,
+        "slurm.states": {
+          "COMPLETED": 7,
+          "FAILED": 1
+        },
+        "slurm.exit_code": "1:0",
+        "slurm.task_elapsed_max_s": 3892,
+        "slurm.partition": "demo-cpu",
+        "slurm.req_mem_bytes": 17179869184,
+        "slurm.nodes": 1,
+        "slurm.cpus": 8,
+        "slurm.start": "2026-11-28T08:12:30",
+        "slurm.end": "2026-11-28T09:17:22",
+        "slurm.elapsed_s": 3892,
+        "slurm.cpu_used_s": 180597,
+        "slurm.cpu_hours": 52.806667,
+        "slurm.max_rss_bytes": 8755200000,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true,
+        "user.note": "task 4 failed at once. Post waits for ever"
+      },
+      "post": {
+        "slurm.job_id": "7403303",
+        "slurm.state": "PENDING",
+        "slurm.partition": "demo-cpu",
+        "slurm.req_mem_bytes": 34359738368,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true
+      },
+      "aggregate": {
+        "slurm.job_id": "7403304",
+        "slurm.state": "PENDING",
+        "slurm.partition": "demo-cpu",
+        "slurm.req_mem_bytes": 8589934592,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true
+      },
+      "copy": {
+        "slurm.job_id": "7403305",
+        "slurm.state": "PENDING",
+        "slurm.partition": "demo-cpu",
+        "slurm.req_mem_bytes": 2147483648,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true
+      },
+      "triage": {
+        "slurm.job_id": "7403306",
+        "slurm.state": "COMPLETED",
+        "slurm.exit_code": "0:0",
+        "slurm.partition": "demo-cpu",
+        "slurm.nodes": 1,
+        "slurm.cpus": 1,
+        "slurm.start": "2026-11-28T09:17:42",
+        "slurm.end": "2026-11-28T09:18:30",
+        "slurm.elapsed_s": 48,
+        "slurm.cpu_used_s": 40,
+        "slurm.cpu_hours": 0.013333,
+        "slurm.max_rss_bytes": 209715200,
+        "slurm.req_mem_bytes": 1073741824,
+        "slurm.read_at": "2026-11-29T00:00:00+00:00",
+        "slurm.source": "sacct-file",
+        "slurm.synthetic": true
+      }
+    }
+  },
+  "complete": false,
+  "gaps": [
+    {
+      "kind": "upstream",
+      "text": "The topography was made by steps this spec does not show.",
+      "step": "topo",
+      "key": null,
+      "cite": null
+    }
+  ]
+}

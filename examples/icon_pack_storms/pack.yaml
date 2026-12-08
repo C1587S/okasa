@@ -1,0 +1,15 @@
+format: 1
+id: storms
+name: Storm icons
+version: 1
+description: Synthetic example pack for the docs and the tests. Three original icons on a 24 grid with one 1.5 stroke.
+license: Original work made for the okasa examples. Apache-2.0.
+fallback: geometric
+grid: 24
+stroke: 1.5
+icons:
+  storm: {title: Tropical cyclone, tags: [event, hazard]}
+  track: {title: Storm track, tags: [path, position, time]}
+  gauge: {title: Tide gauge, tags: [station, water-level]}
+aliases:
+  cyclone: storm

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>quantiles</title>
+  <path d="M2.25 15.75C4.5 15.75 5.25 8.25 8.25 7.25C9.75 6.75 12.75 6.75 14.25 7.25C17.25 8.25 18 15.75 20.25 15.75Z"/>
+  <line x1="5.25" y1="18.75" x2="5.25" y2="13.75"/>
+  <line x1="11.25" y1="18.75" x2="11.25" y2="6.75"/>
+  <line x1="17.25" y1="18.75" x2="17.25" y2="13.75"/>
+</svg>

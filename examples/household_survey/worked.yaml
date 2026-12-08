@@ -1,0 +1,36 @@
+# Made by data.py from data/households.csv. Synthetic data. Values are illustrative.
+schema_version: "0.1"
+kind: worked-example
+id: household_survey
+title: People per household, weighted by the expansion factor
+subtitle: Multiply by the factor, sum per district, divide by the sum of the factors. Synthetic data.
+dimensions:
+  h: {name: household, role: category, labels: [h1, h2, h3, h4, h5, h6, h7, h8]}
+  d: {name: district, role: target, labels: [A, B]}
+arrays:
+  X: {name: people, dims: [h], quantity: people per household,
+      values: [3, 6, 3, 1, 1, 2, 1, 6]}
+  W: {name: expansion factor, dims: [h], quantity: households,
+      values: [100, 50, 50, 300, 100, 50, 150, 200]}
+  Z: {name: X times W, dims: [h], quantity: people,
+      result: {op: multiply, input: X, other: W},
+      values: [300, 300, 150, 300, 100, 100, 150, 1200]}
+  M: {name: district of each household, dims: [h, d], quantity: membership,
+      values: [[1, 0], [1, 0], [1, 0], [1, 0], [0, 1], [0, 1], [0, 1], [0, 1]]}
+  S: {name: estimated people, dims: [d], quantity: people,
+      result: {op: contract, input: Z, weights: M, over: h}, values: [1050, 1550]}
+  N: {name: estimated households, dims: [d], quantity: households,
+      result: {op: contract, input: W, weights: M, over: h}, values: [500, 500]}
+  Y: {name: weighted mean, dims: [d], quantity: people per household,
+      result: {op: divide, input: S, other: N}, values: [2.1, 3.1]}
+invariants:
+  - {kind: sums_to, array: M, over: d, value: 1, note: each household is in one district}
+  - {kind: same_total, arrays: [Z, S]}
+  - {kind: same_total, arrays: [W, N]}
+arrange: {kind: row, order: [X, W, Z, M, S, N, Y]}
+highlight:
+  array: Y
+  cell: {d: A}
+  note: S and N are estimates of totals. Their ratio is the mean the survey reports.
+code: Y = (X * W) @ M / (W @ M)
+caption: People per household in two districts. Synthetic data. Values are illustrative.

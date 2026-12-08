@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="377" viewBox="0 0 700 377" role="img" aria-labelledby="dn7384a4d7-title dn7384a4d7-desc">
+  <title id="dn7384a4d7-title">Monthly mean temperature in three cities</title>
+  <desc id="dn7384a4d7-desc">Monthly mean temperature in three cities. Math style, minimal detail, part all.</desc>
+  <defs>
+    <path id="dn7384a4d7g61" d="M308 -62C314 -18 324 5 368 5C419 5 443 -16 476 -64L461 -80C447 -65 433 -55 414 -55C393 -55 384 -63 384 -104L384 -331C384 -435 343 -485 234 -485C125 -485 58 -431 58 -375C58 -342 80 -327 100 -327C128 -327 144 -342 144 -373C144 -433 154 -454 211 -454C271 -454 301 -421 301 -334L301 -290C215 -263 38 -237 38 -105C38 -41 80 7 157 7C221 7 257 -21 304 -62ZM301 -92C267 -64 231 -48 198 -48C155 -48 126 -79 126 -129C126 -207 210 -234 301 -257Z"/>
+    <path id="dn7384a4d7g65" d="M415 -143C383 -101 352 -65 271 -65C191 -65 115 -128 115 -266L431 -266C426 -406 354 -485 245 -485C128 -485 34 -405 34 -238C34 -77 127 10 247 10C350 10 398 -53 434 -129ZM114 -303C122 -396 162 -445 230 -445C301 -445 334 -377 337 -303Z"/>
+    <path id="dn7384a4d7g6d" d="M185 -357C214 -384 258 -421 310 -421C356 -421 390 -399 390 -314L390 -116C390 -46 384 -29 313 -29L313 0L550 0L550 -29C478 -29 473 -47 473 -116L473 -359C506 -387 547 -421 588 -421C635 -421 674 -399 674 -308L674 -116C674 -55 671 -29 603 -29L603 0L829 0L829 -29C760 -29 757 -53 757 -116L757 -320C757 -441 706 -485 628 -485C575 -485 524 -456 469 -402L465 -402C445 -450 411 -485 354 -485C286 -485 240 -448 186 -401L182 -401L182 -482L158 -482L33 -453L33 -424C33 -424 45 -426 60 -426C88 -426 102 -417 102 -381L102 -101C102 -41 95 -29 32 -29L32 0L260 0L260 -29C198 -29 185 -41 185 -97Z"/>
+    <path id="dn7384a4d7g6e" d="M481 -307C481 -422 438 -485 347 -485C284 -485 240 -449 186 -401L182 -401L183 -482L160 -482L33 -453L33 -424C33 -424 43 -426 60 -426C87 -426 102 -418 102 -382L102 -101C102 -45 99 -28 32 -28L32 0L261 0L261 -28C189 -28 185 -45 185 -101L185 -358C215 -385 252 -421 306 -421C351 -421 398 -402 398 -282L398 -101C398 -45 395 -28 324 -28L324 0L555 0L555 -28C488 -28 481 -45 481 -101Z"/>
+    <path id="dn7384a4d7gd7" d="M644 -22L409 -258L644 -495L597 -541L360 -306L125 -541L77 -494L312 -258L77 -21L124 26L360 -210L597 26Z"/>
+    <path id="dn7384a4d7g2026" d="M221 -50C221 -84 199 -114 160 -114C123 -114 100 -85 100 -51C100 -17 119 8 159 8C199 8 221 -19 221 -50ZM504 -50C504 -84 482 -114 443 -114C406 -114 383 -85 383 -51C383 -17 402 8 442 8C482 8 504 -19 504 -50ZM787 -50C787 -84 765 -114 726 -114C689 -114 666 -85 666 -51C666 -17 685 8 725 8C765 8 787 -19 787 -50Z"/>
+    <path id="dn7384a4d7g211d" d="M503 0L708 0L493 -285C570 -310 625 -365 625 -465C625 -609 511 -657 400 -657L72 -657L72 0L236 0L236 -268L310 -268ZM445 -612L445 -314C425 -311 405 -309 385 -309L236 -309L236 -615L397 -615C413 -615 429 -614 445 -612ZM115 -615L193 -615L193 -42L115 -42ZM448 -274L623 -42L525 -42L362 -268L375 -268C400 -268 424 -270 448 -274ZM578 -466C578 -389 539 -348 488 -327L488 -601C540 -581 578 -541 578 -466Z"/>
+    <path id="dn7384a4d7g2192" d="M876 -264C778 -305 700 -382 634 -459L613 -439C636 -405 667 -369 697 -341C707 -331 711 -324 711 -315C711 -305 695 -293 685 -293L71 -293L71 -225L684 -225C702 -225 710 -215 710 -205C710 -196 705 -185 696 -176C665 -144 636 -111 612 -78L633 -58C700 -136 778 -212 876 -254Z"/>
+    <path id="dn7384a4d7g2208" d="M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z"/>
+    <path id="dn7384a4d7g1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn7384a4d7g1d447" d="M628 -484L658 -657L121 -657L80 -484L112 -484C156 -593 167 -618 278 -618L335 -618L236 -131C217 -40 203 -30 119 -30L113 0L398 0L404 -30C319 -30 307 -40 326 -131L425 -618L482 -618C593 -618 597 -593 597 -484Z"/>
+    <path id="dn7384a4d7g1d451" d="M529 -705L507 -705L371 -694L371 -668C371 -668 390 -670 402 -670C432 -670 437 -656 437 -639C437 -625 434 -607 434 -607L401 -439L398 -439C374 -464 341 -479 296 -479C157 -479 37 -340 37 -162C37 -45 89 12 163 12C222 12 279 -24 329 -85L337 -85C335 -73 332 -54 332 -42C332 -11 353 10 393 10C462 10 499 -53 530 -97L510 -112C496 -93 469 -60 437 -60C424 -60 418 -65 418 -79C418 -92 423 -121 423 -121ZM346 -177C319 -101 274 -54 206 -54C157 -54 126 -78 126 -169C126 -299 190 -441 291 -441C349 -441 377 -394 377 -351C377 -333 372 -252 346 -177Z"/>
+    <path id="dn7384a4d7g1d45a" d="M403 0L435 -138C472 -228 587 -407 649 -407C672 -407 679 -390 679 -367C679 -346 670 -308 663 -282L612 -88C611 -83 607 -65 607 -49C607 -19 622 10 673 10C744 10 784 -60 810 -97L790 -112C774 -93 750 -60 715 -60C702 -60 696 -68 696 -79C696 -91 699 -103 699 -103L754 -334C757 -348 764 -382 764 -408C764 -444 750 -479 700 -479C596 -479 514 -346 471 -270L463 -270L480 -334C481 -339 489 -379 489 -408C489 -444 476 -479 426 -479C312 -479 227 -338 185 -259L177 -259L227 -476L204 -476L66 -465L66 -438C66 -438 85 -440 98 -440C122 -440 130 -430 130 -413C130 -398 127 -380 127 -380L47 0L129 0L160 -137C210 -250 309 -407 375 -407C398 -407 405 -390 405 -367C405 -351 400 -328 399 -325C375 -215 349 -107 320 0Z"/>
+  </defs>
+  <rect width="700" height="377" fill="#FFFFFF"/>
+  <g class="dn-title">
+    <text x="32" y="36" font-size="18" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#111111" font-weight="600">Monthly mean temperature in three cities</text>
+    <text x="32" y="56" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Synthetic data. Values are illustrative.</text>
+  </g>
+  <g class="dn-node" data-node="daily" transform="translate(304.77 120.17)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="T \in \mathbb{R}^{d\times \ldots}">
+      <title>T \in \mathbb{R}^{d\times \ldots}</title>
+      <use href="#dn7384a4d7g1d447" transform="translate(11.88 15.83) scale(0.016)"/>
+      <use href="#dn7384a4d7g2208" transform="translate(26.09 15.83) scale(0.016)"/>
+      <use href="#dn7384a4d7g211d" transform="translate(42.05 15.83) scale(0.016)"/>
+      <use href="#dn7384a4d7g1d451" transform="translate(53.72 7.9) scale(0.0112)"/>
+      <use href="#dn7384a4d7gd7" transform="translate(59.94 7.9) scale(0.0112)"/>
+      <use href="#dn7384a4d7g2026" transform="translate(68.01 7.9) scale(0.0112)"/>
+    </g>
+    <text x="0" y="34.83" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">daily temperature</text>
+  </g>
+  <g class="dn-node" data-node="monthly_mean" transform="translate(318.91 185.24)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="mean[d ∈ m]">
+      <title>mean[d ∈ m]</title>
+      <use href="#dn7384a4d7g6d" transform="translate(0 7.76) scale(0.016)"/>
+      <use href="#dn7384a4d7g65" transform="translate(13.63 7.76) scale(0.016)"/>
+      <use href="#dn7384a4d7g61" transform="translate(21.06 7.76) scale(0.016)"/>
+      <use href="#dn7384a4d7g6e" transform="translate(28.74 7.76) scale(0.016)"/>
+      <use href="#dn7384a4d7g1d451" transform="translate(37.95 11.12) scale(0.0112)"/>
+      <use href="#dn7384a4d7g2208" transform="translate(44.18 11.12) scale(0.0112)"/>
+      <use href="#dn7384a4d7g1d45a" transform="translate(52.24 11.12) scale(0.0112)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="monthly" transform="translate(280.52 235)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="M \in \mathbb{R}^{m\times \ldots}">
+      <title>M \in \mathbb{R}^{m\times \ldots}</title>
+      <use href="#dn7384a4d7g1d440" transform="translate(32.53 14) scale(0.016)"/>
+      <use href="#dn7384a4d7g2208" transform="translate(50.88 14) scale(0.016)"/>
+      <use href="#dn7384a4d7g211d" transform="translate(66.84 14) scale(0.016)"/>
+      <use href="#dn7384a4d7g1d45a" transform="translate(78.51 6.06) scale(0.0112)"/>
+      <use href="#dn7384a4d7gd7" transform="translate(87.8 6.06) scale(0.0112)"/>
+      <use href="#dn7384a4d7g2026" transform="translate(95.87 6.06) scale(0.0112)"/>
+    </g>
+    <text x="0" y="33" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">monthly mean temperature</text>
+  </g>
+  <g class="dn-edge" data-edge="daily-&gt;monthly_mean" data-source="daily" data-target="monthly_mean">
+    <path d="M350.00,161.00 L350.00,178.24" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="350,182.24 348.1,177.24 351.9,177.24" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="monthly_mean-&gt;monthly" data-source="monthly_mean" data-target="monthly">
+    <path d="M350.00,199.00 L350.00,228.00" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="350,232 348.1,227 351.9,227" fill="#949494"/>
+  </g>
+  <g class="dn-signature" data-edge="monthly_mean-&gt;monthly">
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="d \ldots \to m \ldots">
+      <title>d \ldots \to m \ldots</title>
+      <use href="#dn7384a4d7g1d451" transform="translate(360 219) scale(0.012)"/>
+      <use href="#dn7384a4d7g2026" transform="translate(366.67 219) scale(0.012)"/>
+      <use href="#dn7384a4d7g2192" transform="translate(380.65 219) scale(0.012)"/>
+      <use href="#dn7384a4d7g1d45a" transform="translate(395.36 219) scale(0.012)"/>
+      <use href="#dn7384a4d7g2026" transform="translate(405.32 219) scale(0.012)"/>
+    </g>
+  </g>
+  <line x1="32" y1="290" x2="668" y2="290" stroke="#D9D9D9" stroke-width="0.75"/>
+  <g class="dn-where">
+    <text x="32" y="310" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#111111" font-style="italic">where</text>
+    <text x="102" y="310" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" font-style="italic">time</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="d">
+      <title>d</title>
+      <use href="#dn7384a4d7g1d451" transform="translate(129.01 310) scale(0.014)"/>
+    </g>
+    <text x="140.8" y="310" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111">day</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="m">
+      <title>m</title>
+      <use href="#dn7384a4d7g1d45a" transform="translate(166.47 310) scale(0.014)"/>
+    </g>
+    <text x="182.09" y="310" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111">month</text>
+    <text x="222.21" y="310" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">first in</text>
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="M">
+      <title>M</title>
+      <use href="#dn7384a4d7g1d440" transform="translate(259.14 310) scale(0.014)"/>
+    </g>
+    <text x="291.31" y="310" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" font-style="italic">carried unchanged</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="\ldots">
+      <title>\ldots</title>
+      <use href="#dn7384a4d7g2026" transform="translate(390.97 310) scale(0.014)"/>
+    </g>
+    <text x="407.38" y="310" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111">city</text>
+  </g>
+  <line x1="32" y1="328" x2="668" y2="328" stroke="#D9D9D9" stroke-width="0.75"/>
+  <g class="dn-footer">
+    <text x="32" y="346" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Sizes are labels.</text>
+    <text x="32" y="361" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Schematic. Positions and lengths carry no size. Source: spec monthly.</text>
+  </g>
+</svg>

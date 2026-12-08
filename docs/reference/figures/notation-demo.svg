@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="683" viewBox="0 0 700 683" role="img" aria-labelledby="dnb7fd51ba-title dnb7fd51ba-desc">
+  <title id="dnb7fd51ba-title">Notation demo</title>
+  <desc id="dnb7fd51ba-desc">Notation demo. Math style, full detail, part all.</desc>
+  <defs>
+    <path id="dnb7fd51bag2c" d="M70 132C110 114 194 80 194 -33C194 -88 167 -121 117 -121C77 -121 55 -94 55 -62C55 -33 71 -8 110 -8C121 -8 130 -10 141 -14C141 67 95 91 58 107Z"/>
+    <path id="dnb7fd51bag31" d="M426 0L426 -28C334 -28 297 -46 297 -95L297 -639L268 -639L74 -584L74 -551C105 -561 156 -567 176 -567C201 -567 209 -553 209 -518L209 -95C209 -45 174 -28 80 -28L80 0Z"/>
+    <path id="dnb7fd51bag3d" d="M658 -327L658 -395L62 -395L62 -327ZM658 -123L658 -190L62 -190L62 -123Z"/>
+    <path id="dnb7fd51bagd7" d="M644 -22L409 -258L644 -495L597 -541L360 -306L125 -541L77 -494L312 -258L77 -21L124 26L360 -210L597 26Z"/>
+    <path id="dnb7fd51bag2026" d="M221 -50C221 -84 199 -114 160 -114C123 -114 100 -85 100 -51C100 -17 119 8 159 8C199 8 221 -19 221 -50ZM504 -50C504 -84 482 -114 443 -114C406 -114 383 -85 383 -51C383 -17 402 8 442 8C482 8 504 -19 504 -50ZM787 -50C787 -84 765 -114 726 -114C689 -114 666 -85 666 -51C666 -17 685 8 725 8C765 8 787 -19 787 -50Z"/>
+    <path id="dnb7fd51bag211d" d="M503 0L708 0L493 -285C570 -310 625 -365 625 -465C625 -609 511 -657 400 -657L72 -657L72 0L236 0L236 -268L310 -268ZM445 -612L445 -314C425 -311 405 -309 385 -309L236 -309L236 -615L397 -615C413 -615 429 -614 445 -612ZM115 -615L193 -615L193 -42L115 -42ZM448 -274L623 -42L525 -42L362 -268L375 -268C400 -268 424 -270 448 -274ZM578 -466C578 -389 539 -348 488 -327L488 -601C540 -581 578 -541 578 -466Z"/>
+    <path id="dnb7fd51bag2192" d="M876 -264C778 -305 700 -382 634 -459L613 -439C636 -405 667 -369 697 -341C707 -331 711 -324 711 -315C711 -305 695 -293 685 -293L71 -293L71 -225L684 -225C702 -225 710 -215 710 -205C710 -196 705 -185 696 -176C665 -144 636 -111 612 -78L633 -58C700 -136 778 -212 876 -254Z"/>
+    <path id="dnb7fd51bag2208" d="M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z"/>
+    <path id="dnb7fd51bag2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dnb7fd51bag1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dnb7fd51bag1d44e" d="M502 -472L449 -472L413 -426L409 -426C388 -456 358 -479 305 -479C174 -479 49 -341 49 -159C49 -43 100 12 172 12C229 12 288 -22 339 -85L346 -85C343 -67 339 -53 339 -38C339 -5 359 10 395 10C455 10 497 -33 539 -97L519 -112C506 -95 477 -60 445 -60C429 -60 425 -68 425 -81C425 -96 430 -118 430 -118ZM389 -344C389 -313 378 -240 358 -181C329 -96 285 -54 218 -54C168 -54 138 -77 138 -169C138 -303 202 -441 302 -441C358 -441 389 -397 389 -344Z"/>
+    <path id="dnb7fd51bag1d45f" d="M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z"/>
+    <path id="dnb7fd51bag1d461" d="M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z"/>
+    <path id="dnb7fd51bag1d465" d="M315 -298L312 -298L300 -349C286 -403 267 -447 243 -475L228 -475L89 -459L89 -429C89 -429 104 -432 120 -432C186 -433 203 -406 230 -322L258 -231L186 -126C147 -70 129 -69 125 -69C108 -69 84 -82 62 -82C38 -82 23 -60 23 -40C23 -15 38 9 81 9C141 9 174 -38 206 -90L270 -194L274 -194L299 -93C313 -28 335 10 381 10C449 10 491 -58 520 -102L499 -118C472 -82 453 -62 427 -62C396 -62 376 -99 348 -191L327 -259L388 -356C405 -384 419 -398 442 -398C455 -398 478 -388 494 -388C521 -388 540 -411 540 -435C540 -463 528 -479 490 -479C431 -479 391 -430 364 -382Z"/>
+    <path id="dnb7fd51bag1d466" d="M251 -325C239 -405 232 -437 210 -475L195 -475L53 -464L53 -435C53 -435 74 -437 88 -437C149 -437 154 -388 161 -343L220 9C192 52 112 165 93 165C71 165 60 112 22 112C-1 112 -17 125 -17 155C-17 192 18 220 60 220C136 220 197 112 289 -15C341 -87 398 -173 452 -268C484 -322 496 -367 496 -406C496 -449 470 -482 433 -482C404 -482 389 -464 389 -443C389 -405 438 -377 438 -351C438 -327 429 -303 405 -264L290 -79L284 -79L275 -179Z"/>
+    <path id="dnb7fd51bag1d702" d="M39 -9L41 0L125 0L182 -185C192 -219 272 -399 363 -399C394 -399 412 -376 412 -311C412 -169 334 4 236 214L254 217C314 217 344 198 369 131C407 31 464 -227 464 -340C464 -440 432 -481 385 -481C328 -481 272 -446 199 -310L193 -310C201 -363 206 -380 206 -408C206 -443 194 -479 143 -479C83 -479 35 -424 11 -378L30 -364C48 -386 67 -408 100 -408C129 -408 140 -382 140 -316C140 -294 129 -258 126 -251Z"/>
+  </defs>
+  <rect width="700" height="683" fill="#FFFFFF"/>
+  <g class="dn-title">
+    <text x="32" y="36" font-size="18" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#111111" font-weight="600">Notation demo</text>
+    <text x="32" y="56" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Synthetic. A weighted sum over regions.</text>
+  </g>
+  <g class="dn-node" data-node="x" transform="translate(390.45 122)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="x \in \mathbb{R}^{r\times \ldots}">
+      <title>x \in \mathbb{R}^{r\times \ldots}</title>
+      <use href="#dnb7fd51bag1d465" transform="translate(0 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag2208" transform="translate(13.39 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag211d" transform="translate(29.35 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag1d45f" transform="translate(41.02 6.06) scale(0.0112)"/>
+      <use href="#dnb7fd51bagd7" transform="translate(45.63 6.06) scale(0.0112)"/>
+      <use href="#dnb7fd51bag2026" transform="translate(53.7 6.06) scale(0.0112)"/>
+    </g>
+    <text x="13.97" y="33" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Values</text>
+  </g>
+  <g class="dn-node" data-node="w" transform="translate(226.7 122)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="W \in \mathbb{R}^{r\times a}">
+      <title>W \in \mathbb{R}^{r\times a}</title>
+      <use href="#dnb7fd51bag1d44a" transform="translate(32.77 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag2208" transform="translate(51.82 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag211d" transform="translate(67.78 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag1d45f" transform="translate(79.45 6.06) scale(0.0112)"/>
+      <use href="#dnb7fd51bagd7" transform="translate(84.06 6.06) scale(0.0112)"/>
+      <use href="#dnb7fd51bag1d44e" transform="translate(92.13 6.06) scale(0.0112)"/>
+    </g>
+    <text x="44.89" y="33" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Weights</text>
+    <text x="0" y="48.52" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">normalization per_source</text>
+  </g>
+  <g class="dn-node" data-node="apply" transform="translate(371.88 196.01)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="\sum_r">
+      <title>\sum_r</title>
+      <use href="#dnb7fd51bag2211" transform="translate(40.59 12.51) scale(0.016)"/>
+      <use href="#dnb7fd51bag1d45f" transform="translate(55.57 18.27) scale(0.0112)"/>
+    </g>
+    <text x="65.82" y="12.51" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">(1)</text>
+    <text x="0" y="31.66" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#111111" font-style="italic">needs</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="\sum_{a} W_{r,a} = 1">
+      <title>\sum_{a} W_{r,a} = 1</title>
+      <use href="#dnb7fd51bag2211" transform="translate(35.58 31.66) scale(0.012)"/>
+      <use href="#dnb7fd51bag1d44e" transform="translate(46.82 36.39) scale(0.011)"/>
+      <use href="#dnb7fd51bag1d44a" transform="translate(55.4 31.66) scale(0.012)"/>
+      <use href="#dnb7fd51bag1d45f" transform="translate(66.36 34.18) scale(0.011)"/>
+      <use href="#dnb7fd51bag2c" transform="translate(70.89 34.18) scale(0.011)"/>
+      <use href="#dnb7fd51bag1d44e" transform="translate(73.58 34.18) scale(0.011)"/>
+      <use href="#dnb7fd51bag3d" transform="translate(83.5 31.66) scale(0.012)"/>
+      <use href="#dnb7fd51bag31" transform="translate(95.48 31.66) scale(0.012)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="y" transform="translate(390.04 270.54)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="y \in \mathbb{R}^{a\times \ldots}">
+      <title>y \in \mathbb{R}^{a\times \ldots}</title>
+      <use href="#dnb7fd51bag1d466" transform="translate(0 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag2208" transform="translate(12.6 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag211d" transform="translate(28.57 14) scale(0.016)"/>
+      <use href="#dnb7fd51bag1d44e" transform="translate(40.23 6.06) scale(0.0112)"/>
+      <use href="#dnb7fd51bagd7" transform="translate(46.45 6.06) scale(0.0112)"/>
+      <use href="#dnb7fd51bag2026" transform="translate(54.51 6.06) scale(0.0112)"/>
+    </g>
+    <text x="1.52" y="33" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Area values</text>
+  </g>
+  <g class="dn-edge" data-edge="x-&gt;apply" data-source="x" data-target="apply">
+    <path d="M422.59,161.00 L422.59,189.01" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="422.59,193.01 420.69,188.01 424.49,188.01" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="apply-&gt;y" data-source="apply" data-target="y">
+    <path d="M422.59,234.53 L422.59,263.54" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="422.59,267.54 420.69,262.54 424.49,262.54" fill="#949494"/>
+  </g>
+  <g class="dn-signature" data-edge="apply-&gt;y">
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="r \ldots,\ r a \to a \ldots">
+      <title>r \ldots,\ r a \to a \ldots</title>
+      <use href="#dnb7fd51bag1d45f" transform="translate(432.59 254.53) scale(0.012)"/>
+      <use href="#dnb7fd51bag2026" transform="translate(437.53 254.53) scale(0.012)"/>
+      <use href="#dnb7fd51bag2c" transform="translate(448.18 254.53) scale(0.012)"/>
+      <use href="#dnb7fd51bag1d45f" transform="translate(457.12 254.53) scale(0.012)"/>
+      <use href="#dnb7fd51bag1d44e" transform="translate(462.06 254.53) scale(0.012)"/>
+      <use href="#dnb7fd51bag2192" transform="translate(472.05 254.53) scale(0.012)"/>
+      <use href="#dnb7fd51bag1d44e" transform="translate(486.76 254.53) scale(0.012)"/>
+      <use href="#dnb7fd51bag2026" transform="translate(493.42 254.53) scale(0.012)"/>
+    </g>
+  </g>
+  <g class="dn-edge" data-edge="w-&gt;apply" data-source="w" data-target="apply">
+    <path d="M292.58,176.52 L292.58,197.52 Q292.58,203.52 298.58,203.52 L404.47,203.52" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="408.47,203.52 403.47,205.42 403.47,201.62" fill="#949494"/>
+  </g>
+  <line x1="32" y1="325.53" x2="668" y2="325.53" stroke="#D9D9D9" stroke-width="0.75"/>
+  <g class="dn-definitions">
+    <text x="32" y="345.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#111111" font-style="italic">definitions</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="y_{a,t}">
+      <title>y_{a,t}</title>
+      <use href="#dnb7fd51bag1d466" transform="translate(38 377.53) scale(0.016)"/>
+      <use href="#dnb7fd51bag1d44e" transform="translate(46.16 382.84) scale(0.0112)"/>
+      <use href="#dnb7fd51bag2c" transform="translate(52.38 382.84) scale(0.0112)"/>
+      <use href="#dnb7fd51bag1d461" transform="translate(55.12 382.84) scale(0.0112)"/>
+    </g>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="=">
+      <title>=</title>
+      <use href="#dnb7fd51bag3d" transform="translate(65.55 377.53) scale(0.016)"/>
+    </g>
+    <text x="668" y="377.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" text-anchor="end">(1)</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="\sum_r W_{r,a}\, x_{r,t}">
+      <title>\sum_r W_{r,a}\, x_{r,t}</title>
+      <use href="#dnb7fd51bag2211" transform="translate(83.55 377.53) scale(0.016)"/>
+      <use href="#dnb7fd51bag1d45f" transform="translate(98.52 383.29) scale(0.0112)"/>
+      <use href="#dnb7fd51bag1d44a" transform="translate(106.44 377.53) scale(0.016)"/>
+      <use href="#dnb7fd51bag1d45f" transform="translate(121.05 380.89) scale(0.0112)"/>
+      <use href="#dnb7fd51bag2c" transform="translate(125.67 380.89) scale(0.0112)"/>
+      <use href="#dnb7fd51bag1d44e" transform="translate(128.41 380.89) scale(0.0112)"/>
+      <use href="#dnb7fd51bag1d465" transform="translate(137.93 377.53) scale(0.016)"/>
+      <use href="#dnb7fd51bag1d45f" transform="translate(146.88 380.89) scale(0.0112)"/>
+      <use href="#dnb7fd51bag2c" transform="translate(151.49 380.89) scale(0.0112)"/>
+      <use href="#dnb7fd51bag1d461" transform="translate(154.23 380.89) scale(0.0112)"/>
+    </g>
+    <text x="83.55" y="401.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">The weights sum to</text>
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="1">
+      <title>1</title>
+      <use href="#dnb7fd51bag31" transform="translate(192.22 401.53) scale(0.014)"/>
+    </g>
+    <text x="203.15" y="401.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">over</text>
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="a">
+      <title>a</title>
+      <use href="#dnb7fd51bag1d44e" transform="translate(229.49 401.53) scale(0.014)"/>
+    </g>
+    <text x="241.26" y="401.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">for each</text>
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="r">
+      <title>r</title>
+      <use href="#dnb7fd51bag1d45f" transform="translate(286.99 401.53) scale(0.014)"/>
+    </g>
+    <text x="296.76" y="401.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">.</text>
+  </g>
+  <line x1="32" y1="429.53" x2="668" y2="429.53" stroke="#D9D9D9" stroke-width="0.75"/>
+  <g class="dn-where">
+    <text x="32" y="449.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#111111" font-style="italic">where</text>
+    <text x="46" y="471.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" text-anchor="middle">index</text>
+    <text x="64" y="471.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">dimension</text>
+    <text x="164" y="471.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">label</text>
+    <text x="368" y="471.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">role</text>
+    <text x="452" y="471.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">enters</text>
+    <text x="668" y="471.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" text-anchor="end">size</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="r">
+      <title>r</title>
+      <use href="#dnb7fd51bag1d45f" transform="translate(43.12 493.53) scale(0.014)"/>
+    </g>
+    <text x="64" y="493.53" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111">region</text>
+    <text x="368" y="493.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" font-style="italic">spatial</text>
+    <text x="452" y="493.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">input</text>
+    <text x="668" y="493.53" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111" text-anchor="end">40</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="a">
+      <title>a</title>
+      <use href="#dnb7fd51bag1d44e" transform="translate(42.12 513.53) scale(0.014)"/>
+    </g>
+    <text x="64" y="513.53" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111">area</text>
+    <text x="368" y="513.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" font-style="italic">target</text>
+    <text x="452" y="513.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">input</text>
+    <text x="668" y="513.53" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111" text-anchor="end">?</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="\ldots">
+      <title>\ldots</title>
+      <use href="#dnb7fd51bag2026" transform="translate(39.79 533.53) scale(0.014)"/>
+    </g>
+    <text x="64" y="533.53" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111">time</text>
+    <text x="164" y="533.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">carried unchanged by every step</text>
+    <text x="368" y="533.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" font-style="italic">time</text>
+    <text x="452" y="533.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">input</text>
+    <text x="668" y="533.53" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111" text-anchor="end">?</text>
+    <text x="40" y="570.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">symbol</text>
+    <text x="164" y="570.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">label</text>
+    <text x="668" y="570.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" text-anchor="end">value</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="\eta">
+      <title>\eta</title>
+      <use href="#dnb7fd51bag1d702" transform="translate(42.44 592.53) scale(0.014)"/>
+    </g>
+    <text x="164" y="592.53" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">weight exponent</text>
+    <text x="668" y="592.53" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111" text-anchor="end">1</text>
+  </g>
+  <line x1="32" y1="618.53" x2="668" y2="618.53" stroke="#D9D9D9" stroke-width="0.75"/>
+  <g class="dn-footer">
+    <text x="32" y="636.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">(n): definition n below.</text>
+    <text x="32" y="651.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Sizes are labels.</text>
+    <text x="32" y="666.53" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Schematic. Positions and lengths carry no size. Source: spec notation_demo.</text>
+  </g>
+</svg>

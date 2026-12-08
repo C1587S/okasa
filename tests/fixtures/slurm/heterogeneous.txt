@@ -1,0 +1,4 @@
+# synthetic: a heterogeneous job
+JobID|State|ExitCode|Partition|NNodes|AllocCPUS|Start|End|ElapsedRaw|TotalCPU|CPUTimeRAW|MaxRSS|ReqMem
+900500+0|COMPLETED|0:0|demo-short|1|2|2026-11-22T13:00:00|2026-11-22T13:05:00|300|00:09:00|600||2G
+900500+1|COMPLETED|0:0|demo-large|1|8|2026-11-22T13:00:00|2026-11-22T13:05:00|300|00:35:00|2400||16G

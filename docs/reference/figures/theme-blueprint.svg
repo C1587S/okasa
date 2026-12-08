@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="692" height="502" viewBox="0 0 692 502" role="img" aria-labelledby="dn043279dc-title dn043279dc-desc">
+  <title id="dn043279dc-title">Monthly mean temperature in three cities</title>
+  <desc id="dn043279dc-desc">Array blocks of Monthly mean temperature in three cities: 2 arrays and 1 operation with their code.</desc>
+  <defs>
+    <path id="dn043279dcg1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn043279dcg1d447" d="M628 -484L658 -657L121 -657L80 -484L112 -484C156 -593 167 -618 278 -618L335 -618L236 -131C217 -40 203 -30 119 -30L113 0L398 0L404 -30C319 -30 307 -40 326 -131L425 -618L482 -618C593 -618 597 -593 597 -484Z"/>
+  </defs>
+  <rect width="692" height="502" fill="#1C4A86"/>
+  <g class="dn-title">
+    <text x="28" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" font-weight="600">Monthly mean temperature in three cities</text>
+    <text x="28" y="60" font-size="12.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">SIZES ARE UNKNOWN IN CONCEPT MODE. EVERY PLATE HAS THE</text>
+    <text x="28" y="76.88" font-size="12.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">SAME SIDES.</text>
+    <rect x="488.71" y="24" width="179.29" height="20" rx="3" fill="#F2F6FB"/>
+    <text x="495.71" y="39" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1C4A86" font-weight="700" letter-spacing="0.04em">CONCEPT · no data attached</text>
+  </g>
+  <g class="dn-edge" data-source="daily" data-target="monthly_mean">
+    <title>daily to monthly_mean</title>
+    <path d="M145.00,172.06 L222.99,172.06" fill="none" stroke="#F2F6FB" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="dn-edge" data-source="monthly_mean" data-target="monthly">
+    <title>monthly_mean to monthly</title>
+    <path d="M408.91,172.06 L490.71,172.06" fill="none" stroke="#F2F6FB" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="495.91,172.06 489.41,169.33 489.41,174.78" fill="#F2F6FB"/>
+  </g>
+  <g class="dn-node" data-node="daily">
+    <title>daily temperature</title>
+    <g transform="translate(65 132.06)">
+      <g class="dn-plate" data-array="daily">
+        <rect x="0" y="0" width="80" height="80" fill="none" stroke="#F2F6FB" stroke-width="1.5"/>
+        <line x1="0" y1="82" x2="0" y2="98" stroke="#F2F6FB" stroke-width="0.75"/>
+        <line x1="80" y1="82" x2="80" y2="98" stroke="#F2F6FB" stroke-width="0.75"/>
+        <line x1="0" y1="94" x2="80" y2="94" stroke="#F2F6FB" stroke-width="0.75"/>
+        <polygon points="0,94 -7,97 -7,91" fill="#F2F6FB"/>
+        <polygon points="80,94 87,91 87,97" fill="#F2F6FB"/>
+        <rect x="11.84" y="85" width="56.32" height="18" fill="#1C4A86"/>
+        <text x="40" y="98.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" text-anchor="middle" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">city</tspan><tspan font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"> = ?</tspan></text>
+        <line x1="-2" y1="0" x2="-18" y2="0" stroke="#F2F6FB" stroke-width="0.75"/>
+        <line x1="-2" y1="80" x2="-18" y2="80" stroke="#F2F6FB" stroke-width="0.75"/>
+        <line x1="-14" y1="0" x2="-14" y2="80" stroke="#F2F6FB" stroke-width="0.75"/>
+        <polygon points="-14,0 -17,-7 -11,-7" fill="#F2F6FB"/>
+        <polygon points="-14,80 -11,87 -17,87" fill="#F2F6FB"/>
+        <rect x="-23" y="12.08" width="18" height="55.83" fill="#1C4A86"/>
+        <text x="-9.5" y="40" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" text-anchor="middle" transform="rotate(-90 -9.5 40)" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">day</tspan><tspan font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"> = ?</tspan></text>
+        <text x="0" y="-8" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" font-weight="600" letter-spacing="0.06em">DETAIL 1 ·</text>
+        <g class="dn-math" color="#F2F6FB" fill="currentColor" role="img" aria-label="T">
+          <title>T</title>
+          <use href="#dn043279dcg1d447" transform="translate(84.78 -8) scale(0.014)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="dn-node" data-node="monthly_mean">
+    <title>monthly mean</title>
+    <g transform="translate(222.99 154.06)">
+      <text x="92.96" y="11" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" text-anchor="middle">2.1 CONTRACT · day → month</text>
+      <line x1="0" y1="18" x2="185.92" y2="18" stroke="#F2F6FB" stroke-width="1.25" stroke-linecap="butt"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="monthly">
+    <title>monthly mean temperature</title>
+    <g transform="translate(495.91 132.06)">
+      <g class="dn-plate" data-array="monthly">
+        <rect x="0" y="0" width="80" height="80" fill="none" stroke="#F2F6FB" stroke-width="1.5"/>
+        <line x1="0" y1="82" x2="0" y2="98" stroke="#F2F6FB" stroke-width="0.75"/>
+        <line x1="80" y1="82" x2="80" y2="98" stroke="#F2F6FB" stroke-width="0.75"/>
+        <line x1="0" y1="94" x2="80" y2="94" stroke="#F2F6FB" stroke-width="0.75"/>
+        <polygon points="0,94 -7,97 -7,91" fill="#F2F6FB"/>
+        <polygon points="80,94 87,91 87,97" fill="#F2F6FB"/>
+        <rect x="11.84" y="85" width="56.32" height="18" fill="#1C4A86"/>
+        <text x="40" y="98.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" text-anchor="middle" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">city</tspan><tspan font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"> = ?</tspan></text>
+        <line x1="-2" y1="0" x2="-18" y2="0" stroke="#F2F6FB" stroke-width="0.75"/>
+        <line x1="-2" y1="80" x2="-18" y2="80" stroke="#F2F6FB" stroke-width="0.75"/>
+        <line x1="-14" y1="0" x2="-14" y2="80" stroke="#F2F6FB" stroke-width="0.75"/>
+        <polygon points="-14,0 -17,-7 -11,-7" fill="#F2F6FB"/>
+        <polygon points="-14,80 -11,87 -17,87" fill="#F2F6FB"/>
+        <rect x="-23" y="4.87" width="18" height="70.25" fill="#1C4A86"/>
+        <text x="-9.5" y="40" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" text-anchor="middle" transform="rotate(-90 -9.5 40)" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">month</tspan><tspan font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"> = ?</tspan></text>
+        <text x="0" y="-8" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" font-weight="600" letter-spacing="0.06em">DETAIL 2 ·</text>
+        <g class="dn-math" color="#F2F6FB" fill="currentColor" role="img" aria-label="M">
+          <title>M</title>
+          <use href="#dn043279dcg1d440" transform="translate(84.78 -8) scale(0.014)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="dn-legend">
+    <text x="28" y="287.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7" font-weight="700">DIMENSIONS</text>
+    <text x="112.07" y="287.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7" xml:space="preserve"><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">city</tspan><tspan font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"> city</tspan><tspan>   </tspan><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">day</tspan><tspan font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"> day</tspan><tspan>   </tspan><tspan font-style="italic" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif">month</tspan><tspan font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"> month</tspan></text>
+  </g>
+  <g class="dn-title-block">
+    <rect x="28" y="301.06" width="360" height="132" fill="#1C4A86" stroke="#9DB5D6" stroke-width="1"/>
+    <text x="36" y="315.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">TITLE</text>
+    <text x="36" y="335.06" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB" font-weight="600">MONTHLY MEAN TEMPERATURE IN THREE CITIES</text>
+    <line x1="28" y1="345.06" x2="388" y2="345.06" stroke="#43699B" stroke-width="0.5"/>
+    <text x="36" y="359.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">SPEC</text>
+    <text x="36" y="379.06" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB">monthly 0.6</text>
+    <line x1="208" y1="345.06" x2="208" y2="389.06" stroke="#43699B" stroke-width="0.5"/>
+    <text x="216" y="359.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">SHEET</text>
+    <text x="216" y="379.06" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB">1 of 1</text>
+    <line x1="28" y1="389.06" x2="388" y2="389.06" stroke="#43699B" stroke-width="0.5"/>
+    <text x="36" y="403.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">DATA</text>
+    <text x="36" y="423.06" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB">CONCEPT · SYNTHETIC</text>
+    <line x1="208" y1="389.06" x2="208" y2="433.06" stroke="#43699B" stroke-width="0.5"/>
+    <text x="216" y="403.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">REVISION</text>
+    <text x="216" y="423.06" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F2F6FB">?</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="28" y1="439.06" x2="668" y2="439.06" stroke="#43699B" stroke-width="1"/>
+    <text x="28" y="459.06" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">Schematic. Shapes carry no sizes.</text>
+    <text x="28" y="473.91" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#C3D2E7">Plate size carries no size.</text>
+  </g>
+</svg>

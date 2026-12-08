@@ -1,0 +1,94 @@
+# Default map from dimension name to semantic role.
+# A flow can override any entry with `roles:` or with `dimensions.<name>.role`.
+# Names are matched in lower case.
+#
+# `model` is ambiguous. It is a climate model in most projection data and an
+# integrated assessment model in DSCIM. The default is `ensemble`. DSCIM flows
+# override it to `scenario`.
+
+# source geography
+region: spatial
+hierid: spatial
+ir: spatial
+lat: spatial
+lon: spatial
+latitude: spatial
+longitude: spatial
+x: spatial
+y: spatial
+cell: spatial
+
+# aggregated geography
+adm0: target
+adm1: target
+adm2: target
+iso: target
+country: target
+global: target
+gid_0: target
+gid_1: target
+gid_2: target
+
+# time
+year: time
+time: time
+date: time
+month: time
+window: time
+pulse_year: time
+
+# ensemble members
+batch: ensemble
+gcm: ensemble
+draw: ensemble
+sample: ensemble
+member: ensemble
+simulation: ensemble
+model: ensemble
+slr: ensemble
+
+# scenarios and method choices
+rcp: scenario
+ssp: scenario
+iam: scenario
+scenario: scenario
+recipe: scenario
+discount_type: scenario
+discrate: scenario
+discount: scenario
+eta_rho: scenario
+gas: scenario
+adapt: scenario
+adaptation: scenario
+valuation: scenario
+weitzman_parameter: scenario
+
+# statistics
+quantile: statistic
+q: statistic
+stat: statistic
+fair_aggregation: statistic
+
+# categories
+age: category
+agegroup: category
+age_group: category
+sector: category
+fuel: category
+
+# physical axes
+gmst: physical
+gmsl: physical
+anomaly: physical
+warming_level: physical
+temp_bin: physical
+tbin: physical
+
+# statistic labels in long tables
+statistic: statistic
+pctile: statistic
+
+# other
+coef: other
+pulse: scenario
+time_cut: scenario

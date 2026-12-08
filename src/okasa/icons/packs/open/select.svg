@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>select or subset</title>
+  <path d="M2.25 3.75H21.75L14.25 11.25V15.75H9.75V11.25Z"/>
+  <path d="M4.5 6H19.5L17.25 8.25H6.75Z" fill="currentColor"/>
+  <circle cx="12" cy="20.25" r="1.5" fill="currentColor"/>
+</svg>

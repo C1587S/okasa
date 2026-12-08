@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>vector geometry, polygons</title>
+  <polygon points="4.5,7.5 13.5,3 21,9 18,19.5 6,18"/>
+  <circle cx="4.5" cy="7.5" r="0.75" fill="currentColor"/>
+  <circle cx="13.5" cy="3" r="0.75" fill="currentColor"/>
+  <circle cx="21" cy="9" r="0.75" fill="currentColor"/>
+  <circle cx="18" cy="19.5" r="0.75" fill="currentColor"/>
+  <circle cx="6" cy="18" r="0.75" fill="currentColor"/>
+</svg>

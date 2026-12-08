@@ -1,0 +1,25 @@
+# synthetic: the call arguments of dscim.utils.menu_runs.run_ssps at ClimateImpactLab/dscim@e900e00f8081ab4f3e1f33f686d8c69840e2faac. Not a real run.
+# The run YAML alone does not select a run. These arguments do. The names are the argument names of run_ssps.
+sectors: [synthetic_sector]
+pulse_years: [2020]
+menu_discs:
+  - [risk_aversion, euler_ramsey]
+eta_rhos:
+  - [1.421158116, 0.00461878399]
+USA: false
+AR: 6
+order: scc
+# synthetic: the steps that made each input before DSCIM read it. Made up, so that the plan is complete. A real run names the real producers, or marks a step source: unknown.
+produced_by:
+  sector_damages:
+    - {title: made-up sector damages, by: synthetic, note: Made up for this example.}
+  socioec:
+    - {title: made-up socioeconomic variables, by: synthetic, note: Made up for this example.}
+  econ:
+    - {title: made-up GDP and population, by: synthetic, note: Made up for this example.}
+  gmst:
+    - {title: made-up GMST table, by: synthetic, note: Made up for this example.}
+  fair:
+    - {title: made-up FaIR temperatures, by: synthetic, note: Made up for this example.}
+  conversion:
+    - {title: made-up pulse conversion, by: synthetic, note: Made up for this example.}

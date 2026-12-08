@@ -1,0 +1,52 @@
+Bootstrap: docker
+From: python:3.12-slim
+
+# okasa command line image for clusters.
+# Build from the repository root, so that the paths in %files resolve:
+#   apptainer build okasa.sif apptainer/okasa.def
+# Without root, add --fakeroot.
+
+%labels
+    org.opencontainers.image.title okasa
+    org.opencontainers.image.version 1.0.0
+
+%files
+    pyproject.toml /src/pyproject.toml
+    uv.lock /src/uv.lock
+    README.md /src/README.md
+    src /src/src
+
+%post
+    set -eu
+    pip install --no-cache-dir uv==0.13.9
+    cd /src
+    export UV_PROJECT_ENVIRONMENT=/opt/okasa
+    export UV_LINK_MODE=copy
+    export UV_COMPILE_BYTECODE=1
+    export UV_PYTHON_DOWNLOADS=never
+    uv sync --frozen --no-dev --no-editable --extra data --extra parquet
+    rm -rf /src /root/.cache
+
+%environment
+    export PATH=/opt/okasa/bin:$PATH
+    export LC_ALL=C.UTF-8
+    export PYTHONUNBUFFERED=1
+
+%runscript
+    exec okasa "$@"
+
+%test
+    okasa --version
+    okasa layouts
+
+%help
+    okasa draws scientific computation as clear, reusable figures.
+
+    Render a spec:
+        apptainer exec okasa.sif okasa render spec.yaml --layout lanes -o out.svg
+
+    Inspect a data file without loading it:
+        apptainer exec --bind /path/to/data:/data okasa.sif okasa inspect /data/file.zarr
+
+    List layouts:
+        apptainer run okasa.sif layouts

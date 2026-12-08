@@ -1,0 +1,165 @@
+format: 1
+id: math
+name: Math
+version: 3
+description: Notation for data and operations. Symbols, brackets, index structures, set and operator signs. For readers of the methods section.
+license: Original work of the okasa project. Apache-2.0.
+grid: 24
+stroke: 1.5
+fallback: null
+# One comment per glyph: what the notation says.
+# Shared signs of this pack: [ ] is an array,
+# { } is a set, ⟨ ⟩ is a record, 𝔼 is a mean, a dot is one value, the sum-to-one mark is a bar at the
+# end of the summed axis. Cylinder and thermometer are the shared drawings of geometric.
+icons:
+  # data types
+  # raster: the lattice of index pairs, two lines each way with open ends.
+  raster: {title: "values on a regular grid", tags: [data, grid, raster]}
+  # vector: one polygon, a set in the plane.
+  vector: {title: "vector geometry, polygons", tags: [data, geometry, polygon]}
+  # table: booktabs rules (top, header, bottom), a stub rule under the header, three right-aligned entries in the body. Without entries the rules read as 工 at 16 px (C5). One column of entries only: two ragged columns read as a dashed line. Limit: booktabs has no column rule, the rule stands for the stub column.
+  table: {title: "rows and columns", tags: [data, table, columns]}
+  # array-store: a block matrix in brackets (the chunks) with one slice behind (N-d).
+  array-store: {title: "chunked N-d array store", tags: [data, array, chunks, store]}
+  # sparse-matrix: a bracketed 3 × 3 matrix with three nonzero entries.
+  sparse-matrix: {title: "sparse matrix, also weights", tags: [data, matrix, sparse]}
+  # time-series: a value line above the time axis.
+  time-series: {title: "values along time", tags: [data, time, series]}
+  # ensemble: three members of different shape (wave, line, convex), at least 3 units apart. They never cross, and the modifier slot stays empty.
+  ensemble: {title: "ensemble members or samples", tags: [data, ensemble, members]}
+  # distribution: the shared bell, low and wide, no marks.
+  distribution: {title: "distribution or summary statistics", tags: [data, distribution, density]}
+  # model: beta hat, the estimated coefficients.
+  model: {title: "fitted model or coefficients", tags: [data, model, coefficients]}
+  # curve: italic f, the function. No axes.
+  curve: {title: "curve or function", tags: [data, curve, function]}
+  # config: a set in braces of key and value rows. Key short, value long.
+  config: {title: "configuration file", tags: [data, config, settings]}
+  # manifest: a record in angle brackets, three entries.
+  manifest: {title: "manifest or provenance record", tags: [data, manifest, provenance]}
+  # script: an algorithm listing, the indented body marked by a block rule.
+  script: {title: "script or code", tags: [data, script, code]}
+  # archive: shared cylinder, the file of geometric unchanged. Storage has no notation.
+  archive: {title: "archive or external service", tags: [data, archive, service, store]}
+  # document: shared idea of content in a plain frame. The page holds a display equation between text lines. No folded corner.
+  document: {title: "document or figure", tags: [data, document, figure]}
+  # operation types
+  # load: the shared store of geometric on the left, the arrow leaves it to the right.
+  load: {title: "load or fetch", tags: [operation, load, read]}
+  # select: restriction x∣_{p=…}: a function, the restriction bar, = in the subscript slot. The x is a wave, because an x would read as the status cross.
+  select: {title: "select or subset", tags: [operation, select, subset, filter]}
+  # rename: a named column, an arrow, the same column under a changed header (a tilde stroke).
+  rename: {title: "rename or relabel", tags: [operation, rename, label]}
+  # join: the natural-join bowtie.
+  join: {title: "join or align", tags: [operation, join, align]}
+  # intersect: the cap sign.
+  intersect: {title: "intersect or overlay", tags: [operation, intersect, overlay]}
+  # regrid: a coarse open lattice (the source grid) and a finer framed lattice behind it, bottom right. Axis-aligned: a slanted # is the number sign.
+  regrid: {title: "regrid or reproject", tags: [operation, regrid, reproject, grid]}
+  # contract: Σ alone. The summed index sits under Σ in the node label. No index dot.
+  contract: {title: "weighted sum over an axis", tags: [operation, sum, contract]}
+  # reduce: a named column, an arrow, one value under the header.
+  reduce: {title: "mean or sum over an axis", tags: [operation, reduce, aggregate]}
+  # statistic: the bell on top at full width. Below it the operation, an arrow to one cut mark.
+  statistic: {title: "quantile, certainty equivalent", tags: [operation, statistic, quantile]}
+  # resample: two adjacent windows on the time axis, one value in each.
+  resample: {title: "resample in time", tags: [operation, resample, window, time]}
+  # transform: a named column, an arrow, the same header over changed values (a zigzag column).
+  transform: {title: "elementwise transform", tags: [operation, transform, map]}
+  # clip: a form, the geometric drawing with smooth flanks: the graph of min(Y, B), a curve whose high peak runs flat along the bound and whose low peak passes. Math-style §5 names min as a word, which a glyph cannot carry. Curved flanks and a second peak, because straight legs under the bar read as Π, the product.
+  clip: {title: "clip or cap at a bound", tags: [operation, clip, cap, bound, winsorize]}
+  # fit: a rising model curve and three observations near it. Not a wave: a wave with dots shared the silhouette of draws (C5).
+  fit: {title: "fit or estimate", tags: [operation, fit, estimate, regression]}
+  # simulate: ↦ ŷ: the map to projected values. Not ẏ =, which is an ODE and false for impact projection. The x is left out, because an x would read as the status cross.
+  simulate: {title: "simulate or project", tags: [operation, simulate, project]}
+  # difference: capital delta, straight sides, sharp apex, taller than 0.85 of its width.
+  difference: {title: "difference, pulse minus control", tags: [operation, difference, delta]}
+  # discount: Σ and the decaying area of the discount factor: Σ_{t≥t₀} δ_t x_t. DSCIM sums discretely, so no ∫.
+  discount: {title: "discount and integrate", tags: [operation, discount, present-value]}
+  # validate: a series held between a lower and an upper bound. No check mark.
+  validate: {title: "validate or check", tags: [operation, validate, check, bounds]}
+  # write: the arrow enters the shared store of geometric on the right.
+  write: {title: "write or serialize", tags: [operation, write, save]}
+  # publish: no store. A result leaves a closed set to the right.
+  publish: {title: "publish", tags: [operation, publish, export]}
+  # domain concepts
+  # impact-regions: the vector polygon tiled into three adjacent regions.
+  impact-regions: {title: "impact regions, source geography", tags: [domain, regions, geography, source]}
+  # admin-units: a unit nested off-centre inside a larger, irregular unit. Another shape than the outer one, so no ring in a ring.
+  admin-units: {title: "administrative units, target geography", tags: [domain, admin, geography, target]}
+  # basis-raster: the raster lattice with two values (dots) in its cells.
+  basis-raster: {title: "population or area basis raster", tags: [domain, raster, basis, population]}
+  # fragments: a source unit cut into three unequal pieces by the outline of a target unit, which runs past its edges. Every piece alike, none marked: the marked overlap is intersect (∩). A rotated square inside the square read as a stop sign (C5).
+  fragments: {title: "intersection fragments of sources and targets", tags: [domain, fragments, overlay]}
+  # weights-per-source: the sparse matrix with the sum-to-one bar at the end of the rows (right).
+  weights-per-source: {title: "weights that sum to 1 for each source", tags: [domain, weights, matrix, source]}
+  # weights-per-destination: the same matrix with the bar at the end of the columns (bottom).
+  weights-per-destination: {title: "weights that sum to 1 for each target", tags: [domain, weights, matrix, target]}
+  # draws: ∼ followed by scattered samples: drawn from. No brackets, so no clash with sparse-matrix.
+  draws: {title: "Monte Carlo draws or batches", tags: [domain, draws, samples, monte-carlo]}
+  # gcm-ensemble: the ensemble with the shared thermometer (tube and bulb of geometric) in the modifier slot. The lowest member stops before the slot.
+  gcm-ensemble: {title: "climate model ensemble", tags: [domain, ensemble, climate, gcm]}
+  # scenarios: a cases brace, three alternatives of different length.
+  scenarios: {title: "scenarios (RCP, SSP, IAM)", tags: [domain, scenarios, pathways]}
+  # years: the number line with integer ticks.
+  years: {title: "years", tags: [domain, time, years]}
+  # time-window: a closed interval in square brackets on the time axis.
+  time-window: {title: "time window", tags: [domain, time, window]}
+  # warming-levels: a step function with closed left ends, the ordered levels.
+  warming-levels: {title: "warming levels", tags: [domain, warming, levels, climate]}
+  # quantiles: the bell with three cut marks.
+  quantiles: {title: "quantiles", tags: [domain, quantiles, distribution]}
+  # mean: 𝔼, the expectation. ⟨ ⟩ is kept for manifest.
+  mean: {title: "mean", tags: [domain, mean, average]}
+  # model-weights: one column vector of weights in brackets, the sum-to-one bar at its end. Turned upright, so no battery.
+  model-weights: {title: "SMME model weights", tags: [domain, weights, models, smme]}
+  # cli-stage: the section sign. The math style draws a stage as a section of the derivation. Limit: it says stage, not command. A command is not mathematics, and the math style gives such steps an upright word, which a glyph cannot carry.
+  cli-stage: {title: "CLI command or pipeline stage", tags: [domain, cli, stage, command]}
+  # sector-damages: damage-function axes with three curves of different shape that never cross: convex, straight, and one that dips first. Crossing curves became a scribble at 16 px (C5). No pie.
+  sector-damages: {title: "sector damages", tags: [domain, damages, sectors]}
+  # econ-vars: Y, N side by side: GDP and population, no fraction rule (a rule would state a ratio, false for a population node). The comma has a tail, so Y,N never reads as the product Y.N (C5). Letters 11 px tall at 16 px.
+  econ-vars: {title: "GDP, population, GDP per capita", tags: [domain, economy, gdp, population]}
+  # certainty-equivalent: the bell with one cut on the low side of the centre.
+  certainty-equivalent: {title: "certainty equivalent", tags: [domain, certainty-equivalent, risk]}
+  # recipe: script R, an operator the figure defines, with an empty modifier slot. A recipe chooses how damages are aggregated and valued.
+  recipe: {title: "recipe", tags: [domain, recipe, dscim]}
+  # recipe-adding-up: script R with a plus that fills the modifier slot.
+  recipe-adding-up: {title: "recipe, adding-up", tags: [domain, recipe, adding-up]}
+  # recipe-risk-aversion: script R with a concave utility curve that fills the slot. Limit: at 16 px it can still read as a subscript r. The curve starts at 60 degrees, not upright, to keep it apart from an r.
+  recipe-risk-aversion: {title: "recipe, risk aversion", tags: [domain, recipe, risk-aversion]}
+  # recipe-equity: script R with an equals sign that fills the slot. Not a comb.
+  recipe-equity: {title: "recipe, equity", tags: [domain, recipe, equity]}
+  # damage-function: L axes and a convex rising curve.
+  damage-function: {title: "damage function", tags: [domain, damage, function]}
+  # gmst: shared thermometer, the file of geometric unchanged. T̄ read as 〒, the postal mark.
+  gmst: {title: "global mean surface temperature", tags: [domain, climate, temperature, gmst]}
+  # gmsl: a surface wave and its mean level line.
+  gmsl: {title: "global mean sea level", tags: [domain, climate, sea-level, gmsl]}
+  # climate-pulse: a form, the geometric drawing: a spike on the control line. No notation reads at 16 px: δ shares its form with ∂ of marginal-damages, and a stem reads as ⊥ or a pin. No arrow: an arrow down onto a line is the download tray.
+  climate-pulse: {title: "FaIR climate pulse and control", tags: [domain, climate, pulse, fair]}
+  # marginal-damages: the partial-derivative sign, with a tall leaning ascender and a small bowl so it does not read as a.
+  marginal-damages: {title: "marginal damages", tags: [domain, damages, marginal]}
+  # scc: a small pulse spike, then the decaying area of discount, which meets the axis as in discount. No ∫ and no Σ: the area is the discounted sum. Never the CO2 molecule.
+  scc: {title: "social cost of carbon", tags: [domain, scc, carbon, cost]}
+aliases:
+  vector-polygons: vector
+  discounting: discount
+  extrapolate: simulate
+  parquet: table
+  csv: table
+  zarr: array-store
+  nc: array-store
+  h5: array-store
+  tif: raster
+  shp: vector
+  toml: config
+  yaml: config
+  json: config
+  consumption: econ-vars
+  constant: config
+  discount-factors: time-series
+  file-tree: archive
+  cap: clip
+  clamp: clip
+  winsorize: clip
+  censor: clip

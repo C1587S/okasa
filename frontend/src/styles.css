@@ -1,0 +1,2167 @@
+/* okasa viewer. Every colour, font and dash pattern comes from the --d-* tokens that the payload sets on .okasa-root. */
+
+:where(.okasa-host) {
+  display: block;
+  position: relative;
+}
+/* A container with no height of its own (a notebook cell). The host can set --okasa-height. */
+.okasa-host-auto {
+  height: var(--okasa-height, 560px);
+}
+
+.okasa-message {
+  font: 13px/1.5 system-ui, sans-serif;
+  padding: 16px 18px;
+  /* No theme reaches a refused payload. System colours keep the message readable in light and dark pages. */
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: Canvas;
+  color: CanvasText;
+  max-width: 640px;
+}
+
+.okasa-root {
+  --xy-background-color: var(--d-canvas);
+  --xy-background-pattern-color: var(--d-grid);
+  --xy-edge-stroke: var(--d-edge);
+  --xy-edge-stroke-selected: var(--d-ink);
+  --xy-edge-stroke-width: var(--d-stroke-edge);
+  --xy-attribution-background-color: color-mix(in srgb, var(--d-canvas) 85%, transparent);
+  --xy-minimap-background-color: var(--d-card);
+  --xy-minimap-mask-background-color: color-mix(in srgb, var(--d-canvas) 70%, transparent);
+  --xy-minimap-mask-stroke-color: var(--d-ink);
+  --xy-minimap-mask-stroke-width: 1;
+  --xy-minimap-node-background-color: var(--d-faint);
+  --xy-minimap-node-stroke-color: var(--d-edge);
+  --xy-minimap-node-stroke-width: 2;
+  --xy-controls-button-background-color: var(--d-card);
+  --xy-controls-button-background-color-hover: var(--d-faint);
+  --xy-controls-button-color: var(--d-ink);
+  --xy-controls-button-color-hover: var(--d-ink);
+  --xy-controls-button-border-color: var(--d-hair);
+  --xy-controls-box-shadow: none;
+  --xy-handle-background-color: transparent;
+  --xy-handle-border-color: transparent;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  background: var(--d-canvas);
+  color: var(--d-ink);
+  font-family: var(--d-font-sans, system-ui, sans-serif);
+  font-size: 12px;
+  line-height: 1.35;
+  border: 1px solid var(--d-hair);
+  border-radius: var(--d-radius-panel);
+  overflow: hidden;
+  text-align: left;
+}
+.okasa-root *,
+.okasa-root *::before,
+.okasa-root *::after {
+  box-sizing: border-box;
+}
+
+/* ---- toolbar ---- */
+.okasa-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--d-card);
+  border-bottom: 1px solid var(--d-hair);
+}
+.okasa-titles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.okasa-titles h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--d-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.okasa-chip-mode {
+  flex: none;
+  font-size: var(--d-font-min, 11px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--d-muted);
+  border: 1px solid var(--d-hair);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+.okasa-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.okasa-root button {
+  font: inherit;
+  color: var(--d-ink);
+}
+.okasa-actions button {
+  min-height: 26px;
+  padding: 2px 10px;
+  background: var(--d-card);
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.okasa-actions button:hover {
+  background: var(--d-faint);
+  border-color: var(--d-edge);
+}
+.okasa-actions button[aria-pressed="true"] {
+  border-color: var(--d-ink);
+}
+.okasa-root button:focus-visible,
+.okasa-root summary:focus-visible,
+.okasa-root input:focus-visible,
+.okasa-root [tabindex]:focus-visible {
+  outline: 2px solid var(--d-select);
+  outline-offset: 2px;
+}
+
+/* ---- layout ---- */
+.okasa-main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.okasa-canvascol {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.okasa-canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+/* Zoom controls and the map button sit below the canvas, so nothing covers a node. */
+.okasa-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--d-card);
+  border-top: 1px solid var(--d-hair);
+}
+.okasa-statusbar button {
+  min-width: 26px;
+  min-height: 22px;
+  padding: 0 8px;
+  background: var(--d-card);
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.okasa-statusbar button[aria-pressed="true"] {
+  background: var(--d-ink);
+  color: var(--d-canvas);
+  border-color: var(--d-ink);
+}
+.okasa-zoom {
+  min-width: 40px;
+  color: var(--d-muted);
+  font-variant-numeric: tabular-nums;
+}
+/* The zoom notice sits by the zoom control: what the reader sees, and that f fits all. */
+.okasa-statusbar .okasa-zoomnote {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+  border: none;
+  background: none;
+  padding: 0 4px;
+}
+.okasa-canvas .react-flow {
+  background: var(--d-canvas);
+}
+.okasa-error {
+  position: absolute;
+  z-index: 20;
+  left: 12px;
+  top: 12px;
+  padding: 8px 12px;
+  background: var(--d-card);
+  border: 1px solid var(--d-status-fail);
+  border-radius: 4px;
+  color: var(--d-ink);
+}
+.dn-measure {
+  position: absolute;
+  left: -100000px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  width: max-content;
+}
+.dn-measure-item {
+  width: max-content;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+/* ---- React Flow restyle ---- */
+.okasa-root .react-flow__attribution {
+  font-size: var(--d-font-min, 11px);
+  border-radius: 3px 0 0 0;
+}
+.okasa-root .react-flow__attribution a {
+  color: var(--d-muted);
+}
+.okasa-root .react-flow__controls {
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.okasa-root .react-flow__controls-button {
+  border-bottom: 1px solid var(--d-hair);
+}
+.okasa-root .react-flow__controls-button svg {
+  fill: currentColor;
+}
+.okasa-root .react-flow__minimap {
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+}
+.okasa-root .react-flow__minimap-node.dn-mm-frame {
+  fill: transparent;
+  stroke: var(--d-hair);
+  stroke-width: 1;
+}
+.okasa-root .react-flow__node {
+  animation: dn-in 200ms ease-out;
+}
+.okasa-root .react-flow__node:focus,
+.okasa-root .react-flow__node:focus-visible {
+  outline: none;
+}
+.okasa-root .react-flow__node:focus-visible .dn-node {
+  outline: 2px solid var(--d-select);
+  outline-offset: 4px;
+}
+.okasa-root .react-flow__node:focus-visible .dn-frame-outline rect {
+  stroke: var(--d-select);
+  stroke-width: var(--d-stroke-select);
+}
+.okasa-root .react-flow__edge:focus,
+.okasa-root .react-flow__edge:focus-visible {
+  outline: none;
+}
+.okasa-root .react-flow__edge:focus-visible .dn-edge-line {
+  stroke: var(--d-select);
+  stroke-width: 3;
+}
+@keyframes dn-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.okasa-animating .react-flow__node {
+  transition:
+    transform 160ms ease,
+    width 160ms ease,
+    height 160ms ease;
+}
+.okasa-root .react-flow__edges,
+.okasa-root .react-flow__edgelabel-renderer {
+  transition: opacity 160ms ease 40ms;
+}
+.okasa-root .react-flow__edgelabel-renderer {
+  z-index: 5000;
+}
+.okasa-animating .react-flow__edges,
+.okasa-animating .react-flow__edgelabel-renderer {
+  opacity: 0;
+  transition: none;
+}
+.okasa-root .dn-handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- node face ---- */
+.dn-node {
+  position: relative;
+  width: max-content;
+  min-width: 132px;
+  max-width: 252px;
+  color: var(--d-ink);
+  font-size: 12px;
+}
+.dn-outline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.dn-face {
+  stroke: var(--d-edge);
+  stroke-width: var(--d-stroke-outline);
+}
+.dn-layer {
+  stroke: var(--d-edge);
+  stroke-width: 1;
+}
+.dn-line {
+  stroke: var(--d-edge);
+  stroke-width: 1;
+  fill: none;
+}
+.dn-kind-op .dn-face {
+  stroke: var(--d-ink);
+  stroke-width: var(--d-stroke-op);
+}
+.dn-kind-external .dn-face {
+  fill: var(--d-canvas);
+  stroke: var(--d-muted);
+}
+.okasa-root .react-flow__node.selected .dn-face {
+  stroke: var(--d-select);
+  stroke-width: var(--d-stroke-select);
+}
+/* Selection: the select stroke plus a solid 1 px ring 3 px outside. A dashed line means an unknown size. */
+.okasa-root .react-flow__node.selected .dn-node {
+  outline: 1px solid var(--d-select);
+  outline-offset: 3px;
+  border-radius: var(--d-radius-card);
+}
+.dn-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dn-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.dn-label {
+  font-family: var(--d-type-label);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--d-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.okasa-root .react-flow__node.selected .dn-label {
+  font-weight: 600;
+}
+.dn-symbol {
+  flex: none;
+  font-family: var(--d-font-math, serif);
+  font-size: 16px;
+  line-height: 1;
+  min-width: 18px;
+  text-align: center;
+  color: var(--d-ink);
+}
+.dn-head-status {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+}
+.dn-tag {
+  align-self: flex-start;
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+  letter-spacing: 0.04em;
+}
+.dn-art {
+  display: inline-block;
+  flex: none;
+  max-width: 100%;
+  line-height: 0;
+}
+.dn-art svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.dn-glyph {
+  align-self: flex-start;
+}
+.dn-strip {
+  margin: 4px 0;
+}
+.dn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+button.dn-chip {
+  cursor: pointer;
+  color: inherit;
+  margin: 0;
+}
+.dn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 20px;
+  padding: 0 6px 0 0;
+  border: 1px solid var(--c, var(--d-edge));
+  border-radius: var(--d-radius-chip);
+  background: var(--d-card);
+  font-family: var(--d-type-name);
+  font-size: var(--d-font-min, 11px);
+  line-height: 1;
+  overflow: hidden;
+}
+.dn-chip-unknown {
+  border-style: dashed;
+}
+.dn-chip-active .dn-chip-name,
+.dn-chip-active {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dn-chip-active {
+  box-shadow: inset 0 0 0 1px var(--c, var(--d-ink));
+}
+.dn-chip-static {
+  cursor: default;
+  white-space: nowrap;
+}
+.dn-chip-name,
+.dn-chip-size {
+  white-space: nowrap;
+}
+.dn-chip-bar {
+  flex: none;
+  align-self: stretch;
+  height: auto;
+  min-height: 16px;
+  margin-right: 1px;
+}
+.dn-chip-bar line {
+  stroke: var(--c, var(--d-edge));
+  stroke-width: 4;
+  stroke-linecap: butt;
+}
+/* The shade colours the bar and the outline. The text uses the role colour, which has the contrast for text. */
+.dn-chip-name {
+  font-weight: 600;
+  color: var(--ct, var(--d-ink));
+}
+.dn-chip-init {
+  font-weight: 600;
+  font-size: var(--d-font-min, 11px);
+  color: var(--ct, var(--d-ink));
+  opacity: 1;
+  padding-right: 2px;
+  border-right: 1px solid var(--c, var(--d-hair));
+}
+.dn-chip-size {
+  color: var(--d-muted);
+}
+.dn-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dn-rows {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  line-height: 1.3;
+}
+/* Key and value on one line. Two short rows share a line when both fit. */
+.dn-row {
+  display: inline-flex;
+  flex: 0 1 auto;
+  max-width: 100%;
+  gap: 4px;
+  font-size: var(--d-font-min, 11px);
+}
+.dn-row dt {
+  margin: 0;
+  color: var(--d-muted);
+}
+.dn-row dd {
+  margin: 0;
+  color: var(--d-ink);
+  overflow-wrap: break-word;
+}
+.dn-mono {
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+}
+.dn-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+}
+.dn-badge {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  white-space: normal;
+  padding: 0 5px;
+  border: 1px solid var(--d-hair);
+  border-radius: 3px;
+  background: var(--d-faint);
+  font-size: var(--d-font-min, 11px);
+  line-height: 16px;
+  color: var(--d-ink);
+}
+.dn-badge.dn-tone-ok::before,
+.dn-row.dn-tone-ok dd::before,
+.dn-kv-row.dn-tone-ok dd::before {
+  content: "\2713\00a0";
+}
+.dn-badge.dn-tone-warn::before,
+.dn-row.dn-tone-warn dd::before,
+.dn-kv-row.dn-tone-warn dd::before {
+  content: "\25B2\00a0";
+}
+.dn-badge.dn-tone-fail::before,
+.dn-row.dn-tone-fail dd::before,
+.dn-kv-row.dn-tone-fail dd::before {
+  content: "\2715\00a0";
+}
+.dn-badge.dn-tone-unknown::before,
+.dn-row.dn-tone-unknown dd::before,
+.dn-kv-row.dn-tone-unknown dd::before {
+  content: "?\00a0";
+}
+.dn-badge.dn-tone-ok,
+.dn-tone-ok > dd {
+  color: var(--d-status-ok);
+}
+.dn-badge.dn-tone-warn,
+.dn-tone-warn > dd {
+  color: var(--d-status-warn);
+}
+.dn-badge.dn-tone-fail,
+.dn-tone-fail > dd {
+  color: var(--d-status-fail);
+}
+.dn-badge.dn-tone-unknown,
+.dn-tone-unknown > dd {
+  color: var(--d-status-unknown);
+}
+.dn-badge.dn-tone-info {
+  border-style: dashed;
+}
+
+/* status marks */
+.dn-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  --s: var(--d-status-unknown);
+}
+.dn-status-ok {
+  --s: var(--d-status-ok);
+}
+.dn-status-warn {
+  --s: var(--d-status-warn);
+}
+.dn-status-fail {
+  --s: var(--d-status-fail);
+}
+.dn-status svg {
+  display: block;
+}
+.dn-mark-ring {
+  fill: var(--d-card);
+  stroke: var(--s);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.dn-mark-stroke {
+  fill: none;
+  stroke: var(--s);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dn-dashed {
+  stroke-dasharray: 2 2;
+}
+.dn-status-word {
+  font-size: var(--d-font-min, 11px);
+  color: var(--s);
+}
+
+/* ---- groups ---- */
+.dn-caret {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.dn-caret:hover {
+  background: var(--d-faint);
+  border-color: var(--d-hair);
+}
+.dn-caret path {
+  fill: none;
+  stroke: var(--d-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dn-group-tag {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--d-ink);
+  color: var(--d-canvas);
+  border-radius: 3px;
+  font-size: var(--d-font-min, 11px);
+  font-weight: 600;
+}
+.dn-kind-tag {
+  flex: none;
+  font-size: var(--d-font-min, 11px);
+  letter-spacing: 0.05em;
+  color: var(--d-muted);
+}
+.dn-meta {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+}
+/* A collapsed group is one card with a heavy top bar and a tinted body. No node shape looks like it. */
+.dn-collapsed {
+  width: 268px;
+  min-width: 0;
+  max-width: 280px;
+  background: var(--d-faint);
+  border: var(--d-stroke-outline) solid var(--d-edge);
+  border-top: 5px solid var(--d-ink);
+  border-radius: var(--d-radius-group);
+  padding: 7px 10px 9px;
+}
+.dn-collapsed.dn-group-one_of,
+.dn-collapsed.dn-group-variant {
+  border-style: dashed;
+  border-top-style: solid;
+  border-color: var(--d-muted);
+  border-top-color: var(--d-ink);
+}
+.dn-collapsed .dn-content {
+  gap: 4px;
+}
+.dn-collapsed .dn-label,
+.dn-coll-label {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+.dn-kind-word {
+  font-size: var(--d-font-min, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--d-muted);
+}
+.dn-coll-sub {
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+}
+.dn-count-badge {
+  background: var(--d-card);
+  font-weight: 600;
+}
+.dn-collapsed .dn-chips {
+  margin-top: 2px;
+}
+.dn-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: all;
+}
+.dn-frame-outline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.dn-frame-outline rect {
+  fill: none;
+  stroke: var(--d-hair);
+  stroke-width: 1;
+  rx: var(--d-radius-group);
+}
+.dn-group-stage .dn-frame-outline rect {
+  fill: var(--d-faint);
+  stroke: var(--d-hair);
+}
+.dn-group-each_of .dn-frame-outline rect {
+  stroke: var(--d-edge);
+}
+.dn-group-one_of .dn-frame-outline rect,
+.dn-group-variant .dn-frame-outline rect {
+  stroke: var(--d-muted);
+  stroke-dasharray: 5 4;
+}
+/* The halo is the selection. The dash of a one_of or variant frame is its kind, so it stays. */
+.okasa-root .react-flow__node.selected .dn-frame {
+  box-shadow: 0 0 0 1.5px var(--d-select);
+  border-radius: 8px;
+}
+/* The header is a node of its own, above the edges. Only the pill takes clicks and hides what runs behind it. */
+.dn-frame-head {
+  height: 32px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.dn-head-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: 26px;
+  padding: 0 8px 0 4px;
+  border-radius: 5px;
+  cursor: pointer;
+  pointer-events: auto;
+  background: var(--d-canvas);
+}
+.dn-frame-head.dn-group-stage .dn-head-pill {
+  background: var(--d-faint);
+}
+/* Without frames (force, radial) each node carries the letter of its stage above its top left corner. */
+.dn-stage-tag {
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  left: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--d-ink);
+  color: var(--d-canvas);
+  border-radius: 3px;
+  font-size: var(--d-font-min, 11px);
+  font-weight: 600;
+  pointer-events: none;
+}
+/* The "1 of n" mark of a folded one_of: it says that members are folded, and shows them on a click. */
+.dn-fold {
+  flex: none;
+  min-height: 18px;
+  padding: 0 6px;
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-ink);
+  background: var(--d-card);
+  border: 1px solid var(--d-edge);
+  border-radius: 3px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.dn-fold:hover {
+  border-color: var(--d-ink);
+}
+.react-flow__node.dn-head-node {
+  pointer-events: none;
+}
+.dn-mm-head {
+  display: none;
+}
+.dn-frame-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--d-ink);
+  white-space: nowrap;
+}
+.dn-frame-sub {
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+  white-space: nowrap;
+}
+
+/* ---- edges ---- */
+.dn-edge {
+  --dn-ec: var(--d-edge);
+}
+.dn-edge .dn-edge-line {
+  stroke: var(--dn-ec);
+  stroke-width: 1.1;
+  fill: none;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+.dn-edge-data .dn-edge-line {
+  stroke-width: var(--d-stroke-edge);
+}
+.dn-arrow {
+  fill: var(--dn-ec);
+}
+/* A dependency (control edge) is drawn in ink with an open head. A data edge uses the edge colour and a filled head. */
+.dn-edge-control {
+  --dn-ec: var(--d-ink);
+}
+.dn-arrow-open {
+  fill: var(--d-canvas);
+  stroke: var(--dn-ec);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.dn-edge-control .dn-edge-line {
+  stroke-width: 1;
+}
+.dn-line-dashed .dn-edge-line {
+  stroke-dasharray: 6 4;
+}
+.dn-line-dotted .dn-edge-line {
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+.dn-line-double .dn-edge-casing {
+  stroke: var(--dn-ec);
+  stroke-width: 5;
+}
+.dn-line-double .dn-edge-line {
+  stroke: var(--d-canvas);
+  stroke-width: 1.8;
+}
+.dn-etone-fail {
+  --dn-ec: var(--d-status-fail);
+}
+.dn-etone-warn {
+  --dn-ec: var(--d-status-warn);
+}
+.dn-etone-ok {
+  --dn-ec: var(--d-status-ok);
+}
+.dn-etone-unknown {
+  --dn-ec: var(--d-status-unknown);
+}
+.dn-etone-info {
+  --dn-ec: var(--d-ink);
+}
+.dn-tone-mark circle {
+  fill: var(--d-card);
+  stroke: var(--dn-ec);
+  stroke-width: 1.2;
+}
+.dn-tone-mark path {
+  fill: none;
+  stroke: var(--dn-ec);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dn-edge-selected {
+  --dn-ec: var(--d-select);
+}
+/* A selected edge: 2.5 px in the select colour on a solid halo. */
+.dn-edge-halo {
+  stroke: var(--d-select);
+  stroke-width: 8;
+  opacity: 0.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dn-edge-label-selected {
+  font-weight: 600;
+  color: var(--d-ink);
+}
+.dn-edge-selected .dn-edge-line {
+  stroke-width: var(--d-stroke-select);
+}
+.dn-edge-selected.dn-line-double .dn-edge-line {
+  stroke: var(--d-canvas);
+}
+/* While a track is open everything else is dimmed: muted text, 0.75 px edge lines. Never opacity. */
+.dn-edge.dn-dim {
+  --dn-ec: var(--d-edge);
+}
+.dn-edge.dn-dim .dn-edge-line {
+  stroke-width: var(--d-stroke-hair);
+}
+.dn-edge-label.dn-dim {
+  color: var(--d-muted);
+}
+.okasa-root .react-flow__node.dn-dim .dn-node,
+.okasa-root .react-flow__node.dn-dim .dn-node * {
+  color: var(--d-muted) !important;
+}
+.okasa-root .react-flow__node.dn-dim .dn-face {
+  stroke: var(--d-edge);
+  stroke-width: var(--d-stroke-hair);
+}
+.okasa-root .react-flow__node.dn-dim .dn-collapsed {
+  background: var(--d-faint);
+  border-color: var(--d-hair);
+}
+.okasa-root .react-flow__node.dn-dim .dn-chip {
+  background: var(--d-faint);
+}
+.dn-edge-label {
+  position: absolute;
+  pointer-events: none;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--d-canvas);
+  color: var(--d-muted);
+  z-index: 40;
+  font-size: var(--d-font-min, 11px);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* ---- inspector ---- */
+.okasa-inspector {
+  flex: none;
+  width: 340px;
+  max-width: 45%;
+  overflow: auto;
+  background: var(--d-card);
+  border-left: 1px solid var(--d-hair);
+  padding: 14px 14px 24px;
+  font-size: 12px;
+}
+.dn-insp-head h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.dn-insp-id {
+  margin: 6px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--d-muted);
+  overflow-wrap: anywhere;
+}
+.dn-tags {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+.dn-muted {
+  color: var(--d-muted);
+}
+.dn-section {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--d-hair);
+}
+.dn-section h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dn-section p {
+  margin: 0 0 8px;
+}
+.dn-kv {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dn-kv-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.dn-kv-row.dn-kv-full {
+  grid-template-columns: 1fr;
+}
+.dn-kv-row dt {
+  margin: 0;
+  color: var(--d-muted);
+  overflow-wrap: anywhere;
+}
+.dn-kv-row dd {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+.dn-copy {
+  flex: none;
+  padding: 0 6px;
+  min-height: 18px;
+  font-size: var(--d-font-min, 11px);
+  background: var(--d-card);
+  border: 1px solid var(--d-hair);
+  border-radius: 3px;
+  color: var(--d-muted);
+  cursor: pointer;
+}
+.dn-copy:hover {
+  color: var(--d-ink);
+  border-color: var(--d-edge);
+}
+.dn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.dn-table th,
+.dn-table td {
+  padding: 3px 4px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--d-hair);
+}
+.dn-table thead th {
+  color: var(--d-muted);
+  font-weight: 400;
+  font-size: var(--d-font-min, 11px);
+}
+.dn-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dn-table .dn-chip-bar {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+  height: 14px;
+}
+.dn-changes,
+.dn-plain,
+.dn-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dn-plain li {
+  padding-left: 12px;
+  position: relative;
+}
+.dn-plain li::before {
+  content: "\2013";
+  position: absolute;
+  left: 0;
+  color: var(--d-muted);
+}
+.dn-checks li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.dn-check-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dn-check-sum {
+  display: flex;
+  gap: 12px;
+}
+.dn-check-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dn-code-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dn-code-title h3 {
+  margin: 0;
+}
+.dn-code-pre {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--d-code_bg);
+  color: var(--d-code_ink);
+  border-radius: 4px;
+  overflow: auto;
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  line-height: 1.5;
+}
+
+.dn-figure {
+  margin: 0;
+}
+.dn-figure figcaption {
+  margin-top: 4px;
+  color: var(--d-muted);
+  font-size: var(--d-font-min, 11px);
+}
+
+/* ---- shapes and faces ---- */
+.dn-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.dn-shape-circle .dn-content,
+.dn-shape-diamond .dn-content {
+  max-width: 150px;
+  align-items: center;
+  text-align: center;
+}
+.dn-shape-circle .dn-head,
+.dn-shape-diamond .dn-head,
+.dn-shape-circle .dn-chips,
+.dn-shape-diamond .dn-chips {
+  justify-content: center;
+}
+.dn-legend-label {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  padding: 0 6px;
+  background: var(--d-canvas);
+  line-height: 18px;
+}
+.dn-compact {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.dn-compact-dims {
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+}
+.dn-face-block .dn-content,
+.dn-head-block {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+/* ---- search ---- */
+.okasa-search {
+  position: relative;
+  flex: 1 1 180px;
+  max-width: 280px;
+  min-width: 140px;
+}
+.okasa-search input {
+  width: 100%;
+  min-height: 26px;
+  padding: 2px 8px;
+  font: inherit;
+  color: var(--d-ink);
+  background: var(--d-card);
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+}
+.okasa-search input::placeholder {
+  color: var(--d-muted);
+}
+.okasa-search-list {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  max-height: 320px;
+  overflow: auto;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--d-card);
+  border: 1px solid var(--d-edge);
+  border-radius: 4px;
+  min-width: 280px;
+}
+.okasa-search-list li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 2px 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.okasa-search-list li.is-active {
+  background: var(--d-faint);
+  outline: 1px solid var(--d-select);
+  outline-offset: -1px;
+}
+.okasa-hit-type {
+  color: var(--d-muted);
+  font-size: var(--d-font-min, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.okasa-hit-detail {
+  grid-column: 2;
+  color: var(--d-muted);
+  font-size: var(--d-font-min, 11px);
+}
+.okasa-search-empty {
+  padding: 8px 10px;
+  color: var(--d-muted);
+}
+
+/* ---- toolbar extras ---- */
+.okasa-toolbar {
+  flex-wrap: wrap;
+}
+.okasa-actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.okasa-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.okasa-segment {
+  display: inline-flex;
+}
+.okasa-segment button {
+  border-radius: 0;
+  margin-left: -1px;
+}
+.okasa-segment button:first-child {
+  border-radius: 4px 0 0 4px;
+  margin-left: 0;
+}
+.okasa-segment button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.okasa-actions .okasa-segment button[aria-pressed="true"] {
+  background: var(--d-ink);
+  color: var(--d-canvas);
+  border-color: var(--d-ink);
+}
+.okasa-clear {
+  margin-left: auto;
+  min-height: 22px;
+  padding: 0 10px;
+  background: var(--d-card);
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+  cursor: pointer;
+}
+/* The hint sits in the header, never over the canvas. */
+.okasa-hint {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--d-hair);
+  border-radius: 3px;
+  background: var(--d-faint);
+  color: var(--d-ink);
+  white-space: nowrap;
+}
+
+/* ---- legend and help ---- */
+.okasa-help {
+  position: absolute;
+  z-index: 16;
+  top: 10px;
+  left: 10px;
+  width: 270px;
+  max-height: calc(100% - 20px);
+  overflow: auto;
+  padding: 10px 12px 12px;
+  background: var(--d-card);
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+}
+/* The legend takes a column, like the inspector. The canvas starts to its right. */
+.okasa-legend {
+  flex: none;
+  width: 270px;
+  overflow: auto;
+  padding: 12px 12px 16px;
+  background: var(--d-card);
+  border-right: 1px solid var(--d-hair);
+}
+.okasa-help {
+  left: auto;
+  right: 10px;
+  width: 330px;
+}
+.okasa-legend h2,
+.okasa-help h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.okasa-legend h3 {
+  margin: 12px 0 6px;
+  font-size: var(--d-font-min, 11px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--d-muted);
+  font-weight: 600;
+}
+.okasa-help-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.okasa-help dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.okasa-help dl div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+}
+.okasa-help dt,
+.okasa-help dd {
+  margin: 0;
+}
+.okasa-help kbd {
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  padding: 1px 5px;
+  border: 1px solid var(--d-hair);
+  border-radius: 3px;
+  background: var(--d-faint);
+}
+.okasa-help button {
+  min-height: 22px;
+  padding: 0 8px;
+  background: var(--d-card);
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.dn-small {
+  font-size: var(--d-font-min, 11px);
+  margin: 0 0 6px;
+}
+.dn-legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dn-legend-role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.dn-legend-initial {
+  min-width: 16px;
+  text-align: center;
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  font-weight: 600;
+  border: 1px solid var(--d-hair);
+  border-radius: 3px;
+}
+.dn-legend-unknown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.dn-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dn-legend-line {
+  flex: none;
+}
+.dn-legend-stroke {
+  fill: none;
+  stroke: var(--d-edge);
+  stroke-width: 1.5;
+}
+.dn-legend-casing {
+  fill: none;
+  stroke: var(--d-edge);
+  stroke-width: 5;
+}
+.dn-legend-inner {
+  stroke: var(--d-card);
+  stroke-width: 1.8;
+}
+.dn-legend-arrow {
+  fill: var(--d-edge);
+}
+.dn-legend-frame rect {
+  fill: none;
+  stroke: var(--d-hair);
+}
+.dn-legend-frame.dn-group-stage rect {
+  fill: var(--d-faint);
+}
+.dn-legend-frame.dn-group-each_of rect {
+  stroke: var(--d-edge);
+}
+.dn-legend-frame.dn-group-one_of rect {
+  stroke: var(--d-muted);
+  stroke-dasharray: 5 4;
+}
+.dn-legend-shape {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 22px;
+}
+.dn-block-text {
+  display: block;
+}
+
+/* ---- inspector extras ---- */
+.dn-linkbtn {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--d-ink);
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.dn-linkbtn.dn-chip-active {
+  text-decoration: underline;
+  box-shadow: none;
+}
+.dn-sub {
+  margin: 14px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding-top: 8px;
+  border-top: 2px solid var(--d-hair);
+}
+.dn-merged .dn-section {
+  margin-top: 10px;
+}
+.okasa-inspector,
+.okasa-inspector * {
+  overflow-wrap: anywhere;
+}
+.okasa-inspector .dn-code-pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .okasa-root *,
+  .okasa-root *::before,
+  .okasa-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- more menu and narrow containers ---- */
+.okasa-more {
+  position: relative;
+}
+.okasa-menu {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  top: calc(100% + 4px);
+  min-width: 190px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--d-card);
+  border: 1px solid var(--d-edge);
+  border-radius: 4px;
+}
+.okasa-menu button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 2px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+.okasa-menu button:hover:not(:disabled) {
+  background: var(--d-faint);
+}
+.okasa-menu button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.okasa-narrow .okasa-titles .okasa-chip-mode {
+  display: none;
+}
+.okasa-narrow .okasa-titles {
+  flex-basis: 100%;
+}
+.okasa-narrow .okasa-inspector,
+.okasa-narrow .okasa-legend {
+  position: absolute;
+  z-index: 25;
+  top: 0;
+  bottom: 0;
+  width: min(340px, 88%);
+  max-width: 88%;
+  border: none;
+}
+.okasa-narrow .okasa-inspector {
+  right: 0;
+  border-left: 1px solid var(--d-edge);
+}
+.okasa-narrow .okasa-legend {
+  left: 0;
+  border-right: 1px solid var(--d-edge);
+}
+.okasa-narrow .react-flow__minimap {
+  display: none;
+}
+
+/* ---- menus ---- */
+.okasa-menuwrap {
+  position: relative;
+}
+.okasa-menubtn {
+  min-height: 26px;
+  padding: 2px 10px;
+  background: var(--d-card);
+  border: 1px solid var(--d-hair);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.okasa-menubtn:hover:not(:disabled) {
+  background: var(--d-faint);
+  border-color: var(--d-edge);
+}
+.okasa-menubtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.okasa-menu button {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+.okasa-menu-mark {
+  font-weight: 600;
+}
+.okasa-menu-head {
+  padding: 6px 12px 2px;
+  font-size: var(--d-font-min, 11px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--d-muted);
+}
+.okasa-menu kbd {
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+}
+.dn-legend-arrow-open {
+  fill: var(--d-card);
+  stroke: var(--dn-ec, var(--d-ink));
+  stroke-width: 1.3;
+}
+.okasa-titles {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+/* ---- figure view ---- */
+.okasa-figure {
+  overflow: hidden;
+  cursor: grab;
+  background: var(--d-canvas);
+  touch-action: none;
+}
+.okasa-figure:active {
+  cursor: grabbing;
+}
+.okasa-figure-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.okasa-figure-host {
+  position: relative;
+}
+.okasa-figure-host [data-node] {
+  cursor: pointer;
+}
+/* The outline of the selected node is an overlay, so the figure itself is not restyled. */
+.okasa-fig-sel {
+  position: absolute;
+  border: 2px solid var(--d-select);
+  border-radius: 3px;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px var(--d-canvas);
+}
+.okasa-viewswitch {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: none;
+}
+.okasa-viewhelp {
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+}
+.okasa-search input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.okasa-menu button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---- fades and sticky headers ---- */
+.okasa-fade {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+}
+.okasa-fade-left,
+.okasa-fade-right {
+  top: 0;
+  bottom: 0;
+  width: 24px;
+}
+.okasa-fade-top,
+.okasa-fade-bottom {
+  left: 0;
+  right: 0;
+  height: 24px;
+}
+.okasa-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--d-canvas), transparent);
+}
+.okasa-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--d-canvas), transparent);
+}
+.okasa-fade-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--d-canvas), transparent);
+}
+.okasa-fade-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--d-canvas), transparent);
+}
+.okasa-sticky {
+  position: absolute;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 1px solid var(--d-hair);
+  border-radius: 5px;
+  background: var(--d-canvas);
+  color: var(--d-ink);
+  cursor: pointer;
+  font-size: 13px;
+}
+.okasa-sticky.dn-group-one_of,
+.okasa-sticky.dn-group-variant {
+  border-style: dashed;
+  border-color: var(--d-muted);
+}
+.okasa-sticky .dn-frame-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dn-legend-frame.dn-group-variant rect {
+  stroke: var(--d-muted);
+  stroke-dasharray: 5 4;
+}
+.okasa-variants {
+  flex: none;
+  color: var(--d-muted);
+  font-size: var(--d-font-min, 11px);
+}
+.dn-typeline {
+  font-size: var(--d-font-min, 11px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--d-muted);
+}
+
+/* The React Flow attribution stays visible, in the corner above the status bar, on a canvas-coloured backing. */
+.okasa-root .react-flow__attribution {
+  background: var(--d-canvas);
+  color: var(--d-muted);
+  border-radius: 4px 0 0 0;
+  padding: 1px 6px;
+  font-size: 10px;
+  z-index: 6000;
+  opacity: 1;
+}
+.okasa-root .react-flow__attribution a {
+  color: inherit;
+}
+
+/* The view switch reads in both themes. */
+.okasa-viewswitch .okasa-segment button {
+  background: var(--d-card);
+  color: var(--d-ink);
+  border: 1px solid var(--d-hair);
+}
+.okasa-viewswitch .okasa-segment button[aria-pressed="true"] {
+  background: var(--d-ink);
+  color: var(--d-canvas);
+  border-color: var(--d-ink);
+}
+
+/* A node the reader moved is pinned. A small filled dot at its top right corner says so. */
+/* design: open. The pin mark is not designed yet. */
+.okasa-root .react-flow__node.dn-pinned::after {
+  content: "\25CF";
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--d-ink);
+  text-shadow: 0 0 0 var(--d-canvas), 1px 0 var(--d-canvas), -1px 0 var(--d-canvas), 0 1px var(--d-canvas), 0 -1px var(--d-canvas);
+  pointer-events: none;
+}
+.okasa-root .react-flow__node.draggable {
+  cursor: grab;
+}
+.okasa-root .react-flow__node.draggable.dragging {
+  cursor: grabbing;
+}
+
+/* The provenance of the document opens on a click: repository and commit show, the paths fold (critic C7). */
+.dn-prov-more > summary {
+  cursor: pointer;
+  color: var(--d-muted);
+  font-size: var(--d-font-min, 11px);
+  margin: 4px 0;
+}
+.dn-prov-more > summary:hover {
+  color: var(--d-ink);
+}
+
+/* ---- one calm header (canvas part C, critic C6) ---- */
+/* Two rows in every theme and at every width: the title and its chips with the search at the right, then the bar. */
+.okasa-root .okasa-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "titles search"
+    "actions actions";
+  align-items: center;
+  row-gap: 6px;
+  column-gap: 12px;
+}
+.okasa-root .okasa-titles {
+  grid-area: titles;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.okasa-root .okasa-titles > * {
+  flex-shrink: 0;
+}
+.okasa-root .okasa-titles h1 {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.okasa-root .okasa-toolbar > .okasa-search {
+  grid-area: search;
+  width: 280px;
+  max-width: none;
+}
+.okasa-root .okasa-actions {
+  grid-area: actions;
+  justify-content: flex-start;
+}
+.okasa-root .okasa-viewswitch {
+  flex-direction: row;
+}
+.okasa-narrow .okasa-toolbar > .okasa-search {
+  width: 150px;
+  min-width: 110px;
+}
+
+/* ---- folded function group ---- */
+.dn-collapsed.dn-folded {
+  min-width: 160px;
+  border: var(--d-stroke-op, 1.5px) solid var(--d-ink);
+  border-top-width: var(--d-stroke-op, 1.5px);
+  background: var(--d-card);
+}
+.dn-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -8px;
+}
+.dn-disc24 {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--d-ink);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dn-disc24:hover {
+  background: var(--d-faint);
+  border-color: var(--d-hair);
+}
+.dn-disc24:focus-visible {
+  outline: 2px solid var(--d-select);
+  outline-offset: 1px;
+}
+.dn-fn-num {
+  font-family: var(--d-font-mono, monospace);
+  font-size: 12px;
+  color: var(--d-ink);
+}
+.dn-fn-num-open {
+  font-weight: 600;
+  margin-right: 4px;
+}
+.dn-fn-steps {
+  margin-left: auto;
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+}
+.dn-fn-levels {
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+}
+
+/* ---- layer bands ---- */
+.dn-band {
+  width: 100%;
+  height: 100%;
+  background: var(--d-faint);
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.dn-band-label {
+  display: flex;
+  color: var(--d-ink);
+}
+.dn-band-row .dn-band-label {
+  flex-direction: column;
+  gap: 2px;
+  width: 96px;
+  padding: 8px 0 0 8px;
+}
+.dn-band-col .dn-band-label {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  height: 28px;
+  padding: 6px 8px 0;
+  white-space: nowrap;
+}
+.dn-band-id {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--d-ink);
+}
+.dn-band-words {
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+  overflow-wrap: break-word;
+}
+/* faint fails 3:1 with edge in the math face. It draws hair rules between bands and no fill. */
+.okasa-root[data-family="math"] .dn-band {
+  background: transparent;
+  border-radius: 0;
+}
+.okasa-root[data-family="math"] .dn-band-row {
+  border-top: 0.75px solid var(--d-hair);
+}
+.okasa-root[data-family="math"] .dn-band-col {
+  border-left: 0.75px solid var(--d-hair);
+}
+
+/* ---- diff outline. The other steps are dimmed by the track rules, never by opacity ---- */
+.dn-diffwrap {
+  display: flex;
+  flex-direction: column;
+  outline: var(--d-stroke-op, 1.5px) solid var(--d-ink);
+  outline-offset: 0;
+  border-radius: var(--d-radius-card, 6px);
+  background: var(--d-card);
+}
+.dn-diff-line {
+  padding: 2px 8px 3px;
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-ink);
+}
+.okasa-diffkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 4px 12px;
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+}
+.dn-diff-keyline {
+  color: var(--d-ink);
+}
+
+/* ---- run records ---- */
+.dn-leafrun {
+  display: flex;
+  flex-direction: column;
+}
+/* A badge is muted mono caption under the card: no frame, no fill, not a control. */
+.dn-runbadge {
+  /* Zero basis, full width: the badge wraps inside the card and never widens it. */
+  width: 0;
+  min-width: 100%;
+  margin-top: 3px;
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  line-height: 14px;
+  font-weight: 400;
+  color: var(--d-muted);
+  pointer-events: none;
+  user-select: none;
+}
+.dn-runline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 14px;
+}
+.dn-runline-status {
+  color: var(--d-ink);
+}
+.dn-runshape {
+  flex: none;
+}
+.dn-runshape-fail .dn-runshape-fill {
+  fill: var(--d-status-fail);
+}
+.dn-runshape-warn .dn-runshape-fill {
+  fill: var(--d-status-warn);
+}
+.dn-runshape-glyph {
+  fill: none;
+  stroke: var(--d-card);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.dn-runshape-dot {
+  fill: var(--d-card);
+}
+.dn-run-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dn-run-note {
+  display: block;
+  color: var(--d-muted);
+  font-size: var(--d-font-min, 11px);
+}
+.dn-run-tasks {
+  margin-top: 8px;
+}
+.dn-membar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.dn-membar-track {
+  flex: none;
+}
+.dn-membar-box {
+  fill: var(--d-card);
+  stroke: var(--d-edge);
+  stroke-width: 1;
+}
+.dn-membar-fill {
+  fill: var(--d-ink);
+}
+.dn-membar-text {
+  color: var(--d-muted);
+  font-size: var(--d-font-min, 11px);
+}
+.dn-membar-over .dn-membar-text {
+  color: var(--d-ink);
+}
+.dn-run-stored {
+  margin-top: 8px;
+}
+.dn-run-stored-line {
+  margin: 0;
+  color: var(--d-muted);
+  font-size: var(--d-font-min, 11px);
+}
+.dn-annotations .dn-kv-row dt {
+  font-size: var(--d-font-min, 11px);
+}
+.dn-preview-title,
+.dn-preview-notes {
+  margin: 0 0 4px;
+  font-size: var(--d-font-min, 11px);
+}
+.dn-spark {
+  display: block;
+  margin-bottom: 8px;
+}
+.dn-spark-text {
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  fill: var(--d-muted);
+}
+.dn-spark-line {
+  fill: none;
+  stroke: var(--d-ink);
+  stroke-width: var(--d-stroke-outline, 1px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dn-preview-table table {
+  border-collapse: collapse;
+  font-size: var(--d-font-min, 11px);
+}
+.dn-preview-table th,
+.dn-preview-table td {
+  padding: 1px 6px;
+  text-align: right;
+  font-weight: 400;
+}
+.dn-preview-table thead th {
+  color: var(--d-muted);
+}
+.dn-preview-table tbody th {
+  color: var(--d-muted);
+  text-align: left;
+}
+.okasa-watchline {
+  padding: 4px 12px;
+  font-family: var(--d-font-mono, monospace);
+  font-size: var(--d-font-min, 11px);
+  color: var(--d-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.okasa-watchline .dn-watch-word {
+  color: var(--d-ink);
+}
+
+/* ---- brand chrome: the small mark and the word, at the far left of the top bar ---- */
+/* Gold only on a dark ground, dark gold on a light one. Never inside a figure. */
+.okasa-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 6px;
+  padding-right: 12px;
+  border-right: 1px solid var(--d-hair);
+  opacity: 0.85;
+}
+.okasa-brand svg {
+  display: block;
+}
+.okasa-brand[data-tone="gold"] path {
+  fill: #d4af37;
+}
+.okasa-brand[data-tone="ink"] path {
+  fill: #292419;
+}
+.okasa-brand-word {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--d-muted);
+}
+.okasa-narrow .okasa-brand-word {
+  display: none;
+}

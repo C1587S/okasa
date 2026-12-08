@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="692" height="966" viewBox="0 0 692 966" role="img" aria-labelledby="dn12f3d521-title dn12f3d521-desc">
+  <title id="dn12f3d521-title">July temperature by region, weighted by population</title>
+  <desc id="dn12f3d521-desc">N² interface matrix of 7 steps. Schematic.</desc>
+  <defs>
+    <path id="dn12f3d521g2c" d="M70 132C110 114 194 80 194 -33C194 -88 167 -121 117 -121C77 -121 55 -94 55 -62C55 -33 71 -8 110 -8C121 -8 130 -10 141 -14C141 67 95 91 58 107Z"/>
+    <path id="dn12f3d521g1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn12f3d521g1d441" d="M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z"/>
+    <path id="dn12f3d521g1d446" d="M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z"/>
+    <path id="dn12f3d521g1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dn12f3d521g1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dn12f3d521g1d44d" d="M559 -186L529 -186C473 -75 448 -41 334 -41L129 -41L129 -46L633 -629L639 -657L153 -657L116 -492L148 -492C191 -603 222 -615 325 -615L508 -615L508 -611L2 -29L-3 0L501 0Z"/>
+    <path id="dn12f3d521g1d45f" d="M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z"/>
+    <path id="dn12f3d521g1d461" d="M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z"/>
+  </defs>
+  <rect width="692" height="966" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">July temperature by region, weighted by</text>
+    <text x="32" y="62.5" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">population</text>
+    <rect x="488.71" y="24" width="179.29" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="495.71" y="39" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · no data attached</text>
+  </g>
+  <g class="dn-subtitle">
+    <text x="32" y="82.5" font-size="12.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Steps on the diagonal. Row i, column j: data from step i to step j. Below the diagonal: empty.</text>
+  </g>
+  <g class="dn-matrix">
+    <path d="M76.00,224.38 L157.00,224.38 L157.00,305.38 L238.00,305.38 L238.00,386.38 L319.00,386.38 L319.00,467.38 L400.00,467.38 L400.00,548.38 L481.00,548.38 L481.00,629.38 L562.00,629.38 L562.00,710.38 L76.00,710.38 Z" fill="#EEF0F2"/>
+    <line x1="76" y1="143.38" x2="643" y2="143.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="76" y1="143.38" x2="76" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="76" y1="224.38" x2="643" y2="224.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="157" y1="143.38" x2="157" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="76" y1="305.38" x2="643" y2="305.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="238" y1="143.38" x2="238" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="76" y1="386.38" x2="643" y2="386.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="319" y1="143.38" x2="319" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="76" y1="467.38" x2="643" y2="467.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="400" y1="143.38" x2="400" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="76" y1="548.38" x2="643" y2="548.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="481" y1="143.38" x2="481" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="76" y1="629.38" x2="643" y2="629.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="562" y1="143.38" x2="562" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="76" y1="710.38" x2="643" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <line x1="643" y1="143.38" x2="643" y2="710.38" stroke="#D3D8DE" stroke-width="0.75"/>
+    <rect x="76" y="143.38" width="243" height="243" fill="none" stroke="#7C8894" stroke-width="1"/>
+    <text x="78" y="122.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">1.0</text>
+    <rect x="319" y="386.38" width="324" height="324" fill="none" stroke="#7C8894" stroke-width="1"/>
+    <text x="321" y="122.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2.0</text>
+    <text x="116.5" y="138.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">1.1</text>
+    <text x="197.5" y="138.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">1.2</text>
+    <text x="278.5" y="138.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">1.3</text>
+    <text x="359.5" y="138.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.1</text>
+    <text x="440.5" y="138.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.2</text>
+    <text x="521.5" y="138.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.3</text>
+    <text x="602.5" y="138.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.4</text>
+    <rect x="322" y="146.38" width="75" height="75" fill="#FFFFFF" stroke="#7C8894" stroke-width="1"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X_{t}">
+      <title>X_{t}</title>
+      <use href="#dn12f3d521g1d44b" transform="translate(352.9 188.88) scale(0.014)"/>
+      <use href="#dn12f3d521g1d461" transform="translate(361.82 191.81) scale(0.011)"/>
+    </g>
+    <text x="649" y="187.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+    <rect x="322" y="227.38" width="75" height="75" fill="#FFFFFF" stroke="#7C8894" stroke-width="1"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="W_{t}">
+      <title>W_{t}</title>
+      <use href="#dn12f3d521g1d44a" transform="translate(350.97 269.88) scale(0.014)"/>
+      <use href="#dn12f3d521g1d461" transform="translate(363.75 272.81) scale(0.011)"/>
+    </g>
+    <rect x="403" y="227.38" width="75" height="75" fill="#FFFFFF" stroke="#7C8894" stroke-width="1"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="W_{t}">
+      <title>W_{t}</title>
+      <use href="#dn12f3d521g1d44a" transform="translate(431.97 269.88) scale(0.014)"/>
+      <use href="#dn12f3d521g1d461" transform="translate(444.75 272.81) scale(0.011)"/>
+    </g>
+    <text x="649" y="268.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2</text>
+    <rect x="403" y="308.38" width="75" height="75" fill="#FFFFFF" stroke="#7C8894" stroke-width="1"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M_{t,r}">
+      <title>M_{t,r}</title>
+      <use href="#dn12f3d521g1d440" transform="translate(428.66 350.88) scale(0.014)"/>
+      <use href="#dn12f3d521g1d461" transform="translate(440.83 353.81) scale(0.011)"/>
+      <use href="#dn12f3d521g2c" transform="translate(444.55 353.81) scale(0.011)"/>
+      <use href="#dn12f3d521g1d45f" transform="translate(447.24 353.81) scale(0.011)"/>
+    </g>
+    <rect x="484" y="308.38" width="75" height="75" fill="#FFFFFF" stroke="#7C8894" stroke-width="1"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M_{t,r}">
+      <title>M_{t,r}</title>
+      <use href="#dn12f3d521g1d440" transform="translate(509.66 350.88) scale(0.014)"/>
+      <use href="#dn12f3d521g1d461" transform="translate(521.83 353.81) scale(0.011)"/>
+      <use href="#dn12f3d521g2c" transform="translate(525.55 353.81) scale(0.011)"/>
+      <use href="#dn12f3d521g1d45f" transform="translate(528.24 353.81) scale(0.011)"/>
+    </g>
+    <text x="649" y="349.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2</text>
+    <rect x="484" y="389.38" width="75" height="75" fill="#FFFFFF" stroke="#7C8894" stroke-width="1"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Z_{t}">
+      <title>Z_{t}</title>
+      <use href="#dn12f3d521g1d44d" transform="translate(515.12 431.88) scale(0.014)"/>
+      <use href="#dn12f3d521g1d461" transform="translate(523.6 434.81) scale(0.011)"/>
+    </g>
+    <text x="649" y="430.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+    <rect x="565" y="470.38" width="75" height="75" fill="#FFFFFF" stroke="#7C8894" stroke-width="1"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="N_{r}">
+      <title>N_{r}</title>
+      <use href="#dn12f3d521g1d441" transform="translate(594.96 512.88) scale(0.014)"/>
+      <use href="#dn12f3d521g1d45f" transform="translate(604.95 515.82) scale(0.011)"/>
+    </g>
+    <text x="649" y="511.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+    <rect x="565" y="551.38" width="75" height="75" fill="#FFFFFF" stroke="#7C8894" stroke-width="1"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="S_{r}">
+      <title>S_{r}</title>
+      <use href="#dn12f3d521g1d446" transform="translate(596.22 593.88) scale(0.014)"/>
+      <use href="#dn12f3d521g1d45f" transform="translate(603.69 596.82) scale(0.011)"/>
+    </g>
+    <text x="649" y="592.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+    <text x="649" y="673.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">0</text>
+    <text x="64" y="725.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="end">in</text>
+    <text x="649" y="138.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">out</text>
+    <text x="116.5" y="725.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">0</text>
+    <text x="197.5" y="725.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">0</text>
+    <text x="278.5" y="725.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">0</text>
+    <text x="359.5" y="725.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2</text>
+    <text x="440.5" y="725.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2</text>
+    <text x="521.5" y="725.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2</text>
+    <text x="602.5" y="725.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2</text>
+  </g>
+  <g class="dn-label">
+    <text x="64" y="187.88" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1.1</text>
+  </g>
+  <g class="dn-node" data-node="temperature">
+    <rect x="76.75" y="144.12" width="79.5" height="79.5" rx="2" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <text x="116.5" y="183.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">1.1</text>
+    <text x="116.5" y="197.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">load</text>
+  </g>
+  <g class="dn-label">
+    <text x="64" y="268.88" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1.2</text>
+  </g>
+  <g class="dn-node" data-node="population">
+    <rect x="157.75" y="225.12" width="79.5" height="79.5" rx="2" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <text x="197.5" y="264.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">1.2</text>
+    <text x="197.5" y="278.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">load</text>
+  </g>
+  <g class="dn-label">
+    <text x="64" y="349.88" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1.3</text>
+  </g>
+  <g class="dn-node" data-node="membership">
+    <rect x="238.75" y="306.12" width="79.5" height="79.5" rx="2" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <text x="278.5" y="345.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">1.3</text>
+    <text x="278.5" y="359.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">load</text>
+  </g>
+  <g class="dn-label">
+    <text x="64" y="430.88" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2.1</text>
+  </g>
+  <g class="dn-node" data-node="weigh">
+    <g class="dn-node" data-node="weighted">
+      <rect x="319.75" y="387.12" width="79.5" height="79.5" rx="2" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="359.5" y="426.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.1</text>
+      <text x="359.5" y="440.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">map</text>
+    </g>
+  </g>
+  <g class="dn-label">
+    <text x="64" y="511.88" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2.2</text>
+  </g>
+  <g class="dn-node" data-node="sum_w">
+    <g class="dn-node" data-node="total_w">
+      <rect x="400.75" y="468.12" width="79.5" height="79.5" rx="2" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="440.5" y="507.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.2</text>
+      <text x="440.5" y="521.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">contract</text>
+    </g>
+  </g>
+  <g class="dn-label">
+    <text x="64" y="592.88" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2.3</text>
+  </g>
+  <g class="dn-node" data-node="sum_z">
+    <g class="dn-node" data-node="total_z">
+      <rect x="481.75" y="549.12" width="79.5" height="79.5" rx="2" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="521.5" y="588.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.3</text>
+      <text x="521.5" y="602.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">contract</text>
+    </g>
+  </g>
+  <g class="dn-label">
+    <text x="64" y="673.88" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2.4</text>
+  </g>
+  <g class="dn-node" data-node="divide">
+    <g class="dn-node" data-node="regional">
+      <rect x="562.75" y="630.12" width="79.5" height="79.5" rx="2" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="602.5" y="669.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">2.4</text>
+      <text x="602.5" y="683.88" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">map</text>
+    </g>
+  </g>
+  <text x="32" y="748.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" font-weight="600">1.0</text>
+  <text x="59.87" y="748.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">INGEST</text>
+  <text x="32" y="762.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1.1</text>
+  <text x="59.87" y="762.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">mean July temperature per town</text>
+  <text x="32" y="776.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1.2</text>
+  <text x="59.87" y="776.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">population per town</text>
+  <text x="32" y="790.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1.3</text>
+  <text x="59.87" y="790.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">region of each town</text>
+  <text x="362" y="748.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" font-weight="600">2.0</text>
+  <text x="389.87" y="748.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">COMPUTE</text>
+  <text x="362" y="762.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2.1</text>
+  <text x="389.87" y="762.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">multiply by the weight</text>
+  <text x="362" y="776.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2.2</text>
+  <text x="389.87" y="776.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">sum W over the towns</text>
+  <text x="362" y="790.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2.3</text>
+  <text x="389.87" y="790.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">sum Z over the towns</text>
+  <text x="362" y="804.38" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2.4</text>
+  <text x="389.87" y="804.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">divide by the population</text>
+  <text x="32" y="830.38" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Arrays. X mean July temperature per town · W population per town · M region of each town · Z temperature times population</text>
+  <text x="32" y="844.67" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">· N population per region · S sum of Z per region</text>
+  <text x="32" y="866.97" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Index letters. t town · r region (spatial, inferred)</text>
+  <g class="dn-footer">
+    <line x1="32" y1="885.82" x2="668" y2="885.82" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="905.82" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+    <text x="32" y="920.67" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Cell size carries no size.</text>
+  </g>
+  <text x="32" y="935.67" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Synthetic data. Values are illustrative.</text>
+</svg>

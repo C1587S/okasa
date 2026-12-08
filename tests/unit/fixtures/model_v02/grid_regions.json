@@ -1,0 +1,635 @@
+{
+"checks": [],
+"dims": [
+[
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"flow"
+],
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"flow"
+]
+],
+"edges": [
+{
+"dependency": null,
+"dims": [
+[
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"flow"
+]
+],
+"key": "temperature->sum_xw",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "temperature",
+"target": "sum_xw"
+},
+{
+"dependency": null,
+"dims": [
+[
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"flow"
+],
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"flow"
+]
+],
+"key": "share->sum_xw:weights",
+"kind": "data",
+"label": null,
+"port": "weights",
+"source": "share",
+"target": "sum_xw"
+},
+{
+"dependency": null,
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "sum_xw->total",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "sum_xw",
+"target": "total"
+},
+{
+"dependency": null,
+"dims": [
+[
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"flow"
+],
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"flow"
+]
+],
+"key": "share->sum_w",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "share",
+"target": "sum_w"
+},
+{
+"dependency": null,
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "sum_w->area",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "sum_w",
+"target": "area"
+},
+{
+"dependency": null,
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "total->divide",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "total",
+"target": "divide"
+},
+{
+"dependency": null,
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "area->divide",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "area",
+"target": "divide"
+},
+{
+"dependency": null,
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "divide->regional",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "divide",
+"target": "regional"
+}
+],
+"groups": [],
+"id": "grid_regions",
+"issues": [],
+"main_path": [
+"temperature",
+"sum_xw",
+"total",
+"divide",
+"regional"
+],
+"mode": "concept",
+"nodes": [
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"flow"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "temperature",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "temperature per grid cell",
+"outputs": [
+"sum_xw"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "temperature per grid cell",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"flow"
+],
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"flow"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "share",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "share of each cell in each region",
+"outputs": [
+"sum_xw",
+"sum_w"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "share of each cell in each region",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": null,
+"before": [
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"propagated"
+],
+"into": "region",
+"kind": "contract",
+"name": "cell",
+"source": []
+},
+{
+"after": [
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+],
+"before": [
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+],
+"into": null,
+"kind": "target",
+"name": "region",
+"source": [
+"cell"
+]
+}
+],
+"checks": [],
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "sum_xw",
+"input_dims": [
+[
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"propagated"
+],
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"inputs": [
+"temperature",
+"share"
+],
+"kind": "op",
+"label": "sum X times W over the cells",
+"outputs": [
+"total"
+],
+"rank": 1,
+"resolved_glyph": "",
+"short": "sum X times W over the cells",
+"status": null,
+"symbol": "Σ_c"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "total",
+"input_dims": null,
+"inputs": [
+"sum_xw"
+],
+"kind": "data",
+"label": "sum of X times W per region",
+"outputs": [
+"divide"
+],
+"rank": 2,
+"resolved_glyph": "tensor",
+"short": "sum of X times W per region",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": null,
+"before": [
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"propagated"
+],
+"into": null,
+"kind": "reduce",
+"name": "cell",
+"source": []
+},
+{
+"after": [
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+],
+"before": [
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+],
+"into": null,
+"kind": "preserve",
+"name": "region",
+"source": []
+}
+],
+"checks": [],
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "sum_w",
+"input_dims": [
+[
+"cell",
+16,
+"spatial",
+0,
+null,
+null,
+"propagated"
+],
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"inputs": [
+"share"
+],
+"kind": "op",
+"label": "sum W over the cells",
+"outputs": [
+"area"
+],
+"rank": 1,
+"resolved_glyph": "",
+"short": "sum W over the cells",
+"status": null,
+"symbol": "Σ_c"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "area",
+"input_dims": null,
+"inputs": [
+"sum_w"
+],
+"kind": "data",
+"label": "area of each region, in cells",
+"outputs": [
+"divide"
+],
+"rank": 2,
+"resolved_glyph": "tensor",
+"short": "area of each region, in cells",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": [
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+],
+"before": [
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+],
+"into": null,
+"kind": "preserve",
+"name": "region",
+"source": []
+}
+],
+"checks": [],
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "divide",
+"input_dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"inputs": [
+"total",
+"area"
+],
+"kind": "op",
+"label": "divide by the area",
+"outputs": [
+"regional"
+],
+"rank": 3,
+"resolved_glyph": "",
+"short": "divide by the area",
+"status": null,
+"symbol": "S / A"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"region",
+2,
+"spatial",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "regional",
+"input_dims": null,
+"inputs": [
+"divide"
+],
+"kind": "data",
+"label": "mean temperature per region",
+"outputs": [],
+"rank": 4,
+"resolved_glyph": "tensor",
+"short": "mean temperature per region",
+"status": null,
+"symbol": ""
+}
+]
+}

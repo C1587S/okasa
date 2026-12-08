@@ -1,0 +1,22 @@
+name: Feature request
+description: Ask for something new.
+labels: ["feature"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: Describe the task that you cannot do today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed change
+      description: What would you type or see? A short code example helps.
+  - type: textarea
+    id: done
+    attributes:
+      label: Acceptance criteria
+      description: A short list. How do we know that it works?
+      placeholder: "- [ ] ..."

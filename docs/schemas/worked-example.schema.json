@@ -1,0 +1,649 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "okasa worked example schema, version 0.1",
+  "$defs": {
+    "Agree": {
+      "additionalProperties": false,
+      "description": "Two results are equal.",
+      "properties": {
+        "kind": {
+          "const": "agree",
+          "title": "Kind",
+          "type": "string"
+        },
+        "arrays": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Arrays",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "arrays"
+      ],
+      "title": "Agree",
+      "type": "object"
+    },
+    "Differ": {
+      "additionalProperties": false,
+      "description": "Two results are not equal.",
+      "properties": {
+        "kind": {
+          "const": "differ",
+          "title": "Kind",
+          "type": "string"
+        },
+        "arrays": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Arrays",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "arrays"
+      ],
+      "title": "Differ",
+      "type": "object"
+    },
+    "Highlight": {
+      "additionalProperties": false,
+      "description": "The cell the note explains. ``cell`` maps a dimension letter to a label.\n\nThe note is prose. It may hold no number other than a declared label.",
+      "properties": {
+        "array": {
+          "title": "Array",
+          "type": "string"
+        },
+        "cell": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Cell",
+          "type": "object"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "array"
+      ],
+      "title": "Highlight",
+      "type": "object"
+    },
+    "Illustrates": {
+      "additionalProperties": false,
+      "description": "The step of a flow spec that the example explains. Text only. Not checked.",
+      "properties": {
+        "spec": {
+          "title": "Spec",
+          "type": "string"
+        },
+        "step": {
+          "title": "Step",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spec",
+        "step"
+      ],
+      "title": "Illustrates",
+      "type": "object"
+    },
+    "Nonnegative": {
+      "additionalProperties": false,
+      "description": "No value of ``array`` is below 0.",
+      "properties": {
+        "kind": {
+          "const": "nonnegative",
+          "title": "Kind",
+          "type": "string"
+        },
+        "array": {
+          "title": "Array",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "array"
+      ],
+      "title": "Nonnegative",
+      "type": "object"
+    },
+    "Row": {
+      "additionalProperties": false,
+      "description": "Arrays left to right, wrapped to the width.",
+      "properties": {
+        "kind": {
+          "const": "row",
+          "title": "Kind",
+          "type": "string"
+        },
+        "order": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Order",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "order"
+      ],
+      "title": "Row",
+      "type": "object"
+    },
+    "SameTotal": {
+      "additionalProperties": false,
+      "description": "The totals of two arrays agree for each label of ``keep``.\n\nWithout ``keep``, or with an empty one, the totals of the whole arrays agree.",
+      "properties": {
+        "kind": {
+          "const": "same_total",
+          "title": "Kind",
+          "type": "string"
+        },
+        "arrays": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Arrays",
+          "type": "array"
+        },
+        "keep": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keep",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "arrays"
+      ],
+      "title": "SameTotal",
+      "type": "object"
+    },
+    "Square": {
+      "additionalProperties": false,
+      "description": "One commutative square.\n\nThe input is at the top left, its total at the top right, the summary of the input\nat the bottom left. The bottom right holds two results: ``sum_first`` is the result of\nthe top path, and ``summary_first`` the result of the left path.",
+      "properties": {
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "input": {
+          "title": "Input",
+          "type": "string"
+        },
+        "total": {
+          "title": "Total",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "sum_first": {
+          "title": "Sum First",
+          "type": "string"
+        },
+        "summary_first": {
+          "title": "Summary First",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input",
+        "total",
+        "summary",
+        "sum_first",
+        "summary_first"
+      ],
+      "title": "Square",
+      "type": "object"
+    },
+    "Squares": {
+      "additionalProperties": false,
+      "description": "One commutative square per operation, side by side, stacked when narrow.",
+      "properties": {
+        "kind": {
+          "const": "squares",
+          "title": "Kind",
+          "type": "string"
+        },
+        "squares": {
+          "items": {
+            "$ref": "#/$defs/Square"
+          },
+          "minItems": 1,
+          "title": "Squares",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "squares"
+      ],
+      "title": "Squares",
+      "type": "object"
+    },
+    "SumsTo": {
+      "additionalProperties": false,
+      "description": "Every slice of ``array`` sums to ``value`` over ``over``.",
+      "properties": {
+        "kind": {
+          "const": "sums_to",
+          "title": "Kind",
+          "type": "string"
+        },
+        "array": {
+          "title": "Array",
+          "type": "string"
+        },
+        "over": {
+          "title": "Over",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "array",
+        "over",
+        "value"
+      ],
+      "title": "SumsTo",
+      "type": "object"
+    },
+    "WorkedArray": {
+      "additionalProperties": false,
+      "description": "An array of toy values, in the order of ``dims``.\n\n``values`` are nested lists of numbers or quoted decimals. With ``result`` they are\nthe declared result, and okasa checks them against the computation.",
+      "properties": {
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "dims": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dims",
+          "type": "array"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "values": {
+          "title": "Values"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkedResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "title": "WorkedArray",
+      "type": "object"
+    },
+    "WorkedDimension": {
+      "additionalProperties": false,
+      "description": "One index. Its letter is the key in ``dimensions``.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "default": "other",
+          "enum": [
+            "spatial",
+            "target",
+            "time",
+            "ensemble",
+            "scenario",
+            "statistic",
+            "category",
+            "physical",
+            "other"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Labels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "labels"
+      ],
+      "title": "WorkedDimension",
+      "type": "object"
+    },
+    "WorkedResult": {
+      "additionalProperties": false,
+      "description": "The operation that makes an array from declared arrays.\n\n``op`` is free text, so that an operation outside the list of the evaluator is\ndrawn with ``?`` cells and not refused. ``multiply`` and ``divide`` take ``input``\nand ``other`` and no ``over``.",
+      "properties": {
+        "op": {
+          "title": "Op",
+          "type": "string"
+        },
+        "input": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input"
+        },
+        "weights": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights"
+        },
+        "other": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other"
+        },
+        "over": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Over"
+        },
+        "q": {
+          "default": null,
+          "title": "Q"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "WorkedResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A worked example: dimensions, arrays, invariants and how to arrange them.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "worked-example",
+      "default": "worked-example",
+      "title": "Kind",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "subtitle": {
+      "default": "",
+      "title": "Subtitle",
+      "type": "string"
+    },
+    "illustrates": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Illustrates"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "dimensions": {
+      "additionalProperties": {
+        "$ref": "#/$defs/WorkedDimension"
+      },
+      "title": "Dimensions",
+      "type": "object"
+    },
+    "arrays": {
+      "additionalProperties": {
+        "$ref": "#/$defs/WorkedArray"
+      },
+      "minProperties": 1,
+      "title": "Arrays",
+      "type": "object"
+    },
+    "invariants": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "agree": "#/$defs/Agree",
+            "differ": "#/$defs/Differ",
+            "nonnegative": "#/$defs/Nonnegative",
+            "same_total": "#/$defs/SameTotal",
+            "sums_to": "#/$defs/SumsTo"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/SumsTo"
+          },
+          {
+            "$ref": "#/$defs/Nonnegative"
+          },
+          {
+            "$ref": "#/$defs/SameTotal"
+          },
+          {
+            "$ref": "#/$defs/Agree"
+          },
+          {
+            "$ref": "#/$defs/Differ"
+          }
+        ]
+      },
+      "title": "Invariants",
+      "type": "array"
+    },
+    "arrange": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "row": "#/$defs/Row",
+              "squares": "#/$defs/Squares"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Row"
+            },
+            {
+              "$ref": "#/$defs/Squares"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Arrange"
+    },
+    "highlight": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Highlight"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Code"
+    },
+    "caption": {
+      "default": "",
+      "title": "Caption",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "dimensions",
+    "arrays"
+  ],
+  "title": "Okasa worked example",
+  "type": "object"
+}

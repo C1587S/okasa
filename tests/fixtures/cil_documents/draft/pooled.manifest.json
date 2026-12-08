@@ -1,0 +1,1245 @@
+{
+  "$comment": "contract draft fixture · pooled · cil_regionalization 70c4ab5 · synthetic",
+  "schema_version": "draft",
+  "document": "manifest",
+  "library": {
+    "name": "cil_regionalization",
+    "version": "0.5.0",
+    "commit": "70c4ab5"
+  },
+  "created": "2026-03-02T10:00:00Z",
+  "stage": "all",
+  "root": "/synthetic/cil",
+  "config": {
+    "path": "pipeline.toml",
+    "sha256": "32be070d90ac40e9cd2963f3caaf95310654c26c6ac68238f524823f13d8e287",
+    "validated": {
+      "weights": {
+        "dir": "weights/adm1_per_source",
+        "weight": "pop"
+      },
+      "tree": {
+        "root": "montecarlo",
+        "levels": [
+          "batch",
+          "rcp",
+          "gcm",
+          "iam",
+          "ssp"
+        ],
+        "filename": "mortality_damages_IR_batch.nc4",
+        "expect": {
+          "batch": [
+            "batch0"
+          ],
+          "rcp": [
+            "rcp85"
+          ],
+          "gcm": [
+            "CCSM4",
+            "MIROC5",
+            "NorESM1-M"
+          ],
+          "iam": [
+            "low"
+          ],
+          "ssp": [
+            "SSP3"
+          ]
+        }
+      },
+      "data": {
+        "format": "netcdf",
+        "region_dim": "region",
+        "value_col": "total_damages",
+        "kind": "extensive",
+        "version": "world-combo-201710"
+      },
+      "stats": {
+        "sample_dims": [
+          "gcm"
+        ],
+        "time_col": "year",
+        "windows": [
+          [
+            2040.0,
+            2059.0
+          ],
+          [
+            2080.0,
+            2099.0
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.5,
+          0.95
+        ],
+        "include_mean": true,
+        "include_n_members": true,
+        "quantile_method": "inverted_cdf",
+        "summation": "exact",
+        "time_reduction": "pooled",
+        "model_dims": [
+          "gcm"
+        ]
+      },
+      "output": {
+        "dir": "pipeline_out",
+        "write_leaves": true,
+        "write_reduced": false,
+        "leaves_stem": "leaves"
+      },
+      "run": {
+        "n_workers": 3
+      },
+      "reduce": {
+        "pandas": {
+          "memory_gb": 8.0
+        }
+      }
+    }
+  },
+  "ops_list_version": 1,
+  "include_mean": true,
+  "leaf_format": {
+    "written": 3,
+    "read": 3
+  },
+  "inputs": [
+    {
+      "id": "tree",
+      "role": "tree",
+      "path": "montecarlo",
+      "pattern": "{batch}/{rcp}/{gcm}/{iam}/{ssp}/mortality_damages_IR_batch.nc4",
+      "format": "netcdf",
+      "produced_by": [
+        {
+          "title": "Projection run",
+          "by": "synthetic upstream model",
+          "note": "Declared by the user. The library records no producer."
+        }
+      ]
+    },
+    {
+      "id": "weights",
+      "role": "weights",
+      "path": "weights/adm1_per_source"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "leaves",
+      "role": "leaves",
+      "path": "pipeline_out/leaves",
+      "format": "parquet",
+      "columns": [
+        {
+          "name": "target_ordinal",
+          "dtype": "int32"
+        },
+        {
+          "name": "ISO",
+          "dtype": "string"
+        },
+        {
+          "name": "ID_1",
+          "dtype": "int64"
+        },
+        {
+          "name": "year",
+          "dtype": "int64"
+        },
+        {
+          "name": "total_damages",
+          "dtype": "float64"
+        },
+        {
+          "name": "weight_share",
+          "dtype": "float64"
+        }
+      ],
+      "files": 3
+    },
+    {
+      "id": "leaves_manifest",
+      "role": "leaves_manifest",
+      "path": "pipeline_out/leaves.manifest.json",
+      "format": "json",
+      "sha256": "18fa61ff352a31a2d1d6082bf7da0ffc5022e013d017ed1eafa4e55954b08b8d"
+    },
+    {
+      "id": "statistics",
+      "role": "statistics",
+      "path": "pipeline_out/statistics.parquet",
+      "format": "parquet",
+      "columns": [
+        {
+          "name": "ISO",
+          "dtype": "string"
+        },
+        {
+          "name": "ID_1",
+          "dtype": "int64"
+        },
+        {
+          "name": "batch",
+          "dtype": "string"
+        },
+        {
+          "name": "rcp",
+          "dtype": "string"
+        },
+        {
+          "name": "iam",
+          "dtype": "string"
+        },
+        {
+          "name": "ssp",
+          "dtype": "string"
+        },
+        {
+          "name": "window",
+          "dtype": "string"
+        },
+        {
+          "name": "statistic",
+          "dtype": "string"
+        },
+        {
+          "name": "total_damages",
+          "dtype": "float64"
+        },
+        {
+          "name": "plain_median",
+          "dtype": "bool"
+        },
+        {
+          "name": "n_members",
+          "dtype": "int64"
+        },
+        {
+          "name": "n_sample",
+          "dtype": "int64"
+        },
+        {
+          "name": "n_models",
+          "dtype": "int64"
+        },
+        {
+          "name": "weight_share",
+          "dtype": "float64"
+        }
+      ],
+      "rows": 240,
+      "sha256": "7922ea77b661f47eceee9f4f0090419c2ca3954811ad8b106a29b7d57543f529"
+    }
+  ],
+  "passes": [
+    {
+      "name": "aggregate",
+      "n_workers": 3,
+      "started": "2026-03-02T10:00:06Z",
+      "ended": "2026-03-02T10:19:40Z",
+      "peak_worker_bytes": 161000000
+    },
+    {
+      "name": "reduce",
+      "n_workers": 3,
+      "started": "2026-03-02T10:19:41Z",
+      "ended": "2026-03-02T10:23:10Z",
+      "peak_worker_bytes": 830000000,
+      "blocks": 4
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "id": "read_leaf",
+      "op": "read_leaf",
+      "kind": "read",
+      "transforms": false,
+      "linear": null,
+      "pass": "aggregate",
+      "unit": "leaf",
+      "keys": [
+        "tree.root",
+        "tree.levels",
+        "tree.expect",
+        "tree.filename",
+        "data.format",
+        "data.value_col",
+        "data.region_dim"
+      ],
+      "params": {
+        "format": "netcdf",
+        "variables": [
+          "total_damages"
+        ]
+      },
+      "dims_in": [],
+      "dims_out": [
+        "hierid",
+        "year"
+      ],
+      "reads": [],
+      "inputs": [
+        "tree"
+      ],
+      "outputs": []
+    },
+    {
+      "n": 2,
+      "id": "refuse_statistics",
+      "op": "refuse_statistics",
+      "kind": "check",
+      "transforms": false,
+      "linear": null,
+      "pass": "aggregate",
+      "unit": "leaf",
+      "keys": [],
+      "params": {},
+      "dims_in": [
+        "hierid",
+        "year"
+      ],
+      "dims_out": [
+        "hierid",
+        "year"
+      ],
+      "reads": [
+        1
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 3,
+      "id": "apply_weights",
+      "op": "apply_weights",
+      "kind": "contract",
+      "transforms": true,
+      "linear": true,
+      "pass": "aggregate",
+      "unit": "leaf",
+      "keys": [
+        "weights.weight",
+        "weights.dir",
+        "data.kind",
+        "data.version"
+      ],
+      "params": {
+        "kind": "extensive",
+        "weight": "pop",
+        "basis": "pop_raw"
+      },
+      "dims_in": [
+        "hierid",
+        "year"
+      ],
+      "dims_out": [
+        "ISO",
+        "ID_1",
+        "year"
+      ],
+      "reads": [
+        1
+      ],
+      "inputs": [
+        "weights"
+      ],
+      "outputs": [],
+      "rows_in": 135000,
+      "rows_out": 8100
+    },
+    {
+      "n": 4,
+      "id": "write_leaf",
+      "op": "write_leaf",
+      "kind": "write",
+      "transforms": false,
+      "linear": null,
+      "pass": "aggregate",
+      "unit": "leaf",
+      "keys": [
+        "output.write_leaves",
+        "output.dir",
+        "output.leaves_stem"
+      ],
+      "params": {
+        "targets_per_row_group": 128
+      },
+      "dims_in": [
+        "ISO",
+        "ID_1",
+        "year"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "ISO",
+        "ID_1",
+        "year"
+      ],
+      "reads": [
+        3
+      ],
+      "inputs": [],
+      "outputs": [
+        "leaves"
+      ]
+    },
+    {
+      "n": 5,
+      "id": "split_targets",
+      "op": "split_targets",
+      "kind": "reduce",
+      "transforms": true,
+      "linear": null,
+      "pass": "aggregate",
+      "unit": "run",
+      "keys": [],
+      "params": {},
+      "dims_in": [
+        "ISO",
+        "ID_1",
+        "year"
+      ],
+      "dims_out": [
+        "ISO",
+        "ID_1"
+      ],
+      "reads": [
+        3
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 6,
+      "id": "write_leaves_manifest",
+      "op": "write_leaves_manifest",
+      "kind": "write",
+      "transforms": false,
+      "linear": null,
+      "pass": "aggregate",
+      "unit": "run",
+      "keys": [
+        "output.dir",
+        "output.leaves_stem"
+      ],
+      "params": {},
+      "dims_in": [
+        "ISO",
+        "ID_1"
+      ],
+      "dims_out": [
+        "ISO",
+        "ID_1"
+      ],
+      "reads": [
+        5
+      ],
+      "inputs": [],
+      "outputs": [
+        "leaves_manifest"
+      ]
+    },
+    {
+      "n": 7,
+      "id": "refuse_short_window",
+      "op": "refuse_short_window",
+      "kind": "check",
+      "transforms": false,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "run",
+      "keys": [
+        "stats.windows"
+      ],
+      "params": {
+        "windows": [
+          [
+            2040.0,
+            2059.0
+          ],
+          [
+            2080.0,
+            2099.0
+          ]
+        ]
+      },
+      "dims_in": [],
+      "dims_out": [],
+      "reads": [
+        6
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 8,
+      "id": "plan_blocks",
+      "op": "plan_blocks",
+      "kind": "order",
+      "transforms": false,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "run",
+      "keys": [
+        "reduce.pandas.memory_gb"
+      ],
+      "params": {
+        "memory_gb": 8.0
+      },
+      "dims_in": [],
+      "dims_out": [],
+      "reads": [
+        6
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 9,
+      "id": "read_leaves",
+      "op": "read_leaves",
+      "kind": "read",
+      "transforms": false,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [],
+      "params": {},
+      "dims_in": [],
+      "dims_out": [
+        "target_ordinal",
+        "year"
+      ],
+      "reads": [
+        4,
+        8
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 10,
+      "id": "label_years",
+      "op": "label_years",
+      "kind": "label",
+      "transforms": false,
+      "linear": true,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [
+        "stats.windows",
+        "stats.time_col"
+      ],
+      "params": {
+        "windows": [
+          [
+            2040.0,
+            2059.0
+          ],
+          [
+            2080.0,
+            2099.0
+          ]
+        ]
+      },
+      "dims_in": [
+        "target_ordinal",
+        "year"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "window",
+        "year"
+      ],
+      "reads": [
+        9
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 11,
+      "id": "label_levels",
+      "op": "label_levels",
+      "kind": "label",
+      "transforms": false,
+      "linear": true,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [
+        "tree.levels"
+      ],
+      "params": {
+        "levels": [
+          "batch",
+          "rcp",
+          "gcm",
+          "iam",
+          "ssp"
+        ]
+      },
+      "dims_in": [
+        "target_ordinal",
+        "window",
+        "year"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "gcm",
+        "iam",
+        "ssp",
+        "window",
+        "year"
+      ],
+      "reads": [
+        10
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 12,
+      "id": "pool_leaves",
+      "op": "pool_leaves",
+      "kind": "stack",
+      "transforms": false,
+      "linear": true,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [],
+      "params": {},
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "gcm",
+        "iam",
+        "ssp",
+        "window",
+        "year"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "gcm",
+        "iam",
+        "ssp",
+        "window",
+        "year"
+      ],
+      "reads": [
+        11
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 13,
+      "id": "sample_mean",
+      "op": "sample_mean",
+      "kind": "reduce",
+      "transforms": true,
+      "linear": true,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [
+        "stats.sample_dims",
+        "stats.include_mean",
+        "stats.summation"
+      ],
+      "params": {
+        "sample_dims": [
+          "gcm",
+          "year"
+        ],
+        "summation": "exact",
+        "weighted": false
+      },
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "gcm",
+        "iam",
+        "ssp",
+        "window",
+        "year"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        12
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 14,
+      "id": "sample_quantiles",
+      "op": "sample_quantiles",
+      "kind": "reduce",
+      "transforms": true,
+      "linear": false,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [
+        "stats.quantiles",
+        "stats.sample_dims",
+        "stats.quantile_method",
+        "stats.summation"
+      ],
+      "params": {
+        "quantiles": [
+          0.05,
+          0.5,
+          0.95
+        ],
+        "method": "inverted_cdf",
+        "sample_dims": [
+          "gcm",
+          "year"
+        ],
+        "weighted": false
+      },
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "gcm",
+        "iam",
+        "ssp",
+        "window",
+        "year"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        12
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 15,
+      "id": "stack_statistics",
+      "op": "stack_statistics",
+      "kind": "stack",
+      "transforms": false,
+      "linear": true,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [],
+      "params": {
+        "labels": [
+          "mean",
+          "q05",
+          "q50",
+          "q95"
+        ]
+      },
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        13,
+        14
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 16,
+      "id": "count_members",
+      "op": "count_members",
+      "kind": "reduce",
+      "transforms": true,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [
+        "stats.include_n_members",
+        "stats.model_dims"
+      ],
+      "params": {
+        "adds": [
+          "n_models"
+        ]
+      },
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        15
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 17,
+      "id": "weight_share",
+      "op": "weight_share",
+      "kind": "reduce",
+      "transforms": true,
+      "linear": false,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [],
+      "params": {},
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "gcm",
+        "iam",
+        "ssp",
+        "window",
+        "year"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        12,
+        16
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 18,
+      "id": "refuse_infinite",
+      "op": "refuse_infinite",
+      "kind": "check",
+      "transforms": false,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [
+        "stats.quantile_method"
+      ],
+      "params": {
+        "method": "inverted_cdf"
+      },
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        17
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 19,
+      "id": "check_quantile_order",
+      "op": "check_quantile_order",
+      "kind": "check",
+      "transforms": false,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [
+        "stats.quantiles"
+      ],
+      "params": {
+        "quantiles": [
+          0.05,
+          0.5,
+          0.95
+        ]
+      },
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        17
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 20,
+      "id": "count_members.2",
+      "op": "count_members",
+      "kind": "join",
+      "transforms": false,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [
+        "stats.include_n_members"
+      ],
+      "params": {
+        "adds": [
+          "n_sample",
+          "n_members"
+        ]
+      },
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        17
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 21,
+      "id": "attach_target_ids",
+      "op": "attach_target_ids",
+      "kind": "relabel",
+      "transforms": false,
+      "linear": true,
+      "pass": "reduce",
+      "unit": "block",
+      "keys": [],
+      "params": {
+        "id_fields": [
+          "ISO",
+          "ID_1"
+        ]
+      },
+      "dims_in": [
+        "target_ordinal",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "ISO",
+        "ID_1",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        20
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 22,
+      "id": "pool_blocks",
+      "op": "pool_blocks",
+      "kind": "stack",
+      "transforms": false,
+      "linear": true,
+      "pass": "reduce",
+      "unit": "run",
+      "keys": [],
+      "params": {},
+      "dims_in": [
+        "ISO",
+        "ID_1",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "ISO",
+        "ID_1",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        21
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 23,
+      "id": "target_coverage",
+      "op": "target_coverage",
+      "kind": "reduce",
+      "transforms": true,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "run",
+      "keys": [],
+      "params": {},
+      "dims_in": [
+        "ISO",
+        "ID_1",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "ISO",
+        "ID_1"
+      ],
+      "reads": [
+        3,
+        17
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 24,
+      "id": "order_rows",
+      "op": "order_rows",
+      "kind": "order",
+      "transforms": false,
+      "linear": true,
+      "pass": "reduce",
+      "unit": "run",
+      "keys": [
+        "stats.quantiles",
+        "stats.include_mean",
+        "tree.expect",
+        "stats.windows"
+      ],
+      "params": {},
+      "dims_in": [
+        "ISO",
+        "ID_1",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "ISO",
+        "ID_1",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        22
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "n": 25,
+      "id": "write_statistics",
+      "op": "write_statistics",
+      "kind": "write",
+      "transforms": false,
+      "linear": null,
+      "pass": "reduce",
+      "unit": "run",
+      "keys": [
+        "output.dir",
+        "output.stem"
+      ],
+      "params": {},
+      "dims_in": [
+        "ISO",
+        "ID_1",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "dims_out": [
+        "ISO",
+        "ID_1",
+        "batch",
+        "rcp",
+        "iam",
+        "ssp",
+        "window",
+        "statistic"
+      ],
+      "reads": [
+        24
+      ],
+      "inputs": [],
+      "outputs": [
+        "statistics"
+      ]
+    }
+  ],
+  "order_constraints": [
+    {
+      "before": "apply_weights",
+      "after": "sample_quantiles",
+      "reason": "A quantile is not linear in the pooled draws, so it does not commute with the spatial sum."
+    },
+    {
+      "before": "pool_leaves",
+      "after": "sample_quantiles",
+      "reason": "A quantile is not linear in the pooled draws, so it does not commute with the combine across runs."
+    }
+  ],
+  "leaves": {
+    "declared": 3,
+    "excluded": 0,
+    "read": 3,
+    "refused": 0,
+    "written": 3
+  },
+  "target_coverage": {
+    "at_step": 3,
+    "basis": "pop_raw",
+    "targets": 33,
+    "left_out": [
+      {
+        "reason": "no data",
+        "count": 2,
+        "ids": [
+          [
+            "SYN",
+            91
+          ],
+          [
+            "SYN",
+            92
+          ]
+        ]
+      },
+      {
+        "reason": "no weight",
+        "count": 1,
+        "ids": [
+          [
+            "SYN",
+            93
+          ]
+        ]
+      }
+    ],
+    "partial": {
+      "count": 2,
+      "smallest": 0.62
+    },
+    "basis_behind": 0.8915
+  },
+  "year_coverage": {
+    "recorded": false,
+    "statement": "A year whose row is there but holds no value drops out of that draw's mean, and nothing records it."
+  },
+  "refusals": []
+}

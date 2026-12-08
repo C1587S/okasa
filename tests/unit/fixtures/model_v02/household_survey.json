@@ -1,0 +1,851 @@
+{
+"checks": [],
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+],
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"flow"
+]
+],
+"edges": [
+{
+"dependency": null,
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+]
+],
+"key": "people->weigh",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "people",
+"target": "weigh"
+},
+{
+"dependency": null,
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+]
+],
+"key": "factor->weigh",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "factor",
+"target": "weigh"
+},
+{
+"dependency": null,
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+]
+],
+"key": "weigh->weighted",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "weigh",
+"target": "weighted"
+},
+{
+"dependency": null,
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+]
+],
+"key": "weighted->sum_z",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "weighted",
+"target": "sum_z"
+},
+{
+"dependency": null,
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+],
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"flow"
+]
+],
+"key": "membership->sum_z",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "membership",
+"target": "sum_z"
+},
+{
+"dependency": null,
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "sum_z->total_z",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "sum_z",
+"target": "total_z"
+},
+{
+"dependency": null,
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+]
+],
+"key": "factor->sum_w",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "factor",
+"target": "sum_w"
+},
+{
+"dependency": null,
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+],
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"flow"
+]
+],
+"key": "membership->sum_w",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "membership",
+"target": "sum_w"
+},
+{
+"dependency": null,
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "sum_w->total_w",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "sum_w",
+"target": "total_w"
+},
+{
+"dependency": null,
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "total_z->divide",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "total_z",
+"target": "divide"
+},
+{
+"dependency": null,
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "total_w->divide",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "total_w",
+"target": "divide"
+},
+{
+"dependency": null,
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"key": "divide->mean",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "divide",
+"target": "mean"
+}
+],
+"groups": [],
+"id": "household_survey",
+"issues": [],
+"main_path": [
+"people",
+"weigh",
+"weighted",
+"sum_z",
+"total_z",
+"divide",
+"mean"
+],
+"mode": "concept",
+"nodes": [
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "people",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "people per household",
+"outputs": [
+"weigh"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "people per household",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "factor",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "expansion factor per household",
+"outputs": [
+"weigh",
+"sum_w"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "expansion factor per household",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"flow"
+],
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"flow"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "membership",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "district of each household",
+"outputs": [
+"sum_z",
+"sum_w"
+],
+"rank": 0,
+"resolved_glyph": "tensor",
+"short": "district of each household",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": [
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+],
+"before": [
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+],
+"into": null,
+"kind": "preserve",
+"name": "household",
+"source": []
+}
+],
+"checks": [],
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "weigh",
+"input_dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+]
+],
+"inputs": [
+"people",
+"factor"
+],
+"kind": "op",
+"label": "multiply by the factor",
+"outputs": [
+"weighted"
+],
+"rank": 1,
+"resolved_glyph": "",
+"short": "multiply by the factor",
+"status": null,
+"symbol": "X · W"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "weighted",
+"input_dims": null,
+"inputs": [
+"weigh"
+],
+"kind": "data",
+"label": "people the household stands for",
+"outputs": [
+"sum_z"
+],
+"rank": 2,
+"resolved_glyph": "tensor",
+"short": "people the household stands for",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": null,
+"before": [
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+],
+"into": "district",
+"kind": "contract",
+"name": "household",
+"source": []
+},
+{
+"after": [
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+],
+"before": [
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+],
+"into": null,
+"kind": "target",
+"name": "district",
+"source": [
+"household"
+]
+}
+],
+"checks": [],
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "sum_z",
+"input_dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+],
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"inputs": [
+"weighted",
+"membership"
+],
+"kind": "op",
+"label": "sum Z over the households",
+"outputs": [
+"total_z"
+],
+"rank": 3,
+"resolved_glyph": "",
+"short": "sum Z over the households",
+"status": null,
+"symbol": "Σ_h"
+},
+{
+"changes": [
+{
+"after": null,
+"before": [
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+],
+"into": "district",
+"kind": "contract",
+"name": "household",
+"source": []
+},
+{
+"after": [
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+],
+"before": [
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+],
+"into": null,
+"kind": "target",
+"name": "district",
+"source": [
+"household"
+]
+}
+],
+"checks": [],
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "sum_w",
+"input_dims": [
+[
+"household",
+8,
+"other",
+0,
+null,
+null,
+"propagated"
+],
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"inputs": [
+"factor",
+"membership"
+],
+"kind": "op",
+"label": "sum W over the households",
+"outputs": [
+"total_w"
+],
+"rank": 1,
+"resolved_glyph": "",
+"short": "sum W over the households",
+"status": null,
+"symbol": "Σ_h"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "total_z",
+"input_dims": null,
+"inputs": [
+"sum_z"
+],
+"kind": "data",
+"label": "estimated people per district",
+"outputs": [
+"divide"
+],
+"rank": 4,
+"resolved_glyph": "tensor",
+"short": "estimated people per district",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "total_w",
+"input_dims": null,
+"inputs": [
+"sum_w"
+],
+"kind": "data",
+"label": "estimated households per district",
+"outputs": [
+"divide"
+],
+"rank": 2,
+"resolved_glyph": "tensor",
+"short": "estimated households per district",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": [
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+],
+"before": [
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+],
+"into": null,
+"kind": "preserve",
+"name": "district",
+"source": []
+}
+],
+"checks": [],
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "divide",
+"input_dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"inputs": [
+"total_z",
+"total_w"
+],
+"kind": "op",
+"label": "divide by the households",
+"outputs": [
+"mean"
+],
+"rank": 5,
+"resolved_glyph": "",
+"short": "divide by the households",
+"status": null,
+"symbol": "S / N"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"district",
+2,
+"other",
+1,
+null,
+null,
+"propagated"
+]
+],
+"glyph": "tensor",
+"groups": [],
+"id": "mean",
+"input_dims": null,
+"inputs": [
+"divide"
+],
+"kind": "data",
+"label": "people per household, per district",
+"outputs": [],
+"rank": 6,
+"resolved_glyph": "tensor",
+"short": "people per household, per district",
+"status": null,
+"symbol": ""
+}
+]
+}

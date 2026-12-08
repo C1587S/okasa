@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="694" viewBox="0 0 480 694" role="img" aria-labelledby="dn5aa43fbe-title dn5aa43fbe-desc">
+  <title id="dn5aa43fbe-title">July temperature by region, weighted by population</title>
+  <desc id="dn5aa43fbe-desc">July temperature by region, weighted by population</desc>
+  <defs>
+    <path id="dn5aa43fbeg2f" d="M351 -709L296 -709L35 89L91 89Z"/>
+    <path id="dn5aa43fbeg2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dn5aa43fbeg22c5" d="M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z"/>
+    <path id="dn5aa43fbeg1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn5aa43fbeg1d441" d="M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z"/>
+    <path id="dn5aa43fbeg1d446" d="M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z"/>
+    <path id="dn5aa43fbeg1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dn5aa43fbeg1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dn5aa43fbeg1d44c" d="M715 -657L496 -657L490 -627C538 -627 549 -619 549 -604C549 -591 539 -574 528 -561L341 -329L336 -329L309 -412L251 -558C245 -573 241 -587 241 -600C241 -614 259 -627 315 -627L321 -657L63 -657L57 -627C107 -627 131 -616 182 -491L268 -276L238 -131C220 -42 205 -30 116 -30L111 0L405 0L410 -30C327 -30 309 -43 328 -131L359 -281L557 -528C623 -609 649 -622 709 -627Z"/>
+    <path id="dn5aa43fbeg1d45f" d="M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z"/>
+    <path id="dn5aa43fbeg1d461" d="M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z"/>
+  </defs>
+  <rect width="480" height="694" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">July temperature by region, weighted by</text>
+    <text x="32" y="62.5" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">population</text>
+    <text x="32" y="87" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">One wire per dimension. A box touches only the wires it changes or</text>
+    <text x="32" y="105" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">joins.</text>
+  </g>
+  <g class="dn-wires">
+    <line x1="142.51" y1="167" x2="142.51" y2="307" stroke="#707062" stroke-width="2" stroke-linecap="butt"/>
+    <line x1="142.51" y1="337" x2="142.51" y2="445" stroke="#027992" stroke-width="2" stroke-linecap="butt"/>
+  </g>
+  <g class="dn-connectors">
+    <line x1="106.51" y1="257" x2="130.51" y2="257" stroke="#707062" stroke-width="2" stroke-linecap="butt"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="t">
+      <title>t</title>
+      <use href="#dn5aa43fbeg1d461" transform="translate(114.15 253) scale(0.014)"/>
+    </g>
+    <line x1="106.51" y1="315" x2="130.51" y2="315" stroke="#707062" stroke-width="2" stroke-linecap="butt"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="t">
+      <title>t</title>
+      <use href="#dn5aa43fbeg1d461" transform="translate(114.15 311) scale(0.014)"/>
+    </g>
+    <line x1="106.51" y1="329" x2="130.51" y2="329" stroke="#027992" stroke-width="2" stroke-linecap="butt"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="r">
+      <title>r</title>
+      <use href="#dn5aa43fbeg1d45f" transform="translate(113.63 325) scale(0.014)"/>
+    </g>
+    <line x1="106.51" y1="387" x2="130.51" y2="387" stroke="#027992" stroke-width="2" stroke-linecap="butt"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="r">
+      <title>r</title>
+      <use href="#dn5aa43fbeg1d45f" transform="translate(113.63 383) scale(0.014)"/>
+    </g>
+  </g>
+  <g class="dn-side-boxes">
+    <rect x="38" y="243" width="68.51" height="28" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="W">
+      <title>W</title>
+      <use href="#dn5aa43fbeg1d44a" transform="translate(46 262) scale(0.014)"/>
+    </g>
+    <text x="58.78" y="261" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" xml:space="preserve"> · 1.2</text>
+    <rect x="38.62" y="308" width="67.9" height="28" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M">
+      <title>M</title>
+      <use href="#dn5aa43fbeg1d440" transform="translate(46.62 327) scale(0.014)"/>
+    </g>
+    <text x="58.78" y="326" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" xml:space="preserve"> · 1.3</text>
+    <rect x="40.79" y="373" width="65.73" height="28" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="N">
+      <title>N</title>
+      <use href="#dn5aa43fbeg1d441" transform="translate(48.79 392) scale(0.014)"/>
+    </g>
+    <text x="58.78" y="391" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" xml:space="preserve"> · 2.2</text>
+  </g>
+  <g class="dn-boxes">
+    <line x1="154.51" y1="257" x2="160.51" y2="257" stroke="#7C8894" stroke-width="0.5" stroke-linecap="butt"/>
+    <rect x="130.51" y="243" width="24" height="28" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X · W">
+      <title>X · W</title>
+      <use href="#dn5aa43fbeg1d44b" transform="translate(164.51 261.8) scale(0.016)"/>
+      <use href="#dn5aa43fbeg22c5" transform="translate(178.26 261.8) scale(0.016)"/>
+      <use href="#dn5aa43fbeg1d44a" transform="translate(186.51 261.8) scale(0.016)"/>
+    </g>
+    <line x1="154.51" y1="322" x2="160.51" y2="322" stroke="#7C8894" stroke-width="0.5" stroke-linecap="butt"/>
+    <rect x="130.51" y="307" width="24" height="30" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σ_t">
+      <title>Σ_t</title>
+      <use href="#dn5aa43fbeg2211" transform="translate(164.51 326.8) scale(0.016)"/>
+      <use href="#dn5aa43fbeg1d461" transform="translate(179.49 332.56) scale(0.0112)"/>
+    </g>
+    <line x1="154.51" y1="387" x2="160.51" y2="387" stroke="#7C8894" stroke-width="0.5" stroke-linecap="butt"/>
+    <rect x="130.51" y="373" width="24" height="28" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="S / N">
+      <title>S / N</title>
+      <use href="#dn5aa43fbeg1d446" transform="translate(164.51 391.8) scale(0.016)"/>
+      <use href="#dn5aa43fbeg2f" transform="translate(173.06 391.8) scale(0.016)"/>
+      <use href="#dn5aa43fbeg1d441" transform="translate(179.23 391.8) scale(0.016)"/>
+    </g>
+  </g>
+  <g class="dn-crossings">
+  </g>
+  <g class="dn-letters">
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="t">
+      <title>t</title>
+      <use href="#dn5aa43fbeg1d461" transform="translate(140.15 159) scale(0.014)"/>
+    </g>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="r">
+      <title>r</title>
+      <use href="#dn5aa43fbeg1d45f" transform="translate(148.51 351) scale(0.014)"/>
+    </g>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="r">
+      <title>r</title>
+      <use href="#dn5aa43fbeg1d45f" transform="translate(139.63 464) scale(0.014)"/>
+    </g>
+  </g>
+  <g class="dn-letters">
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X">
+      <title>X</title>
+      <use href="#dn5aa43fbeg1d44b" transform="translate(119.6 159) scale(0.014)"/>
+    </g>
+  </g>
+  <g class="dn-bracket">
+    <line x1="142.51" y1="474" x2="142.51" y2="474" stroke="#1F2D3D" stroke-width="1" stroke-linecap="butt"/>
+    <line x1="142.51" y1="474" x2="142.51" y2="468" stroke="#1F2D3D" stroke-width="1" stroke-linecap="butt"/>
+    <line x1="142.51" y1="474" x2="142.51" y2="468" stroke="#1F2D3D" stroke-width="1" stroke-linecap="butt"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Y">
+      <title>Y</title>
+      <use href="#dn5aa43fbeg1d44c" transform="translate(138.27 496) scale(0.014)"/>
+    </g>
+  </g>
+  <g class="dn-legend">
+    <line x1="32" y1="533" x2="60" y2="533" stroke="#707062" stroke-width="2" stroke-linecap="butt"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="t">
+      <title>t</title>
+      <use href="#dn5aa43fbeg1d461" transform="translate(68 538) scale(0.014)"/>
+    </g>
+    <text x="81.77" y="537" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">town</text>
+    <text x="239.25" y="537" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">10</text>
+    <line x1="32" y1="555" x2="60" y2="555" stroke="#027992" stroke-width="2" stroke-linecap="butt"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="r">
+      <title>r</title>
+      <use href="#dn5aa43fbeg1d45f" transform="translate(68 560) scale(0.014)"/>
+    </g>
+    <text x="81.77" y="559" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">region</text>
+    <text x="127.85" y="559" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">spatial, inferred</text>
+    <text x="239.25" y="559" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="591" x2="448" y2="591" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="611" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+    <text x="32" y="625.85" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Positions and lengths carry no size.</text>
+    <text x="32" y="640.7" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">A box with a step number stands for that step's output.</text>
+  </g>
+  <text x="32" y="655.7" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Synthetic data. Values are illustrative.</text>
+</svg>

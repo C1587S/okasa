@@ -1,0 +1,5 @@
+# synthetic: roots that this example shows as written.
+[roots]
+"/project/surge" = "/project/surge"
+"/work" = "/work"
+"/tmp" = "/tmp"

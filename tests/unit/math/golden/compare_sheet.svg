@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="362" viewBox="0 0 760 362" role="img" aria-labelledby="dn567ec472-title dn567ec472-desc">
+  <title id="dn567ec472-title">Math comparison sheet</title>
+  <desc id="dn567ec472-desc">Seven formulas typeset from bundled outlines. Synthetic.</desc>
+  <defs>
+    <path id="dn567ec472g2c" d="M70 132C110 114 194 80 194 -33C194 -88 167 -121 117 -121C77 -121 55 -94 55 -62C55 -33 71 -8 110 -8C121 -8 130 -10 141 -14C141 67 95 91 58 107Z"/>
+    <path id="dn567ec472g2f" d="M351 -709L296 -709L35 89L91 89Z"/>
+    <path id="dn567ec472g30" d="M468 -317C468 -523 378 -642 249 -642C104 -642 27 -510 27 -320C27 -143 86 11 247 11C404 11 468 -146 468 -317ZM371 -311C371 -119 326 -25 247 -25C167 -25 123 -121 123 -315C123 -513 167 -608 246 -608C328 -608 371 -514 371 -311Z"/>
+    <path id="dn567ec472g31" d="M426 0L426 -28C334 -28 297 -46 297 -95L297 -639L268 -639L74 -584L74 -551C105 -561 156 -567 176 -567C201 -567 209 -553 209 -518L209 -95C209 -45 174 -28 80 -28L80 0Z"/>
+    <path id="dn567ec472g3b" d="M70 132C110 114 194 80 194 -33C194 -88 167 -121 117 -121C77 -121 55 -94 55 -62C55 -33 71 -8 110 -8C121 -8 130 -10 141 -14C141 67 95 91 58 107ZM183 -414C183 -448 161 -478 122 -478C85 -478 62 -449 62 -415C62 -381 81 -356 121 -356C161 -356 183 -383 183 -414Z"/>
+    <path id="dn567ec472g3d" d="M658 -327L658 -395L62 -395L62 -327ZM658 -123L658 -190L62 -190L62 -123Z"/>
+    <path id="dn567ec472g43" d="M608 -149C552 -88 485 -52 393 -52C252 -52 154 -138 154 -338C154 -516 235 -626 379 -626C482 -626 553 -571 575 -440L609 -440L609 -669L579 -669C567 -649 561 -633 545 -633C520 -633 483 -669 378 -669C186 -669 50 -546 50 -328C50 -133 158 11 364 11C495 11 578 -47 632 -128Z"/>
+    <path id="dn567ec472g53" d="M440 -467L433 -667L407 -667C402 -646 392 -638 376 -638C352 -638 330 -669 239 -669C135 -668 49 -612 49 -507C49 -402 130 -354 210 -308C292 -261 376 -226 376 -138C376 -62 329 -32 254 -32C152 -31 101 -63 66 -201L35 -201L44 15L75 15C76 -5 88 -18 102 -18C125 -18 164 12 268 12C384 12 471 -51 471 -167C471 -286 372 -331 283 -381C208 -424 136 -460 136 -535C136 -597 175 -629 243 -629C344 -630 382 -577 410 -467Z"/>
+    <path id="dn567ec472gd7" d="M644 -22L409 -258L644 -495L597 -541L360 -306L125 -541L77 -494L312 -258L77 -21L124 26L360 -210L597 26Z"/>
+    <path id="dn567ec472g2026" d="M221 -50C221 -84 199 -114 160 -114C123 -114 100 -85 100 -51C100 -17 119 8 159 8C199 8 221 -19 221 -50ZM504 -50C504 -84 482 -114 443 -114C406 -114 383 -85 383 -51C383 -17 402 8 442 8C482 8 504 -19 504 -50ZM787 -50C787 -84 765 -114 726 -114C689 -114 666 -85 666 -51C666 -17 685 8 725 8C765 8 787 -19 787 -50Z"/>
+    <path id="dn567ec472g2032" d="M66 -414L100 -399L217 -623C222 -635 228 -647 228 -660C228 -683 216 -703 190 -703C155 -703 144 -676 136 -650Z"/>
+    <path id="dn567ec472g211d" d="M503 0L708 0L493 -285C570 -310 625 -365 625 -465C625 -609 511 -657 400 -657L72 -657L72 0L236 0L236 -268L310 -268ZM445 -612L445 -314C425 -311 405 -309 385 -309L236 -309L236 -615L397 -615C413 -615 429 -614 445 -612ZM115 -615L193 -615L193 -42L115 -42ZM448 -274L623 -42L525 -42L362 -268L375 -268C400 -268 424 -270 448 -274ZM578 -466C578 -389 539 -348 488 -327L488 -601C540 -581 578 -541 578 -466Z"/>
+    <path id="dn567ec472g2200" d="M571 -678L498 -678L423 -474L150 -474L75 -678L2 -678L253 0L320 0ZM400 -412L286 -105L173 -412Z"/>
+    <path id="dn567ec472g2208" d="M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z"/>
+    <path id="dn567ec472g2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dn567ec472g2265" d="M650 -332L650 -342L71 -623L71 -557L514 -337L71 -116L71 -52ZM650 106L650 38L71 38L71 106Z"/>
+    <path id="dn567ec472g22c5" d="M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z"/>
+    <path id="dn567ec472g1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn567ec472g1d443" d="M122 -657L116 -627C183 -627 204 -616 193 -557L104 -127C88 -43 73 -30 -3 -30L-9 0L269 0L275 -30C194 -30 176 -41 193 -123L228 -294C239 -289 257 -286 277 -286C420 -286 581 -346 581 -519C581 -624 488 -657 365 -657ZM293 -614C315 -616 326 -618 347 -618C448 -618 484 -573 484 -507C484 -379 399 -327 282 -327C261 -327 247 -329 236 -331Z"/>
+    <path id="dn567ec472g1d444" d="M685 -409C685 -545 610 -669 432 -669C219 -669 60 -492 60 -252C61 -82 145 -1 301 8L316 51C348 136 410 173 564 173L614 173L619 145C476 145 436 60 396 0L396 -3C555 -39 685 -176 685 -409ZM583 -415C583 -187 485 -31 324 -31C206 -31 163 -115 163 -243C162 -484 283 -626 417 -626C533 -626 583 -539 583 -415Z"/>
+    <path id="dn567ec472g1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dn567ec472g1d44e" d="M502 -472L449 -472L413 -426L409 -426C388 -456 358 -479 305 -479C174 -479 49 -341 49 -159C49 -43 100 12 172 12C229 12 288 -22 339 -85L346 -85C343 -67 339 -53 339 -38C339 -5 359 10 395 10C455 10 497 -33 539 -97L519 -112C506 -95 477 -60 445 -60C429 -60 425 -68 425 -81C425 -96 430 -118 430 -118ZM389 -344C389 -313 378 -240 358 -181C329 -96 285 -54 218 -54C168 -54 138 -77 138 -169C138 -303 202 -441 302 -441C358 -441 389 -397 389 -344Z"/>
+    <path id="dn567ec472g1d44f" d="M198 -402L257 -705L235 -705L97 -694L97 -668C97 -668 116 -670 127 -670C147 -670 163 -663 163 -641C163 -629 160 -610 159 -606L46 -25C95 0 146 12 204 12C382 12 483 -140 483 -304C483 -424 421 -479 342 -479C289 -479 246 -450 203 -402ZM184 -316C205 -363 249 -423 313 -423C358 -423 395 -390 395 -300C395 -148 338 -30 219 -30C177 -30 148 -54 135 -66Z"/>
+    <path id="dn567ec472g1d454" d="M489 -467L355 -467C331 -474 312 -479 264 -479C156 -479 73 -408 73 -304C73 -228 118 -190 170 -168L170 -162C129 -148 83 -130 83 -81C83 -50 101 -32 119 -21L119 -17C56 3 -2 41 -2 105C-2 165 50 225 194 225C354 225 440 150 440 64C440 -92 162 -40 162 -112C162 -131 181 -150 235 -156C324 -165 432 -200 432 -321C432 -356 418 -397 396 -423L396 -426L483 -416ZM368 101C368 149 310 190 214 190C113 190 76 144 76 90C76 38 110 16 143 -6C212 8 368 21 368 101ZM343 -332C343 -250 308 -187 241 -187C184 -187 162 -234 162 -304C162 -401 204 -449 261 -449C319 -449 343 -399 343 -332Z"/>
+    <path id="dn567ec472g1d45e" d="M496 -472L448 -472L409 -434L405 -434C387 -456 353 -479 299 -479C168 -479 41 -346 41 -164C41 -65 79 12 158 12C167 12 260 11 331 -85L338 -85L267 220L443 220L448 192C389 192 376 175 376 140C376 123 379 109 379 109ZM381 -344C381 -309 369 -229 348 -173C322 -103 279 -54 209 -54C149 -54 130 -90 130 -167C130 -311 197 -441 292 -441C342 -441 381 -406 381 -344Z"/>
+    <path id="dn567ec472g1d45f" d="M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z"/>
+    <path id="dn567ec472g1d461" d="M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z"/>
+    <path id="dn567ec472g1d464" d="M394 -468L354 -259C339 -176 301 -55 218 -55C170 -55 153 -99 153 -151C153 -196 166 -249 175 -284L222 -476L200 -476L53 -465L53 -437C53 -437 83 -440 99 -440C117 -440 123 -426 123 -409C123 -389 116 -365 113 -354L93 -278C82 -236 71 -183 71 -135C71 -58 100 9 186 9C278 9 314 -45 348 -131L353 -131C352 -120 351 -105 351 -92C351 -36 376 9 442 9C615 9 702 -206 702 -358C702 -429 671 -479 626 -479C605 -479 588 -464 588 -437C588 -393 649 -369 649 -299C649 -206 600 -55 480 -55C441 -55 417 -80 417 -142C417 -178 424 -223 424 -223L473 -468Z"/>
+    <path id="dn567ec472g1d465" d="M315 -298L312 -298L300 -349C286 -403 267 -447 243 -475L228 -475L89 -459L89 -429C89 -429 104 -432 120 -432C186 -433 203 -406 230 -322L258 -231L186 -126C147 -70 129 -69 125 -69C108 -69 84 -82 62 -82C38 -82 23 -60 23 -40C23 -15 38 9 81 9C141 9 174 -38 206 -90L270 -194L274 -194L299 -93C313 -28 335 10 381 10C449 10 491 -58 520 -102L499 -118C472 -82 453 -62 427 -62C396 -62 376 -99 348 -191L327 -259L388 -356C405 -384 419 -398 442 -398C455 -398 478 -388 494 -388C521 -388 540 -411 540 -435C540 -463 528 -479 490 -479C431 -479 391 -430 364 -382Z"/>
+    <path id="dn567ec472g1d466" d="M251 -325C239 -405 232 -437 210 -475L195 -475L53 -464L53 -435C53 -435 74 -437 88 -437C149 -437 154 -388 161 -343L220 9C192 52 112 165 93 165C71 165 60 112 22 112C-1 112 -17 125 -17 155C-17 192 18 220 60 220C136 220 197 112 289 -15C341 -87 398 -173 452 -268C484 -322 496 -367 496 -406C496 -449 470 -482 433 -482C404 -482 389 -464 389 -443C389 -405 438 -377 438 -351C438 -327 429 -303 405 -264L290 -79L284 -79L275 -179Z"/>
+    <path id="dn567ec472g1d467" d="M438 -172L405 -172C373 -88 351 -72 280 -72L126 -72L126 -75L477 -440L481 -467L115 -467L79 -313L110 -313C130 -380 141 -398 205 -398L368 -398L368 -395L17 -29L13 0L393 0Z"/>
+    <path id="dn567ec472g1d6ff" d="M509 -629C509 -688 423 -710 346 -710C302 -710 200 -698 200 -612C200 -545 257 -496 293 -465L291 -457C148 -447 47 -332 47 -146C47 -52 87 14 189 14C364 14 453 -117 453 -280C453 -498 250 -539 250 -618C250 -642 264 -657 314 -657C385 -657 424 -618 461 -577L472 -577C496 -587 509 -602 509 -629ZM381 -257C381 -113 288 -70 207 -70C132 -70 98 -118 98 -180C98 -322 214 -384 344 -387C367 -349 381 -308 381 -257Z"/>
+    <path id="dn567ec472g1d714" d="M320 -140C363 -208 400 -286 406 -338C406 -346 387 -357 366 -357C350 -357 331 -352 326 -344C294 -294 278 -205 278 -163C278 -155 278 -145 279 -136C265 -117 231 -79 168 -79C116 -79 75 -107 75 -190C75 -297 146 -374 255 -394C277 -399 292 -421 292 -444C292 -458 287 -469 280 -477C86 -446 31 -305 31 -174C31 -65 60 11 142 11C206 11 252 -40 285 -96L289 -96C306 -26 339 11 397 11C556 11 622 -137 622 -269C622 -406 545 -468 506 -473L497 -460C514 -444 558 -379 558 -284C558 -164 510 -75 396 -75C337 -75 320 -106 320 -140Z"/>
+  </defs>
+  <rect width="760" height="362" fill="#FFFFFF"/>
+  <g class="dn-math" fill="#111111">
+    <title>x \in \mathbb{R}^{r \times t \times b \times g \times \ldots}</title>
+    <use href="#dn567ec472g1d465" transform="translate(24 40) scale(0.016)"/>
+    <use href="#dn567ec472g2208" transform="translate(37.39 40) scale(0.016)"/>
+    <use href="#dn567ec472g211d" transform="translate(53.35 40) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(65.02 32.06) scale(0.0112)"/>
+    <use href="#dn567ec472gd7" transform="translate(69.63 32.06) scale(0.0112)"/>
+    <use href="#dn567ec472g1d461" transform="translate(77.7 32.06) scale(0.0112)"/>
+    <use href="#dn567ec472gd7" transform="translate(81.48 32.06) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44f" transform="translate(89.54 32.06) scale(0.0112)"/>
+    <use href="#dn567ec472gd7" transform="translate(95.35 32.06) scale(0.0112)"/>
+    <use href="#dn567ec472g1d454" transform="translate(103.41 32.06) scale(0.0112)"/>
+    <use href="#dn567ec472gd7" transform="translate(109.04 32.06) scale(0.0112)"/>
+    <use href="#dn567ec472g2026" transform="translate(117.11 32.06) scale(0.0112)"/>
+  </g>
+  <g class="dn-math" fill="#111111">
+    <title>y_{a,t,b,g,\ldots} = \sum_r W_{r,a}\, x_{r,t,b,g,\ldots}</title>
+    <use href="#dn567ec472g1d466" transform="translate(24 86) scale(0.016)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(32.16 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(38.38 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g1d461" transform="translate(41.12 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(44.91 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44f" transform="translate(47.65 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(53.45 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g1d454" transform="translate(56.2 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(61.83 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2026" transform="translate(64.57 91.31) scale(0.0112)"/>
+    <use href="#dn567ec472g3d" transform="translate(79.59 86) scale(0.016)"/>
+    <use href="#dn567ec472g2211" transform="translate(95.56 86) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(110.53 91.76) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44a" transform="translate(118.45 86) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(133.06 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(137.68 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(140.42 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d465" transform="translate(149.94 86) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(158.89 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(163.5 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d461" transform="translate(166.24 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(170.03 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44f" transform="translate(172.77 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(178.58 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d454" transform="translate(181.32 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(186.95 89.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2026" transform="translate(189.7 89.36) scale(0.0112)"/>
+  </g>
+  <g class="dn-math" fill="#111111">
+    <title>\sum_a W_{r,a} = 1 \quad \forall r</title>
+    <use href="#dn567ec472g2211" transform="translate(24 132) scale(0.016)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(38.98 137.76) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44a" transform="translate(48.5 132) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(63.11 135.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(67.72 135.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(70.47 135.36) scale(0.0112)"/>
+    <use href="#dn567ec472g3d" transform="translate(81.77 132) scale(0.016)"/>
+    <use href="#dn567ec472g31" transform="translate(97.73 132) scale(0.016)"/>
+    <use href="#dn567ec472g2200" transform="translate(121.65 132) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(130.82 132) scale(0.016)"/>
+  </g>
+  <g class="dn-math" fill="#111111">
+    <title>z_{a,w,q,\ldots} = Q^{\omega}_{q;\,b,g}\, \bar{y}_{a,w,b,g,\ldots}</title>
+    <use href="#dn567ec472g1d467" transform="translate(24 178) scale(0.016)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(31.89 181.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(38.1 181.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d464" transform="translate(40.85 181.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(48.99 181.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d45e" transform="translate(51.73 181.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(57.52 181.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2026" transform="translate(60.27 181.36) scale(0.0112)"/>
+    <use href="#dn567ec472g3d" transform="translate(75.29 178) scale(0.016)"/>
+    <use href="#dn567ec472g1d444" transform="translate(91.25 178) scale(0.016)"/>
+    <use href="#dn567ec472g1d714" transform="translate(102.88 169.87) scale(0.0112)"/>
+    <use href="#dn567ec472g1d45e" transform="translate(102.56 182.56) scale(0.0112)"/>
+    <use href="#dn567ec472g3b" transform="translate(108.35 182.56) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44f" transform="translate(112.97 182.56) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(118.77 182.56) scale(0.0112)"/>
+    <use href="#dn567ec472g1d454" transform="translate(121.51 182.56) scale(0.0112)"/>
+    <use href="#dn567ec472g1d466" transform="translate(130.45 178) scale(0.016)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(138.61 183.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(144.83 183.31) scale(0.0112)"/>
+    <use href="#dn567ec472g1d464" transform="translate(147.57 183.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(155.71 183.31) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44f" transform="translate(158.46 183.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(164.26 183.31) scale(0.0112)"/>
+    <use href="#dn567ec472g1d454" transform="translate(167 183.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(172.64 183.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2026" transform="translate(175.38 183.31) scale(0.0112)"/>
+    <rect x="132.69" y="167.97" width="6.56" height="0.88" fill="#111111"/>
+  </g>
+  <g class="dn-math" fill="#111111">
+    <title>\mathrm{SCC} = \sum_{t \ge t_0} \delta_t\, M_t</title>
+    <use href="#dn567ec472g53" transform="translate(24 224) scale(0.016)"/>
+    <use href="#dn567ec472g43" transform="translate(32.06 224) scale(0.016)"/>
+    <use href="#dn567ec472g43" transform="translate(42.78 224) scale(0.016)"/>
+    <use href="#dn567ec472g3d" transform="translate(57.95 224) scale(0.016)"/>
+    <use href="#dn567ec472g2211" transform="translate(73.91 224) scale(0.016)"/>
+    <use href="#dn567ec472g1d461" transform="translate(88.89 229.76) scale(0.0112)"/>
+    <use href="#dn567ec472g2265" transform="translate(92.67 229.76) scale(0.0112)"/>
+    <use href="#dn567ec472g1d461" transform="translate(100.74 229.76) scale(0.0112)"/>
+    <use href="#dn567ec472g30" transform="translate(104.52 232.83) scale(0.0112)"/>
+    <use href="#dn567ec472g1d6ff" transform="translate(113.82 224) scale(0.016)"/>
+    <use href="#dn567ec472g1d461" transform="translate(122.13 227.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d440" transform="translate(129.22 224) scale(0.016)"/>
+    <use href="#dn567ec472g1d461" transform="translate(143.12 227.36) scale(0.0112)"/>
+  </g>
+  <g class="dn-math" fill="#111111">
+    <title>W_{r,a} = P_{r,a} \,/\, \sum_{a'} P_{r,a'}</title>
+    <use href="#dn567ec472g1d44a" transform="translate(24 270) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(38.61 273.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(43.22 273.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(45.97 273.36) scale(0.0112)"/>
+    <use href="#dn567ec472g3d" transform="translate(57.27 270) scale(0.016)"/>
+    <use href="#dn567ec472g1d443" transform="translate(73.23 270) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(82.34 273.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(86.95 273.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(89.69 273.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2f" transform="translate(99.22 270) scale(0.016)"/>
+    <use href="#dn567ec472g2211" transform="translate(110.73 270) scale(0.016)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(125.7 276.02) scale(0.0112)"/>
+    <use href="#dn567ec472g2032" transform="translate(131.92 271.99) scale(0.0112)"/>
+    <use href="#dn567ec472g1d443" transform="translate(138.99 270) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(148.09 276.02) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(152.71 276.02) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(155.45 276.02) scale(0.0112)"/>
+    <use href="#dn567ec472g2032" transform="translate(161.67 271.99) scale(0.0112)"/>
+  </g>
+  <g class="dn-math" fill="#111111">
+    <title>y[a,…] = Σᵣ W[r,a] · x[r,…]</title>
+    <use href="#dn567ec472g1d466" transform="translate(24 316) scale(0.016)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(32.16 321.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(38.38 321.31) scale(0.0112)"/>
+    <use href="#dn567ec472g2026" transform="translate(41.12 321.31) scale(0.0112)"/>
+    <use href="#dn567ec472g3d" transform="translate(56.14 316) scale(0.016)"/>
+    <use href="#dn567ec472g2211" transform="translate(72.1 316) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(87.08 321.76) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44a" transform="translate(95 316) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(109.61 319.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(114.22 319.36) scale(0.0112)"/>
+    <use href="#dn567ec472g1d44e" transform="translate(116.97 319.36) scale(0.0112)"/>
+    <use href="#dn567ec472g22c5" transform="translate(127.38 316) scale(0.016)"/>
+    <use href="#dn567ec472g1d465" transform="translate(135.62 316) scale(0.016)"/>
+    <use href="#dn567ec472g1d45f" transform="translate(144.57 319.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2c" transform="translate(149.18 319.36) scale(0.0112)"/>
+    <use href="#dn567ec472g2026" transform="translate(151.92 319.36) scale(0.0112)"/>
+  </g>
+</svg>

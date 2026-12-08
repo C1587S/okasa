@@ -1,0 +1,51 @@
+# synthetic: follows the schema of ClimateImpactLab/cil_regionalization@70c4ab5577878ffe2df7a7d3d191c8a35e5e8503. Not a real run.
+# Extensive quantity, IR to ADM1, RCP 8.5, calendar windows, SMME model weights.
+
+[weights]
+# holds weights.parquet and weights.manifest.json with normalization "per_source"
+dir = "/synthetic/weights/ir_adm1_per_source"
+stem = "weights"
+weight = "pop"
+
+[tree]
+root = "/synthetic/montecarlo"
+levels = ["batch", "rcp", "gcm", "iam", "ssp"]
+filename = "synthetic_damages-levels.nc4"
+subtract_filename = "synthetic_damages-histclim-levels.nc4"
+exclude = [["batch1", "rcp85", "gcm-b", "low", "SSP3"]]
+
+[tree.expect]
+batch = ["batch0", "batch1"]
+rcp = ["rcp85"]
+gcm = ["gcm-a", "gcm-b"]
+iam = ["high", "low"]
+ssp = ["SSP3"]
+
+[data]
+format = "netcdf"
+region_dim = "region"
+region_labels = "regions"
+value_col = "rebased"
+kind = "extensive"
+version = "world-combo-201710"
+
+[stats]
+sample_dims = ["batch", "gcm"]
+time_col = "year"
+quantile_method = "inverted_cdf"
+summation = "exact"
+time_reduction = "window_mean"
+windows = [[2020, 2039], [2040, 2059], [2080, 2099]]
+quantiles = [0.05, 0.17, 0.5, 0.83, 0.95]
+include_mean = true
+model_weights = "/synthetic/smme/rcp85_SMME_weights.tsv"
+model_weight_level = "gcm"
+
+[output]
+dir = "/synthetic/out/adm1"
+stem = "synthetic_extensive_rcp85"
+write_leaves = false
+write_reduced = true
+
+[run]
+n_workers = 1

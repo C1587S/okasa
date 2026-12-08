@@ -1,0 +1,31 @@
+name: Layout proposal
+description: Propose a new layout.
+labels: ["layout", "feature"]
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: What question does the layout answer?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data it suits
+      description: Which flows or variant sets? Name the examples. Use synthetic data only.
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Draft image
+      description: Drag a sketch or a draft SVG here.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Option names, defaults and what each does.
+      placeholder: "- step: 140, distance between steps"

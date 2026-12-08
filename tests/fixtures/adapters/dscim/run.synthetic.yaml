@@ -1,0 +1,45 @@
+# synthetic: follows the schema of ClimateImpactLab/dscim@e900e00f8081ab4f3e1f33f686d8c69840e2faac. Not a real run.
+# Read by dscim.utils.menu_runs.run_ssps with AR=6 and USA=False (call arguments, not YAML keys).
+global_parameters:
+  fit_type: ols
+  discrete_discounting: true
+  ext_method: global_c_ratio
+  ext_subset_start_year: 2085
+  ext_subset_end_year: 2099
+  ext_end_year: 2300
+  gdppc_bottom_code: 39.39265060424805
+  weitzman_parameter: [0.1, 0.5]
+  fair_aggregation: [ce, mean, median_params]
+  subset_dict:
+    ssp: [SSP2, SSP3, SSP4]
+  save_files:
+    - damage_function_points
+    - damage_function_coefficients
+    - damage_function_fit
+    - global_consumption
+    - global_consumption_no_pulse
+    - marginal_damages
+    - discount_factors
+    - scc
+    - uncollapsed_sccs
+    - uncollapsed_marginal_damages
+    - uncollapsed_discount_factors
+econdata:
+  global_ssp: /synthetic/econ/integration-econ.zarr
+paths:
+  AR6_ssp_results: /synthetic/results/AR6_ssp
+  reduced_damages_library: /synthetic/reduced_damages
+AR6_ssp_climate:
+  gmst_path: /synthetic/climate/gmst.csv
+  gmsl_path: /synthetic/climate/gmsl.zarr
+  gmst_fair_path: /synthetic/climate/fair_temps_sims.nc4
+  damages_pulse_conversion_path: /synthetic/climate/conversion.nc4
+  base_period: [2001, 2010]
+  emission_scenarios: [ssp245, ssp370]
+  gases: [CO2_Fossil]
+sectors:
+  synthetic_sector:
+    formula: "damages ~ -1 + anomaly + np.power(anomaly, 2)"
+    sector_path: /synthetic/damages/synthetic_sector.zarr
+    delta: delta
+    histclim: histclim

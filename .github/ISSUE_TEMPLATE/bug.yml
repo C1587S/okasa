@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Say what you did, what you expected and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest example
+      description: A spec or a few lines of Python. Use synthetic data only.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `uv run okasa --version`.
+    validations:
+      required: true
+  - type: input
+    id: layout
+    attributes:
+      label: Layout
+      description: For example `lanes`. Leave empty if it does not apply.
+  - type: input
+    id: python
+    attributes:
+      label: Python and system
+      placeholder: "Python 3.12, macOS"

@@ -1,0 +1,1538 @@
+{
+ "payload_version": "0.2",
+ "generator": "okasa",
+ "kind": "flow",
+ "id": "quickstart",
+ "title": "Ensemble mean of a gridded field",
+ "subtitle": "A generic five-node flow. It describes a method and runs nothing.",
+ "mode": "concept",
+ "schematic": true,
+ "caveats": [],
+ "badges": [],
+ "figure": null,
+ "figure_layout": null,
+ "dims": [
+  {
+   "name": "member",
+   "size": 30,
+   "role": "ensemble",
+   "shade": 0,
+   "label": "ensemble member",
+   "symbol": null,
+   "origin": "flow",
+   "chunks": null
+  },
+  {
+   "name": "time",
+   "size": null,
+   "role": "time",
+   "shade": 0,
+   "label": null,
+   "symbol": null,
+   "origin": "unknown",
+   "chunks": null
+  },
+  {
+   "name": "lat",
+   "size": null,
+   "role": "spatial",
+   "shade": 0,
+   "label": null,
+   "symbol": null,
+   "origin": "unknown",
+   "chunks": null
+  },
+  {
+   "name": "lon",
+   "size": null,
+   "role": "spatial",
+   "shade": 1,
+   "label": null,
+   "symbol": null,
+   "origin": "unknown",
+   "chunks": null
+  }
+ ],
+ "nodes": [
+  {
+   "id": "simulations",
+   "kind": "data",
+   "type": null,
+   "label": "simulations",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "ac2c0e3c3f5f",
+    "dark": "a70adaecccf2",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "member",
+     "size": 30,
+     "role": "ensemble",
+     "shade": 0,
+     "label": "ensemble member",
+     "symbol": null,
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lat",
+     "size": null,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lon",
+     "size": null,
+     "role": "spatial",
+     "shade": 1,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 0,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "simulations",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "simulations",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "member",
+       "size": 30,
+       "role": "ensemble",
+       "shade": 0,
+       "label": "ensemble member",
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      },
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lat",
+       "size": null,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lon",
+       "size": null,
+       "role": "spatial",
+       "shade": 1,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "ensemble_mean",
+   "kind": "op",
+   "type": null,
+   "label": "ensemble mean",
+   "short": null,
+   "description": null,
+   "shape": "pill",
+   "glyph": {
+    "name": "op",
+    "light": "4dd62eb4507d",
+    "dark": "102c4c9b3e02",
+    "width": 34.0,
+    "height": 34.0
+   },
+   "block": null,
+   "symbol": "μ",
+   "face": [
+    {
+     "key": "dims",
+     "value": "− member",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [],
+   "dims": [
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lat",
+     "size": null,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lon",
+     "size": null,
+     "role": "spatial",
+     "shade": 1,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "member",
+     "size": 30,
+     "role": "ensemble",
+     "shade": 0,
+     "label": "ensemble member",
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    },
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lat",
+     "size": null,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lon",
+     "size": null,
+     "role": "spatial",
+     "shade": 1,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "changes": [
+    {
+     "dim": "member",
+     "kind": "reduce",
+     "into": null,
+     "source": [],
+     "starts": false,
+     "ends": true
+    }
+   ],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 1,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "ensemble_mean",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "ensemble mean",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lat",
+       "size": null,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lon",
+       "size": null,
+       "role": "spatial",
+       "shade": 1,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "transform",
+     "title": "Transform",
+     "kind": "changes",
+     "rows": [],
+     "dims": [],
+     "changes": [
+      {
+       "dim": "member",
+       "kind": "reduce",
+       "into": null,
+       "source": [],
+       "starts": false,
+       "ends": true
+      }
+     ],
+     "checks": [],
+     "text": null,
+     "art": {
+      "name": "lanes",
+      "light": "8498347b828b",
+      "dark": "1eb108eb8366",
+      "width": 252.0,
+      "height": 116.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "mean_field",
+   "kind": "data",
+   "type": null,
+   "label": "mean field",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "raster",
+    "light": "84f1e21f5939",
+    "dark": "7c6405f7c713",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lat",
+     "size": null,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lon",
+     "size": null,
+     "role": "spatial",
+     "shade": 1,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 2,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "mean_field",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "mean field",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lat",
+       "size": null,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lon",
+       "size": null,
+       "role": "spatial",
+       "shade": 1,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "area_average",
+   "kind": "op",
+   "type": null,
+   "label": "area average",
+   "short": null,
+   "description": null,
+   "shape": "pill",
+   "glyph": {
+    "name": "op",
+    "light": "fc54a1e1612e",
+    "dark": "855009fb1337",
+    "width": 34.0,
+    "height": 34.0
+   },
+   "block": null,
+   "symbol": "Σ",
+   "face": [
+    {
+     "key": "dims",
+     "value": "− lat, lon",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [],
+   "dims": [
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lat",
+     "size": null,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "lon",
+     "size": null,
+     "role": "spatial",
+     "shade": 1,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "changes": [
+    {
+     "dim": "lat",
+     "kind": "reduce",
+     "into": null,
+     "source": [],
+     "starts": false,
+     "ends": true
+    },
+    {
+     "dim": "lon",
+     "kind": "reduce",
+     "into": null,
+     "source": [],
+     "starts": false,
+     "ends": true
+    }
+   ],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 3,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "area_average",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "area average",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "transform",
+     "title": "Transform",
+     "kind": "changes",
+     "rows": [],
+     "dims": [],
+     "changes": [
+      {
+       "dim": "lat",
+       "kind": "reduce",
+       "into": null,
+       "source": [],
+       "starts": false,
+       "ends": true
+      },
+      {
+       "dim": "lon",
+       "kind": "reduce",
+       "into": null,
+       "source": [],
+       "starts": false,
+       "ends": true
+      }
+     ],
+     "checks": [],
+     "text": null,
+     "art": {
+      "name": "lanes",
+      "light": "45ffdc0f4a4c",
+      "dark": "8eb43cb30242",
+      "width": 252.0,
+      "height": 94.0
+     }
+    },
+    {
+     "id": "notes",
+     "title": "Notes",
+     "kind": "text",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "weighted by cell area",
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "global_series",
+   "kind": "data",
+   "type": null,
+   "label": "global series",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "series",
+    "light": "9107d7af46c4",
+    "dark": "1163366e0a2d",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 4,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "global_series",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "global series",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "key": "simulations->ensemble_mean",
+   "source": "simulations",
+   "target": "ensemble_mean",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "member",
+    "time",
+    "lat",
+    "lon"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "simulations->ensemble_mean",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "simulations",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "ensemble mean",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "member",
+       "size": 30,
+       "role": "ensemble",
+       "shade": 0,
+       "label": "ensemble member",
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      },
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lat",
+       "size": null,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lon",
+       "size": null,
+       "role": "spatial",
+       "shade": 1,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "ensemble_mean->mean_field",
+   "source": "ensemble_mean",
+   "target": "mean_field",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "time",
+    "lat",
+    "lon"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "ensemble_mean->mean_field",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "ensemble mean",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "mean field",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lat",
+       "size": null,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lon",
+       "size": null,
+       "role": "spatial",
+       "shade": 1,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "mean_field->area_average",
+   "source": "mean_field",
+   "target": "area_average",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "time",
+    "lat",
+    "lon"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "mean_field->area_average",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "mean field",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "area average",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lat",
+       "size": null,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "lon",
+       "size": null,
+       "role": "spatial",
+       "shade": 1,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "area_average->global_series",
+   "source": "area_average",
+   "target": "global_series",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "time"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "area_average->global_series",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "area average",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "global series",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  }
+ ],
+ "groups": [],
+ "checks": [],
+ "node_types": [],
+ "sections": [],
+ "assets": {
+  "102c4c9b3e02": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\" width=\"34\" height=\"34\"><defs><path id=\"a102c4c9b3e02g1d707\" d=\"M528 -464L523 -473L435 -470C419 -415 403 -335 391 -281C385 -256 299 -70 208 -70C158 -70 140 -120 140 -170C140 -196 146 -217 146 -217L237 -464L232 -473L142 -470C127 -412 99 -256 78 -149C31 -17 7 79 -24 214L-10 217C23 217 61 207 74 152C92 78 90 12 106 -69L111 -69C119 -41 136 13 190 13C239 13 300 -17 360 -164L366 -164C361 -111 358 -91 358 -72C358 -25 375 8 424 8C489 8 525 -43 550 -89L534 -106C516 -87 501 -66 469 -66C439 -66 424 -88 424 -153C424 -175 430 -211 430 -217Z\"/></defs><rect x=\"3\" y=\"3\" width=\"28\" height=\"28\" rx=\"14\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#E8EDF2\" fill=\"#E8EDF2\" role=\"img\" aria-label=\"μ\"><title>μ</title><use href=\"#a102c4c9b3e02g1d707\" transform=\"translate(12.3 21.8) scale(0.016)\"/></g></svg>",
+  "1163366e0a2d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"series\" transform=\"translate(3 3)\"><line x1=\"3\" y1=\"2\" x2=\"3\" y2=\"39\" stroke=\"#8FA0B0\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"3\" y1=\"39\" x2=\"54\" y2=\"39\" stroke=\"#8FA0B0\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><path d=\"M6.00 16.16 L7.68 15.80 L9.36 15.44 L11.04 15.10 L12.71 14.77 L14.39 14.48 L16.07 14.21 L17.75 13.99 L19.43 13.80 L21.11 13.65 L22.79 13.54 L24.46 13.47 L26.14 13.44 L27.82 13.44 L29.50 13.47 L31.18 13.53 L32.86 13.61 L34.54 13.69 L36.21 13.78 L37.89 13.87 L39.57 13.95 L41.25 14.01 L42.93 14.05 L44.61 14.06 L46.29 14.03 L47.96 13.97 L49.64 13.87 L51.32 13.73 L53.00 13.55\" fill=\"none\" stroke=\"#B68954\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>",
+  "1eb108eb8366": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 116\" width=\"252\" height=\"116\"><text x=\"53.73\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#8D9BA8\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#8D9BA8\" text-anchor=\"end\">after</text><line x1=\"148.87\" y1=\"20\" x2=\"148.87\" y2=\"112\" stroke=\"#2C3E4D\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#B68954\" font-weight=\"600\">member</text><line x1=\"53.73\" y1=\"35\" x2=\"142.87\" y2=\"35\" stroke=\"#B68954\" stroke-width=\"3\" stroke-dasharray=\"5 2 5 7\"/><line x1=\"142.87\" y1=\"29\" x2=\"142.87\" y2=\"41\" stroke=\"#E8EDF2\" stroke-width=\"2\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#C8C0C4\" font-weight=\"600\">time</text><line x1=\"53.73\" y1=\"57\" x2=\"244\" y2=\"57\" stroke=\"#C8C0C4\" stroke-width=\"3\" stroke-dasharray=\"2 3\"/><text x=\"6\" y=\"83\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#17A6BB\" font-weight=\"600\">lat</text><line x1=\"53.73\" y1=\"79\" x2=\"244\" y2=\"79\" stroke=\"#17A6BB\" stroke-width=\"3\"/><text x=\"6\" y=\"105\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#0F8495\" font-weight=\"600\">lon</text><line x1=\"53.73\" y1=\"101\" x2=\"244\" y2=\"101\" stroke=\"#0F8495\" stroke-width=\"3\"/></svg>",
+  "45ffdc0f4a4c": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 94\" width=\"252\" height=\"94\"><text x=\"40.49\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#55636F\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#55636F\" text-anchor=\"end\">after</text><line x1=\"142.24\" y1=\"20\" x2=\"142.24\" y2=\"90\" stroke=\"#D3D8DE\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#403C3A\" font-weight=\"600\">time</text><line x1=\"40.49\" y1=\"35\" x2=\"244\" y2=\"35\" stroke=\"#403C3A\" stroke-width=\"3\" stroke-dasharray=\"2 3\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#027992\" font-weight=\"600\">lat</text><line x1=\"40.49\" y1=\"57\" x2=\"136.24\" y2=\"57\" stroke=\"#027992\" stroke-width=\"3\"/><line x1=\"136.24\" y1=\"51\" x2=\"136.24\" y2=\"63\" stroke=\"#1F2D3D\" stroke-width=\"2\"/><text x=\"6\" y=\"83\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#4E95AB\" font-weight=\"600\">lon</text><line x1=\"40.49\" y1=\"79\" x2=\"136.24\" y2=\"79\" stroke=\"#4E95AB\" stroke-width=\"3\"/><line x1=\"136.24\" y1=\"73\" x2=\"136.24\" y2=\"85\" stroke=\"#1F2D3D\" stroke-width=\"2\"/></svg>",
+  "4dd62eb4507d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\" width=\"34\" height=\"34\"><defs><path id=\"a4dd62eb4507dg1d707\" d=\"M528 -464L523 -473L435 -470C419 -415 403 -335 391 -281C385 -256 299 -70 208 -70C158 -70 140 -120 140 -170C140 -196 146 -217 146 -217L237 -464L232 -473L142 -470C127 -412 99 -256 78 -149C31 -17 7 79 -24 214L-10 217C23 217 61 207 74 152C92 78 90 12 106 -69L111 -69C119 -41 136 13 190 13C239 13 300 -17 360 -164L366 -164C361 -111 358 -91 358 -72C358 -25 375 8 424 8C489 8 525 -43 550 -89L534 -106C516 -87 501 -66 469 -66C439 -66 424 -88 424 -153C424 -175 430 -211 430 -217Z\"/></defs><rect x=\"3\" y=\"3\" width=\"28\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#1F2D3D\" fill=\"#1F2D3D\" role=\"img\" aria-label=\"μ\"><title>μ</title><use href=\"#a4dd62eb4507dg1d707\" transform=\"translate(12.3 21.8) scale(0.016)\"/></g></svg>",
+  "7c6405f7c713": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"raster\" transform=\"translate(3 3)\"><rect x=\"2.4\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.73\"/><rect x=\"8.9\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.81\"/><rect x=\"15.4\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.76\"/><rect x=\"21.9\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.59\"/><rect x=\"28.4\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.41\"/><rect x=\"34.9\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.29\"/><rect x=\"41.4\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.28\"/><rect x=\"47.9\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.38\"/><rect x=\"2.4\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.65\"/><rect x=\"8.9\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.77\"/><rect x=\"15.4\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.76\"/><rect x=\"21.9\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.65\"/><rect x=\"28.4\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.5\"/><rect x=\"34.9\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.42\"/><rect x=\"41.4\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.44\"/><rect x=\"47.9\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.54\"/><rect x=\"2.4\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.49\"/><rect x=\"8.9\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.61\"/><rect x=\"15.4\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.62\"/><rect x=\"21.9\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.54\"/><rect x=\"28.4\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.43\"/><rect x=\"34.9\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.39\"/><rect x=\"41.4\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.46\"/><rect x=\"47.9\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.61\"/><rect x=\"2.4\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.43\"/><rect x=\"8.9\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.51\"/><rect x=\"15.4\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.49\"/><rect x=\"21.9\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.38\"/><rect x=\"28.4\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.27\"/><rect x=\"34.9\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.24\"/><rect x=\"41.4\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.33\"/><rect x=\"47.9\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.51\"/><rect x=\"2.4\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.53\"/><rect x=\"8.9\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.57\"/><rect x=\"15.4\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.51\"/><rect x=\"21.9\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.35\"/><rect x=\"28.4\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.2\"/><rect x=\"34.9\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.13\"/><rect x=\"41.4\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.19\"/><rect x=\"47.9\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.35\"/><rect x=\"2.4\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.69\"/><rect x=\"8.9\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.74\"/><rect x=\"15.4\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.66\"/><rect x=\"21.9\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.48\"/><rect x=\"28.4\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.29\"/><rect x=\"34.9\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.17\"/><rect x=\"41.4\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.19\"/><rect x=\"47.9\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#C8C0C4\" fill-opacity=\"0.3\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"38\" fill=\"none\" stroke=\"#8FA0B0\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/></g></svg>",
+  "8498347b828b": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 116\" width=\"252\" height=\"116\"><text x=\"53.73\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#55636F\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#55636F\" text-anchor=\"end\">after</text><line x1=\"148.87\" y1=\"20\" x2=\"148.87\" y2=\"112\" stroke=\"#D3D8DE\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#9A6100\" font-weight=\"600\">member</text><line x1=\"53.73\" y1=\"35\" x2=\"142.87\" y2=\"35\" stroke=\"#9A6100\" stroke-width=\"3\" stroke-dasharray=\"5 2 5 7\"/><line x1=\"142.87\" y1=\"29\" x2=\"142.87\" y2=\"41\" stroke=\"#1F2D3D\" stroke-width=\"2\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#403C3A\" font-weight=\"600\">time</text><line x1=\"53.73\" y1=\"57\" x2=\"244\" y2=\"57\" stroke=\"#403C3A\" stroke-width=\"3\" stroke-dasharray=\"2 3\"/><text x=\"6\" y=\"83\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#027992\" font-weight=\"600\">lat</text><line x1=\"53.73\" y1=\"79\" x2=\"244\" y2=\"79\" stroke=\"#027992\" stroke-width=\"3\"/><text x=\"6\" y=\"105\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#4E95AB\" font-weight=\"600\">lon</text><line x1=\"53.73\" y1=\"101\" x2=\"244\" y2=\"101\" stroke=\"#4E95AB\" stroke-width=\"3\"/></svg>",
+  "84f1e21f5939": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"raster\" transform=\"translate(3 3)\"><rect x=\"2.4\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.73\"/><rect x=\"8.9\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.81\"/><rect x=\"15.4\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.76\"/><rect x=\"21.9\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.59\"/><rect x=\"28.4\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.41\"/><rect x=\"34.9\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.29\"/><rect x=\"41.4\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.28\"/><rect x=\"47.9\" y=\"2.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.38\"/><rect x=\"2.4\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.65\"/><rect x=\"8.9\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.77\"/><rect x=\"15.4\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.76\"/><rect x=\"21.9\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.65\"/><rect x=\"28.4\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.5\"/><rect x=\"34.9\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.42\"/><rect x=\"41.4\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.44\"/><rect x=\"47.9\" y=\"8.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.54\"/><rect x=\"2.4\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.49\"/><rect x=\"8.9\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.61\"/><rect x=\"15.4\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.62\"/><rect x=\"21.9\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.54\"/><rect x=\"28.4\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.43\"/><rect x=\"34.9\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.39\"/><rect x=\"41.4\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.46\"/><rect x=\"47.9\" y=\"15.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.61\"/><rect x=\"2.4\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.43\"/><rect x=\"8.9\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.51\"/><rect x=\"15.4\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.49\"/><rect x=\"21.9\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.38\"/><rect x=\"28.4\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.27\"/><rect x=\"34.9\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.24\"/><rect x=\"41.4\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.33\"/><rect x=\"47.9\" y=\"21.4\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.51\"/><rect x=\"2.4\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.53\"/><rect x=\"8.9\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.57\"/><rect x=\"15.4\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.51\"/><rect x=\"21.9\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.35\"/><rect x=\"28.4\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.2\"/><rect x=\"34.9\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.13\"/><rect x=\"41.4\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.19\"/><rect x=\"47.9\" y=\"27.73\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.35\"/><rect x=\"2.4\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.69\"/><rect x=\"8.9\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.74\"/><rect x=\"15.4\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.66\"/><rect x=\"21.9\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.48\"/><rect x=\"28.4\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.29\"/><rect x=\"34.9\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.17\"/><rect x=\"41.4\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.19\"/><rect x=\"47.9\" y=\"34.07\" width=\"5.7\" height=\"5.53\" fill=\"#403C3A\" fill-opacity=\"0.3\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"38\" fill=\"none\" stroke=\"#7C8894\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/></g></svg>",
+  "855009fb1337": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\" width=\"34\" height=\"34\"><defs><path id=\"a855009fb1337g2211\" d=\"M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z\"/></defs><rect x=\"3\" y=\"3\" width=\"28\" height=\"28\" rx=\"14\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#E8EDF2\" fill=\"#E8EDF2\" role=\"img\" aria-label=\"Σ\"><title>Σ</title><use href=\"#a855009fb1337g2211\" transform=\"translate(9.51 21.8) scale(0.016)\"/></g></svg>",
+  "8eb43cb30242": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 94\" width=\"252\" height=\"94\"><text x=\"40.49\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#8D9BA8\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#8D9BA8\" text-anchor=\"end\">after</text><line x1=\"142.24\" y1=\"20\" x2=\"142.24\" y2=\"90\" stroke=\"#2C3E4D\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#C8C0C4\" font-weight=\"600\">time</text><line x1=\"40.49\" y1=\"35\" x2=\"244\" y2=\"35\" stroke=\"#C8C0C4\" stroke-width=\"3\" stroke-dasharray=\"2 3\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#17A6BB\" font-weight=\"600\">lat</text><line x1=\"40.49\" y1=\"57\" x2=\"136.24\" y2=\"57\" stroke=\"#17A6BB\" stroke-width=\"3\"/><line x1=\"136.24\" y1=\"51\" x2=\"136.24\" y2=\"63\" stroke=\"#E8EDF2\" stroke-width=\"2\"/><text x=\"6\" y=\"83\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#0F8495\" font-weight=\"600\">lon</text><line x1=\"40.49\" y1=\"79\" x2=\"136.24\" y2=\"79\" stroke=\"#0F8495\" stroke-width=\"3\"/><line x1=\"136.24\" y1=\"73\" x2=\"136.24\" y2=\"85\" stroke=\"#E8EDF2\" stroke-width=\"2\"/></svg>",
+  "9107d7af46c4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"series\" transform=\"translate(3 3)\"><line x1=\"3\" y1=\"2\" x2=\"3\" y2=\"39\" stroke=\"#7C8894\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"3\" y1=\"39\" x2=\"54\" y2=\"39\" stroke=\"#7C8894\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><path d=\"M6.00 16.16 L7.68 15.80 L9.36 15.44 L11.04 15.10 L12.71 14.77 L14.39 14.48 L16.07 14.21 L17.75 13.99 L19.43 13.80 L21.11 13.65 L22.79 13.54 L24.46 13.47 L26.14 13.44 L27.82 13.44 L29.50 13.47 L31.18 13.53 L32.86 13.61 L34.54 13.69 L36.21 13.78 L37.89 13.87 L39.57 13.95 L41.25 14.01 L42.93 14.05 L44.61 14.06 L46.29 14.03 L47.96 13.97 L49.64 13.87 L51.32 13.73 L53.00 13.55\" fill=\"none\" stroke=\"#9A6100\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>",
+  "a70adaecccf2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"18\" y=\"1\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"14\" y=\"5\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"10\" y=\"9\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"6\" y=\"13\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"11.44\" y1=\"14\" x2=\"11.44\" y2=\"34\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"16.88\" y1=\"14\" x2=\"16.88\" y2=\"34\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"22.32\" y1=\"14\" x2=\"22.32\" y2=\"34\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"18.5\" x2=\"26.76\" y2=\"18.5\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"24\" x2=\"26.76\" y2=\"24\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"29.5\" x2=\"26.76\" y2=\"29.5\" stroke=\"#33475A\" stroke-width=\"0.75\"/><rect x=\"0\" y=\"13\" width=\"3\" height=\"22\" fill=\"#B68954\"/><rect x=\"6\" y=\"38\" width=\"21.76\" height=\"3\" fill=\"#C8C0C4\"/><text x=\"55.5\" y=\"10.5\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#8D9BA8\" text-anchor=\"end\">+2</text></g></svg>",
+  "ac2c0e3c3f5f": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"18\" y=\"1\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"14\" y=\"5\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"10\" y=\"9\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"6\" y=\"13\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><line x1=\"11.44\" y1=\"14\" x2=\"11.44\" y2=\"34\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"16.88\" y1=\"14\" x2=\"16.88\" y2=\"34\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"22.32\" y1=\"14\" x2=\"22.32\" y2=\"34\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"18.5\" x2=\"26.76\" y2=\"18.5\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"24\" x2=\"26.76\" y2=\"24\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"29.5\" x2=\"26.76\" y2=\"29.5\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><rect x=\"0\" y=\"13\" width=\"3\" height=\"22\" fill=\"#9A6100\"/><rect x=\"6\" y=\"38\" width=\"21.76\" height=\"3\" fill=\"#403C3A\"/><text x=\"55.5\" y=\"10.5\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#55636F\" text-anchor=\"end\">+2</text></g></svg>",
+  "fc54a1e1612e": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\" width=\"34\" height=\"34\"><defs><path id=\"afc54a1e1612eg2211\" d=\"M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z\"/></defs><rect x=\"3\" y=\"3\" width=\"28\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#1F2D3D\" fill=\"#1F2D3D\" role=\"img\" aria-label=\"Σ\"><title>Σ</title><use href=\"#afc54a1e1612eg2211\" transform=\"translate(9.51 21.8) scale(0.016)\"/></g></svg>"
+ },
+ "themes": {
+  "light": {
+   "colors": {
+    "canvas": "#F7F5F0",
+    "card": "#FFFFFF",
+    "ink": "#1F2D3D",
+    "muted": "#55636F",
+    "hair": "#D3D8DE",
+    "faint": "#EEF0F2",
+    "grid": "#C9D2DB",
+    "edge": "#7C8894",
+    "select": "#1F2D3D",
+    "code_bg": "#1F2D3D",
+    "code_ink": "#FFFFFF",
+    "chip_ink": "#FFFFFF",
+    "track": "#7B3FF2"
+   },
+   "status": {
+    "ok": "#008030",
+    "warn": "#D47448",
+    "fail": "#980028",
+    "unknown": "#55636F"
+   },
+   "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "serif": "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif",
+    "mono": "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+   },
+   "roles": {
+    "spatial": {
+     "color": "#027992",
+     "shades": [
+      "#027992",
+      "#4E95AB",
+      "#8AB8C8"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#033952",
+     "shades": [
+      "#033952",
+      "#33546B",
+      "#607586"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#403C3A",
+     "shades": [
+      "#403C3A",
+      "#5C5856",
+      "#7D7B79"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#9A6100",
+     "shades": [
+      "#9A6100",
+      "#B8813A",
+      "#D6A976"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#3B227E",
+     "shades": [
+      "#3B227E",
+      "#5C4192",
+      "#7E68A3"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#AF307E",
+     "shades": [
+      "#AF307E",
+      "#C75D99",
+      "#DC90B8"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#336535",
+     "shades": [
+      "#336535",
+      "#588257",
+      "#86A484"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#8B2B04",
+     "shades": [
+      "#8B2B04",
+      "#A7502D",
+      "#C07B61"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#707062",
+     "shades": [
+      "#707062",
+      "#8D8D81",
+      "#B2B2A9"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  },
+  "dark": {
+   "colors": {
+    "canvas": "#0F1A24",
+    "card": "#16242F",
+    "ink": "#E8EDF2",
+    "muted": "#8D9BA8",
+    "hair": "#2C3E4D",
+    "faint": "#1B2A36",
+    "grid": "#33475A",
+    "edge": "#8FA0B0",
+    "select": "#FFFFFF",
+    "code_bg": "#E8EDF2",
+    "code_ink": "#0F1A24",
+    "chip_ink": "#0F1A24",
+    "track": "#B57CFF"
+   },
+   "status": {
+    "ok": "#407A2A",
+    "warn": "#ECC81C",
+    "fail": "#FC7478",
+    "unknown": "#8D9BA8"
+   },
+   "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "serif": "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif",
+    "mono": "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+   },
+   "roles": {
+    "spatial": {
+     "color": "#17A6BB",
+     "shades": [
+      "#17A6BB",
+      "#0F8495",
+      "#1C5E69"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#98C3FE",
+     "shades": [
+      "#98C3FE",
+      "#7FA2D3",
+      "#677D9E"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#C8C0C4",
+     "shades": [
+      "#C8C0C4",
+      "#A6A0A3",
+      "#807C7E"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#B68954",
+     "shades": [
+      "#B68954",
+      "#906C41",
+      "#654C30"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#FFD5FF",
+     "shades": [
+      "#FFD5FF",
+      "#D8B6D8",
+      "#AB94AB"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#DD5BA4",
+     "shades": [
+      "#DD5BA4",
+      "#AF4581",
+      "#773258"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#98BB86",
+     "shades": [
+      "#98BB86",
+      "#7D996E",
+      "#607356"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#E59044",
+     "shades": [
+      "#E59044",
+      "#BA7436",
+      "#86572E"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#98887B",
+     "shades": [
+      "#98887B",
+      "#776A60",
+      "#524942"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  }
+ },
+ "options": {
+  "direction": "LR",
+  "face_style": "card",
+  "theme": "light",
+  "minimap": true,
+  "inspector": true
+ },
+ "state": {
+  "collapsed": null,
+  "selected": null,
+  "viewport": null,
+  "direction": null,
+  "face_style": null,
+  "theme": null,
+  "trace": null
+ }
+}

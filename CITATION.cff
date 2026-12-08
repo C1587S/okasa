@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use okasa, please cite it with these metadata."
+type: software
+title: "okasa"
+abstract: >-
+  okasa draws scientific computation as figures. A flow is described once, with
+  its data, its operations and the dimensions each one keeps, reduces or
+  introduces, and interchangeable layouts draw it. okasa also reads the config
+  file of a research tool and writes the plan of the run, with checks, a text
+  view, a methods paragraph and W3C PROV.
+authors:
+  - family-names: "Cadavid Sanchez"
+    given-names: "Sebastian"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/C1587S/okasa"
+url: "https://c1587s.github.io/okasa"
+keywords:
+  - scientific visualization
+  - provenance
+  - diagrams
+  - reproducibility
+  - climate impacts

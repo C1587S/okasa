@@ -1,0 +1,691 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "okasa theme file. New keys of v0.3 are optional.",
+  "$defs": {
+    "Colors": {
+      "additionalProperties": false,
+      "description": "Neutral colours of a theme.\n\n``chip_ink`` and ``track`` are new in v0.3. Without them, ``chip_ink`` is\n``card`` on a light theme and ``canvas`` on a dark one, and ``track`` is\n``ink``: a theme without an accent tracks with ink, as ``print`` does.",
+      "properties": {
+        "canvas": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Canvas",
+          "type": "string"
+        },
+        "card": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Card",
+          "type": "string"
+        },
+        "ink": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Ink",
+          "type": "string"
+        },
+        "muted": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Muted",
+          "type": "string"
+        },
+        "hair": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Hair",
+          "type": "string"
+        },
+        "faint": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Faint",
+          "type": "string"
+        },
+        "grid": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Grid",
+          "type": "string"
+        },
+        "edge": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Edge",
+          "type": "string"
+        },
+        "select": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Select",
+          "type": "string"
+        },
+        "code_bg": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Code Bg",
+          "type": "string"
+        },
+        "code_ink": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Code Ink",
+          "type": "string"
+        },
+        "chip_ink": {
+          "description": "text on a filled role chip",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Chip Ink",
+          "type": "string"
+        },
+        "track": {
+          "description": "tracked paths. The one accent",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Track",
+          "type": "string"
+        }
+      },
+      "required": [
+        "canvas",
+        "card",
+        "ink",
+        "muted",
+        "hair",
+        "faint",
+        "grid",
+        "edge",
+        "select",
+        "code_bg",
+        "code_ink"
+      ],
+      "title": "Colors",
+      "type": "object"
+    },
+    "Fonts": {
+      "additionalProperties": false,
+      "description": "Font stacks of the three presets, and the smallest allowed text size.\n\n``math`` was called ``serif`` in v0.2. A file may use either name. The old\nname stays readable as :attr:`serif`.",
+      "oneOf": [
+        {
+          "required": [
+            "math"
+          ]
+        },
+        {
+          "required": [
+            "serif"
+          ]
+        }
+      ],
+      "properties": {
+        "sans": {
+          "title": "Sans",
+          "type": "string"
+        },
+        "mono": {
+          "title": "Mono",
+          "type": "string"
+        },
+        "math": {
+          "title": "Math",
+          "type": "string"
+        },
+        "min_size": {
+          "default": 11.0,
+          "title": "Min Size",
+          "type": "number"
+        },
+        "serif": {
+          "deprecated": true,
+          "description": "Old name of `math` (v0.2). Give one of the two",
+          "title": "Serif",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sans",
+        "mono"
+      ],
+      "title": "Fonts",
+      "type": "object"
+    },
+    "Marks": {
+      "additionalProperties": false,
+      "description": "Colours of the reader's marks ``m1`` to ``m4``. View only.\n\nA theme without mark hue sets all four to ``ink``. That is also the default.",
+      "properties": {
+        "m1": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "M1",
+          "type": "string"
+        },
+        "m2": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "M2",
+          "type": "string"
+        },
+        "m3": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "M3",
+          "type": "string"
+        },
+        "m4": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "M4",
+          "type": "string"
+        }
+      },
+      "required": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "title": "Marks",
+      "type": "object"
+    },
+    "MinardPaper": {
+      "additionalProperties": false,
+      "description": "Colours of the ``minard`` layout. Only ``minard`` reads them.\n\nA theme without the group gets ``paper`` = ``canvas``, ``band`` = ``faint`` and\n``side`` = ``hair``. That is also the default.",
+      "properties": {
+        "paper": {
+          "description": "fill of the whole figure",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Paper",
+          "type": "string"
+        },
+        "band": {
+          "description": "fill of the spine band",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Band",
+          "type": "string"
+        },
+        "side": {
+          "description": "fill of a side band",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Side",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paper",
+        "band",
+        "side"
+      ],
+      "title": "MinardPaper",
+      "type": "object"
+    },
+    "Prefers": {
+      "additionalProperties": false,
+      "description": "The theme's defaults for the other presentation choices.\n\nAttributes\n----------\nlayout\n    Preferred layout, or ``None`` for the v0.2 default of the document kind.\nface\n    Face the theme draws nodes with: ``card``, ``table``, ``notation`` or ``tui``.\nicons\n    Preferred icon pack.\noptions\n    Options of the preferred layout. They apply only on that layout, and\n    only for options the user did not set.",
+      "properties": {
+        "layout": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layout"
+        },
+        "face": {
+          "default": "card",
+          "enum": [
+            "card",
+            "table",
+            "notation",
+            "tui"
+          ],
+          "title": "Face",
+          "type": "string"
+        },
+        "icons": {
+          "default": "geometric",
+          "minLength": 1,
+          "title": "Icons",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": true,
+          "title": "Options",
+          "type": "object"
+        }
+      },
+      "title": "Prefers",
+      "type": "object"
+    },
+    "ProvFills": {
+      "additionalProperties": false,
+      "description": "Fills of the PROV graph. Only the ``prov`` layout uses them.\n\nA theme without PROV hue sets all three to ``card``. That is also the default.",
+      "properties": {
+        "entity": {
+          "description": "fill of an entity, an oval",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Entity",
+          "type": "string"
+        },
+        "activity": {
+          "description": "fill of an activity, a rectangle",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Activity",
+          "type": "string"
+        },
+        "agent": {
+          "description": "fill of an agent, a house",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Agent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity",
+        "activity",
+        "agent"
+      ],
+      "title": "ProvFills",
+      "type": "object"
+    },
+    "Radius": {
+      "additionalProperties": false,
+      "description": "Corner radii in pixels. 0 is a square, typeset or terminal look.",
+      "properties": {
+        "card": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Card",
+          "type": "number"
+        },
+        "chip": {
+          "default": 3,
+          "minimum": 0,
+          "title": "Chip",
+          "type": "number"
+        },
+        "panel": {
+          "default": 4,
+          "minimum": 0,
+          "title": "Panel",
+          "type": "number"
+        },
+        "group": {
+          "default": 6,
+          "minimum": 0,
+          "title": "Group",
+          "type": "number"
+        }
+      },
+      "title": "Radius",
+      "type": "object"
+    },
+    "RampColors": {
+      "additionalProperties": false,
+      "description": "Ends of the shade scale of the ``worked-example`` layout. Only that layout reads them.\n\nLightness (CIELAB L*) is linear in the value from ``low`` to ``high``. A theme\nwithout the group gets ``card`` and ``edge``. That is also the default.",
+      "properties": {
+        "low": {
+          "description": "shade of the lowest value",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Low",
+          "type": "string"
+        },
+        "high": {
+          "description": "shade of the highest value",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "High",
+          "type": "string"
+        }
+      },
+      "required": [
+        "low",
+        "high"
+      ],
+      "title": "RampColors",
+      "type": "object"
+    },
+    "RoleStyle": {
+      "additionalProperties": false,
+      "description": "Style of one semantic role.\n\nAttributes\n----------\ncolor\n    Main hue. Safe for text on the canvas and on cards. ``ink`` when the\n    theme has no role hue.\nshades\n    Members of the family for several dimensions of one role, ordered from\n    strongest to weakest against the canvas. The first equals ``color``.\n    Empty in a theme without role hue.\ndash\n    SVG dash pattern, drawn on role lines of two periods or more. Empty means solid.\ninitial\n    One letter that marks the role without colour.",
+      "properties": {
+        "color": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "shades": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Shades",
+          "type": "array"
+        },
+        "dash": {
+          "default": "",
+          "title": "Dash",
+          "type": "string"
+        },
+        "initial": {
+          "default": "",
+          "title": "Initial",
+          "type": "string"
+        }
+      },
+      "required": [
+        "color"
+      ],
+      "title": "RoleStyle",
+      "type": "object"
+    },
+    "RupestrePaint": {
+      "additionalProperties": false,
+      "description": "Colours of the ``rupestre`` layout (experimental). Only ``rupestre`` reads them.\n\nA theme without the group gets ``stone`` = ``canvas``, ``pigment`` = ``ink``,\n``faded`` = ``grid``, ``ink`` = ``ink`` and ``muted`` = ``muted``. That is also\nthe default, and gives a one-colour figure in the ink of the theme.",
+      "properties": {
+        "stone": {
+          "description": "fill of the panel",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Stone",
+          "type": "string"
+        },
+        "pigment": {
+          "description": "glyphs, lines, footprints, dots, dashed ring",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Pigment",
+          "type": "string"
+        },
+        "faded": {
+          "description": "the faded glyph of a gap",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Faded",
+          "type": "string"
+        },
+        "ink": {
+          "description": "all text",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Ink",
+          "type": "string"
+        },
+        "muted": {
+          "description": "sub-labels, names, sentences",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Muted",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stone",
+        "pigment",
+        "faded",
+        "ink",
+        "muted"
+      ],
+      "title": "RupestrePaint",
+      "type": "object"
+    },
+    "Space": {
+      "additionalProperties": false,
+      "description": "Spacing in pixels: grid unit, inner padding and the height of one row.",
+      "properties": {
+        "unit": {
+          "default": 4,
+          "exclusiveMinimum": 0,
+          "title": "Unit",
+          "type": "number"
+        },
+        "pad": {
+          "default": 8,
+          "minimum": 0,
+          "title": "Pad",
+          "type": "number"
+        },
+        "row": {
+          "default": 20,
+          "exclusiveMinimum": 0,
+          "title": "Row",
+          "type": "number"
+        }
+      },
+      "title": "Space",
+      "type": "object"
+    },
+    "StatusColors": {
+      "additionalProperties": false,
+      "description": "Fills of the status shapes. Shape and word carry the meaning, colour supports it.",
+      "properties": {
+        "ok": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Ok",
+          "type": "string"
+        },
+        "warn": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Warn",
+          "type": "string"
+        },
+        "fail": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Fail",
+          "type": "string"
+        },
+        "unknown": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Unknown",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ok",
+        "warn",
+        "fail",
+        "unknown"
+      ],
+      "title": "StatusColors",
+      "type": "object"
+    },
+    "Strokes": {
+      "additionalProperties": false,
+      "description": "Stroke weights in pixels. Weight separates plain, dimmed, tracked and selected.",
+      "properties": {
+        "hair": {
+          "default": 0.75,
+          "minimum": 0,
+          "title": "Hair",
+          "type": "number"
+        },
+        "outline": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Outline",
+          "type": "number"
+        },
+        "edge": {
+          "default": 1.25,
+          "minimum": 0,
+          "title": "Edge",
+          "type": "number"
+        },
+        "op": {
+          "default": 1.5,
+          "minimum": 0,
+          "title": "Op",
+          "type": "number"
+        },
+        "lane": {
+          "default": 3.0,
+          "minimum": 0,
+          "title": "Lane",
+          "type": "number"
+        },
+        "track": {
+          "default": 2.5,
+          "minimum": 0,
+          "title": "Track",
+          "type": "number"
+        },
+        "track_bar": {
+          "default": 3.0,
+          "minimum": 0,
+          "title": "Track Bar",
+          "type": "number"
+        },
+        "select": {
+          "default": 2.5,
+          "minimum": 0,
+          "title": "Select",
+          "type": "number"
+        },
+        "mark": {
+          "default": 2.0,
+          "minimum": 0,
+          "title": "Mark",
+          "type": "number"
+        }
+      },
+      "title": "Strokes",
+      "type": "object"
+    },
+    "TypeMap": {
+      "additionalProperties": false,
+      "description": "Which preset each class of text uses: ``sans``, ``mono`` or ``math``.",
+      "properties": {
+        "title": {
+          "default": "sans",
+          "enum": [
+            "sans",
+            "mono",
+            "math"
+          ],
+          "title": "Title",
+          "type": "string"
+        },
+        "label": {
+          "default": "sans",
+          "enum": [
+            "sans",
+            "mono",
+            "math"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "name": {
+          "default": "mono",
+          "enum": [
+            "sans",
+            "mono",
+            "math"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "number": {
+          "default": "mono",
+          "enum": [
+            "sans",
+            "mono",
+            "math"
+          ],
+          "title": "Number",
+          "type": "string"
+        }
+      },
+      "title": "TypeMap",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A complete set of visual tokens and the defaults of the other choices.",
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "family": {
+      "default": "paper",
+      "enum": [
+        "paper",
+        "schema",
+        "math",
+        "terminal",
+        "patent",
+        "blueprint"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "role_hue": {
+      "default": true,
+      "title": "Role Hue",
+      "type": "boolean"
+    },
+    "aliases": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "prefers": {
+      "$ref": "#/$defs/Prefers"
+    },
+    "colors": {
+      "$ref": "#/$defs/Colors"
+    },
+    "status": {
+      "$ref": "#/$defs/StatusColors"
+    },
+    "marks": {
+      "$ref": "#/$defs/Marks"
+    },
+    "prov": {
+      "$ref": "#/$defs/ProvFills"
+    },
+    "minard": {
+      "$ref": "#/$defs/MinardPaper"
+    },
+    "rupestre": {
+      "$ref": "#/$defs/RupestrePaint"
+    },
+    "ramp": {
+      "$ref": "#/$defs/RampColors"
+    },
+    "fonts": {
+      "$ref": "#/$defs/Fonts"
+    },
+    "type": {
+      "$ref": "#/$defs/TypeMap"
+    },
+    "strokes": {
+      "$ref": "#/$defs/Strokes"
+    },
+    "radius": {
+      "$ref": "#/$defs/Radius"
+    },
+    "space": {
+      "$ref": "#/$defs/Space"
+    },
+    "roles": {
+      "additionalProperties": {
+        "$ref": "#/$defs/RoleStyle"
+      },
+      "propertyNames": {
+        "enum": [
+          "spatial",
+          "target",
+          "time",
+          "ensemble",
+          "scenario",
+          "statistic",
+          "category",
+          "physical",
+          "other"
+        ]
+      },
+      "title": "Roles",
+      "type": "object"
+    }
+  },
+  "required": [
+    "name",
+    "colors",
+    "status",
+    "fonts",
+    "roles"
+  ],
+  "title": "Okasa theme",
+  "type": "object"
+}

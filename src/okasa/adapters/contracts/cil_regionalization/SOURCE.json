@@ -1,0 +1,9 @@
+{
+  "library": "cil_regionalization",
+  "commit": null,
+  "draft": true,
+  "files": {
+    "manifest.draft.schema.json": "c948e7a6e25f26722f8f90e3ac4ebf69d398c2e1ec99652085cf5e900dc2ad11",
+    "ops.json": "42935550480751522239a3676ecb7497fcd2b2c5d48e90f3e2551f3187db01fa"
+  }
+}

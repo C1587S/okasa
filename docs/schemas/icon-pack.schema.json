@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "okasa icon pack file (pack.yaml), format 1",
+  "$defs": {
+    "PackIcon": {
+      "additionalProperties": false,
+      "description": "One entry under ``icons`` in ``pack.yaml``.\n\nAttributes\n----------\ntitle\n    The plain meaning. Without it the ``title`` element of the file is used.\ntags\n    Free words for search.",
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "title": "PackIcon",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The ``pack.yaml`` of an icon pack.\n\nAttributes\n----------\nformat\n    Pack format version. Must be 1.\nid\n    Pack id, ``[a-z0-9][a-z0-9-]*``, at most 32 characters.\nname\n    Name to show. By default the id.\nversion\n    Raise it when a drawing changes meaning.\ndescription\n    One or two sentences.\nlicense\n    Who made the drawings and under which licence. Required.\nfallback\n    Pack used when an id is missing. ``null`` for none.\ngrid\n    Size of the square view box after normalization.\nstroke\n    Nominal stroke width on the grid.\nicons\n    Icon id to its entry. Every listed icon needs the file ``<id>.svg``.\naliases\n    Other ids that use one of the icons, for example ``parquet: table``.",
+  "properties": {
+    "format": {
+      "const": 1,
+      "title": "Format",
+      "type": "integer"
+    },
+    "id": {
+      "maxLength": 32,
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Name"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "fallback": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fallback"
+    },
+    "grid": {
+      "default": 24,
+      "exclusiveMinimum": 0,
+      "maximum": 1024,
+      "title": "Grid",
+      "type": "integer"
+    },
+    "stroke": {
+      "default": 1.5,
+      "exclusiveMinimum": 0,
+      "title": "Stroke",
+      "type": "number"
+    },
+    "icons": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PackIcon"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "title": "Icons",
+      "type": "object"
+    },
+    "aliases": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "title": "Aliases",
+      "type": "object"
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "license",
+    "icons"
+  ],
+  "title": "Okasa icon pack",
+  "type": "object"
+}

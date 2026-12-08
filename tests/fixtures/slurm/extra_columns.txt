@@ -1,0 +1,4 @@
+# synthetic: columns that must not reach a plan
+JobID|JobName|User|Account|WorkDir|NodeList|State|ExitCode|Partition|NNodes|AllocCPUS|Start|End|ElapsedRaw|TotalCPU|CPUTimeRAW|MaxRSS|ReqMem
+900600|demo-job|demo-user|demo-acct|/work/demo/run1|node[01-02]|COMPLETED|0:0|demo-short|2|4|2026-11-23T14:00:00+0000|2026-11-23T14:30:00+0000|1800|00:50:00|7200||4G
+900600.batch||||/work/demo/run1|node01|COMPLETED|0:0||1|2|2026-11-23T14:00:00+0000|2026-11-23T14:30:00+0000|1800|00:25:00|3600|262144K|

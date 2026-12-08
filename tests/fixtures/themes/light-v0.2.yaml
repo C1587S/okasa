@@ -1,0 +1,87 @@
+# Light theme. The default.
+# Colour encodes the semantic role of a dimension. The name is always printed.
+# Each role also has a dash pattern and an initial, so it reads without colour.
+#
+# Role colours sit in three lightness tiers so that grayscale still separates
+# the roles that often appear side by side:
+#   dark  (L* 23-29): target, scenario, time
+#   mid   (L* 34-39): physical, category
+#   light (L* 43-47): spatial, ensemble, statistic, other
+# Every role colour has at least 4.5:1 against canvas and card, and white text
+# on a filled role chip has at least 4.5:1.
+name: light
+description: Warm paper canvas with dark ink. Default for notebooks and screens.
+
+colors:
+  canvas: "#F7F5F0"     # figure background
+  card: "#FFFFFF"       # node and panel background
+  ink: "#1F2D3D"        # main text and strokes. 12.8:1 on canvas
+  muted: "#55636F"      # secondary text. 5.7:1 on canvas
+  hair: "#D3D8DE"       # hairlines and panel borders. Decorative
+  faint: "#EEF0F2"      # quiet fills. Decorative
+  grid: "#C9D2DB"       # guides and ghost shapes. Decorative
+  edge: "#7C8894"       # edges between nodes. 3.3:1 on canvas
+  select: "#1F2D3D"     # selection halo. Never a role hue.
+  code_bg: "#1F2D3D"    # code chips
+  code_ink: "#FFFFFF"
+
+status:                 # status marks use shape first, colour second
+  ok: "#3B7A1E"         # check mark
+  warn: "#B04E00"       # triangle
+  fail: "#B3303F"       # cross
+  unknown: "#55636F"    # question mark. Same as muted
+
+fonts:
+  sans: "Inter, 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  serif: "'STIX Two Text', 'Source Serif 4', Georgia, 'Times New Roman', serif"
+  mono: "'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+  min_size: 11          # no text below this size
+
+# shades: strongest to weakest against the canvas. Here that is dark to light.
+# The second shade keeps at least 3:1 against the canvas.
+roles:
+  spatial:              # teal, light tier, L* 46.8
+    color: "#037A8D"
+    shades: ["#037A8D", "#4796A8", "#80BDCC"]
+    dash: ""
+    initial: "S"
+  target:               # deep blue, dark tier, L* 23.2
+    color: "#043B58"
+    shades: ["#043B58", "#3D607C", "#69859E"]
+    dash: "18 6"
+    initial: "A"
+  time:                 # slate, dark tier, L* 28.9
+    color: "#404548"
+    shades: ["#404548", "#666B6E", "#8D9194"]
+    dash: "2 3"
+    initial: "T"
+  ensemble:             # ochre, light tier, L* 45.3
+    color: "#926119"
+    shades: ["#926119", "#B48242", "#DAAB75"]
+    dash: "5 2 5 7"
+    initial: "E"
+  scenario:             # violet, dark tier, L* 24.5
+    color: "#492974"
+    shades: ["#492974", "#715098", "#9678B6"]
+    dash: "10 3 2 3"
+    initial: "C"
+  statistic:            # raspberry, light tier, L* 42.9
+    color: "#A5407C"
+    shades: ["#A5407C", "#CA6DA1", "#EC9BC7"]
+    dash: "2 7"
+    initial: "Q"
+  category:             # green, mid tier, L* 38.5
+    color: "#2B663D"
+    shades: ["#2B663D", "#598E66", "#88B491"]
+    dash: "16 4 4 4"
+    initial: "K"
+  physical:             # rust, mid tier, L* 34.1
+    color: "#7E3F17"
+    shades: ["#7E3F17", "#A86842", "#CC9170"]
+    dash: "10 3 2 3 2 3"
+    initial: "P"
+  other:                # warm grey, light tier, L* 45.9
+    color: "#716C65"
+    shades: ["#716C65", "#8F8A84", "#B7B2AD"]
+    dash: "6 3"
+    initial: "o"

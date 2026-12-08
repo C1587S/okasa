@@ -1,0 +1,2915 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "okasa spec schema, version 0.6",
+  "$defs": {
+    "ArraySpec": {
+      "additionalProperties": false,
+      "description": "A job array: many tasks from one submission.\n\nAttributes\n----------\nrange\n    Task ids in Slurm syntax, for example ``0-999``, ``1,3,5`` or ``0-15:4``.\n    ``None`` means the range is not known.\nthrottle\n    Largest number of tasks that run at the same time (the ``%50`` in\n    ``--array=0-999%50``). ``None`` means no limit is stated.\nover\n    Dimension that the array runs over, one task per label, for example ``storm``.",
+      "properties": {
+        "range": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Range"
+        },
+        "throttle": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Throttle"
+        },
+        "over": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Over"
+        }
+      },
+      "title": "ArraySpec",
+      "type": "object"
+    },
+    "CodeRef": {
+      "additionalProperties": false,
+      "description": "Reference to the code that implements a node. It is never executed.",
+      "properties": {
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "call": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Call"
+        },
+        "lines": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lines"
+        }
+      },
+      "title": "CodeRef",
+      "type": "object"
+    },
+    "ConfigRef": {
+      "additionalProperties": false,
+      "description": "One config key that produced a node.\n\nAttributes\n----------\nfile\n    Config path as given to the adapter.\nkey\n    Dotted key path, for example ``stats.quantiles``.\nline\n    First line of the key, when known. A hint.\nvalue\n    The value as short text, at most 200 characters.\ndim\n    The row the key concerns, for example ``quantile``.\nargument\n    True when the value is a call argument and not a key of the file.",
+      "properties": {
+        "file": {
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "dim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dim"
+        },
+        "argument": {
+          "default": false,
+          "title": "Argument",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file",
+        "key"
+      ],
+      "title": "ConfigRef",
+      "type": "object"
+    },
+    "ContainerSpec": {
+      "additionalProperties": false,
+      "description": "The container image a step runs in.\n\nAttributes\n----------\nruntime\n    Program that runs the image, for example ``apptainer``. ``None`` means not stated.\nimage\n    Image name or file, for example ``solver.sif``.\nbinds\n    Host paths made visible inside the container. Each entry is\n    ``src[:dest[:opts]]``, for example ``/scratch/run:/work:rw``.",
+      "properties": {
+        "runtime": {
+          "anyOf": [
+            {
+              "enum": [
+                "apptainer",
+                "singularity",
+                "docker",
+                "podman",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runtime"
+        },
+        "image": {
+          "title": "Image",
+          "type": "string"
+        },
+        "binds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Binds",
+          "type": "array"
+        }
+      },
+      "required": [
+        "image"
+      ],
+      "title": "ContainerSpec",
+      "type": "object"
+    },
+    "DataNode": {
+      "additionalProperties": false,
+      "description": "An array, a table, a matrix or a file.\n\nAttributes\n----------\ndims\n    Dimension names in order. ``None`` means the dimensions are taken from\n    the operation that produces the node, or are unknown.\nsizes\n    Sizes for this node only. They override the flow-wide sizes.\nglyph\n    Name of a registered glyph, for example ``tensor``, ``matrix`` or ``table``.\n    ``None`` takes the glyph of the node type, then ``tensor``.\nnormalization\n    For weight matrices. ``per_source`` means the weights of each source sum\n    to one. ``per_destination`` means the weights of each destination sum to one.\nstorage\n    Where the data lives: tier, path and retention. Optional.\nsymbol\n    Name of the object in notation, for example ``W``. New in 0.3.\nvariables\n    Names of the variables the node holds, or name to ``{dtype, units, label,\n    symbol}``. Dimensions and variables share one name space. New in 0.3.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "concept": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concept"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "short": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Short"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "config": {
+          "items": {
+            "$ref": "#/$defs/ConfigRef"
+          },
+          "title": "Config",
+          "type": "array"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stage"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "group_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Title"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "enum": [
+                "D1",
+                "D2",
+                "D3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ViewHints"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "meta": {
+          "additionalProperties": true,
+          "title": "Meta",
+          "type": "object"
+        },
+        "dims": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dims"
+        },
+        "sizes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Sizes",
+          "type": "object"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "variables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/VariableSpec"
+          },
+          "title": "Variables",
+          "type": "object"
+        },
+        "produced_by": {
+          "items": {
+            "$ref": "#/$defs/ProducerSpec"
+          },
+          "title": "Produced By",
+          "type": "array"
+        },
+        "kind": {
+          "const": "data",
+          "default": "data",
+          "title": "Kind",
+          "type": "string"
+        },
+        "glyph": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Glyph"
+        },
+        "format": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Format"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "normalization": {
+          "anyOf": [
+            {
+              "enum": [
+                "per_source",
+                "per_destination"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalization"
+        },
+        "storage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StorageSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "DataNode",
+      "type": "object"
+    },
+    "DimensionSpec": {
+      "additionalProperties": false,
+      "description": "Flow-wide facts about one dimension.\n\nAttributes\n----------\nsize\n    Length of the dimension. ``None`` means unknown. Unknown is never zero.\nrole\n    Semantic role. Overrides the default role map.\nlabel\n    Human label, for example \"impact region\" for ``hierid``.\nsymbol\n    One-letter index for notation, for example ``r`` for ``region``.\ndtype\n    Element type of the coordinate labels, for example ``int64`` for years.\n    New in 0.3.\nsize_source\n    Where a stated size comes from, for example ``README.md:110``. Only with\n    ``size``. Figures print such a size with ``*`` and a footer line. New in 0.3.\nragged_over\n    Dimensions the length depends on, as each crop covers its own targets. A\n    ragged dimension has no one size, so it takes no ``size``. New in 0.6.",
+      "properties": {
+        "size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "spatial",
+                "target",
+                "time",
+                "ensemble",
+                "scenario",
+                "statistic",
+                "category",
+                "physical",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "size_source": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Source"
+        },
+        "ragged_over": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ragged Over",
+          "type": "array"
+        }
+      },
+      "title": "DimensionSpec",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "description": "A connection from one node to another.\n\nAttributes\n----------\nkind\n    ``data`` carries an array. ``control`` orders steps. ``reference`` points\n    to related material.\nport\n    Role of the input at the target, for example ``weights``. Shaped like an\n    id, so the key of an edge never holds a space.\ndependency\n    Scheduler condition, for example ``afterok``: the target starts only\n    after the source ended well. Allowed on ``control`` and ``data`` edges,\n    not on ``reference`` edges. Both ends must be operations or external nodes.",
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "kind": {
+          "default": "data",
+          "enum": [
+            "data",
+            "control",
+            "reference"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Port"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "dependency": {
+          "anyOf": [
+            {
+              "enum": [
+                "after",
+                "afterok",
+                "afterany",
+                "afternotok",
+                "aftercorr"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dependency"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "ExecSpec": {
+      "additionalProperties": false,
+      "description": "How an operation runs. It describes. It never runs anything.\n\nAttributes\n----------\nengine\n    ``slurm`` for a batch job, ``local`` for a process on the submitting\n    machine, ``container`` for a container started without a scheduler.\n    ``None`` means not stated. Arrays and ``singleton`` then are allowed.\njob\n    Job name (``--job-name``).\narray\n    Set when the step is a job array.\nresources\n    Request per job, or per task of an array.\ncontainer\n    Image that the step runs in.\nworkdir\n    Storage tier of the working directory.\ncommand\n    The command line, as text. It is shown, never executed.\nretries\n    How often a failed task is submitted again. ``None`` means not stated.\ncheckpoint\n    True when the step writes restart files and can resume.\nsingleton\n    True when the job waits for every earlier job with the same name and\n    user (``--dependency=singleton``). It is a property of the job, not an\n    edge, because it names no other job.",
+      "properties": {
+        "engine": {
+          "anyOf": [
+            {
+              "enum": [
+                "slurm",
+                "local",
+                "container"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "job": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Job"
+        },
+        "array": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArraySpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "resources": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resources"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "container": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContainerSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "workdir": {
+          "anyOf": [
+            {
+              "enum": [
+                "scratch",
+                "project",
+                "home",
+                "archive"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workdir"
+        },
+        "command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "retries": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retries"
+        },
+        "checkpoint": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint"
+        },
+        "singleton": {
+          "default": false,
+          "title": "Singleton",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "ExecSpec",
+      "type": "object"
+    },
+    "ExternalNode": {
+      "additionalProperties": false,
+      "description": "Code or a service outside the described repository. Its inside is not shown.\n\n``symbol`` and ``variables`` are as on :class:`DataNode`.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "concept": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concept"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "short": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Short"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "config": {
+          "items": {
+            "$ref": "#/$defs/ConfigRef"
+          },
+          "title": "Config",
+          "type": "array"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stage"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "group_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Title"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "enum": [
+                "D1",
+                "D2",
+                "D3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ViewHints"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "meta": {
+          "additionalProperties": true,
+          "title": "Meta",
+          "type": "object"
+        },
+        "dims": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dims"
+        },
+        "sizes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Sizes",
+          "type": "object"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "variables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/VariableSpec"
+          },
+          "title": "Variables",
+          "type": "object"
+        },
+        "produced_by": {
+          "items": {
+            "$ref": "#/$defs/ProducerSpec"
+          },
+          "title": "Produced By",
+          "type": "array"
+        },
+        "kind": {
+          "const": "external",
+          "default": "external",
+          "title": "Kind",
+          "type": "string"
+        },
+        "system": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "System"
+        },
+        "exec": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExecSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "ExternalNode",
+      "type": "object"
+    },
+    "FlowSpec": {
+      "additionalProperties": false,
+      "description": "One pipeline, described once.\n\nNodes may carry an ``inputs`` list as shorthand. It is turned into edges\nwhen the spec is read.\n\n``notes`` are printed in full detail only. ``caveats`` are printed by every\nlayout in every detail level. Use them for statements that keep a figure\nhonest, for example \"not found in the source at this commit\".",
+      "properties": {
+        "schema_version": {
+          "default": "0.3",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schematic": {
+          "default": true,
+          "title": "Schematic",
+          "type": "boolean"
+        },
+        "dimensions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/DimensionSpec"
+          },
+          "title": "Dimensions",
+          "type": "object"
+        },
+        "roles": {
+          "additionalProperties": {
+            "enum": [
+              "spatial",
+              "target",
+              "time",
+              "ensemble",
+              "scenario",
+              "statistic",
+              "category",
+              "physical",
+              "other"
+            ],
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "object"
+        },
+        "node_types": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NodeTypeSpec"
+          },
+          "title": "Node Types",
+          "type": "object"
+        },
+        "notation": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notation",
+          "type": "array"
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/SymbolSpec"
+          },
+          "title": "Symbols",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "meta": {
+          "additionalProperties": true,
+          "title": "Meta",
+          "type": "object"
+        },
+        "kind": {
+          "const": "flow",
+          "default": "flow",
+          "title": "Kind",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "data": "#/$defs/DataNode",
+                "external": "#/$defs/ExternalNode",
+                "op": "#/$defs/OpNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/DataNode"
+              },
+              {
+                "$ref": "#/$defs/OpNode"
+              },
+              {
+                "$ref": "#/$defs/ExternalNode"
+              }
+            ]
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/Group"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "main_path": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Main Path"
+        },
+        "layout_hints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LayoutHints"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "FlowSpec",
+      "type": "object"
+    },
+    "ForceHints": {
+      "additionalProperties": false,
+      "description": "Parameters of the live force arrangement of the viewer.",
+      "properties": {
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "charge": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Charge"
+        },
+        "link": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Link"
+        },
+        "collide": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collide"
+        },
+        "frozen": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frozen"
+        }
+      },
+      "title": "ForceHints",
+      "type": "object"
+    },
+    "FormulaCase": {
+      "additionalProperties": false,
+      "description": "One row of a case split: a value and the condition under which it holds.",
+      "properties": {
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "when": {
+          "minLength": 1,
+          "title": "When",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "when"
+      ],
+      "title": "FormulaCase",
+      "type": "object"
+    },
+    "FormulaCases": {
+      "additionalProperties": false,
+      "description": "A definition by cases: ``lhs`` equals one ``value`` per condition.\n\nAttributes\n----------\nlhs\n    Left side in notation, for example ``y_{a,t}``.\ncases\n    One row per case, in order.",
+      "properties": {
+        "lhs": {
+          "minLength": 1,
+          "title": "Lhs",
+          "type": "string"
+        },
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/FormulaCase"
+          },
+          "minItems": 1,
+          "title": "Cases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lhs",
+        "cases"
+      ],
+      "title": "FormulaCases",
+      "type": "object"
+    },
+    "Group": {
+      "additionalProperties": false,
+      "description": "A set of nodes with a meaning.\n\nAttributes\n----------\nkind\n    ``stage`` is a phase of the pipeline. ``each_of`` members all run, for\n    example one branch per administrative level. ``one_of`` members are\n    alternatives and only one is used, for example DSCIM recipes.\ndefault\n    For ``one_of``: the member that linear layouts follow.\ntag\n    Short marker, for example a panel letter.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "stage",
+            "each_of",
+            "one_of"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "sublabel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sublabel"
+        },
+        "members": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Members",
+          "type": "array"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tag"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "members"
+      ],
+      "title": "Group",
+      "type": "object"
+    },
+    "InspectorSection": {
+      "additionalProperties": false,
+      "description": "One titled block of fields in the inspector of a node type.",
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "fields"
+      ],
+      "title": "InspectorSection",
+      "type": "object"
+    },
+    "LayoutHints": {
+      "additionalProperties": false,
+      "description": "Opening state of the interactive viewer, saved from the canvas.\n\nNo semantic code and no static layout reads it.\n\nAttributes\n----------\narrange\n    Live arrangement: ``layered``, ``force``, ``radial`` or ``manual``.\ndirection\n    ``LR`` or ``TB``.\nforce\n    Parameters of the force arrangement.\npositions\n    Node id to ``[x, y]`` in canvas units at zoom 1.",
+      "properties": {
+        "arrange": {
+          "anyOf": [
+            {
+              "enum": [
+                "layered",
+                "force",
+                "radial",
+                "manual"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arrange"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "LR",
+                "TB"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "force": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ForceHints"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "positions": {
+          "additionalProperties": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Positions",
+          "type": "object"
+        }
+      },
+      "title": "LayoutHints",
+      "type": "object"
+    },
+    "NodeTypeSpec": {
+      "additionalProperties": false,
+      "description": "A kind of node with its own look and inspector content.\n\nField paths name a value of the node: ``label``, ``units``, ``meta.category``,\n``exec.resources.mem``, ``storage.tier``. Write ``Label=path`` to set the\nprinted label. A path with no value on a node is skipped.\n\nAttributes\n----------\nshape\n    Outline of nodes of this type.\nglyph\n    Name of a registered glyph.\nface\n    Field paths printed on the node below its label.\nbadges\n    Field paths whose values are printed as short markers.\ninspector\n    Extra inspector sections. A mapping of title to field paths is accepted.\nicon\n    Icon reference of nodes of this type, ``id`` or ``pack:id``. New in 0.3.",
+      "properties": {
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "rect",
+                "card",
+                "pill",
+                "circle",
+                "diamond",
+                "hexagon",
+                "cylinder",
+                "stack",
+                "document",
+                "folder",
+                "chip",
+                "frame"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape"
+        },
+        "glyph": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Glyph"
+        },
+        "face": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Face",
+          "type": "array"
+        },
+        "badges": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Badges",
+          "type": "array"
+        },
+        "inspector": {
+          "items": {
+            "$ref": "#/$defs/InspectorSection"
+          },
+          "title": "Inspector",
+          "type": "array"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icon"
+        }
+      },
+      "title": "NodeTypeSpec",
+      "type": "object"
+    },
+    "OpNode": {
+      "additionalProperties": false,
+      "description": "An operation that turns inputs into an output.\n\nAttributes\n----------\nsymbol\n    Operator symbol, for example ``Σ``, ``μ``, ``Q``, ``f``, ``Δ``, ``⋈``, or\n    notation such as ``\\sum_r``. At most 120 characters (12 before 0.3).\nop\n    Kind of operation in words, for example ``weighted contraction``.\ntransform\n    The change of dimensions.\nformula\n    One line of notation, a list of lines, or a definition by cases\n    (:class:`FormulaCases`). The list and the cases are new in 0.3.\nexec\n    How the operation runs: engine, job array, resources, container. Optional.\n    It describes execution. Nothing is ever run.\nneeds\n    Conditions the operation needs, each one line of notation or words.\n    New in 0.3.\nneeds_normalization\n    The normalization the operation needs from its weights input:\n    ``per_source`` or ``per_destination``. Resolve compares it with the\n    ``normalization`` of each data input. New in 0.3.\ncommutes\n    Whether the operation commutes with a weighted sum over another axis:\n    ``yes`` without condition, ``no``, ``when`` the listed ``conditions`` hold,\n    or ``unknown``. It wins over the concept's property. New in 0.6.\nconditions\n    Ids of the conditions of the vocabulary under which it commutes. Only with\n    ``commutes: when``. New in 0.6.\ncouples\n    Dimensions an opaque operation couples: each output cell may depend on\n    every input cell along them, as in a market model. New in 0.6.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "concept": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concept"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "short": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Short"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CodeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "config": {
+          "items": {
+            "$ref": "#/$defs/ConfigRef"
+          },
+          "title": "Config",
+          "type": "array"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stage"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "group_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Title"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "enum": [
+                "D1",
+                "D2",
+                "D3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ViewHints"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "meta": {
+          "additionalProperties": true,
+          "title": "Meta",
+          "type": "object"
+        },
+        "kind": {
+          "const": "op",
+          "default": "op",
+          "title": "Kind",
+          "type": "string"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "op": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Op"
+        },
+        "transform": {
+          "$ref": "#/$defs/Transform"
+        },
+        "formula": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "#/$defs/FormulaCases"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formula"
+        },
+        "exec": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExecSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "needs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Needs",
+          "type": "array"
+        },
+        "needs_normalization": {
+          "anyOf": [
+            {
+              "enum": [
+                "per_source",
+                "per_destination"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Needs Normalization"
+        },
+        "commutes": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no",
+                "when",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commutes"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "couples": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Couples",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "OpNode",
+      "type": "object"
+    },
+    "ProducerSpec": {
+      "additionalProperties": false,
+      "description": "A step that made an input before the tool read it.\n\nAttributes\n----------\ntitle\n    What the step did, in a few words, for example ``1st and 99th percentile clamp``.\nsource\n    ``declared``: the author states the step. ``unknown``: a step ran and is not\n    described.\nby\n    The tool or script that ran it.\nnote\n    One sentence, for example the axes of the clamp.",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "source": {
+          "default": "declared",
+          "enum": [
+            "declared",
+            "unknown"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "By"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "ProducerSpec",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where the content of a spec comes from.",
+      "properties": {
+        "repository": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit"
+        },
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Resources": {
+      "additionalProperties": false,
+      "description": "What one job, or one task of an array, asks the scheduler for.\n\nField names are the ``sbatch`` options with ``-`` written as ``_``. Every\nfield is optional. ``None`` means not stated, never zero.\n\nAttributes\n----------\nmem, mem_per_cpu\n    Memory with a unit suffix, for example ``16G``. Without a suffix the unit is\n    MiB, as for ``sbatch --mem``.\ntime\n    Wall time limit, for example ``02:00:00`` or ``1-12:00:00``.\ngres\n    Generic resources, for example ``gpu:1``.",
+      "properties": {
+        "nodes": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nodes"
+        },
+        "ntasks": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ntasks"
+        },
+        "cpus_per_task": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpus Per Task"
+        },
+        "mem": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mem"
+        },
+        "mem_per_cpu": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mem Per Cpu"
+        },
+        "gres": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gres"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time"
+        },
+        "partition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Partition"
+        },
+        "account": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Account"
+        },
+        "qos": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qos"
+        }
+      },
+      "title": "Resources",
+      "type": "object"
+    },
+    "StageSpec": {
+      "additionalProperties": false,
+      "description": "One shared column of a variant set, for example \"DF coefficients\".",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "StageSpec",
+      "type": "object"
+    },
+    "StorageSpec": {
+      "additionalProperties": false,
+      "description": "Where a data node lives.\n\nAttributes\n----------\ntier\n    ``scratch``, ``project``, ``home`` or ``archive``.\npath\n    Location, as text. It is shown, never opened.\nsystem\n    File system or service name, for example ``lustre``.\nretention\n    What happens to the data over time, for example ``purged after 30 days``.\nexternal\n    Set by a plan when the path lies outside the config folder.",
+      "properties": {
+        "tier": {
+          "enum": [
+            "scratch",
+            "project",
+            "home",
+            "archive"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "system": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "System"
+        },
+        "retention": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retention"
+        },
+        "external": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External"
+        }
+      },
+      "required": [
+        "tier"
+      ],
+      "title": "StorageSpec",
+      "type": "object"
+    },
+    "SymbolSpec": {
+      "additionalProperties": false,
+      "description": "A symbol of the document that is not an index letter, for example ``\\eta``.\n\nAttributes\n----------\nsymbol\n    The symbol in notation.\nlabel\n    What it stands for.\nvalue\n    Its value as text. Unset when the symbol is a variable without a value.",
+      "properties": {
+        "symbol": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Symbol",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "symbol",
+        "label"
+      ],
+      "title": "SymbolSpec",
+      "type": "object"
+    },
+    "Transform": {
+      "additionalProperties": false,
+      "description": "How an operation changes dimensions. Steps apply in the order below.\n\nAttributes\n----------\nselect\n    Dimension to label or list of labels. One label drops the dimension.\n    A list keeps it with the length of the list.\nrename\n    Old name to new name.\ncontract\n    Source dimension to target dimension. A weighted contraction removes the\n    source and writes into the target, for example ``{\"town\": \"region\"}``.\nreduce\n    Dimensions removed by a reduction such as a mean, a sum or a quantile.\nkeepdims\n    Reduced dimensions that stay with length one. ``True`` keeps all of them.\nintroduce\n    New dimensions with an optional size.\nquantiles\n    Quantile levels. A list introduces a ``quantile`` dimension with one\n    entry per level. A single number introduces nothing.\nunknown\n    The output dimensions cannot be derived. The declared output wins.\nbroadcast\n    Dimensions an operand lacks and the step lays over it without data, as\n    one cap per year laid over every region. The main input holds\n    them. New in 0.6.\nselect_by\n    Dimension to the id of the array whose values decide the selection, as\n    a warming level decides its members. The labels come from data. New in 0.6.\noverlap\n    On a contraction: one cell may fall into two targets, as overlapping\n    windows do. Absent means a partition. New in 0.6.",
+      "properties": {
+        "select": {
+          "additionalProperties": true,
+          "title": "Select",
+          "type": "object"
+        },
+        "rename": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Rename",
+          "type": "object"
+        },
+        "contract": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Contract",
+          "type": "object"
+        },
+        "reduce": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reduce",
+          "type": "array"
+        },
+        "keepdims": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": false,
+          "title": "Keepdims"
+        },
+        "introduce": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Introduce",
+          "type": "object"
+        },
+        "quantiles": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantiles"
+        },
+        "unknown": {
+          "default": false,
+          "title": "Unknown",
+          "type": "boolean"
+        },
+        "broadcast": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Broadcast",
+          "type": "array"
+        },
+        "select_by": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Select By",
+          "type": "object"
+        },
+        "overlap": {
+          "default": false,
+          "title": "Overlap",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "Transform",
+      "type": "object"
+    },
+    "VariableSpec": {
+      "additionalProperties": false,
+      "description": "One variable of a data or external node. A variable holds values, not an index.\n\nAttributes\n----------\ndtype\n    Element type of the values, for example ``float64``.\nunits\n    Units of the values.\nlabel\n    Human label.\nsymbol\n    Name of the variable in notation, for example ``V^{hist}``.",
+      "properties": {
+        "dtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        }
+      },
+      "title": "VariableSpec",
+      "type": "object"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "description": "One variant of the pipeline. Data nodes name their ``stage``.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "nodes": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "data": "#/$defs/DataNode",
+                "external": "#/$defs/ExternalNode",
+                "op": "#/$defs/OpNode"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/DataNode"
+              },
+              {
+                "$ref": "#/$defs/OpNode"
+              },
+              {
+                "$ref": "#/$defs/ExternalNode"
+              }
+            ]
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/Group"
+          },
+          "title": "Groups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Variant",
+      "type": "object"
+    },
+    "VariantSetSpec": {
+      "additionalProperties": false,
+      "description": "Variants of one pipeline, aligned by shared stages.\n\nAttributes\n----------\nstages\n    Ordered columns that every variant shares.\nbaseline\n    Variant that the others are compared with. The first one by default.",
+      "properties": {
+        "schema_version": {
+          "default": "0.3",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schematic": {
+          "default": true,
+          "title": "Schematic",
+          "type": "boolean"
+        },
+        "dimensions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/DimensionSpec"
+          },
+          "title": "Dimensions",
+          "type": "object"
+        },
+        "roles": {
+          "additionalProperties": {
+            "enum": [
+              "spatial",
+              "target",
+              "time",
+              "ensemble",
+              "scenario",
+              "statistic",
+              "category",
+              "physical",
+              "other"
+            ],
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "object"
+        },
+        "node_types": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NodeTypeSpec"
+          },
+          "title": "Node Types",
+          "type": "object"
+        },
+        "notation": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notation",
+          "type": "array"
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/SymbolSpec"
+          },
+          "title": "Symbols",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Caveats",
+          "type": "array"
+        },
+        "meta": {
+          "additionalProperties": true,
+          "title": "Meta",
+          "type": "object"
+        },
+        "kind": {
+          "const": "variants",
+          "default": "variants",
+          "title": "Kind",
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/StageSpec"
+          },
+          "minItems": 1,
+          "title": "Stages",
+          "type": "array"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/Variant"
+          },
+          "minItems": 1,
+          "title": "Variants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "stages",
+        "variants"
+      ],
+      "title": "VariantSetSpec",
+      "type": "object"
+    },
+    "ViewHints": {
+      "additionalProperties": false,
+      "description": "How one node likes to be shown. Hints only. A layout may ignore them.\n\nAttributes\n----------\nshape\n    Outline of the node in the interactive viewer and in layouts that draw shapes.\nglyph\n    Name of a registered glyph. It overrides the glyph of the node type.\nbadges\n    Short markers printed on the node. Each entry is a field entry like those\n    of ``face``. ``None`` takes the badges of the node type. ``[]`` shows none.\nface\n    Fields printed on the node below its label. Each entry is a field path\n    such as ``units`` or ``meta.category``. Write ``Label=path`` to set the label.\n    ``None`` takes the face of the node type. ``[]`` shows none.\nicon\n    Icon reference, ``id`` or ``pack:id``. It beats the icon of the node type\n    and of the concept. New in 0.3.",
+      "properties": {
+        "shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "rect",
+                "card",
+                "pill",
+                "circle",
+                "diamond",
+                "hexagon",
+                "cylinder",
+                "stack",
+                "document",
+                "folder",
+                "chip",
+                "frame"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape"
+        },
+        "glyph": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Glyph"
+        },
+        "badges": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Badges"
+        },
+        "face": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Face"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icon"
+        }
+      },
+      "title": "ViewHints",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "flow": "#/$defs/FlowSpec",
+      "variants": "#/$defs/VariantSetSpec"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/FlowSpec"
+    },
+    {
+      "$ref": "#/$defs/VariantSetSpec"
+    }
+  ],
+  "title": "Okasa spec"
+}

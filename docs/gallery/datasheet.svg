@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1070" viewBox="0 0 700 1070" role="img" aria-labelledby="dnb5ddc923-title dnb5ddc923-desc">
+  <title id="dnb5ddc923-title">July temperature by region, weighted by population</title>
+  <desc id="dnb5ddc923-desc">Datasheet of July temperature by region, weighted by population: a chip with 3 input pins, 1 output pins and 4 blocks.</desc>
+  <defs>
+    <path id="dnb5ddc923g2f" d="M351 -709L296 -709L35 89L91 89Z"/>
+    <path id="dnb5ddc923g2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dnb5ddc923g22c5" d="M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z"/>
+    <path id="dnb5ddc923g1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dnb5ddc923g1d441" d="M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z"/>
+    <path id="dnb5ddc923g1d446" d="M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z"/>
+    <path id="dnb5ddc923g1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dnb5ddc923g1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dnb5ddc923g1d44c" d="M715 -657L496 -657L490 -627C538 -627 549 -619 549 -604C549 -591 539 -574 528 -561L341 -329L336 -329L309 -412L251 -558C245 -573 241 -587 241 -600C241 -614 259 -627 315 -627L321 -657L63 -657L57 -627C107 -627 131 -616 182 -491L268 -276L238 -131C220 -42 205 -30 116 -30L111 0L405 0L410 -30C327 -30 309 -43 328 -131L359 -281L557 -528C623 -609 649 -622 709 -627Z"/>
+    <path id="dnb5ddc923g1d461" d="M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z"/>
+  </defs>
+  <rect width="700" height="1070" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">July temperature by region,</text>
+    <text x="32" y="62.5" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">weighted by population</text>
+    <text x="668" y="62.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="end" font-weight="600" letter-spacing="0.08em">SYNTHETIC · TOWNS · REV SPEC 0.6 · DATE ?</text>
+    <line x1="32" y1="68.5" x2="668" y2="68.5" stroke="#1F2D3D" stroke-width="2"/>
+  </g>
+  <g class="dn-heading">
+    <text x="32" y="104.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Functional block diagram</text>
+  </g>
+  <g class="dn-chip" transform="translate(207.72 209.5)">
+    <rect x="-24" y="7" width="332.55" height="476" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="2"/>
+    <g class="dn-node" data-node="weigh">
+      <rect x="0" y="92" width="88" height="64" fill="#EEF0F2" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="13.88" y="116" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2.1</text>
+      <text x="43.55" y="116" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">MAP</text>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X · W">
+        <title>X · W</title>
+        <use href="#dnb5ddc923g1d44b" transform="translate(25.7 140.8) scale(0.016)"/>
+        <use href="#dnb5ddc923g22c5" transform="translate(39.45 140.8) scale(0.016)"/>
+        <use href="#dnb5ddc923g1d44a" transform="translate(47.69 140.8) scale(0.016)"/>
+      </g>
+    </g>
+    <g class="dn-node" data-node="sum_w">
+      <rect x="100" y="92" width="127.93" height="64" fill="#EEF0F2" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="112" y="116" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2.2</text>
+      <text x="141.67" y="116" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">CONTRACT</text>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σ_t">
+        <title>Σ_t</title>
+        <use href="#dnb5ddc923g2211" transform="translate(154.26 140.8) scale(0.016)"/>
+        <use href="#dnb5ddc923g1d461" transform="translate(169.24 146.56) scale(0.0112)"/>
+      </g>
+    </g>
+    <g class="dn-node" data-node="sum_z">
+      <rect x="95.93" y="220" width="127.93" height="64" fill="#EEF0F2" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="107.93" y="244" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2.3</text>
+      <text x="137.6" y="244" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">CONTRACT</text>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Σ_t">
+        <title>Σ_t</title>
+        <use href="#dnb5ddc923g2211" transform="translate(150.19 268.8) scale(0.016)"/>
+        <use href="#dnb5ddc923g1d461" transform="translate(165.17 274.56) scale(0.0112)"/>
+      </g>
+    </g>
+    <g class="dn-node" data-node="divide">
+      <rect x="196.55" y="348" width="88" height="64" fill="#EEF0F2" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="210.43" y="372" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2.4</text>
+      <text x="240.1" y="372" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">MAP</text>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="S / N">
+        <title>S / N</title>
+        <use href="#dnb5ddc923g1d446" transform="translate(227.48 396.8) scale(0.016)"/>
+        <use href="#dnb5ddc923g2f" transform="translate(236.02 396.8) scale(0.016)"/>
+        <use href="#dnb5ddc923g1d441" transform="translate(242.2 396.8) scale(0.016)"/>
+      </g>
+    </g>
+    <g class="dn-buses">
+      <g class="dn-node" data-node="temperature">
+        <title>temperature</title>
+        <path d="M44.00,14.00 L44.00,83.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="44,92 40,82 48,82" fill="#1F2D3D"/>
+      </g>
+      <g class="dn-node" data-node="population">
+        <title>population</title>
+        <path d="M103.98,14.00 L103.98,64.00 L58.00,64.00 L58.00,83.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="58,92 54,82 62,82" fill="#1F2D3D"/>
+        <path d="M103.98,14.00 L103.98,50.00 L158.96,50.00 L158.96,83.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="158.96,92 154.96,82 162.96,82" fill="#1F2D3D"/>
+      </g>
+      <g class="dn-node" data-node="membership">
+        <title>membership</title>
+        <path d="M200.15,14.00 L200.15,78.00 L172.96,78.00 L172.96,83.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="172.96,92 168.96,82 176.96,82" fill="#1F2D3D"/>
+        <path d="M200.15,14.00 L200.15,36.00 L263.55,36.00 L263.55,92.00 L263.55,156.00 L263.55,206.00 L168.90,206.00 L168.90,211.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="168.9,220 164.9,210 172.9,210" fill="#1F2D3D"/>
+      </g>
+      <g class="dn-node" data-node="weighted">
+        <title>weighted</title>
+        <path d="M44.00,156.00 L44.00,192.00 L154.90,192.00 L154.90,211.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="154.9,220 150.9,210 158.9,210" fill="#1F2D3D"/>
+      </g>
+      <g class="dn-node" data-node="total_z">
+        <title>total_z</title>
+        <path d="M159.90,284.00 L159.90,306.00 L235.55,306.00 L235.55,339.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="235.55,348 231.55,338 239.55,338" fill="#1F2D3D"/>
+      </g>
+      <g class="dn-node" data-node="total_w">
+        <title>total_w</title>
+        <path d="M163.96,156.00 L163.96,178.00 L249.55,178.00 L249.55,220.00 L249.55,284.00 L249.55,339.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="249.55,348 245.55,338 253.55,338" fill="#1F2D3D"/>
+      </g>
+      <g class="dn-node" data-node="regional">
+        <title>regional</title>
+        <path d="M240.55,412.00 L240.55,467.00" fill="none" stroke="#1F2D3D" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="round"/>
+        <polygon points="240.55,476 236.55,466 244.55,466" fill="#1F2D3D"/>
+      </g>
+      <line x1="38.8" y1="33" x2="49.2" y2="27" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="54" y="34" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+      <circle cx="103.98" cy="50" r="4" fill="#1F2D3D"/>
+      <line x1="98.78" y1="33" x2="109.18" y2="27" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="113.98" y="34" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+      <circle cx="200.15" cy="36" r="4" fill="#1F2D3D"/>
+      <line x1="194.95" y1="28" x2="205.35" y2="22" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="210.15" y="29" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">2</text>
+      <line x1="38.8" y1="175" x2="49.2" y2="169" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="54" y="176" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+      <line x1="154.7" y1="298" x2="165.1" y2="292" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="169.9" y="299" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+      <line x1="158.76" y1="170" x2="169.16" y2="164" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="173.96" y="171" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+      <line x1="235.35" y1="431" x2="245.75" y2="425" stroke="#1F2D3D" stroke-width="1.5"/>
+      <text x="250.55" y="432" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1</text>
+    </g>
+    <g class="dn-node" data-node="temperature">
+      <title>pin 1</title>
+      <line x1="44" y1="7" x2="44" y2="-41" stroke="#1F2D3D" stroke-width="1.5"/>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X">
+        <title>X</title>
+        <use href="#dnb5ddc923g1d44b" transform="translate(39.54 -49) scale(0.014)"/>
+      </g>
+      <text x="44" y="-65" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" letter-spacing="0.04em">PIN 1</text>
+      <rect x="37" y="0" width="14" height="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    </g>
+    <g class="dn-node" data-node="population">
+      <title>pin 2</title>
+      <line x1="103.98" y1="7" x2="103.98" y2="-41" stroke="#1F2D3D" stroke-width="1.5"/>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="W">
+        <title>W</title>
+        <use href="#dnb5ddc923g1d44a" transform="translate(97.59 -49) scale(0.014)"/>
+      </g>
+      <text x="103.98" y="-65" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" letter-spacing="0.04em">PIN 2</text>
+      <rect x="96.98" y="0" width="14" height="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    </g>
+    <g class="dn-node" data-node="membership">
+      <title>pin 3</title>
+      <line x1="200.15" y1="7" x2="200.15" y2="-41" stroke="#1F2D3D" stroke-width="1.5"/>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M">
+        <title>M</title>
+        <use href="#dnb5ddc923g1d440" transform="translate(194.06 -49) scale(0.014)"/>
+      </g>
+      <text x="200.15" y="-65" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" letter-spacing="0.04em">PIN 3</text>
+      <rect x="193.15" y="0" width="14" height="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    </g>
+    <g class="dn-node" data-node="regional">
+      <title>pin 4</title>
+      <line x1="240.55" y1="483" x2="240.55" y2="531" stroke="#1F2D3D" stroke-width="1.5"/>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Y">
+        <title>Y</title>
+        <use href="#dnb5ddc923g1d44c" transform="translate(236.3 549) scale(0.014)"/>
+      </g>
+      <text x="240.55" y="565" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle" letter-spacing="0.04em">PIN 4</text>
+      <rect x="233.55" y="476" width="14" height="14" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g class="dn-caption">
+    <text x="350" y="793.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F" text-anchor="middle">A slash and a number: the dimensions a bus carries.</text>
+  </g>
+  <g class="dn-pin-table">
+    <text x="32" y="834.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Pin configuration</text>
+    <rect x="32" y="847.5" width="636" height="24" fill="#EEF0F2"/>
+    <text x="76" y="863.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="end" font-weight="600" letter-spacing="0.08em">PIN</text>
+    <text x="92" y="863.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600" letter-spacing="0.08em">NAME</text>
+    <text x="152" y="863.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600" letter-spacing="0.08em">I/O</text>
+    <text x="200" y="863.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600" letter-spacing="0.08em">SHAPE</text>
+    <text x="350.03" y="863.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600" letter-spacing="0.08em">DESCRIPTION</text>
+    <text x="76" y="886.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X">
+      <title>X</title>
+      <use href="#dnb5ddc923g1d44b" transform="translate(92 889.5) scale(0.014)"/>
+    </g>
+    <text x="152" y="886.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">I</text>
+    <text x="200" y="886.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">town 10</text>
+    <text x="350.03" y="886.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">mean July temperature per town</text>
+    <line x1="32" y1="899.5" x2="668" y2="899.5" stroke="#D3D8DE" stroke-width="0.75"/>
+    <text x="76" y="914.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="W">
+      <title>W</title>
+      <use href="#dnb5ddc923g1d44a" transform="translate(92 917.5) scale(0.014)"/>
+    </g>
+    <text x="152" y="914.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">I</text>
+    <text x="200" y="914.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">town 10</text>
+    <text x="350.03" y="914.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">population per town</text>
+    <line x1="32" y1="927.5" x2="668" y2="927.5" stroke="#D3D8DE" stroke-width="0.75"/>
+    <text x="76" y="942.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">3</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M">
+      <title>M</title>
+      <use href="#dnb5ddc923g1d440" transform="translate(92 945.5) scale(0.014)"/>
+    </g>
+    <text x="152" y="942.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">I</text>
+    <text x="200" y="942.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">town 10 × region 2</text>
+    <text x="350.03" y="942.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">region of each town</text>
+    <line x1="32" y1="955.5" x2="668" y2="955.5" stroke="#D3D8DE" stroke-width="0.75"/>
+    <text x="76" y="970.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">4</text>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Y">
+      <title>Y</title>
+      <use href="#dnb5ddc923g1d44c" transform="translate(92 973.5) scale(0.014)"/>
+    </g>
+    <text x="152" y="970.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">O</text>
+    <text x="200" y="970.5" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">region 2</text>
+    <text x="350.03" y="970.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">weighted mean July temperature per region</text>
+    <line x1="32" y1="983.5" x2="668" y2="983.5" stroke="#D3D8DE" stroke-width="0.75"/>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="999.5" x2="668" y2="999.5" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="1019.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+    <text x="32" y="1034.35" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Block size, pin position and bus width carry no size.</text>
+  </g>
+</svg>

@@ -1,0 +1,557 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="603" height="1190" viewBox="0 0 603 1190" role="img" aria-labelledby="dn2079ce46-title dn2079ce46-desc">
+  <title id="dn2079ce46-title">People per household, weighted by the expansion factor</title>
+  <desc id="dn2079ce46-desc">People per household in two districts. Synthetic data. Values are illustrative.</desc>
+  <defs>
+    <path id="dn2079ce46g2c" d="M70 132C110 114 194 80 194 -33C194 -88 167 -121 117 -121C77 -121 55 -94 55 -62C55 -33 71 -8 110 -8C121 -8 130 -10 141 -14C141 67 95 91 58 107Z"/>
+    <path id="dn2079ce46g2e" d="M183 -50C183 -84 161 -114 122 -114C85 -114 62 -85 62 -51C62 -17 81 8 121 8C161 8 183 -19 183 -50Z"/>
+    <path id="dn2079ce46g2f" d="M351 -709L296 -709L35 89L91 89Z"/>
+    <path id="dn2079ce46g30" d="M468 -317C468 -523 378 -642 249 -642C104 -642 27 -510 27 -320C27 -143 86 11 247 11C404 11 468 -146 468 -317ZM371 -311C371 -119 326 -25 247 -25C167 -25 123 -121 123 -315C123 -513 167 -608 246 -608C328 -608 371 -514 371 -311Z"/>
+    <path id="dn2079ce46g31" d="M426 0L426 -28C334 -28 297 -46 297 -95L297 -639L268 -639L74 -584L74 -551C105 -561 156 -567 176 -567C201 -567 209 -553 209 -518L209 -95C209 -45 174 -28 80 -28L80 0Z"/>
+    <path id="dn2079ce46g32" d="M464 -160L435 -160C412 -100 399 -79 346 -79L207 -79L137 -76L137 -81L269 -206C375 -313 432 -382 432 -471C432 -576 353 -644 240 -644C143 -644 75 -588 44 -491L68 -481C105 -556 149 -579 214 -579C291 -579 339 -531 339 -456C339 -351 289 -288 190 -186L38 -34L38 0L432 0Z"/>
+    <path id="dn2079ce46g35" d="M417 -549L433 -630L159 -630L97 -369L109 -354C123 -354 128 -354 154 -352C292 -345 370 -304 370 -179C370 -75 307 -37 236 -37C172 -37 139 -86 99 -86C74 -86 59 -66 59 -43C59 -6 97 13 174 13C333 13 443 -65 443 -219C443 -376 320 -423 202 -432L155 -435L182 -549Z"/>
+    <path id="dn2079ce46g3d" d="M658 -327L658 -395L62 -395L62 -327ZM658 -123L658 -190L62 -190L62 -123Z"/>
+    <path id="dn2079ce46g41" d="M714 0L714 -30C660 -30 640 -53 611 -119L374 -662L333 -662L121 -160C73 -46 59 -30 3 -30L3 0L213 0L213 -30C166 -30 146 -36 146 -64C146 -82 151 -97 157 -113L202 -219L458 -219L497 -129C510 -99 514 -81 514 -67C514 -32 475 -30 445 -30L445 0ZM443 -259L217 -259L330 -539L333 -539Z"/>
+    <path id="dn2079ce46g210e" d="M528 -112C513 -93 489 -60 453 -60C440 -60 434 -68 434 -79C434 -91 438 -103 438 -103L494 -334C497 -348 503 -382 503 -408C503 -444 488 -479 437 -479C319 -479 227 -334 185 -259L177 -259L278 -706L255 -706L117 -695L117 -668C117 -668 137 -670 150 -670C173 -670 182 -660 182 -644C182 -629 179 -610 179 -610L47 0L129 0L165 -158C197 -227 313 -407 387 -407C410 -407 417 -390 417 -367C417 -347 410 -319 410 -319L351 -88C349 -83 346 -65 346 -49C346 -19 361 10 411 10C483 10 523 -60 549 -97Z"/>
+    <path id="dn2079ce46g2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dn2079ce46g22c5" d="M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z"/>
+    <path id="dn2079ce46g1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn2079ce46g1d441" d="M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z"/>
+    <path id="dn2079ce46g1d446" d="M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z"/>
+    <path id="dn2079ce46g1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dn2079ce46g1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dn2079ce46g1d44c" d="M715 -657L496 -657L490 -627C538 -627 549 -619 549 -604C549 -591 539 -574 528 -561L341 -329L336 -329L309 -412L251 -558C245 -573 241 -587 241 -600C241 -614 259 -627 315 -627L321 -657L63 -657L57 -627C107 -627 131 -616 182 -491L268 -276L238 -131C220 -42 205 -30 116 -30L111 0L405 0L410 -30C327 -30 309 -43 328 -131L359 -281L557 -528C623 -609 649 -622 709 -627Z"/>
+    <path id="dn2079ce46g1d44d" d="M559 -186L529 -186C473 -75 448 -41 334 -41L129 -41L129 -46L633 -629L639 -657L153 -657L116 -492L148 -492C191 -603 222 -615 325 -615L508 -615L508 -611L2 -29L-3 0L501 0Z"/>
+    <path id="dn2079ce46g1d451" d="M529 -705L507 -705L371 -694L371 -668C371 -668 390 -670 402 -670C432 -670 437 -656 437 -639C437 -625 434 -607 434 -607L401 -439L398 -439C374 -464 341 -479 296 -479C157 -479 37 -340 37 -162C37 -45 89 12 163 12C222 12 279 -24 329 -85L337 -85C335 -73 332 -54 332 -42C332 -11 353 10 393 10C462 10 499 -53 530 -97L510 -112C496 -93 469 -60 437 -60C424 -60 418 -65 418 -79C418 -92 423 -121 423 -121ZM346 -177C319 -101 274 -54 206 -54C157 -54 126 -78 126 -169C126 -299 190 -441 291 -441C349 -441 377 -394 377 -351C377 -333 372 -252 346 -177Z"/>
+  </defs>
+  <rect width="603" height="1190" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">People per household, weighted by the expansion factor</text>
+    <text x="32" y="60" font-size="12.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Multiply by the factor, sum per district, divide by the sum of the factors. Synthetic data.</text>
+    <rect x="32" y="70" width="176.54" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="39" y="85" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">ILLUSTRATIVE · toy values</text>
+  </g>
+  <g class="dn-figure" transform="translate(32 112)">
+    <title>People per household, weighted by the expansion factor</title>
+    <g class="dn-array" data-array="X">
+      <title>X 8 h</title>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="X">
+        <title>X</title>
+        <use href="#dn2079ce46g1d44b" transform="translate(0 14) scale(0.014)"/>
+      </g>
+      <text x="16.92" y="14" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">people</text>
+      <text x="66.12" y="14" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">8 h</text>
+      <text x="13.24" y="48" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h1</text>
+      <text x="13.24" y="76" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h2</text>
+      <text x="13.24" y="104" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h3</text>
+      <text x="13.24" y="132" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h4</text>
+      <text x="13.24" y="160" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h5</text>
+      <text x="13.24" y="188" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h6</text>
+      <text x="13.24" y="216" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h7</text>
+      <text x="13.24" y="244" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h8</text>
+      <g class="dn-cell" data-cell="X[h1]">
+        <title>X[h1] = 3</title>
+        <rect x="21.24" y="30" width="40" height="28" fill="#C7CCD2" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="53.24" y="48" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">3</text>
+      </g>
+      <g class="dn-cell" data-cell="X[h2]">
+        <title>X[h2] = 6</title>
+        <rect x="21.24" y="58" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="53.24" y="76" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">6</text>
+      </g>
+      <g class="dn-cell" data-cell="X[h3]">
+        <title>X[h3] = 3</title>
+        <rect x="21.24" y="86" width="40" height="28" fill="#C7CCD2" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="53.24" y="104" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">3</text>
+      </g>
+      <g class="dn-cell" data-cell="X[h4]">
+        <title>X[h4] = 1</title>
+        <rect x="21.24" y="114" width="40" height="28" fill="#ECEEF0" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="53.24" y="132" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="X[h5]">
+        <title>X[h5] = 1</title>
+        <rect x="21.24" y="142" width="40" height="28" fill="#ECEEF0" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="53.24" y="160" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="X[h6]">
+        <title>X[h6] = 2</title>
+        <rect x="21.24" y="170" width="40" height="28" fill="#DADDE1" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="53.24" y="188" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2</text>
+      </g>
+      <g class="dn-cell" data-cell="X[h7]">
+        <title>X[h7] = 1</title>
+        <rect x="21.24" y="198" width="40" height="28" fill="#ECEEF0" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="53.24" y="216" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="X[h8]">
+        <title>X[h8] = 6</title>
+        <rect x="21.24" y="226" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="53.24" y="244" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">6</text>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>X[h1] feeds the cell</title>
+        <rect x="21.74" y="30.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>X[h2] feeds the cell</title>
+        <rect x="21.74" y="58.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>X[h3] feeds the cell</title>
+        <rect x="21.74" y="86.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>X[h4] feeds the cell</title>
+        <rect x="21.74" y="114.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+    </g>
+    <g class="dn-array" data-array="W">
+      <title>W 8 h</title>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="W">
+        <title>W</title>
+        <use href="#dn2079ce46g1d44a" transform="translate(133.98 14) scale(0.014)"/>
+      </g>
+      <text x="154.77" y="14" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">expansion factor</text>
+      <text x="258.69" y="14" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">8 h</text>
+      <text x="147.23" y="48" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h1</text>
+      <text x="147.23" y="76" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h2</text>
+      <text x="147.23" y="104" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h3</text>
+      <text x="147.23" y="132" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h4</text>
+      <text x="147.23" y="160" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h5</text>
+      <text x="147.23" y="188" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h6</text>
+      <text x="147.23" y="216" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h7</text>
+      <text x="147.23" y="244" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h8</text>
+      <g class="dn-cell" data-cell="W[h1]">
+        <title>W[h1] = 100</title>
+        <rect x="155.23" y="30" width="40" height="28" fill="#E8EAED" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="187.23" y="48" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">100</text>
+      </g>
+      <g class="dn-cell" data-cell="W[h2]">
+        <title>W[h2] = 50</title>
+        <rect x="155.23" y="58" width="40" height="28" fill="#F4F5F6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="187.23" y="76" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">50</text>
+      </g>
+      <g class="dn-cell" data-cell="W[h3]">
+        <title>W[h3] = 50</title>
+        <rect x="155.23" y="86" width="40" height="28" fill="#F4F5F6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="187.23" y="104" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">50</text>
+      </g>
+      <g class="dn-cell" data-cell="W[h4]">
+        <title>W[h4] = 300</title>
+        <rect x="155.23" y="114" width="40" height="28" fill="#BCC3C9" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="187.23" y="132" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">300</text>
+      </g>
+      <g class="dn-cell" data-cell="W[h5]">
+        <title>W[h5] = 100</title>
+        <rect x="155.23" y="142" width="40" height="28" fill="#E8EAED" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="187.23" y="160" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">100</text>
+      </g>
+      <g class="dn-cell" data-cell="W[h6]">
+        <title>W[h6] = 50</title>
+        <rect x="155.23" y="170" width="40" height="28" fill="#F4F5F6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="187.23" y="188" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">50</text>
+      </g>
+      <g class="dn-cell" data-cell="W[h7]">
+        <title>W[h7] = 150</title>
+        <rect x="155.23" y="198" width="40" height="28" fill="#DDE0E4" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="187.23" y="216" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">150</text>
+      </g>
+      <g class="dn-cell" data-cell="W[h8]">
+        <title>W[h8] = 200</title>
+        <rect x="155.23" y="226" width="40" height="28" fill="#D2D6DB" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="187.23" y="244" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">200</text>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>W[h1] feeds the cell</title>
+        <rect x="155.73" y="30.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>W[h2] feeds the cell</title>
+        <rect x="155.73" y="58.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>W[h3] feeds the cell</title>
+        <rect x="155.73" y="86.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>W[h4] feeds the cell</title>
+        <rect x="155.73" y="114.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+    </g>
+    <g class="dn-array" data-array="Z">
+      <title>Z 8 h</title>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Z">
+        <title>Z</title>
+        <use href="#dn2079ce46g1d44d" transform="translate(326.55 14) scale(0.014)"/>
+      </g>
+      <text x="343.04" y="14" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">X times W</text>
+      <text x="412.16" y="14" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">8 h</text>
+      <text x="339.8" y="48" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h1</text>
+      <text x="339.8" y="76" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h2</text>
+      <text x="339.8" y="104" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h3</text>
+      <text x="339.8" y="132" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h4</text>
+      <text x="339.8" y="160" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h5</text>
+      <text x="339.8" y="188" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h6</text>
+      <text x="339.8" y="216" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h7</text>
+      <text x="339.8" y="244" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h8</text>
+      <g class="dn-cell" data-cell="Z[h1]">
+        <title>Z[h1] = 300</title>
+        <rect x="347.8" y="30" width="44.9" height="28" fill="#E9EBED" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="384.69" y="48" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">300</text>
+      </g>
+      <g class="dn-cell" data-cell="Z[h2]">
+        <title>Z[h2] = 300</title>
+        <rect x="347.8" y="58" width="44.9" height="28" fill="#E9EBED" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="384.69" y="76" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">300</text>
+      </g>
+      <g class="dn-cell" data-cell="Z[h3]">
+        <title>Z[h3] = 150</title>
+        <rect x="347.8" y="86" width="44.9" height="28" fill="#F4F5F6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="384.69" y="104" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">150</text>
+      </g>
+      <g class="dn-cell" data-cell="Z[h4]">
+        <title>Z[h4] = 300</title>
+        <rect x="347.8" y="114" width="44.9" height="28" fill="#E9EBED" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="384.69" y="132" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">300</text>
+      </g>
+      <g class="dn-cell" data-cell="Z[h5]">
+        <title>Z[h5] = 100</title>
+        <rect x="347.8" y="142" width="44.9" height="28" fill="#F8F8F9" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="384.69" y="160" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">100</text>
+      </g>
+      <g class="dn-cell" data-cell="Z[h6]">
+        <title>Z[h6] = 100</title>
+        <rect x="347.8" y="170" width="44.9" height="28" fill="#F8F8F9" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="384.69" y="188" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">100</text>
+      </g>
+      <g class="dn-cell" data-cell="Z[h7]">
+        <title>Z[h7] = 150</title>
+        <rect x="347.8" y="198" width="44.9" height="28" fill="#F4F5F6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="384.69" y="216" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">150</text>
+      </g>
+      <g class="dn-cell" data-cell="Z[h8]">
+        <title>Z[h8] = 1200</title>
+        <rect x="347.8" y="226" width="44.9" height="28" fill="#AAB2B9" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="384.69" y="244" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1200</text>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>Z[h1] feeds the cell</title>
+        <rect x="348.3" y="30.5" width="43.9" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>Z[h2] feeds the cell</title>
+        <rect x="348.3" y="58.5" width="43.9" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>Z[h3] feeds the cell</title>
+        <rect x="348.3" y="86.5" width="43.9" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>Z[h4] feeds the cell</title>
+        <rect x="348.3" y="114.5" width="43.9" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+    </g>
+    <g class="dn-array" data-array="M">
+      <title>M 8 h × 2 d</title>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M">
+        <title>M</title>
+        <use href="#dn2079ce46g1d440" transform="translate(0 304) scale(0.014)"/>
+      </g>
+      <text x="20.17" y="304" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">district of each household</text>
+      <text x="175.69" y="304" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">8 h × 2 d</text>
+      <text x="66.55" y="358" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h1</text>
+      <text x="66.55" y="386" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h2</text>
+      <text x="66.55" y="414" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h3</text>
+      <text x="66.55" y="442" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h4</text>
+      <text x="66.55" y="470" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h5</text>
+      <text x="66.55" y="498" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h6</text>
+      <text x="66.55" y="526" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h7</text>
+      <text x="66.55" y="554" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">h8</text>
+      <text x="106.55" y="334" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">A</text>
+      <text x="146.55" y="334" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">B</text>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="d">
+        <title>d</title>
+        <use href="#dn2079ce46g1d451" transform="translate(90.16 321) scale(0.014)"/>
+      </g>
+      <text x="103.95" y="321" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">district</text>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="h">
+        <title>h</title>
+        <use href="#dn2079ce46g210e" transform="translate(0 334) scale(0.014)"/>
+      </g>
+      <text x="13.97" y="334" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">household</text>
+      <g class="dn-cell" data-cell="M[h1, A]">
+        <title>M[h1, A] = 1</title>
+        <rect x="74.55" y="340" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="106.55" y="358" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h1, B]">
+        <title>M[h1, B] = 0</title>
+        <rect x="114.55" y="340" width="40" height="28" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="146.55" y="358" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">0</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h2, A]">
+        <title>M[h2, A] = 1</title>
+        <rect x="74.55" y="368" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="106.55" y="386" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h2, B]">
+        <title>M[h2, B] = 0</title>
+        <rect x="114.55" y="368" width="40" height="28" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="146.55" y="386" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">0</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h3, A]">
+        <title>M[h3, A] = 1</title>
+        <rect x="74.55" y="396" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="106.55" y="414" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h3, B]">
+        <title>M[h3, B] = 0</title>
+        <rect x="114.55" y="396" width="40" height="28" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="146.55" y="414" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">0</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h4, A]">
+        <title>M[h4, A] = 1</title>
+        <rect x="74.55" y="424" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="106.55" y="442" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h4, B]">
+        <title>M[h4, B] = 0</title>
+        <rect x="114.55" y="424" width="40" height="28" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="146.55" y="442" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">0</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h5, A]">
+        <title>M[h5, A] = 0</title>
+        <rect x="74.55" y="452" width="40" height="28" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="106.55" y="470" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">0</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h5, B]">
+        <title>M[h5, B] = 1</title>
+        <rect x="114.55" y="452" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="146.55" y="470" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h6, A]">
+        <title>M[h6, A] = 0</title>
+        <rect x="74.55" y="480" width="40" height="28" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="106.55" y="498" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">0</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h6, B]">
+        <title>M[h6, B] = 1</title>
+        <rect x="114.55" y="480" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="146.55" y="498" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h7, A]">
+        <title>M[h7, A] = 0</title>
+        <rect x="74.55" y="508" width="40" height="28" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="106.55" y="526" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">0</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h7, B]">
+        <title>M[h7, B] = 1</title>
+        <rect x="114.55" y="508" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="146.55" y="526" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h8, A]">
+        <title>M[h8, A] = 0</title>
+        <rect x="74.55" y="536" width="40" height="28" fill="#FFFFFF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="106.55" y="554" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">0</text>
+      </g>
+      <g class="dn-cell" data-cell="M[h8, B]">
+        <title>M[h8, B] = 1</title>
+        <rect x="114.55" y="536" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="146.55" y="554" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1</text>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>M[h1, A] feeds the cell</title>
+        <rect x="75.05" y="340.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>M[h2, A] feeds the cell</title>
+        <rect x="75.05" y="368.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>M[h3, A] feeds the cell</title>
+        <rect x="75.05" y="396.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>M[h4, A] feeds the cell</title>
+        <rect x="75.05" y="424.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+    </g>
+    <g class="dn-notes">
+      <circle cx="5" cy="584" r="5" fill="#008030"/>
+      <path d="M2.75,584.00 L4.50,585.90 L7.50,582.20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="16" y="588" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">checked: each row of M sums to 1 over d</text>
+      <text x="16" y="603" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">(each household is in one district)</text>
+    </g>
+    <g class="dn-array" data-array="S">
+      <title>S 2 d</title>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="S">
+        <title>S</title>
+        <use href="#dn2079ce46g1d446" transform="translate(283.28 304) scale(0.014)"/>
+      </g>
+      <text x="298.76" y="304" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">estimated people</text>
+      <text x="406.52" y="304" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2 d</text>
+      <text x="289.91" y="358" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">A</text>
+      <text x="289.91" y="386" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">B</text>
+      <g class="dn-cell" data-cell="S[A]">
+        <title>S[A] = 1050</title>
+        <rect x="297.91" y="340" width="44.9" height="28" fill="#B4BBC2" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="334.8" y="358" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1050</text>
+      </g>
+      <g class="dn-cell" data-cell="S[B]">
+        <title>S[B] = 1550</title>
+        <rect x="297.91" y="368" width="44.9" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="334.8" y="386" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">1550</text>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>S[A] feeds the cell</title>
+        <rect x="298.41" y="340.5" width="43.9" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+    </g>
+    <g class="dn-notes">
+      <circle cx="288.28" cy="416" r="5" fill="#008030"/>
+      <path d="M286.03,416.00 L287.78,417.90 L290.78,414.20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="299.28" y="420" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">checked: Z and S have the same</text>
+      <text x="299.28" y="435" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">total, 2600 = 2600</text>
+    </g>
+    <g class="dn-array" data-array="N">
+      <title>N 2 d</title>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="N">
+        <title>N</title>
+        <use href="#dn2079ce46g1d441" transform="translate(0 660) scale(0.014)"/>
+      </g>
+      <text x="18" y="660" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">estimated households</text>
+      <text x="152.64" y="660" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2 d</text>
+      <text x="6.62" y="694" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">A</text>
+      <text x="6.62" y="722" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">B</text>
+      <g class="dn-cell" data-cell="N[A]">
+        <title>N[A] = 500</title>
+        <rect x="14.62" y="676" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="46.62" y="694" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">500</text>
+      </g>
+      <g class="dn-cell" data-cell="N[B]">
+        <title>N[B] = 500</title>
+        <rect x="14.62" y="704" width="40" height="28" fill="#929CA6" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="46.62" y="722" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">500</text>
+      </g>
+      <g class="dn-outline" data-outline="feeds">
+        <title>N[A] feeds the cell</title>
+        <rect x="15.12" y="676.5" width="39" height="27" fill="none" stroke="#1F2D3D" stroke-width="1"/>
+      </g>
+    </g>
+    <g class="dn-notes">
+      <circle cx="5" cy="752" r="5" fill="#008030"/>
+      <path d="M2.75,752.00 L4.50,753.90 L7.50,750.20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="16" y="756" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">checked: W and N have the same</text>
+      <text x="16" y="771" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">total, 1000 = 1000</text>
+    </g>
+    <g class="dn-array" data-array="Y">
+      <title>Y 2 d</title>
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Y">
+        <title>Y</title>
+        <use href="#dn2079ce46g1d44c" transform="translate(248 660) scale(0.014)"/>
+      </g>
+      <text x="264.5" y="660" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">weighted mean</text>
+      <text x="362.18" y="660" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F">2 d</text>
+      <text x="254.62" y="694" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">A</text>
+      <text x="254.62" y="722" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">B</text>
+      <g class="dn-cell" data-cell="Y[A]">
+        <title>Y[A] = 2.1</title>
+        <rect x="262.62" y="676" width="40" height="28" fill="#D8DBDF" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="294.62" y="694" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">2.1</text>
+      </g>
+      <g class="dn-cell" data-cell="Y[B]">
+        <title>Y[B] = 3.1</title>
+        <rect x="262.62" y="704" width="40" height="28" fill="#C5CBD0" stroke="#D3D8DE" stroke-width="0.75"/>
+        <text x="294.62" y="722" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="end">3.1</text>
+      </g>
+      <g class="dn-outline" data-outline="highlight">
+        <title>Y[A], the cell explained</title>
+        <rect x="263.87" y="677.25" width="37.5" height="25.5" fill="none" stroke="#1F2D3D" stroke-width="2.5"/>
+      </g>
+    </g>
+    <g class="dn-notes">
+      <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Y_{\mathrm{A}} = 1050 / 500 = 2.1">
+        <title>Y_{\mathrm{A}} = 1050 / 500 = 2.1</title>
+        <use href="#dn2079ce46g1d44c" transform="translate(248 756) scale(0.014)"/>
+        <use href="#dn2079ce46g41" transform="translate(256.5 758.94) scale(0.011)"/>
+        <use href="#dn2079ce46g3d" transform="translate(268.84 756) scale(0.014)"/>
+        <use href="#dn2079ce46g31" transform="translate(282.81 756) scale(0.014)"/>
+        <use href="#dn2079ce46g30" transform="translate(289.74 756) scale(0.014)"/>
+        <use href="#dn2079ce46g35" transform="translate(296.67 756) scale(0.014)"/>
+        <use href="#dn2079ce46g30" transform="translate(303.6 756) scale(0.014)"/>
+        <use href="#dn2079ce46g2f" transform="translate(310.53 756) scale(0.014)"/>
+        <use href="#dn2079ce46g35" transform="translate(315.94 756) scale(0.014)"/>
+        <use href="#dn2079ce46g30" transform="translate(322.87 756) scale(0.014)"/>
+        <use href="#dn2079ce46g30" transform="translate(329.8 756) scale(0.014)"/>
+        <use href="#dn2079ce46g3d" transform="translate(340.62 756) scale(0.014)"/>
+        <use href="#dn2079ce46g32" transform="translate(354.59 756) scale(0.014)"/>
+        <use href="#dn2079ce46g2e" transform="translate(361.52 756) scale(0.014)"/>
+        <use href="#dn2079ce46g31" transform="translate(364.95 756) scale(0.014)"/>
+      </g>
+      <text x="248" y="774" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">S and N are estimates of totals. Their ratio is the mean the</text>
+      <text x="248" y="789" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">survey reports.</text>
+    </g>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Z_{h} = X_{h} \cdot W_{h}">
+      <title>Z_{h} = X_{h} \cdot W_{h}</title>
+      <use href="#dn2079ce46g1d44d" transform="translate(0 848) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(8.48 850.94) scale(0.011)"/>
+      <use href="#dn2079ce46g3d" transform="translate(19.19 848) scale(0.014)"/>
+      <use href="#dn2079ce46g1d44b" transform="translate(33.16 848) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(42.08 850.94) scale(0.011)"/>
+      <use href="#dn2079ce46g22c5" transform="translate(52.01 848) scale(0.014)"/>
+      <use href="#dn2079ce46g1d44a" transform="translate(59.22 848) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(72 850.94) scale(0.011)"/>
+    </g>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="S_{d} = \sum_{h} Z_{h}\,M_{h,d}">
+      <title>S_{d} = \sum_{h} Z_{h}\,M_{h,d}</title>
+      <use href="#dn2079ce46g1d446" transform="translate(0 874) scale(0.014)"/>
+      <use href="#dn2079ce46g1d451" transform="translate(7.48 876.94) scale(0.011)"/>
+      <use href="#dn2079ce46g3d" transform="translate(18.04 874) scale(0.014)"/>
+      <use href="#dn2079ce46g2211" transform="translate(32.01 874) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(45.11 879.23) scale(0.011)"/>
+      <use href="#dn2079ce46g1d44d" transform="translate(54.27 874) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(62.75 876.94) scale(0.011)"/>
+      <use href="#dn2079ce46g1d440" transform="translate(71.9 874) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(84.07 876.94) scale(0.011)"/>
+      <use href="#dn2079ce46g2c" transform="translate(90.33 876.94) scale(0.011)"/>
+      <use href="#dn2079ce46g1d451" transform="translate(93.02 876.94) scale(0.011)"/>
+    </g>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="N_{d} = \sum_{h} W_{h}\,M_{h,d}">
+      <title>N_{d} = \sum_{h} W_{h}\,M_{h,d}</title>
+      <use href="#dn2079ce46g1d441" transform="translate(0 900) scale(0.014)"/>
+      <use href="#dn2079ce46g1d451" transform="translate(10 902.94) scale(0.011)"/>
+      <use href="#dn2079ce46g3d" transform="translate(20.56 900) scale(0.014)"/>
+      <use href="#dn2079ce46g2211" transform="translate(34.53 900) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(47.63 905.23) scale(0.011)"/>
+      <use href="#dn2079ce46g1d44a" transform="translate(56.79 900) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(69.57 902.94) scale(0.011)"/>
+      <use href="#dn2079ce46g1d440" transform="translate(78.72 900) scale(0.014)"/>
+      <use href="#dn2079ce46g210e" transform="translate(90.89 902.94) scale(0.011)"/>
+      <use href="#dn2079ce46g2c" transform="translate(97.15 902.94) scale(0.011)"/>
+      <use href="#dn2079ce46g1d451" transform="translate(99.84 902.94) scale(0.011)"/>
+    </g>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="Y_{d} = S_{d} \, / \, N_{d}">
+      <title>Y_{d} = S_{d} \, / \, N_{d}</title>
+      <use href="#dn2079ce46g1d44c" transform="translate(0 926) scale(0.014)"/>
+      <use href="#dn2079ce46g1d451" transform="translate(8.5 928.94) scale(0.011)"/>
+      <use href="#dn2079ce46g3d" transform="translate(19.06 926) scale(0.014)"/>
+      <use href="#dn2079ce46g1d446" transform="translate(33.03 926) scale(0.014)"/>
+      <use href="#dn2079ce46g1d451" transform="translate(40.51 928.94) scale(0.011)"/>
+      <use href="#dn2079ce46g2f" transform="translate(49.52 926) scale(0.014)"/>
+      <use href="#dn2079ce46g1d441" transform="translate(57.25 926) scale(0.014)"/>
+      <use href="#dn2079ce46g1d451" transform="translate(67.25 928.94) scale(0.011)"/>
+    </g>
+    <g class="dn-code">
+      <title>code, not run by okasa</title>
+      <text x="0" y="953" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">Y = (X * W) @ M / (W @ M)</text>
+      <text x="181.55" y="953" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">code, not run by okasa</text>
+    </g>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="1098" x2="578.43" y2="1098" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="1118" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D">Illustrative values.</text>
+    <text x="32" y="1132.85" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">okasa checked every value of its 4 results and 3 invariants on these values.</text>
+    <text x="32" y="1147.7" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Bold outline: the cell explained. Thin dark outline: the cells it comes from.</text>
+    <text x="32" y="1162.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Shade repeats each value: darker is larger. Arrays of one quantity share a scale.</text>
+  </g>
+</svg>

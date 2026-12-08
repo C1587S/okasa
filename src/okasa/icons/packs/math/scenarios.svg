@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>scenarios (RCP, SSP, IAM)</title>
+  <path d="M8.25,2.25Q6.75,2.25 6.75,3.75V9.75Q6.75,11.25 5.25,11.25Q6.75,11.25 6.75,12.75V18.75Q6.75,20.25 8.25,20.25"/>
+  <line x1="9.75" y1="5.25" x2="21.75" y2="5.25"/>
+  <line x1="9.75" y1="11.25" x2="18.75" y2="11.25"/>
+  <line x1="9.75" y1="17.25" x2="20.25" y2="17.25"/>
+</svg>

@@ -1,0 +1,70 @@
+site_name: Okasa
+site_description: Draw scientific computation as SVG figures.
+site_url: https://c1587s.github.io/okasa
+repo_url: https://github.com/C1587S/okasa
+repo_name: C1587S/okasa
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+exclude_docs: |
+  tutorial/scratch/parts/
+  tutorial/result.zarr
+  tutorial/data/README.md
+  tutorial/__pycache__/
+hooks:
+  - scripts/docs_hooks.py
+theme:
+  name: material
+  logo: assets/brand/mark-small-gold.svg
+  favicon: assets/brand/favicon.svg
+  font: false
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - footnotes
+extra_css:
+  - stylesheets/brand.css
+nav:
+  - Home: index.md
+  - Tutorial:
+      - Tutorial: tutorial/index.md
+      - "1. Monthly means of three cities": tutorial/1-monthly-means.md
+      - "2. Weighted mean of ten towns": tutorial/2-weighted-mean.md
+      - "3. Order of two steps": tutorial/3-order.md
+      - "4. Stations left out of a join": tutorial/4-stations-left-out.md
+      - "5. Monthly means on Slurm": tutorial/5-slurm.md
+      - "6. Source of a file": tutorial/6-source-of-a-file.md
+      - "7. Steps that nobody described": tutorial/7-steps-nobody-described.md
+  - Examples:
+      - Grid to regions: examples/grid-regions.md
+      - Household survey: examples/household-survey.md
+      - Hospital admissions: examples/hospital-admissions.md
+  - Gallery: gallery/index.md
+  - Reference:
+      - CLI: reference/cli.md
+      - Spec format: reference/spec.md
+      - Plan format: reference/plan-format.md
+      - Python API: python.md
+      - Layouts: layouts.md
+      - Themes: themes.md
+      - Schema style: schema-style.md
+      - Vocabulary: vocabulary.md
+      - Export: export.md
+      - Viewer: viewer.md
+      - Worked examples: worked-examples.md
+      - Text view and stamps: text-view-and-stamps.md
+      - Files a run needs: needs.md
+      - Slurm records: slurm-records.md
+      - Math notation: notation.md
+      - Icon packs: icons.md
+      - Journal figures: journal-figures.md
+      - Stability: reference/stability.md
+  - Adapters: adapters.md
+  - Extend:
+      - Write a layout: write-a-layout.md
+      - Write an adapter: write-an-adapter.md
+      - Write a node type: write-a-node-type.md
+      - Use your own icons: own-icons.md
+  - Install: install.md
+  - Cluster: cluster.md

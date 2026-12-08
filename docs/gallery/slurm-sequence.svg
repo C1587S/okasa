@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="631.25" viewBox="0 0 700 631.25" role="img" aria-labelledby="dnb762579a-title dnb762579a-desc">
+  <title id="dnb762579a-title">Monthly mean temperature, one Slurm task per month</title>
+  <desc id="dnb762579a-desc">Sequence diagram of Monthly mean temperature, one Slurm task per month: 3 jobs with records, 9 messages in the order of the recorded times, synthetic. Spacing is order, not duration.</desc>
+  <rect width="700" height="631.25" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="20" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Monthly mean temperature, one Slurm task per month</text>
+    <rect x="20" y="50" width="284.41" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="27" y="65" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · synthetic run records, no data files</text>
+  </g>
+  <g class="dn-reading">
+    <text x="20" y="86" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Rows follow the recorded times. Spacing is order, not duration. Records of 2026-01-12, from a sacct file. Times in cluster local</text>
+    <text x="20" y="100.85" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">time, as recorded. The records state no zone.</text>
+  </g>
+  <g class="dn-lifelines">
+    <line x1="160" y1="163.7" x2="160" y2="536.7" stroke="#7C8894" stroke-width="0.75"/>
+    <line x1="322.31" y1="176.7" x2="322.31" y2="536.7" stroke="#7C8894" stroke-width="0.75"/>
+    <line x1="484.62" y1="176.7" x2="484.62" y2="536.7" stroke="#7C8894" stroke-width="0.75"/>
+    <line x1="646.93" y1="163.7" x2="646.93" y2="536.7" stroke="#7C8894" stroke-width="0.75"/>
+  </g>
+  <g class="dn-bars">
+    <rect x="318.31" y="240.7" width="8" height="51" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <rect x="480.62" y="361.7" width="8" height="64" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <rect x="642.93" y="476.7" width="8" height="32" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+  </g>
+  <g class="dn-messages">
+    <circle cx="32" cy="208.7" r="3" fill="#1F2D3D"/>
+    <line x1="35" y1="208.7" x2="154.4" y2="208.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="160,208.7 153,205.76 153,211.64" fill="#1F2D3D"/>
+    <line x1="160" y1="240.7" x2="312.71" y2="240.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="318.31,240.7 311.31,237.76 311.31,243.64" fill="#1F2D3D"/>
+    <line x1="318.31" y1="291.7" x2="165.6" y2="291.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="160,291.7 167,294.64 167,288.76" fill="#1F2D3D"/>
+    <circle cx="32" cy="329.7" r="3" fill="#1F2D3D"/>
+    <line x1="35" y1="329.7" x2="154.4" y2="329.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="160,329.7 153,326.76 153,332.64" fill="#1F2D3D"/>
+    <line x1="160" y1="361.7" x2="475.02" y2="361.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="480.62,361.7 473.62,358.76 473.62,364.64" fill="#1F2D3D"/>
+    <circle cx="32" cy="393.7" r="3" fill="#1F2D3D"/>
+    <line x1="35" y1="393.7" x2="154.4" y2="393.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="160,393.7 153,390.76 153,396.64" fill="#1F2D3D"/>
+    <line x1="480.62" y1="425.7" x2="165.6" y2="425.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="160,425.7 167,428.64 167,422.76" fill="#1F2D3D"/>
+    <line x1="160" y1="476.7" x2="637.33" y2="476.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="642.93,476.7 635.93,473.76 635.93,479.64" fill="#1F2D3D"/>
+    <line x1="642.93" y1="508.7" x2="165.6" y2="508.7" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="160,508.7 167,511.64 167,505.76" fill="#1F2D3D"/>
+  </g>
+  <g class="dn-message-labels">
+    <text x="29" y="203.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">submit month</text>
+    <text x="166" y="235.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">start</text>
+    <text x="166" y="286.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">last end</text>
+    <text x="29" y="311.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">submit month ·</text>
+    <text x="29" y="324.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">retry</text>
+    <text x="328.31" y="356.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">start</text>
+    <text x="29" y="388.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">submit combine</text>
+    <text x="328.31" y="420.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">end · completed</text>
+    <text x="490.62" y="445.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">start · afterany on</text>
+    <text x="490.62" y="458.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">month: 7601001,</text>
+    <text x="490.62" y="471.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">7601013</text>
+    <text x="490.62" y="503.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">end · completed</text>
+  </g>
+  <g class="dn-head">
+    <title>Slurm</title>
+    <rect x="92.4" y="119.7" width="135.2" height="44" rx="6" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="160" y="139.7" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">Slurm</text>
+    <text x="160" y="153.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">partition demo-cpu</text>
+  </g>
+  <g class="dn-node" data-node="monthly_mean">
+    <title>month</title>
+    <rect x="281.2" y="119.7" width="82.22" height="57" rx="6" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="322.31" y="139.7" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">month</text>
+    <text x="322.31" y="153.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">7601001</text>
+    <text x="322.31" y="166.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">array 1-12</text>
+  </g>
+  <g class="dn-node" data-node="monthly_mean">
+    <title>month · retry</title>
+    <rect x="440.2" y="119.7" width="88.83" height="57" rx="6" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="484.62" y="139.7" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">month · retry</text>
+    <text x="484.62" y="153.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">7601013</text>
+    <text x="484.62" y="166.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">array 7</text>
+  </g>
+  <g class="dn-node" data-node="combine">
+    <title>combine</title>
+    <rect x="613.85" y="119.7" width="66.15" height="44" rx="6" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="646.93" y="139.7" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">combine</text>
+    <text x="646.93" y="153.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">7601014</text>
+  </g>
+  <g class="dn-array-states">
+    <text x="334.31" y="244.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">12 tasks recorded</text>
+    <text x="348.31" y="257.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">11 completed</text>
+    <rect x="334.31" y="261.7" width="10" height="10" rx="1.5" fill="#980028"/>
+    <line x1="337.06" y1="264.45" x2="341.56" y2="268.95" stroke="#FFFFFF" stroke-width="1.6"/>
+    <line x1="337.06" y1="268.95" x2="341.56" y2="264.45" stroke="#FFFFFF" stroke-width="1.6"/>
+    <text x="348.31" y="270.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1 failed, task 7</text>
+    <text x="496.62" y="365.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">retry of task 7</text>
+    <text x="496.62" y="378.7" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1 completed</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="20" y1="552.7" x2="680" y2="552.7" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="20" y="572.7" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+    <text x="20" y="587.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">The run records are synthetic.</text>
+    <text x="20" y="602.4" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">State names and dependency rules: Slurm 26.11, squeue, sacct, sbatch and job_array pages, read 2026-12-05.</text>
+  </g>
+</svg>

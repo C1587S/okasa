@@ -1,0 +1,1792 @@
+{
+ "payload_version": "0.2",
+ "generator": "okasa",
+ "kind": "flow",
+ "id": "slurm_followup",
+ "title": "Storm surge array and its annotate job · synthetic",
+ "subtitle": "A job array of four made-up storms, and a follow-up job that annotates the plan when every task has ended. All jobs, resources and paths are synthetic.",
+ "mode": "concept",
+ "schematic": true,
+ "caveats": [
+  "Synthetic example. Jobs, resources, paths and run records are made up.",
+  "afterany starts the follow-up job once every task of the array has ended, however each task ended."
+ ],
+ "badges": [
+  {
+   "text": "synthetic run records",
+   "tone": "warn",
+   "title": "examples/slurm_followup/runs.py (fixed values, not sacct)"
+  }
+ ],
+ "figure": null,
+ "figure_layout": null,
+ "dims": [
+  {
+   "name": "storm",
+   "size": 4,
+   "role": "ensemble",
+   "shade": 0,
+   "label": "synthetic storm",
+   "symbol": null,
+   "origin": "flow",
+   "chunks": null
+  },
+  {
+   "name": "time",
+   "size": null,
+   "role": "time",
+   "shade": 0,
+   "label": null,
+   "symbol": "t",
+   "origin": "unknown",
+   "chunks": null
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tracks",
+   "kind": "data",
+   "type": "storage",
+   "label": "Synthetic storm tracks",
+   "short": "Storm tracks",
+   "description": null,
+   "shape": "cylinder",
+   "glyph": {
+    "name": "track",
+    "light": "0320c13f8c31",
+    "dark": "7b599e418dee",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [
+    {
+     "key": "Path",
+     "value": "/project/surge/tracks",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [
+    {
+     "text": "project",
+     "tone": "neutral",
+     "title": "Tier"
+    }
+   ],
+   "dims": [
+    {
+     "name": "storm",
+     "size": 4,
+     "role": "ensemble",
+     "shade": 0,
+     "label": "synthetic storm",
+     "symbol": null,
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 0,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "tracks",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Synthetic storm tracks",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "storm",
+       "size": 4,
+       "role": "ensemble",
+       "shade": 0,
+       "label": "synthetic storm",
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      },
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "storage",
+     "title": "Storage",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "Tier",
+       "value": "project",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Path",
+       "value": "/project/surge/tracks",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "notes",
+     "title": "Notes",
+     "kind": "text",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "Made up. One track file for each storm.",
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "surge",
+   "kind": "op",
+   "type": "array",
+   "label": "Run the surge model",
+   "short": "Surge model",
+   "description": null,
+   "shape": "stack",
+   "glyph": {
+    "name": "op",
+    "light": "48962a5ab388",
+    "dark": "687a3656ecc4",
+    "width": 34.0,
+    "height": 34.0
+   },
+   "block": null,
+   "symbol": "∂t",
+   "face": [
+    {
+     "key": "op",
+     "value": "one storm for each array task",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    },
+    {
+     "key": "Over",
+     "value": "storm",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [
+    {
+     "text": "array 0-3 %2",
+     "tone": "neutral",
+     "title": "job array"
+    },
+    {
+     "text": "8 cpu · 16G · 04:00:00",
+     "tone": "neutral",
+     "title": "resources per task"
+    },
+    {
+     "text": "3 of 4 completed",
+     "tone": "neutral",
+     "title": "from the run records"
+    },
+    {
+     "text": "1 of 4 failed",
+     "tone": "fail",
+     "title": "from the run records"
+    }
+   ],
+   "dims": [
+    {
+     "name": "storm",
+     "size": 4,
+     "role": "ensemble",
+     "shade": 0,
+     "label": "synthetic storm",
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    },
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "storm",
+     "size": 4,
+     "role": "ensemble",
+     "shade": 0,
+     "label": "synthetic storm",
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    },
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 1,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "surge",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Run the surge model",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "op",
+       "value": "one storm for each array task",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "storm",
+       "size": 4,
+       "role": "ensemble",
+       "shade": 0,
+       "label": "synthetic storm",
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      },
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "attributes",
+     "title": "Attributes",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "source",
+       "value": "https://slurm.schedmd.com/job_array.html",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "execution",
+     "title": "Execution",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "Engine",
+       "value": "slurm",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Job name",
+       "value": "surge",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Array",
+       "value": "0-3%2",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Array tasks",
+       "value": "4",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Over",
+       "value": "storm",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "CPUs per task",
+       "value": "8",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Memory",
+       "value": "16G",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Time limit",
+       "value": "04:00:00",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Working directory",
+       "value": "scratch",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "Command",
+       "value": "sh surge.sh",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "runs",
+     "title": "Runs",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "records",
+       "value": "4",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "states",
+       "value": "COMPLETED 3, FAILED 1",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "median elapsed",
+       "value": "30 min 46 s",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "longest elapsed",
+       "value": "39 min 30 s",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": null,
+       "value": "Synthetic run records",
+       "mono": false,
+       "copyable": false,
+       "tone": "warn"
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "series",
+   "kind": "data",
+   "type": "storage",
+   "label": "Gauge series",
+   "short": null,
+   "description": null,
+   "shape": "cylinder",
+   "glyph": {
+    "name": "gauge",
+    "light": "80dd0e9b55e4",
+    "dark": "955b39941045",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [
+    {
+     "key": "Path",
+     "value": "$SCRATCH/surge/storm_N/_output",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [
+    {
+     "text": "scratch",
+     "tone": "neutral",
+     "title": "Tier"
+    }
+   ],
+   "dims": [
+    {
+     "name": "storm",
+     "size": 4,
+     "role": "ensemble",
+     "shade": 0,
+     "label": "synthetic storm",
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    },
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 2,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "series",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Gauge series",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "storm",
+       "size": 4,
+       "role": "ensemble",
+       "shade": 0,
+       "label": "synthetic storm",
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      },
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "storage",
+     "title": "Storage",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "Tier",
+       "value": "scratch",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Path",
+       "value": "$SCRATCH/surge/storm_N/_output",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "annotate",
+   "kind": "op",
+   "type": "job",
+   "label": "Annotate the plan",
+   "short": "annotate",
+   "description": null,
+   "shape": "folder",
+   "glyph": {
+    "name": "op",
+    "light": "6e986ddd693c",
+    "dark": "e18e3bad2caf",
+    "width": 34.0,
+    "height": 34.0
+   },
+   "block": null,
+   "symbol": "&",
+   "face": [
+    {
+     "key": "op",
+     "value": "read the accounting records into the plan",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    },
+    {
+     "key": "dims",
+     "value": "change unknown",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [
+    {
+     "text": "1 cpu · 1G · 00:05:00",
+     "tone": "neutral",
+     "title": "resources per task"
+    },
+    {
+     "text": "completed",
+     "tone": "ok",
+     "title": "from the run records"
+    }
+   ],
+   "dims": null,
+   "input_dims": [
+    {
+     "name": "storm",
+     "size": 4,
+     "role": "ensemble",
+     "shade": 0,
+     "label": "synthetic storm",
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    },
+    {
+     "name": "time",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 3,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "annotate",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Annotate the plan",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "op",
+       "value": "read the accounting records into the plan",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "attributes",
+     "title": "Attributes",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "source",
+       "value": "https://slurm.schedmd.com/sbatch.html",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "execution",
+     "title": "Execution",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "Engine",
+       "value": "slurm",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Job name",
+       "value": "annotate",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "CPUs per task",
+       "value": "1",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Memory",
+       "value": "1G",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Time limit",
+       "value": "00:05:00",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Working directory",
+       "value": "scratch",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "Command",
+       "value": "okasa annotate plan.json --slurm auto --slurm-retries 10 --slurm-wait 30",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "Note",
+       "value": "Submitted with --dependency=afterany, so it starts after every task ended.",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "runs",
+     "title": "Runs",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "records",
+       "value": "1",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "states",
+       "value": "COMPLETED 1",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "median elapsed",
+       "value": "1 min 15 s",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "longest elapsed",
+       "value": "1 min 15 s",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": null,
+       "value": "Synthetic run records",
+       "mono": false,
+       "copyable": false,
+       "tone": "warn"
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "kind": "data",
+   "type": "storage",
+   "label": "Plan with Slurm records",
+   "short": null,
+   "description": null,
+   "shape": "cylinder",
+   "glyph": {
+    "name": "file",
+    "light": "c3bbe0b52c81",
+    "dark": "522bd2e35ac0",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [
+    {
+     "key": "Path",
+     "value": "/project/surge/plan.json",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [
+    {
+     "text": "project",
+     "tone": "neutral",
+     "title": "Tier"
+    }
+   ],
+   "dims": [],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 4,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "plan",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Plan with Slurm records",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "format",
+       "value": "json",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "storage",
+     "title": "Storage",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "Tier",
+       "value": "project",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "Path",
+       "value": "/project/surge/plan.json",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "key": "tracks->surge",
+   "source": "tracks",
+   "target": "surge",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "storm",
+    "time"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "tracks->surge",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "Synthetic storm tracks",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "Run the surge model",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "storm",
+       "size": 4,
+       "role": "ensemble",
+       "shade": 0,
+       "label": "synthetic storm",
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      },
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "surge->series",
+   "source": "surge",
+   "target": "series",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "storm",
+    "time"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "surge->series",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "Run the surge model",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "Gauge series",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "storm",
+       "size": 4,
+       "role": "ensemble",
+       "shade": 0,
+       "label": "synthetic storm",
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      },
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "series->annotate",
+   "source": "series",
+   "target": "annotate",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "storm",
+    "time"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "series->annotate",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "Gauge series",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "Annotate the plan",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "storm",
+       "size": 4,
+       "role": "ensemble",
+       "shade": 0,
+       "label": "synthetic storm",
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      },
+      {
+       "name": "time",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "unknown",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "annotate->plan",
+   "source": "annotate",
+   "target": "plan",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "annotate->plan",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "Annotate the plan",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "Plan with Slurm records",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "surge->annotate",
+   "source": "surge",
+   "target": "annotate",
+   "kind": "control",
+   "port": null,
+   "label": "afterany",
+   "dims": [],
+   "dependency": "afterany",
+   "line": "dashed",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "surge->annotate",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "control",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "dependency",
+       "value": "afterany",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "Run the surge model",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "Annotate the plan",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  }
+ ],
+ "groups": [],
+ "checks": [],
+ "node_types": [
+  {
+   "name": "array",
+   "label": "Job array",
+   "shape": "stack",
+   "description": "A step that runs as a job array. Given to nodes with exec.array."
+  },
+  {
+   "name": "job",
+   "label": "Job",
+   "shape": "folder",
+   "description": "A step with a stated way to run. Given to nodes with exec and no array."
+  },
+  {
+   "name": "storage",
+   "label": "Stored data",
+   "shape": "cylinder",
+   "description": "Data with a storage tier. Given to data nodes with storage."
+  }
+ ],
+ "sections": [
+  {
+   "id": "provenance",
+   "title": "Provenance",
+   "kind": "rows",
+   "rows": [
+    {
+     "key": "url",
+     "value": "https://slurm.schedmd.com/job_array.html",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    },
+    {
+     "key": "note",
+     "value": "Everything is synthetic. The follow-up job follows docs/slurm-records.md. Nothing was run.",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "dims": [],
+   "changes": [],
+   "checks": [],
+   "text": null,
+   "art": null
+  },
+  {
+   "id": "notes",
+   "title": "Notes",
+   "kind": "text",
+   "rows": [],
+   "dims": [],
+   "changes": [],
+   "checks": [],
+   "text": "Slurm options: slurm.schedmd.com/sbatch.html and job_array.html.",
+   "art": null
+  },
+  {
+   "id": "notation",
+   "title": "Notation",
+   "kind": "code",
+   "rows": [],
+   "dims": [],
+   "changes": [],
+   "checks": [],
+   "text": "sbatch --array=0-3%2 --cpus-per-task=8 --mem=16G --time=04:00:00 surge.sh\nsbatch --dependency=afterany:<surge> annotate.sbatch",
+   "art": null
+  }
+ ],
+ "assets": {
+  "0320c13f8c31": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"track\" transform=\"translate(3 3)\"><rect x=\"0.5\" y=\"0.5\" width=\"55\" height=\"41\" rx=\"2\" fill=\"none\" stroke=\"#55636F\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><polygon points=\"33.44,4 38.88,14.2 43.41,19.64 46.13,28.48 50.67,34.6 50.67,4\" fill=\"#EEF0F2\"/><path d=\"M33.44,4.00 C34.35,5.70 37.22,11.59 38.88,14.20 C40.54,16.81 42.20,17.26 43.41,19.64 C44.62,22.02 44.92,25.99 46.13,28.48 C47.34,30.97 49.91,33.58 50.67,34.60\" fill=\"none\" stroke=\"#7C8894\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7.15,34.60 C8.96,34.03 14.70,32.79 18.03,31.20 C21.35,29.61 24.68,27.23 27.09,25.08 C29.51,22.93 31.02,20.55 32.53,18.28 C34.04,16.01 35.56,12.61 36.16,11.48\" fill=\"none\" stroke=\"#1F2D3D\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"36.16\" y1=\"11.48\" x2=\"36.78\" y2=\"9.52\" stroke=\"#1F2D3D\" stroke-width=\"1.25\"/><polygon points=\"37.97,5.7 34.82,9.43 38.43,10.56\" fill=\"#1F2D3D\"/><circle cx=\"7.15\" cy=\"34.6\" r=\"1.4\" fill=\"#1F2D3D\"/><circle cx=\"18.03\" cy=\"31.2\" r=\"1.4\" fill=\"#1F2D3D\"/><circle cx=\"27.09\" cy=\"25.08\" r=\"1.4\" fill=\"#1F2D3D\"/><circle cx=\"32.53\" cy=\"18.28\" r=\"3.5\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><circle cx=\"32.53\" cy=\"18.28\" r=\"1.4\" fill=\"#1F2D3D\"/></g></svg>",
+  "48962a5ab388": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\" width=\"34\" height=\"34\"><rect x=\"3\" y=\"3\" width=\"28\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><text x=\"17\" y=\"21.62\" font-size=\"14\" font-family=\"'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif\" fill=\"#1F2D3D\" text-anchor=\"middle\" font-style=\"italic\">∂t</text></svg>",
+  "522bd2e35ac0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"file\" transform=\"translate(3 3)\"><polygon points=\"12.4,1 35.49,1 43.6,9.11 43.6,41 12.4,41\" fill=\"#16242F\" stroke=\"#8FA0B0\" stroke-width=\"1\" stroke-linejoin=\"round\"/><polygon points=\"35.49,1 35.49,9.11 43.6,9.11\" fill=\"#1B2A36\" stroke=\"#8FA0B0\" stroke-width=\"1\" stroke-linejoin=\"round\"/><line x1=\"16.4\" y1=\"14.11\" x2=\"39.6\" y2=\"14.11\" stroke=\"#33475A\" stroke-width=\"1.5\"/><line x1=\"16.4\" y1=\"19.11\" x2=\"33.6\" y2=\"19.11\" stroke=\"#33475A\" stroke-width=\"1.5\"/><line x1=\"16.4\" y1=\"24.11\" x2=\"39.6\" y2=\"24.11\" stroke=\"#33475A\" stroke-width=\"1.5\"/><line x1=\"16.4\" y1=\"29.11\" x2=\"33.6\" y2=\"29.11\" stroke=\"#33475A\" stroke-width=\"1.5\"/></g></svg>",
+  "687a3656ecc4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\" width=\"34\" height=\"34\"><rect x=\"3\" y=\"3\" width=\"28\" height=\"28\" rx=\"14\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><text x=\"17\" y=\"21.62\" font-size=\"14\" font-family=\"'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif\" fill=\"#E8EDF2\" text-anchor=\"middle\" font-style=\"italic\">∂t</text></svg>",
+  "6e986ddd693c": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\" width=\"34\" height=\"34\"><rect x=\"3\" y=\"3\" width=\"28\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><text x=\"17\" y=\"22.28\" font-size=\"16\" font-family=\"'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif\" fill=\"#1F2D3D\" text-anchor=\"middle\" font-style=\"italic\">&amp;</text></svg>",
+  "7b599e418dee": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"track\" transform=\"translate(3 3)\"><rect x=\"0.5\" y=\"0.5\" width=\"55\" height=\"41\" rx=\"2\" fill=\"none\" stroke=\"#8D9BA8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><polygon points=\"33.44,4 38.88,14.2 43.41,19.64 46.13,28.48 50.67,34.6 50.67,4\" fill=\"#1B2A36\"/><path d=\"M33.44,4.00 C34.35,5.70 37.22,11.59 38.88,14.20 C40.54,16.81 42.20,17.26 43.41,19.64 C44.62,22.02 44.92,25.99 46.13,28.48 C47.34,30.97 49.91,33.58 50.67,34.60\" fill=\"none\" stroke=\"#8FA0B0\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7.15,34.60 C8.96,34.03 14.70,32.79 18.03,31.20 C21.35,29.61 24.68,27.23 27.09,25.08 C29.51,22.93 31.02,20.55 32.53,18.28 C34.04,16.01 35.56,12.61 36.16,11.48\" fill=\"none\" stroke=\"#E8EDF2\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"36.16\" y1=\"11.48\" x2=\"36.78\" y2=\"9.52\" stroke=\"#E8EDF2\" stroke-width=\"1.25\"/><polygon points=\"37.97,5.7 34.82,9.43 38.43,10.56\" fill=\"#E8EDF2\"/><circle cx=\"7.15\" cy=\"34.6\" r=\"1.4\" fill=\"#E8EDF2\"/><circle cx=\"18.03\" cy=\"31.2\" r=\"1.4\" fill=\"#E8EDF2\"/><circle cx=\"27.09\" cy=\"25.08\" r=\"1.4\" fill=\"#E8EDF2\"/><circle cx=\"32.53\" cy=\"18.28\" r=\"3.5\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><circle cx=\"32.53\" cy=\"18.28\" r=\"1.4\" fill=\"#E8EDF2\"/></g></svg>",
+  "80dd0e9b55e4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"gauge\" transform=\"translate(3 3)\"><rect x=\"0.5\" y=\"0.5\" width=\"55\" height=\"41\" rx=\"2\" fill=\"none\" stroke=\"#55636F\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><polygon points=\"5.33,34.6 6.84,34.6 8.36,34.6 9.87,34.6 11.38,34.6 12.89,34.6 14.4,34.6 15.91,34.6 17.42,34.6 18.93,34.6 20.44,34.6 21.96,34.55 23.47,34.14 24.98,33.39 26.49,32.35 28,31.07 29.51,29.63 31.02,28.06 32.53,26.44 34.04,24.82 35.56,23.25 37.07,21.81 38.58,20.53 40.09,19.49 41.6,18.74 43.11,18.33 44.62,18.28 46.13,18.28 47.64,18.28 49.16,18.28 50.67,18.28 50.67,38 5.33,38\" fill=\"#EEF0F2\"/><path d=\"M5.33,34.60 L6.84,34.60 L8.36,34.60 L9.87,34.60 L11.38,34.60 L12.89,34.60 L14.40,34.60 L15.91,34.60 L17.42,34.60 L18.93,34.60 L20.44,34.60 L21.96,34.55 L23.47,34.14 L24.98,33.39 L26.49,32.35 L28.00,31.07 L29.51,29.63 L31.02,28.06 L32.53,26.44 L34.04,24.82 L35.56,23.25 L37.07,21.81 L38.58,20.53 L40.09,19.49 L41.60,18.74 L43.11,18.33 L44.62,18.28 L46.13,18.28 L47.64,18.28 L49.16,18.28 L50.67,18.28\" fill=\"none\" stroke=\"#7C8894\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"5.33\" y1=\"21\" x2=\"38.2\" y2=\"21\" stroke=\"#7C8894\" stroke-width=\"1.25\" stroke-linecap=\"butt\"/><rect x=\"25.28\" y=\"5\" width=\"5\" height=\"26.27\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><line x1=\"25.28\" y1=\"8.28\" x2=\"27.28\" y2=\"8.28\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"11.57\" x2=\"28.78\" y2=\"11.57\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"14.85\" x2=\"27.28\" y2=\"14.85\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"18.14\" x2=\"28.78\" y2=\"18.14\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"21.42\" x2=\"27.28\" y2=\"21.42\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"24.7\" x2=\"28.78\" y2=\"24.7\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"27.99\" x2=\"27.28\" y2=\"27.99\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><polygon points=\"23.78,21 19.5,17.94 19.5,24.06\" fill=\"#1F2D3D\"/><path d=\"M33.28,9.44 L34.19,10.64 L35.09,11.14 L36.00,10.64 L36.91,9.44 L37.81,8.24 L38.72,7.74 L39.63,8.24 L40.53,9.44 L41.44,10.64 L42.35,11.14 L43.25,10.64 L44.16,9.44\" fill=\"none\" stroke=\"#1F2D3D\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44.16\" cy=\"9.44\" r=\"1.5\" fill=\"#1F2D3D\"/></g></svg>",
+  "955b39941045": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"gauge\" transform=\"translate(3 3)\"><rect x=\"0.5\" y=\"0.5\" width=\"55\" height=\"41\" rx=\"2\" fill=\"none\" stroke=\"#8D9BA8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><polygon points=\"5.33,34.6 6.84,34.6 8.36,34.6 9.87,34.6 11.38,34.6 12.89,34.6 14.4,34.6 15.91,34.6 17.42,34.6 18.93,34.6 20.44,34.6 21.96,34.55 23.47,34.14 24.98,33.39 26.49,32.35 28,31.07 29.51,29.63 31.02,28.06 32.53,26.44 34.04,24.82 35.56,23.25 37.07,21.81 38.58,20.53 40.09,19.49 41.6,18.74 43.11,18.33 44.62,18.28 46.13,18.28 47.64,18.28 49.16,18.28 50.67,18.28 50.67,38 5.33,38\" fill=\"#1B2A36\"/><path d=\"M5.33,34.60 L6.84,34.60 L8.36,34.60 L9.87,34.60 L11.38,34.60 L12.89,34.60 L14.40,34.60 L15.91,34.60 L17.42,34.60 L18.93,34.60 L20.44,34.60 L21.96,34.55 L23.47,34.14 L24.98,33.39 L26.49,32.35 L28.00,31.07 L29.51,29.63 L31.02,28.06 L32.53,26.44 L34.04,24.82 L35.56,23.25 L37.07,21.81 L38.58,20.53 L40.09,19.49 L41.60,18.74 L43.11,18.33 L44.62,18.28 L46.13,18.28 L47.64,18.28 L49.16,18.28 L50.67,18.28\" fill=\"none\" stroke=\"#8FA0B0\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"5.33\" y1=\"21\" x2=\"38.2\" y2=\"21\" stroke=\"#8FA0B0\" stroke-width=\"1.25\" stroke-linecap=\"butt\"/><rect x=\"25.28\" y=\"5\" width=\"5\" height=\"26.27\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><line x1=\"25.28\" y1=\"8.28\" x2=\"27.28\" y2=\"8.28\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"11.57\" x2=\"28.78\" y2=\"11.57\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"14.85\" x2=\"27.28\" y2=\"14.85\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"18.14\" x2=\"28.78\" y2=\"18.14\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"21.42\" x2=\"27.28\" y2=\"21.42\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"24.7\" x2=\"28.78\" y2=\"24.7\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"25.28\" y1=\"27.99\" x2=\"27.28\" y2=\"27.99\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><polygon points=\"23.78,21 19.5,17.94 19.5,24.06\" fill=\"#E8EDF2\"/><path d=\"M33.28,9.44 L34.19,10.64 L35.09,11.14 L36.00,10.64 L36.91,9.44 L37.81,8.24 L38.72,7.74 L39.63,8.24 L40.53,9.44 L41.44,10.64 L42.35,11.14 L43.25,10.64 L44.16,9.44\" fill=\"none\" stroke=\"#E8EDF2\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44.16\" cy=\"9.44\" r=\"1.5\" fill=\"#E8EDF2\"/></g></svg>",
+  "c3bbe0b52c81": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"file\" transform=\"translate(3 3)\"><polygon points=\"12.4,1 35.49,1 43.6,9.11 43.6,41 12.4,41\" fill=\"#FFFFFF\" stroke=\"#7C8894\" stroke-width=\"1\" stroke-linejoin=\"round\"/><polygon points=\"35.49,1 35.49,9.11 43.6,9.11\" fill=\"#EEF0F2\" stroke=\"#7C8894\" stroke-width=\"1\" stroke-linejoin=\"round\"/><line x1=\"16.4\" y1=\"14.11\" x2=\"39.6\" y2=\"14.11\" stroke=\"#C9D2DB\" stroke-width=\"1.5\"/><line x1=\"16.4\" y1=\"19.11\" x2=\"33.6\" y2=\"19.11\" stroke=\"#C9D2DB\" stroke-width=\"1.5\"/><line x1=\"16.4\" y1=\"24.11\" x2=\"39.6\" y2=\"24.11\" stroke=\"#C9D2DB\" stroke-width=\"1.5\"/><line x1=\"16.4\" y1=\"29.11\" x2=\"33.6\" y2=\"29.11\" stroke=\"#C9D2DB\" stroke-width=\"1.5\"/></g></svg>",
+  "e18e3bad2caf": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\" width=\"34\" height=\"34\"><rect x=\"3\" y=\"3\" width=\"28\" height=\"28\" rx=\"14\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><text x=\"17\" y=\"22.28\" font-size=\"16\" font-family=\"'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif\" fill=\"#E8EDF2\" text-anchor=\"middle\" font-style=\"italic\">&amp;</text></svg>"
+ },
+ "themes": {
+  "light": {
+   "colors": {
+    "canvas": "#F7F5F0",
+    "card": "#FFFFFF",
+    "ink": "#1F2D3D",
+    "muted": "#55636F",
+    "hair": "#D3D8DE",
+    "faint": "#EEF0F2",
+    "grid": "#C9D2DB",
+    "edge": "#7C8894",
+    "select": "#1F2D3D",
+    "code_bg": "#1F2D3D",
+    "code_ink": "#FFFFFF",
+    "chip_ink": "#FFFFFF",
+    "track": "#7B3FF2"
+   },
+   "status": {
+    "ok": "#008030",
+    "warn": "#D47448",
+    "fail": "#980028",
+    "unknown": "#55636F"
+   },
+   "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "serif": "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif",
+    "mono": "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+   },
+   "roles": {
+    "spatial": {
+     "color": "#027992",
+     "shades": [
+      "#027992",
+      "#4E95AB",
+      "#8AB8C8"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#033952",
+     "shades": [
+      "#033952",
+      "#33546B",
+      "#607586"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#403C3A",
+     "shades": [
+      "#403C3A",
+      "#5C5856",
+      "#7D7B79"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#9A6100",
+     "shades": [
+      "#9A6100",
+      "#B8813A",
+      "#D6A976"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#3B227E",
+     "shades": [
+      "#3B227E",
+      "#5C4192",
+      "#7E68A3"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#AF307E",
+     "shades": [
+      "#AF307E",
+      "#C75D99",
+      "#DC90B8"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#336535",
+     "shades": [
+      "#336535",
+      "#588257",
+      "#86A484"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#8B2B04",
+     "shades": [
+      "#8B2B04",
+      "#A7502D",
+      "#C07B61"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#707062",
+     "shades": [
+      "#707062",
+      "#8D8D81",
+      "#B2B2A9"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  },
+  "dark": {
+   "colors": {
+    "canvas": "#0F1A24",
+    "card": "#16242F",
+    "ink": "#E8EDF2",
+    "muted": "#8D9BA8",
+    "hair": "#2C3E4D",
+    "faint": "#1B2A36",
+    "grid": "#33475A",
+    "edge": "#8FA0B0",
+    "select": "#FFFFFF",
+    "code_bg": "#E8EDF2",
+    "code_ink": "#0F1A24",
+    "chip_ink": "#0F1A24",
+    "track": "#B57CFF"
+   },
+   "status": {
+    "ok": "#407A2A",
+    "warn": "#ECC81C",
+    "fail": "#FC7478",
+    "unknown": "#8D9BA8"
+   },
+   "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "serif": "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif",
+    "mono": "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+   },
+   "roles": {
+    "spatial": {
+     "color": "#17A6BB",
+     "shades": [
+      "#17A6BB",
+      "#0F8495",
+      "#1C5E69"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#98C3FE",
+     "shades": [
+      "#98C3FE",
+      "#7FA2D3",
+      "#677D9E"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#C8C0C4",
+     "shades": [
+      "#C8C0C4",
+      "#A6A0A3",
+      "#807C7E"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#B68954",
+     "shades": [
+      "#B68954",
+      "#906C41",
+      "#654C30"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#FFD5FF",
+     "shades": [
+      "#FFD5FF",
+      "#D8B6D8",
+      "#AB94AB"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#DD5BA4",
+     "shades": [
+      "#DD5BA4",
+      "#AF4581",
+      "#773258"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#98BB86",
+     "shades": [
+      "#98BB86",
+      "#7D996E",
+      "#607356"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#E59044",
+     "shades": [
+      "#E59044",
+      "#BA7436",
+      "#86572E"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#98887B",
+     "shades": [
+      "#98887B",
+      "#776A60",
+      "#524942"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  }
+ },
+ "options": {
+  "direction": "LR",
+  "face_style": "card",
+  "theme": "light",
+  "minimap": true,
+  "inspector": true
+ },
+ "state": {
+  "collapsed": null,
+  "selected": null,
+  "viewport": null,
+  "direction": null,
+  "face_style": null,
+  "theme": null,
+  "trace": null
+ }
+}

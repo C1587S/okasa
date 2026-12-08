@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>values along time</title>
+  <line x1="2.25" y1="20.25" x2="21.75" y2="20.25"/>
+  <polyline points="3.75,14.25 8.25,8.25 12.75,12.75 18.75,5.25"/>
+  <circle cx="3.75" cy="14.25" r="1.5" fill="currentColor"/>
+  <circle cx="8.25" cy="8.25" r="1.5" fill="currentColor"/>
+  <circle cx="12.75" cy="12.75" r="1.5" fill="currentColor"/>
+  <circle cx="18.75" cy="5.25" r="1.5" fill="currentColor"/>
+</svg>

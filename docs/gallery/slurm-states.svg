@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="460.2" viewBox="0 0 700 460.2" role="img" aria-labelledby="dn4d983107-title dn4d983107-desc">
+  <title id="dn4d983107-title">Monthly mean temperature, one Slurm task per month</title>
+  <desc id="dn4d983107-desc">State diagram of Monthly mean temperature, one Slurm task per month: PENDING 14, RUNNING 14, COMPLETED 13, FAILED 1. Each edge is supported by a record, synthetic.</desc>
+  <rect width="700" height="460.2" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="20" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Monthly mean temperature, one Slurm task per month</text>
+    <rect x="20" y="50" width="284.41" height="20" rx="3" fill="#1F2D3D"/>
+    <text x="27" y="65" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#F7F5F0" font-weight="700" letter-spacing="0.04em">CONCEPT · synthetic run records, no data files</text>
+  </g>
+  <g class="dn-reading">
+    <text x="20" y="86" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Each node counts the jobs that are not arrays and the tasks of arrays that a record places in that state. An edge is drawn only</text>
+    <text x="20" y="100.85" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">where a record supports it. Records of 2026-01-12, from a sacct file. Times in cluster local time, as recorded. The records state</text>
+    <text x="20" y="115.7" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">no zone.</text>
+  </g>
+  <g class="dn-edges">
+    <line x1="176.44" y1="199.55" x2="217.84" y2="199.55" stroke="#1F2D3D" stroke-width="1"/>
+    <polygon points="224.44,199.55 217.44,196.61 217.44,202.49" fill="#1F2D3D"/>
+    <path d="M380.88,199.55 L392.88,199.55 Q398.88,199.55 398.88,193.55 L398.88,171.05 Q398.88,165.05 404.88,165.05 L423.28,165.05" fill="none" stroke="#1F2D3D" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+    <polygon points="428.88,165.05 421.88,162.11 421.88,167.99" fill="#1F2D3D"/>
+    <path d="M380.88,199.55 L392.88,199.55 Q398.88,199.55 398.88,205.55 L398.88,228.05 Q398.88,234.05 404.88,234.05 L423.28,234.05" fill="none" stroke="#1F2D3D" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+    <polygon points="428.88,234.05 421.88,231.11 421.88,236.99" fill="#1F2D3D"/>
+  </g>
+  <g class="dn-node" data-state="PENDING">
+    <title>PENDING</title>
+    <rect x="20" y="173.05" width="156.44" height="53" rx="6" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="32" y="196.05" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" font-weight="600">PENDING</text>
+    <text x="32" y="211.05" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">14 · 1 job, 13 tasks</text>
+  </g>
+  <g class="dn-node" data-state="RUNNING">
+    <title>RUNNING</title>
+    <rect x="224.44" y="173.05" width="156.44" height="53" rx="6" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="236.44" y="196.05" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" font-weight="600">RUNNING</text>
+    <text x="236.44" y="211.05" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">14 · 1 job, 13 tasks</text>
+  </g>
+  <g class="dn-node" data-state="COMPLETED">
+    <title>COMPLETED</title>
+    <rect x="428.88" y="138.55" width="156.44" height="53" rx="6" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="440.88" y="161.55" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" font-weight="600">COMPLETED</text>
+    <text x="440.88" y="176.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">13 · 1 job, 12 tasks</text>
+  </g>
+  <g class="dn-node" data-state="FAILED">
+    <title>FAILED</title>
+    <rect x="428.88" y="207.55" width="156.44" height="53" rx="6" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="1"/>
+    <rect x="440.88" y="221.55" width="10" height="10" rx="1.5" fill="#980028"/>
+    <line x1="443.63" y1="224.3" x2="448.13" y2="228.8" stroke="#FFFFFF" stroke-width="1.6"/>
+    <line x1="443.63" y1="228.8" x2="448.13" y2="224.3" stroke="#FFFFFF" stroke-width="1.6"/>
+    <text x="454.88" y="230.55" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" font-weight="600">FAILED</text>
+    <text x="440.88" y="245.55" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D">1 · 1 task</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="20" y1="292.55" x2="585.32" y2="292.55" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="20" y="312.55" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Schematic. Shapes carry no sizes.</text>
+    <text x="20" y="327.4" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">The run records are synthetic.</text>
+    <text x="20" y="342.25" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Read 2026-01-12 from a sacct file.</text>
+    <text x="20" y="357.1" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Task 7 of month ran twice: FAILED in 7601001, COMPLETED in 7601013.</text>
+    <text x="20" y="371.95" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Slurm also passes through COMPLETING, which the records do not keep.</text>
+    <text x="20" y="386.8" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Slurm states not in these records: TIMEOUT, CANCELLED, OUT_OF_MEMORY, NODE_FAIL, PREEMPTED,</text>
+    <text x="20" y="401.65" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">BOOT_FAIL, DEADLINE, SUSPENDED, REQUEUED, RESIZING, REVOKED.</text>
+    <text x="20" y="416.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">State names and dependency rules: Slurm 26.11, squeue, sacct, sbatch and job_array pages, read</text>
+    <text x="20" y="431.35" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">2026-12-05.</text>
+  </g>
+</svg>

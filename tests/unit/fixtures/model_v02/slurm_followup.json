@@ -1,0 +1,416 @@
+{
+"checks": [],
+"dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"flow"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"edges": [
+{
+"dependency": null,
+"dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"flow"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"key": "tracks->surge",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "tracks",
+"target": "surge"
+},
+{
+"dependency": null,
+"dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"key": "surge->series",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "surge",
+"target": "series"
+},
+{
+"dependency": null,
+"dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"key": "series->annotate",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "series",
+"target": "annotate"
+},
+{
+"dependency": null,
+"dims": null,
+"key": "annotate->plan",
+"kind": "data",
+"label": null,
+"port": null,
+"source": "annotate",
+"target": "plan"
+},
+{
+"dependency": "afterany",
+"dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"key": "surge->annotate",
+"kind": "control",
+"label": null,
+"port": null,
+"source": "surge",
+"target": "annotate"
+}
+],
+"groups": [],
+"id": "slurm_followup",
+"issues": [],
+"main_path": [
+"tracks",
+"surge",
+"series",
+"annotate",
+"plan"
+],
+"mode": "concept",
+"nodes": [
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"flow"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"glyph": "track",
+"groups": [],
+"id": "tracks",
+"input_dims": null,
+"inputs": [],
+"kind": "data",
+"label": "Synthetic storm tracks",
+"outputs": [
+"surge"
+],
+"rank": 0,
+"resolved_glyph": "track",
+"short": "Storm tracks",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [
+{
+"after": [
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+"before": [
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+"into": null,
+"kind": "preserve",
+"name": "storm",
+"source": []
+},
+{
+"after": [
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+],
+"before": [
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+],
+"into": null,
+"kind": "preserve",
+"name": "time",
+"source": []
+}
+],
+"checks": [],
+"dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"glyph": "",
+"groups": [],
+"id": "surge",
+"input_dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"inputs": [
+"tracks"
+],
+"kind": "op",
+"label": "Run the surge model",
+"outputs": [
+"series",
+"annotate"
+],
+"rank": 1,
+"resolved_glyph": "",
+"short": "Surge model",
+"status": null,
+"symbol": "∂t"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"glyph": "gauge",
+"groups": [],
+"id": "series",
+"input_dims": null,
+"inputs": [
+"surge"
+],
+"kind": "data",
+"label": "Gauge series",
+"outputs": [
+"annotate"
+],
+"rank": 2,
+"resolved_glyph": "gauge",
+"short": "Gauge series",
+"status": null,
+"symbol": ""
+},
+{
+"changes": [],
+"checks": [],
+"dims": null,
+"glyph": "",
+"groups": [],
+"id": "annotate",
+"input_dims": [
+[
+"storm",
+4,
+"ensemble",
+0,
+"synthetic storm",
+null,
+"propagated"
+],
+[
+"time",
+null,
+"time",
+0,
+null,
+"t",
+"unknown"
+]
+],
+"inputs": [
+"series",
+"surge"
+],
+"kind": "op",
+"label": "Annotate the plan",
+"outputs": [
+"plan"
+],
+"rank": 3,
+"resolved_glyph": "",
+"short": "annotate",
+"status": null,
+"symbol": "&"
+},
+{
+"changes": [],
+"checks": [],
+"dims": [],
+"glyph": "file",
+"groups": [],
+"id": "plan",
+"input_dims": null,
+"inputs": [
+"annotate"
+],
+"kind": "data",
+"label": "Plan with Slurm records",
+"outputs": [],
+"rank": 4,
+"resolved_glyph": "file",
+"short": "Plan with Slurm records",
+"status": null,
+"symbol": ""
+}
+]
+}

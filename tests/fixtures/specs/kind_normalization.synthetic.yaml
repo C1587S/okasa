@@ -1,0 +1,68 @@
+# Synthetic flow, not research data. The weights declare a normalization and one
+# member of the kind group needs the other one, so the model gives one ok and one
+# warn check of kind against normalization. The layouts that draw checks
+# keep their warn line tested here, since the cil_regionalization concept spec
+# states no normalization.
+schema_version: '0.3'
+kind: flow
+id: kind_normalization_synthetic
+title: Kind against normalization (synthetic)
+subtitle: Synthetic. The weights are per_source, and the intensive member needs per_destination.
+provenance:
+  repository: example/synthetic-tool
+  commit: 0123456789abcdef0123456789abcdef01234567
+  note: Synthetic fixture. Nothing was read from a tool.
+meta: {synthetic: true}
+dimensions:
+  region: {role: spatial, label: source region, symbol: r}
+  admin: {role: target, label: target region, symbol: a}
+  year: {role: time, symbol: t}
+nodes:
+- id: values
+  label: Synthetic values per region
+  short: values
+  symbol: x
+  dims: [region, year]
+  glyph: table
+- id: weights
+  label: Synthetic weights
+  short: W
+  symbol: W
+  dims: [region, admin]
+  variables: [weight]
+  glyph: matrix
+  normalization: per_source
+- id: total
+  kind: op
+  label: weighted sum · extensive
+  short: sum · extensive
+  symbol: \sum_r
+  op: weighted sum over regions
+  transform: {contract: {region: admin}}
+  formula: y_{a,t} = \sum_r W_{r,a}\, x_{r,t}
+  needs_normalization: per_source
+- id: mean
+  kind: op
+  label: weighted mean · intensive
+  short: mean · intensive
+  symbol: \sum_r /\, \sum_r
+  op: weighted mean over regions
+  transform: {contract: {region: admin}}
+  formula: y_{a,t} = \sum_r W_{r,a}\, x_{r,t} \,/\, \sum_r W_{r,a}
+  needs_normalization: per_destination
+- id: targets
+  label: Synthetic values per target
+  short: targets
+  symbol: y
+  dims: [admin, year]
+  glyph: table
+edges:
+- {source: values, target: total, port: values}
+- {source: weights, target: total, port: weights}
+- {source: values, target: mean, port: values}
+- {source: weights, target: mean, port: weights}
+- {source: total, target: targets}
+- {source: mean, target: targets}
+groups:
+- {id: kind, kind: one_of, label: kind, sublabel: fixes the normalization the weights need · a mismatch raises, members: [total, mean]}
+main_path: [values, total, targets]

@@ -1,0 +1,89 @@
+# The concept vocabulary of okasa. Read by okasa.vocab.
+#
+# Every built-in icon pack draws every id.
+# `aliases` are other ids for the same concept. `formats` are file formats that
+# store the concept. Both are aliases in every pack.yaml.
+# `shape`, `symbol` and `notation` are left out: none is defined yet.
+# `linear` and `order_statistic` are operation properties. `linear`
+# is true when the operation commutes with a weighted sum over another axis.
+# `order_statistic` marks quantiles and ranks. Left out means not known.
+# The operations intersect, transform,
+# simulate and discount are left unknown: discounting is linear only for fixed
+# factors, and Euler factors depend on consumption.
+# The optional ids vector-lines and vector-points are not listed: no pack draws them.
+format: 1
+concepts:
+  # data types
+  raster: {kind: data, title: values on a regular grid, formats: [tif]}
+  vector: {kind: data, title: "vector geometry, polygons", aliases: [vector-polygons], formats: [shp]}
+  table: {kind: data, title: rows and columns, formats: [parquet, csv]}
+  array-store: {kind: data, title: chunked N-d array store, formats: [zarr, nc, h5]}
+  sparse-matrix: {kind: data, title: "sparse matrix, also weights"}
+  time-series: {kind: data, title: values along time, aliases: [discount-factors]}
+  ensemble: {kind: data, title: ensemble members or samples}
+  distribution: {kind: data, title: distribution or summary statistics}
+  model: {kind: data, title: fitted model or coefficients}
+  curve: {kind: data, title: curve or function}
+  config: {kind: data, title: configuration file, aliases: [constant], formats: [toml, yaml, json]}
+  manifest: {kind: data, title: manifest or provenance record}
+  script: {kind: data, title: script or code}
+  archive: {kind: data, title: archive or external service, aliases: [file-tree]}
+  document: {kind: data, title: document or figure}
+  # operation types
+  load: {kind: operation, title: load or fetch, linear: true}
+  select: {kind: operation, title: select or subset, linear: true}
+  rename: {kind: operation, title: rename or relabel, linear: true}
+  join: {kind: operation, title: join or align, linear: true}
+  intersect: {kind: operation, title: intersect or overlay}
+  regrid: {kind: operation, title: regrid or reproject, linear: true}
+  contract: {kind: operation, title: weighted sum over an axis, linear: true}
+  reduce: {kind: operation, title: mean or sum over an axis, linear: true}
+  statistic: {kind: operation, title: "quantile, certainty equivalent", linear: false}
+  resample: {kind: operation, title: resample in time, linear: true}
+  transform: {kind: operation, title: elementwise transform}
+  clip: {kind: operation, title: clip or cap at a bound, aliases: [cap, clamp, winsorize, censor], linear: false}
+  fit: {kind: operation, title: fit or estimate, linear: false}
+  simulate: {kind: operation, title: simulate or project, aliases: [extrapolate]}
+  difference: {kind: operation, title: "difference, pulse minus control", linear: true}
+  discount: {kind: operation, title: discount and integrate, aliases: [discounting]}
+  validate: {kind: operation, title: validate or check, linear: true}
+  write: {kind: operation, title: write or serialize, linear: true}
+  publish: {kind: operation, title: publish, linear: true}
+  # domain concepts
+  impact-regions: {kind: domain, title: "impact regions, source geography"}
+  admin-units: {kind: domain, title: "administrative units, target geography"}
+  basis-raster: {kind: domain, title: population or area basis raster}
+  fragments: {kind: domain, title: intersection fragments of sources and targets}
+  weights-per-source: {kind: domain, title: weights that sum to 1 for each source}
+  weights-per-destination: {kind: domain, title: weights that sum to 1 for each target}
+  draws: {kind: domain, title: Monte Carlo draws or batches}
+  gcm-ensemble: {kind: domain, title: climate model ensemble}
+  scenarios: {kind: domain, title: "scenarios (RCP, SSP, IAM)"}
+  years: {kind: domain, title: years}
+  time-window: {kind: domain, title: time window}
+  warming-levels: {kind: domain, title: warming levels}
+  quantiles: {kind: domain, title: quantiles, linear: false, order_statistic: true}
+  mean: {kind: domain, title: mean, linear: true}
+  model-weights: {kind: domain, title: SMME model weights}
+  cli-stage: {kind: domain, title: CLI command or pipeline stage}
+  sector-damages: {kind: domain, title: sector damages}
+  econ-vars: {kind: domain, title: "GDP, population, GDP per capita", aliases: [consumption]}
+  certainty-equivalent: {kind: domain, title: certainty equivalent, linear: false}
+  recipe: {kind: domain, title: recipe}
+  recipe-adding-up: {kind: domain, title: "recipe, adding-up"}
+  recipe-risk-aversion: {kind: domain, title: "recipe, risk aversion"}
+  recipe-equity: {kind: domain, title: "recipe, equity"}
+  damage-function: {kind: domain, title: damage function}
+  gmst: {kind: domain, title: global mean surface temperature}
+  gmsl: {kind: domain, title: global mean sea level}
+  climate-pulse: {kind: domain, title: FaIR climate pulse and control}
+  marginal-damages: {kind: domain, title: marginal damages}
+  scc: {kind: domain, title: social cost of carbon}
+# Conditions under which an operation commutes with a weighted sum. A
+# step that commutes only under some of them states commutes: when and their ids.
+# The text follows "if" in a figure: "=, if every source has values in the same years".
+conditions:
+  same-missing: the inputs it sums have values in the same cells
+  fixed-weights: the weights do not depend on the values
+  same-members: every target pools the same members
+  equal-weights: the members count equally

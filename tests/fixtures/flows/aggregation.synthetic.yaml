@@ -1,0 +1,187 @@
+# Synthetic test flow. A weighted aggregation of Monte Carlo draws. Nothing was run.
+schema_version: '0.2'
+kind: flow
+id: aggregation
+title: Spatial aggregation of Monte Carlo projections (synthetic)
+subtitle: Weights are built once and versioned. Each draw is aggregated separately. Statistics come last.
+dimensions:
+  hierid: {size: 24378, label: impact region, symbol: r}
+  GID_1: {role: target, label: GADM 4.1 level 1, symbol: a}
+  lat: {}
+  lon: {}
+  year: {symbol: t}
+  window: {role: time, label: time window, symbol: w}
+  batch: {symbol: b}
+  gcm: {symbol: g}
+  rcp: {}
+  iam: {}
+  ssp: {}
+  statistic: {role: statistic, label: statistic (q05 … and mean), symbol: q}
+notation: ['y[a,t,b,g,…] = Σᵣ W[r,a] · x[r,t,b,g,…]   (extensive)', 'z[a,w,q,…] = Q_q ( m[a,w,b,g,…] )   (b, g weighted)', Inputs that already hold quantiles are rejected.]
+notes: ['Synthetic flow. 24,378 impact regions is the one size that is stated.', Other
+    sizes depend on the run config and stay unknown., Warming levels can replace windows. That path is
+    not drawn.]
+nodes:
+- id: geoms
+  kind: data
+  label: Impact regions + GADM 4.1 targets
+  short: IR + GADM shapes
+  notes: ['Impact regions: world-combo-201710 shapefile. Targets: GeoParquet with GID_0 and GID_1.']
+  dims: [hierid, GID_1]
+  glyph: map
+- id: pop
+  kind: data
+  label: Population basis (GPW v4r10, 2015)
+  short: Population raster
+  notes: [30 arc-second raster. Area is the fallback basis.]
+  dims: [lat, lon]
+  glyph: raster
+- id: generate
+  kind: op
+  label: generate_weights
+  notes: [intersect · measure · normalize, polygon sources use the local backend]
+  code: {path: aggregate/generate.py, language: Python}
+  symbol: ∩
+  op: weight construction
+  transform:
+    reduce: [lat, lon]
+- id: fetch
+  kind: external
+  label: fetch_weights
+  short: fetch_weights
+  notes: [Published artifact. The checksum is verified and the file is cached.]
+  code: {path: aggregate/fetch.py, language: Python}
+  dims: [hierid, GID_1]
+  system: Zenodo
+- id: wts
+  kind: data
+  label: Weights W + weights.manifest.json
+  short: W · per_source
+  notes: ['Σₐ W[r,a] = 1 for each source r']
+  dims: [hierid, GID_1]
+  glyph: matrix
+  format: parquet
+  normalization: per_source
+- id: tree
+  kind: data
+  label: Monte Carlo tree leaves
+  short: MC tree leaves
+  notes: [Long tables. Every non-key column is a passthrough dimension., Tree levels come from the run
+      config. These are the production levels.]
+  dims: [hierid, year, batch, rcp, gcm, iam, ssp]
+  glyph: table
+- id: apply
+  kind: op
+  label: apply_weights · extensive
+  short: apply · extensive
+  notes: ['totals: per_source weights, Σₐ W[r,a] = 1 for each source r', each draw is aggregated separately]
+  code: {path: aggregate/apply.py, language: Python}
+  symbol: Σ
+  op: weighted contraction
+  transform:
+    contract: {hierid: GID_1}
+  formula: y[a,…] = Σᵣ W[r,a] · x[r,…]
+- id: apply_intensive
+  kind: op
+  label: apply_weights · intensive
+  short: apply · intensive
+  notes: ['averages: per_destination weights, Σᵣ W[r,a] = 1 for each target a', only sources that have
+      a value count]
+  code: {path: aggregate/apply.py, language: Python}
+  symbol: Σ
+  op: weighted mean
+  transform:
+    contract: {hierid: GID_1}
+  formula: y[a,…] = Σᵣ w[r,a] · x[r,…] / Σᵣ w[r,a]
+- id: apply_ratio
+  kind: op
+  label: apply_weights · ratio
+  short: apply · ratio
+  notes: ['numerator and denominator use per_source weights, then divide at the target']
+  code: {path: aggregate/apply.py, language: Python}
+  symbol: Σ/Σ
+  op: ratio of two contractions
+  transform:
+    contract: {hierid: GID_1}
+  formula: y[a,…] = Σᵣ W[r,a] · n[r,…] / Σᵣ W[r,a] · d[r,…]
+- id: leaves
+  kind: data
+  label: Aggregated leaves + leaves.manifest.json
+  short: Aggregated leaves
+  dims: [GID_1, year, batch, rcp, gcm, iam, ssp]
+  glyph: table
+- id: smme
+  kind: data
+  label: SMME model weights
+  short: SMME weights
+  notes: [One file per rcp. Weights attach per gcm and repeat across batches.]
+  dims: [gcm]
+  glyph: table
+- id: stats
+  kind: op
+  label: window means → pooled statistics
+  short: window mean → pool
+  notes: ['per leaf: window mean. Then pool batch × gcm with SMME weights.', 'quantiles are pointwise
+      per target and window, not additive']
+  code: {path: aggregate/stats.py, language: Python}
+  symbol: Q
+  op: reduction
+  transform:
+    reduce: [year, batch, gcm]
+    introduce: [window, statistic]
+  formula: z[a,w,q,…] = Q_q ( m[a,w,b,g,…] )
+- id: out
+  kind: data
+  label: <stem>.parquet + <stem>.manifest.json
+  short: Output parquet
+  dims: [GID_1, window, rcp, iam, ssp, statistic]
+  glyph: table
+  format: parquet
+edges:
+- {source: geoms, target: generate}
+- {source: pop, target: generate}
+- {source: generate, target: wts}
+- {source: fetch, target: wts}
+- {source: tree, target: apply, port: values}
+- {source: wts, target: apply, port: weights}
+- {source: tree, target: apply_intensive, port: values}
+- {source: wts, target: apply_intensive, port: weights}
+- {source: tree, target: apply_ratio, port: values}
+- {source: wts, target: apply_ratio, port: weights}
+- {source: apply, target: leaves}
+- {source: apply_intensive, target: leaves}
+- {source: apply_ratio, target: leaves}
+- {source: leaves, target: stats}
+- {source: smme, target: stats, port: model_weights}
+- {source: stats, target: out}
+groups:
+- id: build
+  kind: stage
+  label: Build weights (once, versioned)
+  sublabel: generate.py · fetch.py
+  members: [geoms, pop, generate, fetch]
+  tag: a
+- id: apply_stage
+  kind: stage
+  label: Apply per draw
+  sublabel: apply.py · pipelines/montecarlo.py
+  members: [wts, tree, apply, apply_intensive, apply_ratio, leaves]
+  tag: b
+- id: summarize
+  kind: stage
+  label: Summarize
+  sublabel: stats.py
+  members: [smme, stats, out]
+  tag: c
+- id: weights_source
+  kind: one_of
+  label: build or fetch
+  members: [generate, fetch]
+  default: generate
+- id: kind
+  kind: one_of
+  label: kind ↔ normalization
+  sublabel: a mismatch raises
+  members: [apply, apply_intensive, apply_ratio]
+  default: apply
+main_path: [tree, apply, leaves, stats, out]

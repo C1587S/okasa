@@ -1,0 +1,38 @@
+# Toy values from data/towns.csv. Synthetic data. Values are illustrative.
+schema_version: "0.1"
+kind: worked-example
+id: towns_weighted
+title: A weighted mean, step by step
+subtitle: Multiply by the weight, sum per region, divide by the sum of the weights.
+dimensions:
+  t: {name: town, role: spatial, labels: [A, B, C, D, E, F, G, H, I, J]}
+  r: {name: region, role: target, labels: [north, south]}
+arrays:
+  X: {name: July mean, dims: [t], quantity: temperature,
+      values: [26, 21, 20, 19, 19, 31, 26, 25, 24, 24]}
+  W: {name: population, dims: [t], quantity: people,
+      values: [50, 20, 10, 10, 10, 25, 10, 5, 5, 5]}
+  Z: {name: X times W, dims: [t], quantity: product,
+      result: {op: multiply, input: X, other: W},
+      values: [1300, 420, 200, 190, 190, 775, 260, 125, 120, 120]}
+  M: {name: region of each town, dims: [t, r], quantity: membership,
+      values: [[1, 0], [1, 0], [1, 0], [1, 0], [1, 0], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1]]}
+  S: {name: sum of Z, dims: [r], quantity: product,
+      result: {op: contract, input: Z, weights: M, over: t}, values: [2300, 1400]}
+  N: {name: sum of W, dims: [r], quantity: people,
+      result: {op: contract, input: W, weights: M, over: t}, values: [100, 50]}
+  Y: {name: weighted mean, dims: [r], quantity: temperature,
+      result: {op: divide, input: S, other: N}, values: [23, 28]}
+invariants:
+  - {kind: sums_to, array: M, over: r, value: 1, note: each town is in one region}
+  - {kind: same_total, arrays: [Z, S]}
+  - {kind: same_total, arrays: [W, N]}
+arrange: {kind: row, order: [X, W, Z, M, S, N, Y]}
+highlight:
+  array: Y
+  cell: {r: north}
+  note: >-
+    A plain mean counts each town once. Town A is the warmest town of the north and
+    holds half its people, so the weighted mean is above the plain one.
+code: Y = (X * W) @ M / (W @ M)
+caption: The weighted mean July temperature of each region. Synthetic data. Values are illustrative.

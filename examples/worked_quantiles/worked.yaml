@@ -1,0 +1,38 @@
+# Toy values, illustrative. okasa checks every result and every invariant before it draws.
+# Three members m1 to m3, two source regions r1 and r2, both wholly inside one target.
+schema_version: "0.1"
+kind: worked-example
+id: quantiles_after_aggregation_toy
+title: Why quantiles come after aggregation
+subtitle: Each square takes the same members two ways. Sum the regions first, or summarise the members first.
+dimensions:
+  m: {name: member, role: ensemble, labels: [m1, m2, m3]}
+  r: {name: source, role: spatial, labels: [r1, r2]}
+arrays:
+  X: {dims: [m, r], quantity: value, values: [[1, 2], [2, 9], [9, 1]]}
+  S: {dims: [m], quantity: value,
+      result: {op: sum, input: X, over: r}, values: [3, 11, 10]}
+  Qx: {symbol: Q, dims: [r], quantity: value,
+       result: {op: quantile, input: X, over: m, q: "0.5", method: inverted_cdf},
+       values: [2, 2]}
+  Qs: {dims: [], quantity: value,
+       result: {op: quantile, input: S, over: m, q: "0.5", method: inverted_cdf},
+       values: 10}
+  Qxs: {dims: [], quantity: value,
+        result: {op: sum, input: Qx, over: r}, values: 4}
+  Mx: {symbol: M, dims: [r], quantity: value,
+       result: {op: mean, input: X, over: m}, values: [4, 4]}
+  Ms: {dims: [], quantity: value,
+       result: {op: mean, input: S, over: m}, values: 8}
+  Mxs: {dims: [], quantity: value,
+        result: {op: sum, input: Mx, over: r}, values: 8}
+invariants:
+  - {kind: differ, arrays: [Qs, Qxs]}
+  - {kind: agree, arrays: [Ms, Mxs]}
+arrange:
+  kind: squares
+  squares:
+    - {title: "Median, q = 0.5", input: X, total: S, summary: Qx, sum_first: Qs, summary_first: Qxs}
+    - {title: Mean, input: X, total: S, summary: Mx, sum_first: Ms, summary_first: Mxs}
+highlight: {array: Qs, cell: {}}
+caption: The median of a sum is not the sum of the medians, while the mean gives the same value in either order. The values are illustrative.

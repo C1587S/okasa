@@ -1,0 +1,45 @@
+# Synthetic data. Values are illustrative.
+schema_version: "0.6"
+kind: variants
+id: orders
+title: Two orders of the same two steps
+subtitle: Total over the years first, or percentiles over the models first. Synthetic data.
+dimensions:
+  model: {size: 5, symbol: k, role: ensemble}
+  year: {size: 10, symbol: y, role: time}
+stages:
+  - {id: input, label: hot days}
+  - {id: middle, label: after the first step}
+  - {id: result, label: percentiles}
+baseline: total_first
+variants:
+  - id: total_first
+    label: Total first
+    note: sum over years, then percentiles over models
+    nodes:
+      - {id: hot_days, kind: data, label: hot days per year, stage: input, dims: [model, year]}
+      - {id: total, kind: op, label: decade total, symbol: Σy, transform: {reduce: [year]}}
+      - {id: totals, kind: data, label: decade total per model, stage: middle}
+      - {id: pct, kind: op, label: percentiles of the models, symbol: Q,
+         transform: {reduce: [model], quantiles: [0.1, 0.5, 0.9]}}
+      - {id: result, kind: data, label: percentiles, stage: result}
+    edges:
+      - {source: hot_days, target: total}
+      - {source: total, target: totals}
+      - {source: totals, target: pct}
+      - {source: pct, target: result}
+  - id: percentiles_first
+    label: Percentiles first
+    note: percentiles over models, then sum over years
+    nodes:
+      - {id: hot_days, kind: data, label: hot days per year, stage: input, dims: [model, year]}
+      - {id: pct, kind: op, label: percentiles of the models, symbol: Q,
+         transform: {reduce: [model], quantiles: [0.1, 0.5, 0.9]}}
+      - {id: per_year, kind: data, label: percentiles per year, stage: middle}
+      - {id: total, kind: op, label: decade total, symbol: Σy, transform: {reduce: [year]}}
+      - {id: result, kind: data, label: percentiles, stage: result}
+    edges:
+      - {source: hot_days, target: pct}
+      - {source: pct, target: per_year}
+      - {source: per_year, target: total}
+      - {source: total, target: result}

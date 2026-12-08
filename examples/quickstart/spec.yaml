@@ -1,0 +1,35 @@
+schema_version: '0.2'
+kind: flow
+id: quickstart
+title: Ensemble mean of a gridded field
+subtitle: A generic five-node flow. It describes a method and runs nothing.
+dimensions:
+  member: {size: 30, label: ensemble member}
+  time: {}
+  lat: {}
+  lon: {}
+nodes:
+- id: simulations
+  kind: data
+  label: simulations
+  dims: [member, time, lat, lon]
+- id: ensemble_mean
+  kind: op
+  label: ensemble mean
+  symbol: μ
+  transform:
+    reduce: [member]
+- {id: mean_field, kind: data, label: mean field, glyph: raster}
+- id: area_average
+  kind: op
+  label: area average
+  notes: [weighted by cell area]
+  symbol: Σ
+  transform:
+    reduce: [lat, lon]
+- {id: global_series, kind: data, label: global series, glyph: series}
+edges:
+- {source: simulations, target: ensemble_mean}
+- {source: ensemble_mean, target: mean_field}
+- {source: mean_field, target: area_average}
+- {source: area_average, target: global_series}

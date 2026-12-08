@@ -1,0 +1,176 @@
+# Synthetic. A made-up job array with stages, a one_of group and a follow-up job for failed tasks.
+schema_version: '0.6'
+kind: flow
+id: slurm_stages
+title: Storm surge array in stages · synthetic
+subtitle: Four made-up storms. Jobs, resources and paths are synthetic. Nothing was run.
+dimensions:
+  storm: {size: 4, role: ensemble, label: synthetic storm}
+  gauge: {size: 3, role: target, label: gauge}
+  time: {symbol: t}
+  return_period: {size: 5, role: statistic, label: return period}
+  failed_storm: {role: ensemble, label: storm whose task failed}
+node_types:
+  output-file:
+    label: Output file
+    description: A file that the solver writes.
+    shape: document
+notation: ['sbatch --dependency=afterok:<prep> --array=0-3%2 surge.sh', 'sbatch --dependency=afternotok:<surge>
+    triage.sh']
+notes: ['Slurm options: slurm.schedmd.com/sbatch.html and job_array.html.']
+caveats: ['Synthetic. Jobs, resources and paths are made up.']
+nodes:
+- id: tracks
+  kind: data
+  label: Synthetic storm tracks
+  short: Storm tracks
+  notes: [Made up. One track file for each storm.]
+  dims: [storm, time]
+  glyph: track
+  storage: {tier: project, path: /project/surge/tracks}
+- id: prep
+  kind: op
+  label: Prepare inputs
+  short: prepare
+  symbol: ⋈
+  op: write one run directory for each storm
+  transform: {unknown: true}
+  exec:
+    engine: slurm
+    job: prep
+    resources: {cpus_per_task: 1, mem: 4G, time: '00:30:00'}
+    workdir: scratch
+    command: python make_rundirs.py
+- id: rundirs
+  kind: data
+  label: Run directories
+  dims: [storm]
+  glyph: file
+  storage: {tier: scratch, path: $SCRATCH/surge/storm_N}
+- id: surge
+  kind: op
+  label: Run the model
+  short: model
+  symbol: ∂t
+  op: one storm for each array task
+  transform:
+    introduce: [gauge, time]
+  exec:
+    engine: slurm
+    job: surge
+    array: {range: 0-3, throttle: 2, over: storm}
+    resources: {cpus_per_task: 8, mem: 16G, time: '04:00:00'}
+    workdir: scratch
+    command: sh surge.sh
+- id: series
+  kind: data
+  label: Gauge series
+  dims: [storm, gauge, time]
+  glyph: gauge
+  storage: {tier: scratch, path: $SCRATCH/surge/storm_N/_output}
+- id: post
+  kind: op
+  label: Maximum per gauge
+  short: post-process
+  symbol: max
+  op: maximum over time
+  transform:
+    reduce: [time]
+  exec:
+    engine: slurm
+    job: post
+    resources: {cpus_per_task: 4, mem: 32G, time: '02:00:00'}
+    workdir: scratch
+    command: python max_surge.py
+- id: peaks
+  kind: data
+  type: output-file
+  label: Peak surge
+  dims: [storm, gauge]
+  glyph: table
+  format: netcdf
+  storage: {tier: scratch, path: $SCRATCH/surge/results/peaks.nc}
+- id: fit_a
+  kind: op
+  label: Empirical return levels
+  short: empirical
+  symbol: Q
+  op: empirical exceedance rate
+  transform:
+    reduce: [storm]
+    introduce: {return_period: 5}
+- id: fit_b
+  kind: op
+  label: Fitted return levels
+  short: fitted
+  symbol: G
+  op: extreme value fit
+  transform:
+    reduce: [storm]
+    introduce: {return_period: 5}
+- id: levels
+  kind: data
+  label: Return levels
+  dims: [gauge, return_period]
+  glyph: curve
+  format: netcdf
+  storage: {tier: project, path: /project/surge/results/levels.nc}
+- id: triage
+  kind: op
+  label: List failed storms
+  short: triage
+  notes: [Runs only when the array failed (afternotok).]
+  symbol: '!'
+  op: read the accounting records
+  transform: {unknown: true}
+  exec:
+    engine: slurm
+    job: triage
+    resources: {cpus_per_task: 1, mem: 1G, time: '00:10:00'}
+    workdir: scratch
+    command: sacct -j $ARRAY_JOB -X -n -P
+- id: failed
+  kind: data
+  label: Failed task ids
+  notes: [A subset of the storms. Its size is not known before the run.]
+  dims: [failed_storm]
+  glyph: table
+  storage: {tier: scratch, path: $SCRATCH/surge/failed.txt}
+edges:
+- {source: tracks, target: prep}
+- {source: prep, target: rundirs}
+- {source: rundirs, target: surge}
+- {source: surge, target: series}
+- {source: series, target: post}
+- {source: post, target: peaks}
+- {source: peaks, target: fit_a}
+- {source: peaks, target: fit_b}
+- {source: fit_a, target: levels}
+- {source: fit_b, target: levels}
+- {source: triage, target: failed}
+- {source: prep, target: surge, kind: control, dependency: afterok}
+- {source: surge, target: post, kind: control, dependency: afterok}
+- {source: surge, target: triage, kind: control, dependency: afternotok}
+groups:
+- id: prepare
+  kind: stage
+  label: Prepare
+  members: [tracks, prep, rundirs]
+  tag: '1'
+- id: simulate
+  kind: stage
+  label: Simulate
+  sublabel: job array
+  members: [surge, series, triage, failed]
+  tag: '2'
+- id: estimator
+  kind: one_of
+  label: Return level estimator
+  members: [fit_a, fit_b]
+  default: fit_a
+- id: reduce
+  kind: stage
+  label: Reduce
+  members: [post, peaks, fit_a, fit_b, levels]
+  tag: '3'
+main_path: [tracks, prep, rundirs, surge, series, post, peaks, fit_a, levels]

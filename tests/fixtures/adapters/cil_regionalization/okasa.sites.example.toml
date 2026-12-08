@@ -1,0 +1,7 @@
+# synthetic: an example site file. It is not picked up by lookup. Pass it with --sites.
+# Roots that may be shown, and the name each one prints as.
+# A path under a root prints as the name plus the rest of the path.
+# Paths with a home_dirs component, or under a home folder, stay private.
+[roots]
+"/project/example-share" = "share:"
+"/Volumes/example-share" = "share:"

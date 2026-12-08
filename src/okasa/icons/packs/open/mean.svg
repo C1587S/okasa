@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>mean</title>
+  <line x1="2.25" y1="12.75" x2="21.75" y2="12.75"/>
+  <rect x="3.75" y="6.75" width="3" height="4.5" fill="currentColor"/>
+  <rect x="17.25" y="8.25" width="3" height="3" fill="currentColor"/>
+  <polygon points="9.75,14.25 13.5,20.25 6,20.25" fill="currentColor"/>
+</svg>

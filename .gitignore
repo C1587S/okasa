@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.python-version.local
+
+# Tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# Builds
+dist/
+build/
+site/
+*.sif
+
+# Generated, never committed
+_fixtures/
+_out/
+_review/
+__marimo__/
+node_modules/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+._*
+
+# The tutorial writes these in chapter 5
+docs/tutorial/scratch/parts/
+docs/tutorial/result.zarr
+docs/tutorial/*.svg

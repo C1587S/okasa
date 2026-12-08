@@ -1,0 +1,141 @@
+# Theme `print`, design language v2.
+# White paper, neutral greys, the paper role colours. Grayscale printers must
+# keep every meaning, so tracking uses ink and line structure, not the accent.
+name: print
+family: paper
+description: White canvas and neutral greys for papers, posters and grayscale printing.
+role_hue: true
+
+prefers:                # The paper family has no preferred layout
+  layout: null
+
+colors:
+  canvas: "#FFFFFF"
+  card: "#FFFFFF"
+  ink: "#111111"
+  muted: "#55636F"
+  hair: "#B8B8B8"       # decorative
+  faint: "#F2F2F2"      # decorative
+  grid: "#C4C4C4"       # decorative
+  edge: "#5E5E5E"
+  select: "#111111"     # never a role hue
+  code_bg: "#222222"
+  code_ink: "#FFFFFF"
+  chip_ink: "#FFFFFF"
+  track: "#111111"      # no accent in print. Structure and number carry the track
+
+status:                 # fills. Shape first, word in ink. 3:1 on canvas and card,
+                        # any two of ok, warn, fail >= 1.5 luminance contrast
+  ok: "#008030"
+  warn: "#D47448"
+  fail: "#980028"
+  unknown: "#55636F"
+
+marks:                  # reader's marks, view only. No hue in this theme:
+                        # an outlined digit square, never inverse video
+  m1: "#111111"
+  m2: "#111111"
+  m3: "#111111"
+  m4: "#111111"
+
+prov:                   # no hue in this theme: the PROV graph fills with card
+  entity: "#FFFFFF"
+  activity: "#FFFFFF"
+  agent: "#FFFFFF"
+
+minard:                 # layout `minard` only. Paper, band, side band
+  paper: "#FFFFFF"
+  band: "#E6E6E6"
+  side: "#B8B8B8"
+
+rupestre:               # layout `rupestre` only (experimental). Stone, pigment, faded pigment, text
+  stone: "#FFFFFF"
+  pigment: "#111111"
+  faded: "#9A9A9A"
+  ink: "#111111"
+  muted: "#4D4D4D"
+
+ramp:                  # layout `worked-example` only. Lightness is linear in the value
+  low: "#FFFFFF"
+  high: "#848484"
+
+fonts:
+  sans: "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif"
+  mono: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+  math: "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif"
+  min_size: 11
+
+type:
+  title: sans
+  label: sans
+  name: mono
+  number: mono
+
+strokes:
+  hair: 0.75
+  outline: 1.0
+  edge: 1.25
+  op: 1.5
+  lane: 3.0
+  track: 2.5
+  track_bar: 3.0        # bar at the left edge of a tracked row
+  select: 2.5
+  mark: 2.0             # outline of a node the reader marked
+
+radius:
+  card: 2
+  chip: 3
+  panel: 4
+  group: 6
+
+space:
+  unit: 4
+  pad: 8
+  row: 20
+
+roles:                  # same as paper, so a figure keeps its colours on paper
+  spatial:
+    color: "#027992"
+    shades: ["#027992", "#4E95AB", "#8AB8C8"]
+    dash: ""
+    initial: "S"
+  target:
+    color: "#033952"
+    shades: ["#033952", "#33546B", "#607586"]
+    dash: "18 6"
+    initial: "A"
+  time:
+    color: "#403C3A"
+    shades: ["#403C3A", "#5C5856", "#7D7B79"]
+    dash: "2 3"
+    initial: "T"
+  ensemble:
+    color: "#9A6100"
+    shades: ["#9A6100", "#B8813A", "#D6A976"]
+    dash: "5 2 5 7"
+    initial: "E"
+  scenario:
+    color: "#3B227E"
+    shades: ["#3B227E", "#5C4192", "#7E68A3"]
+    dash: "10 3 2 3"
+    initial: "C"
+  statistic:
+    color: "#AF307E"
+    shades: ["#AF307E", "#C75D99", "#DC90B8"]
+    dash: "2 7"
+    initial: "Q"
+  category:
+    color: "#336535"
+    shades: ["#336535", "#588257", "#86A484"]
+    dash: "16 4 4 4"
+    initial: "K"
+  physical:
+    color: "#8B2B04"
+    shades: ["#8B2B04", "#A7502D", "#C07B61"]
+    dash: "10 3 2 3 2 3"
+    initial: "P"
+  other:
+    color: "#707062"
+    shades: ["#707062", "#8D8D81", "#B2B2A9"]
+    dash: "6 3"
+    initial: "o"

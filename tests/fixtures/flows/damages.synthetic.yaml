@@ -1,0 +1,236 @@
+# Synthetic test flow. A damage function and a social cost. Nothing was run.
+schema_version: '0.2'
+kind: flow
+id: damages
+title: From sector damages to a social cost (synthetic)
+subtitle: Preprocess over batch, choose a recipe, fit the damage function, apply a FaIR pulse, discount.
+dimensions:
+  region: {symbol: r}
+  year: {symbol: t}
+  batch: {size: 15, symbol: b}
+  gcm: {symbol: g}
+  rcp: {}
+  ssp: {}
+  model: {label: IAM}
+  simulation: {label: FaIR simulation, symbol: n}
+  gas: {}
+  weitzman_parameter: {}
+  fair_aggregation: {}
+  discount_type: {}
+roles: {model: scenario}
+notation: ['D_t(T) = β₁ · T + β₂ · T²   (fit per year, 5-year window)', SCC = Σ_t δ(t) · MD(t), 'defaults:
+    ρ = 0.0046, η = 1.42']
+notes: ['Synthetic flow. Baseline is the adding-up recipe.', Eight
+    discounting types exist. Types with "gwr" collapse ssp and model., 'Sizes depend on the run config
+    and stay unknown, except the 15 batches.']
+nodes:
+- id: sect
+  kind: data
+  label: Sector damages (delta, histclim)
+  short: Sector damages
+  notes: [The batch chunk must be 15 (batch0 to batch14)., Coastal damages use slr in place of rcp and
+      gcm.]
+  dims: [batch, rcp, gcm, model, ssp, region, year]
+  glyph: tensor
+  format: zarr
+- id: econ
+  kind: data
+  label: EconVars · gdp, pop
+  short: EconVars
+  notes: [gdppc is derived and bottom-coded.]
+  dims: [ssp, model, region, year]
+  glyph: table
+  format: zarr
+- id: reduce
+  kind: op
+  label: reduce_damages
+  notes: [mean (adding_up) or CRRA certainty equivalent (risk_aversion) over batch]
+  code: {path: src/damages/preprocessing/preprocessing.py, language: Python}
+  symbol: μ|CE
+  op: reduction over batch
+  transform:
+    reduce: [batch]
+- id: reduced
+  kind: data
+  label: Reduced damages (cc, no_cc)
+  short: Reduced damages
+  dims: [rcp, gcm, model, ssp, region, year]
+  glyph: tensor
+  format: zarr
+- id: baseline
+  kind: op
+  label: Baseline · adding_up
+  short: Baseline
+  notes: [reads the adding_up file]
+  code: {path: src/damages/menu/baseline.py, language: Python}
+  symbol: Σ
+  op: recipe
+  transform:
+    reduce: [region]
+  formula: D = Σᵣ pop · (no_cc − cc)
+- id: risk_aversion
+  kind: op
+  label: RiskAversionRecipe
+  short: RiskAversion
+  notes: [reads the risk_aversion file]
+  code: {path: src/damages/menu/risk_aversion.py, language: Python}
+  symbol: Σ
+  op: recipe
+  transform:
+    reduce: [region]
+  formula: D = Σᵣ pop · (ce_no_cc − ce_cc)
+- id: equity
+  kind: op
+  label: EquityRecipe
+  short: Equity
+  notes: ['pop-weighted CE of per-capita consumption over region, for cc and no_cc', then the difference
+      times total pop]
+  code: {path: src/damages/menu/equity.py, language: Python}
+  symbol: CE
+  op: recipe
+  transform:
+    reduce: [region]
+- id: gmst
+  kind: data
+  label: GMST anomaly
+  short: GMST
+  notes: [GMSL is keyed by year and slr.]
+  dims: [year, gcm, rcp]
+  glyph: series
+  format: csv
+- id: dfpts
+  kind: data
+  label: damage_function_points
+  short: DF points
+  dims: [rcp, gcm, model, ssp, year]
+  glyph: table
+- id: fit
+  kind: op
+  label: fit damage function
+  short: fit
+  notes: ['OLS or quantile regression per year, window year − 2 to year + 2', constant and Ramsey types
+      fit per ssp × model. gwr types fit once over all., coefficients are extrapolated to 2300 with the
+      global consumption ratio]
+  code: {path: src/damages/menu/main_recipe.py, language: Python, lines: 529-653}
+  symbol: f
+  op: regression per year
+  transform:
+    reduce: [gcm, rcp]
+    introduce: [discount_type]
+  formula: damages ~ −1 + anomaly + anomaly²
+- id: dfc
+  kind: data
+  label: damage_function_coefficients
+  short: DF coefficients
+  notes: ['Coefficients are variables named by formula term, not a dimension.']
+  dims: [discount_type, ssp, model, year]
+  glyph: damage
+- id: fair
+  kind: data
+  label: FaIR control and pulse
+  short: FaIR
+  notes: [Years run from the pulse year to 2300., 'Variables: temperature and optional gmsl.']
+  dims: [simulation, rcp, gas, year]
+  glyph: series
+  format: netcdf
+- id: gc
+  kind: op
+  label: global consumption
+  short: consumption
+  notes: ['control and pulse, Weitzman bottom coding']
+  code: {path: src/damages/menu/main_recipe.py, language: Python, lines: 965-1020}
+  symbol: Δ
+  op: consumption minus damages
+  transform:
+    reduce: [region]
+    introduce: [weitzman_parameter]
+- id: gcons
+  kind: data
+  label: global consumption (pulse, no pulse)
+  short: Consumption
+  notes: [Dimensions inferred from broadcasting. Not run.]
+  dims: [discount_type, ssp, model, year, simulation, rcp, gas, weitzman_parameter]
+  glyph: series
+- id: md
+  kind: op
+  label: marginal damages
+  notes: ['aggregates over fair_dims (default: simulation)']
+  code: {path: src/damages/menu/main_recipe.py, language: Python, lines: 1041-1066}
+  symbol: ⊕
+  op: difference and aggregation over FaIR draws
+  transform:
+    reduce: [simulation]
+    introduce: [fair_aggregation]
+  formula: MD = C(no pulse) − C(pulse), per tonne
+- id: mdo
+  kind: data
+  label: marginal damages
+  short: Marginal damages
+  notes: [Dimensions inferred from broadcasting. Not run.]
+  dims: [discount_type, ssp, model, year, rcp, gas, weitzman_parameter, fair_aggregation]
+  glyph: series
+- id: disc
+  kind: op
+  label: discount and sum
+  short: discount
+  notes: ['constant, Ramsey or GWR factors', constant types add discrate (6 rates)]
+  code: {path: src/damages/menu/main_recipe.py, language: Python, lines: 1079-1118}
+  symbol: Σδ
+  op: discounting
+  transform:
+    reduce: [year]
+  formula: SCC = Σ_t δ(t) · MD(t)
+- id: scc
+  kind: data
+  label: SCC
+  notes: [Dimensions inferred from broadcasting. Not run.]
+  dims: [discount_type, ssp, model, rcp, gas, weitzman_parameter, fair_aggregation]
+  glyph: dist
+edges:
+- {source: sect, target: reduce}
+- {source: reduce, target: reduced}
+- {source: reduced, target: baseline}
+- {source: econ, target: baseline, port: pop}
+- {source: reduced, target: risk_aversion}
+- {source: econ, target: risk_aversion, port: pop}
+- {source: reduced, target: equity}
+- {source: econ, target: equity, port: pop}
+- {source: baseline, target: dfpts}
+- {source: risk_aversion, target: dfpts}
+- {source: equity, target: dfpts}
+- {source: gmst, target: dfpts}
+- {source: dfpts, target: fit}
+- {source: fit, target: dfc}
+- {source: dfc, target: gc}
+- {source: fair, target: gc}
+- {source: econ, target: gc, port: gdp}
+- {source: gc, target: gcons}
+- {source: gcons, target: md}
+- {source: md, target: mdo}
+- {source: mdo, target: disc}
+- {source: disc, target: scc}
+groups:
+- id: preprocess
+  kind: stage
+  label: Preprocess
+  sublabel: preprocessing.py
+  members: [sect, econ, reduce, reduced]
+  tag: a
+- id: damage_function
+  kind: stage
+  label: Recipe → damage function
+  sublabel: menu/*.py
+  members: [baseline, risk_aversion, equity, gmst, dfpts, fit, dfc]
+  tag: b
+- id: pulse
+  kind: stage
+  label: Climate pulse → SCC
+  sublabel: main_recipe.py
+  members: [fair, gc, gcons, md, mdo, disc, scc]
+  tag: c
+- id: recipe
+  kind: one_of
+  label: recipe
+  members: [baseline, risk_aversion, equity]
+  default: baseline
+main_path: [sect, reduce, reduced, baseline, dfpts, fit, dfc, gc, gcons, md, mdo, disc, scc]

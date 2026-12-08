@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="777" viewBox="0 0 632 777" role="img" aria-labelledby="dn29a57a22-title dn29a57a22-desc">
+  <title id="dn29a57a22-title">Monthly mean temperature, one Slurm task per month</title>
+  <desc id="dn29a57a22-desc">W3C PROV graph of Monthly mean temperature, one Slurm task per month: 7 entities and activities, arrows from the later element to the earlier one.</desc>
+  <defs>
+    <path id="dn29a57a22g1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn29a57a22g1d443" d="M122 -657L116 -627C183 -627 204 -616 193 -557L104 -127C88 -43 73 -30 -3 -30L-9 0L269 0L275 -30C194 -30 176 -41 193 -123L228 -294C239 -289 257 -286 277 -286C420 -286 581 -346 581 -519C581 -624 488 -657 365 -657ZM293 -614C315 -616 326 -618 347 -618C448 -618 484 -573 484 -507C484 -379 399 -327 282 -327C261 -327 247 -329 236 -331Z"/>
+    <path id="dn29a57a22g1d447" d="M628 -484L658 -657L121 -657L80 -484L112 -484C156 -593 167 -618 278 -618L335 -618L236 -131C217 -40 203 -30 119 -30L113 0L398 0L404 -30C319 -30 307 -40 326 -131L425 -618L482 -618C593 -618 597 -593 597 -484Z"/>
+  </defs>
+  <rect width="632" height="777" fill="#F7F5F0"/>
+  <g class="dn-title">
+    <text x="32" y="40" font-size="18" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">Monthly mean temperature, one Slurm task per month</text>
+    <text x="32" y="78.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Synthetic data and synthetic jobs. Values are illustrative. Provenance graph (W3C PROV).</text>
+    <text x="32" y="96.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Entities are ovals, activities rectangles and the agent a house. Arrows point from the later</text>
+    <text x="32" y="114.5" font-size="13" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">element to the earlier one.</text>
+  </g>
+  <g class="dn-edges">
+    <g class="dn-relation" data-from="array:daily" data-kind="wasGeneratedBy" data-to="step:daily">
+      <path d="M385.42,174.50 L276.31,174.50" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="270.71,174.5 277.71,177.44 277.71,171.56" fill="#7C8894"/>
+    </g>
+    <g class="dn-relation" data-from="step:daily" data-kind="used" data-to="file:data/months">
+      <path d="M199.08,174.50 L156.19,174.50" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="150.59,174.5 157.59,177.44 157.59,171.56" fill="#7C8894"/>
+    </g>
+    <g class="dn-relation" data-from="step:monthly_mean" data-kind="used" data-to="array:daily">
+      <path d="M75.50,321.50 L67.50,321.50 Q61.50,321.50 61.50,315.50 L61.50,252.50 Q61.50,246.50 67.50,246.50 L591.72,246.50 Q597.72,246.50 597.72,240.50 L597.72,180.50 Q597.72,174.50 591.72,174.50 L575.32,174.50" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="569.72,174.5 576.72,177.44 576.72,171.56" fill="#7C8894"/>
+    </g>
+    <g class="dn-relation" data-from="array:parts" data-kind="wasGeneratedBy" data-to="step:monthly_mean">
+      <path d="M346.65,321.50 L237.54,321.50" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="231.94,321.5 238.94,324.44 238.94,318.56" fill="#7C8894"/>
+    </g>
+    <g class="dn-relation" data-from="step:combine" data-kind="used" data-to="array:parts">
+      <path d="M75.50,475.50 L60.50,475.50 Q54.50,475.50 54.50,469.50 L54.50,406.50 Q54.50,400.50 60.50,400.50 L553.33,400.50 Q559.33,400.50 559.33,394.50 L559.33,327.50 Q559.33,321.50 553.33,321.50 L529.93,321.50" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="524.33,321.5 531.33,324.44 531.33,318.56" fill="#7C8894"/>
+    </g>
+    <g class="dn-relation" data-from="array:result" data-kind="wasGeneratedBy" data-to="step:combine">
+      <path d="M399.18,475.50 L290.07,475.50" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="284.47,475.5 291.47,478.44 291.47,472.56" fill="#7C8894"/>
+    </g>
+    <g class="dn-relation" data-from="bus" data-kind="wasAssociatedWith" data-to="agent">
+      <path d="M234.89,194.50 L234.89,214.50 Q234.89,220.50 228.89,220.50 L39.50,220.50 Q33.50,220.50 33.50,226.50 L33.50,522.50 Q33.50,528.50 39.50,528.50 L173.98,528.50 Q179.98,528.50 179.98,534.50 L179.98,550.90" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="179.98,556.5 182.92,549.5 177.04,549.5" fill="#7C8894"/>
+    </g>
+    <g class="dn-relation-bus" data-kind="wasAssociatedWith">
+      <path d="M153.72,348.50 L153.72,368.50 Q153.72,374.50 147.72,374.50 L33.50,374.50" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="dn-relation-bus" data-kind="wasAssociatedWith">
+      <path d="M179.98,502.50 L179.98,528.50" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="dn-relation" data-from="association" data-kind="hadPlan" data-to="config">
+      <path d="M179.98,542.50 L352.84,542.50 Q358.84,542.50 358.84,548.50 L358.84,554.90" fill="none" stroke="#7C8894" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="358.84,560.5 361.78,553.5 355.9,553.5" fill="#7C8894"/>
+    </g>
+    <g class="dn-association">
+      <title>the association: agent and plan</title>
+      <circle cx="179.98" cy="542.5" r="3" fill="#7C8894"/>
+    </g>
+  </g>
+  <g class="dn-prov-entity" data-files="file:result.zarr" data-kind="entity" data-prov="array:result">
+    <title>M result</title>
+    <path d="M576.86,475.50 C576.86,490.41 537.09,502.50 488.02,502.50 C438.95,502.50 399.18,490.41 399.18,475.50 C399.18,460.59 438.95,448.50 488.02,448.50 C537.09,448.50 576.86,460.59 576.86,475.50 Z" fill="#EFE7A8" stroke="#1F2D3D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="M">
+      <title>M</title>
+      <use href="#dn29a57a22g1d440" transform="translate(463.79 465.5) scale(0.014)"/>
+    </g>
+    <text x="479.74" y="465.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">result</text>
+    <text x="488.02" y="479.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">3 × 12 · bytes ?</text>
+    <text x="488.02" y="493.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">result.zarr</text>
+  </g>
+  <g class="dn-prov-activity" data-kind="activity" data-prov="step:combine">
+    <title>2.2 combine the twelve months</title>
+    <rect x="75.5" y="448.5" width="208.97" height="54" rx="2" fill="#D5DEF4" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="179.98" y="472.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">2.2 combine the twelve months</text>
+    <text x="179.98" y="486.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">09:15:10 to 09:16:10</text>
+  </g>
+  <g class="dn-prov-entity" data-files="file:scratch/parts" data-kind="entity" data-prov="array:parts">
+    <title>P parts</title>
+    <path d="M524.33,321.50 C524.33,336.41 484.56,348.50 435.49,348.50 C386.42,348.50 346.65,336.41 346.65,321.50 C346.65,306.59 386.42,294.50 435.49,294.50 C484.56,294.50 524.33,306.59 524.33,321.50 Z" fill="#EFE7A8" stroke="#1F2D3D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="P">
+      <title>P</title>
+      <use href="#dn29a57a22g1d443" transform="translate(415.25 311.5) scale(0.014)"/>
+    </g>
+    <text x="427" y="311.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">parts</text>
+    <text x="435.49" y="325.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">3 × 12 · bytes ?</text>
+    <text x="435.49" y="339.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">scratch/parts</text>
+  </g>
+  <g class="dn-prov-activity" data-kind="activity" data-prov="step:monthly_mean">
+    <title>2.1 monthly mean</title>
+    <rect x="75.5" y="294.5" width="156.44" height="54" rx="2" fill="#D5DEF4" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="153.72" y="311.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">2.1 monthly mean</text>
+    <text x="153.72" y="325.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">d → m</text>
+    <text x="153.72" y="339.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">09:00:10 to 09:15:05</text>
+  </g>
+  <g class="dn-prov-entity" data-kind="entity" data-prov="array:daily">
+    <title>T daily</title>
+    <path d="M569.72,174.50 C569.72,185.55 528.47,194.50 477.57,194.50 C426.67,194.50 385.42,185.55 385.42,174.50 C385.42,163.45 426.67,154.50 477.57,154.50 C528.47,154.50 569.72,163.45 569.72,174.50 Z" fill="#EFE7A8" stroke="#1F2D3D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="dn-math" color="#1F2D3D" fill="currentColor" role="img" aria-label="T">
+      <title>T</title>
+      <use href="#dn29a57a22g1d447" transform="translate(457.04 171.5) scale(0.014)"/>
+    </g>
+    <text x="469.36" y="171.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" font-weight="600">daily</text>
+    <text x="477.57" y="185.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">3 × 365 · bytes ?</text>
+  </g>
+  <g class="dn-prov-activity" data-kind="activity" data-prov="step:daily">
+    <title>1.1 load</title>
+    <rect x="199.08" y="154.5" width="71.63" height="40" rx="2" fill="#D5DEF4" stroke="#1F2D3D" stroke-width="1"/>
+    <text x="234.89" y="178.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">1.1 load</text>
+  </g>
+  <g class="dn-prov-entity" data-kind="entity" data-prov="file:data/months">
+    <title>months</title>
+    <path d="M150.59,174.50 C150.59,185.55 133.78,194.50 113.05,194.50 C92.31,194.50 75.50,185.55 75.50,174.50 C75.50,163.45 92.31,154.50 113.05,154.50 C133.78,154.50 150.59,163.45 150.59,174.50 Z" fill="#EFE7A8" stroke="#1F2D3D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="113.05" y="178.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">months</text>
+  </g>
+  <g class="dn-prov-agent" data-kind="agent" data-prov="software:not-stated">
+    <title>software not stated</title>
+    <polygon points="108.04,566.5 179.98,556.5 251.93,566.5 251.93,604.5 108.04,604.5" fill="#F7E0B5" stroke="#1F2D3D" stroke-width="1" stroke-linejoin="round"/>
+    <text x="179.98" y="589.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">software not stated</text>
+  </g>
+  <g class="dn-prov-entity" data-kind="entity" data-prov="file:months.yaml">
+    <title>months.yaml</title>
+    <path d="M437.75,580.50 C437.75,591.55 402.42,600.50 358.84,600.50 C315.26,600.50 279.93,591.55 279.93,580.50 C279.93,569.45 315.26,560.50 358.84,560.50 C402.42,560.50 437.75,569.45 437.75,580.50 Z" fill="#EFE7A8" stroke="#1F2D3D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="358.84" y="577.5" font-size="12" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#1F2D3D" text-anchor="middle" font-weight="600">months.yaml</text>
+    <text x="358.84" y="591.5" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#1F2D3D" text-anchor="middle">7c5fe5c · prov:Plan</text>
+  </g>
+  <g class="dn-relation-names">
+    <text x="332.06" y="165.8" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">wasGeneratedBy</text>
+    <text x="178.84" y="165.8" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">used</text>
+    <text x="575.48" y="262.8" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">used</text>
+    <text x="293.29" y="312.8" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">wasGeneratedBy</text>
+    <text x="537.09" y="416.8" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">used</text>
+    <text x="345.82" y="466.8" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">wasGeneratedBy</text>
+    <text x="106.74" y="519.8" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">wasAssociatedWith</text>
+    <text x="265.93" y="558.8" font-size="11" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#55636F" text-anchor="middle">hadPlan</text>
+  </g>
+  <g class="dn-footer">
+    <line x1="32" y1="632.5" x2="599.22" y2="632.5" stroke="#D3D8DE" stroke-width="1"/>
+    <text x="32" y="652.5" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">File hashes: first 7 hex digits of SHA-256.</text>
+    <text x="32" y="667.35" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">wasDerivedFrom and wasAttributedTo are in the record and not drawn.</text>
+    <text x="32" y="682.2" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">An array and the file a step writes it to are two entities in the record, drawn as one oval with the path.</text>
+    <text x="32" y="697.05" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">The spec is a prov:Plan. The dot is the association of each step: it names the agent and the plan</text>
+    <text x="32" y="711.9" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">(prov:hadPlan). The spec does not name the software that ran, so the agent is not stated.</text>
+    <text x="32" y="726.75" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Slurm times from 2026-01-12, cluster local time.</text>
+    <text x="32" y="741.6" font-size="11" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" fill="#55636F">Synthetic run records.</text>
+  </g>
+</svg>

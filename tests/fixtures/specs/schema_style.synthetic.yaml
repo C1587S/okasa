@@ -1,0 +1,163 @@
+# Synthetic flow for the schema style. Not research data.
+# It carries the spec 0.3 fields the style prints: needs, needs_normalization against a
+# weights normalization, caveats, variables, symbol, config records and a call argument,
+# and a one_of with three members and a default. Every change mark of a row appears once.
+schema_version: '0.3'
+kind: flow
+id: schema_style_synthetic
+title: Synthetic schema-style flow
+subtitle: Synthetic. Every mark of the table face appears at least once.
+provenance:
+  repository: example/synthetic-tool
+  commit: 0123456789abcdef0123456789abcdef01234567
+dimensions:
+  region: {size: 1200, role: spatial, dtype: str, symbol: r}
+  admin: {role: target, symbol: a}
+  year: {size: 86, role: time, dtype: int32, symbol: t}
+  batch: {size: 15, role: ensemble, symbol: b}
+  scenario: {size: 2, role: scenario}
+  pathway: {role: scenario}
+  quantile: {role: statistic, symbol: q}
+  model: {role: scenario}
+caveats: [Synthetic flow. Sizes are invented to show the columns.]
+nodes:
+- id: raw
+  label: Synthetic projections
+  short: Raw values
+  dims: [region, year, batch, scenario]
+  variables: {value: {dtype: float32, units: '1'}}
+  format: zarr
+- id: weights
+  label: Synthetic weights
+  short: W · per_source
+  symbol: W
+  dims: [region, admin]
+  variables: [weight]
+  format: parquet
+  normalization: per_source
+- id: lookup
+  kind: external
+  label: Synthetic lookup service
+  short: lookup
+  system: Synthetic archive
+  dims: [region, admin]
+- id: meta
+  label: Synthetic admin names
+  short: Admin names
+  dims: [admin]
+  variables: {name: {dtype: str}}
+- id: mean_batch
+  kind: op
+  label: mean over batch
+  symbol: μ
+  op: reduction
+  needs: [batch members are equally likely]
+  caveats: [synthetic step]
+  transform: {reduce: [batch], keepdims: true}
+- id: reduced
+  label: Batch means
+  short: Reduced
+  dims: [region, year, batch, scenario]
+- id: aggregate_ext
+  kind: op
+  label: aggregate · extensive
+  symbol: Σ
+  op: weighted contraction
+  needs_normalization: per_source
+  transform: {contract: {region: admin}}
+- id: aggregate_int
+  kind: op
+  label: aggregate · intensive
+  symbol: Σ
+  op: weighted mean
+  needs_normalization: per_destination
+  config:
+  - {file: run.synthetic.toml, key: data.kind, value: intensive}
+  transform: {contract: {region: admin}}
+- id: aggregate_ratio
+  kind: op
+  label: aggregate · ratio
+  symbol: Σ/Σ
+  op: ratio of two contractions
+  needs: [per_source weights]
+  needs_normalization: per_source
+  config:
+  - {file: run.synthetic.call.yaml, key: menu, value: ratio, argument: true}
+  transform: {contract: {region: admin}}
+- id: aggregated
+  label: Aggregated values
+  short: Aggregated
+  dims: [admin, year, batch, scenario]
+- id: rename_step
+  kind: op
+  label: rename scenario
+  symbol: ↦
+  transform: {rename: {scenario: pathway}}
+- id: renamed
+  label: Renamed
+  dims: [admin, year, batch, pathway]
+- id: stats
+  kind: op
+  label: quantiles over batch
+  short: quantiles
+  symbol: Q
+  op: reduction
+  transform: {reduce: [batch], select: {year: [2020, 2050]}, quantiles: [0.05, 0.5, 0.95]}
+- id: out
+  label: Synthetic output
+  short: Output
+  dims: [admin, year, pathway, quantile]
+  format: parquet
+  caveats: [synthetic output, not for use]
+- id: mystery
+  kind: op
+  label: undocumented step
+  short: undocumented
+  transform: {unknown: true}
+- id: side
+  label: Side table
+  dims: [admin, model]
+- id: map_view
+  kind: op
+  label: map view
+  symbol: ⊕
+  transform: {reduce: [year]}
+- id: table_view
+  kind: op
+  label: table view
+  symbol: ⊕
+  transform: {reduce: [year]}
+- id: report
+  label: Synthetic report
+  short: Report
+  dims: [admin, pathway, quantile]
+edges:
+- {source: raw, target: mean_batch}
+- {source: mean_batch, target: reduced}
+- {source: reduced, target: aggregate_ext, port: values}
+- {source: weights, target: aggregate_ext, port: weights}
+- {source: reduced, target: aggregate_int, port: values}
+- {source: weights, target: aggregate_int, port: weights}
+- {source: reduced, target: aggregate_ratio, port: values}
+- {source: weights, target: aggregate_ratio, port: weights}
+- {source: aggregate_ext, target: aggregated}
+- {source: aggregate_int, target: aggregated}
+- {source: aggregate_ratio, target: aggregated}
+- {source: aggregated, target: rename_step}
+- {source: rename_step, target: renamed}
+- {source: renamed, target: stats}
+- {source: meta, target: stats, port: labels}
+- {source: stats, target: out}
+- {source: lookup, target: mystery}
+- {source: mystery, target: side}
+- {source: out, target: map_view}
+- {source: out, target: table_view}
+- {source: map_view, target: report}
+- {source: table_view, target: report}
+groups:
+- {id: inputs, kind: stage, tag: a, label: Inputs, sublabel: synthetic/read.py, members: [raw, weights, lookup, meta]}
+- {id: aggregate, kind: stage, tag: b, label: Aggregate, sublabel: synthetic/aggregate.py, members: [mean_batch, reduced, aggregate_ext, aggregate_int, aggregate_ratio, aggregated]}
+- {id: summarize, kind: stage, tag: c, label: Summarize, members: [rename_step, renamed, stats, out, mystery, side]}
+- {id: reporting, kind: stage, tag: d, label: Report, members: [map_view, table_view, report]}
+- {id: kind, kind: one_of, label: kind ↔ normalization, sublabel: a mismatch raises, members: [aggregate_ext, aggregate_int, aggregate_ratio], default: aggregate_ext}
+- {id: views, kind: each_of, label: views, members: [map_view, table_view]}

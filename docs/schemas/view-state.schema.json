@@ -1,0 +1,418 @@
+{
+  "$defs": {
+    "ForceState": {
+      "additionalProperties": false,
+      "description": "Force parameters a reader changed. Every key is optional.",
+      "properties": {
+        "seed": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "charge": {
+          "anyOf": [
+            {
+              "maximum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Charge"
+        },
+        "link": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Link"
+        },
+        "collide": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collide"
+        },
+        "frozen": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frozen"
+        }
+      },
+      "title": "ForceState",
+      "type": "object"
+    },
+    "UiState": {
+      "additionalProperties": false,
+      "description": "Panel state of the viewer, as in the 0.2 hash.",
+      "properties": {
+        "legend": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Legend"
+        },
+        "inspector": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inspector"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "enum": [
+                "graph",
+                "figure"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "View"
+        }
+      },
+      "title": "UiState",
+      "type": "object"
+    },
+    "Viewport": {
+      "additionalProperties": false,
+      "description": "Pan and zoom of the canvas.",
+      "properties": {
+        "x": {
+          "default": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "default": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "zoom": {
+          "default": 1.0,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "title": "Viewport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What a reader can change. Saved in the URL hash, the widget and the page.\n\nEvery field is optional. ``None`` means \"use the option of the payload\".\nA state without ``version`` is a 0.2 state: ``trace`` becomes\n``tracks: [\"dim:<trace>\"]``, ``face_style`` becomes ``face``, theme\n``light`` becomes ``paper`` and unknown keys are dropped. A 0.3 state with\nan unknown key is an error.\n\nAttributes\n----------\nselected\n    A node id, group id, edge key or row id.\ncollapsed, hidden\n    Collapsed groups. Hidden nodes, each with every node downstream of it.\narrange, direction, force\n    The live arrangement and its parameters.\npositions\n    Node id to ``[x, y]``: the top left corner in canvas units at zoom 1.\n    A collapsed group may be pinned under its group id. Pinned in every arrangement.\ntracks\n    Up to four track ids, in channel order.\nmarks\n    Node id to ``m1`` … ``m4``.\nnotes\n    Node, group or edge id to plain text. At most 500 notes of 1,000 characters.\ntheme, icons, detail, face, layers\n    Override the payload options.\nui\n    Panel state.",
+  "properties": {
+    "version": {
+      "const": "0.3",
+      "default": "0.3",
+      "title": "Version",
+      "type": "string"
+    },
+    "selected": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selected"
+    },
+    "collapsed": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Collapsed"
+    },
+    "hidden": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hidden"
+    },
+    "viewport": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Viewport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "arrange": {
+      "anyOf": [
+        {
+          "enum": [
+            "layered",
+            "force",
+            "radial",
+            "manual"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Arrange"
+    },
+    "direction": {
+      "anyOf": [
+        {
+          "enum": [
+            "LR",
+            "TB"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Direction"
+    },
+    "force": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ForceState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "positions": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Positions"
+    },
+    "tracks": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tracks"
+    },
+    "marks": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "enum": [
+              "m1",
+              "m2",
+              "m3",
+              "m4"
+            ],
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Marks"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "theme": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Theme"
+    },
+    "icons": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Icons"
+    },
+    "detail": {
+      "anyOf": [
+        {
+          "enum": [
+            "full",
+            "minimal"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Detail"
+    },
+    "face": {
+      "anyOf": [
+        {
+          "enum": [
+            "card",
+            "table",
+            "notation",
+            "tui",
+            "compact",
+            "block"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Face"
+    },
+    "layers": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Layers"
+    },
+    "ui": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UiState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "title": "Okasa view state 0.3",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

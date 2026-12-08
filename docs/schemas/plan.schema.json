@@ -1,0 +1,1841 @@
+{
+  "$defs": {
+    "Annotations": {
+      "additionalProperties": false,
+      "description": "Free notes about a run, on the run and on single steps.\n\nKeys read ``namespace.name`` with the namespaces ``slurm``, ``user`` and\n``git``. This is the one mutable part of a plan. Change it with\n:meth:`PlanDocument.annotate`.",
+      "properties": {
+        "run": {
+          "additionalProperties": true,
+          "description": "Notes on the whole run.",
+          "title": "Run",
+          "type": "object"
+        },
+        "steps": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "description": "Notes per step, keyed by step id.",
+          "title": "Steps",
+          "type": "object"
+        }
+      },
+      "title": "Annotations",
+      "type": "object"
+    },
+    "ConfigRef": {
+      "additionalProperties": false,
+      "description": "A config file the plan was made from.",
+      "properties": {
+        "path": {
+          "description": "Path of the file, relative.",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Hex SHA-256 of the file's bytes.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "format": {
+          "description": "toml or yaml.",
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "format"
+      ],
+      "title": "ConfigRef",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "What reaches the targets, from a manifest, or one entry a spec states. null is not recorded.\n\nAn entry with ``source`` ``spec`` is stated by hand in ``meta.plan.coverage`` of a spec:\n``targets`` is then the ``total`` of entries of ``dim`` that enter the step. okasa did not\nmeasure it.",
+      "properties": {
+        "step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id of the step, or of the input, it hangs on.",
+          "title": "Step"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        },
+        "targets": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Targets of the run. For a spec entry, the entries of dim that enter.",
+          "title": "Targets"
+        },
+        "left_out": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LeftOut"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Left Out"
+        },
+        "partial": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Partial"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "basis_behind": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A lower bound.",
+          "title": "Basis Behind"
+        },
+        "weighted": {
+          "default": true,
+          "description": "false when the run applies no weights.",
+          "title": "Weighted",
+          "type": "boolean"
+        },
+        "dim": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A spec entry: the dimension that is counted.",
+          "title": "Dim"
+        },
+        "noun": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A spec entry: what one entry is called.",
+          "title": "Noun"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "const": "spec",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "spec when a spec states the entry. okasa did not measure it.",
+          "title": "Source"
+        }
+      },
+      "title": "Coverage",
+      "type": "object"
+    },
+    "DimSize": {
+      "additionalProperties": false,
+      "description": "A dimension of an output, with its length.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Length, or null when unknown.",
+          "title": "Size"
+        },
+        "ragged_over": {
+          "description": "Dimensions the length depends on. A ragged dimension has no one size.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ragged Over",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "DimSize",
+      "type": "object"
+    },
+    "DocumentRecord": {
+      "additionalProperties": false,
+      "description": "The document a plan was read from. The root is never stored.",
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "manifest",
+                "dry-run"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "schema_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schema Version"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "library": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LibraryRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "created": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stage"
+        },
+        "ops_list_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ops List Version"
+        },
+        "registry_list_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Registry List Version"
+        },
+        "contract": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "draft, or the library commit of the copy.",
+          "title": "Contract"
+        },
+        "include_mean": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Include Mean"
+        },
+        "leaf_format": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeafFormat"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "leaves": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeafCounts"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "passes": {
+          "items": {
+            "$ref": "#/$defs/PassRecord"
+          },
+          "title": "Passes",
+          "type": "array"
+        },
+        "refusals": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RefusalRecord"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "null in a dry run. An empty list says that none fired.",
+          "title": "Refusals"
+        },
+        "year_coverage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/YearCoverage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "sha256",
+        "path"
+      ],
+      "title": "DocumentRecord",
+      "type": "object"
+    },
+    "Gap": {
+      "additionalProperties": false,
+      "description": "Something the run does that the plan does not state correctly.",
+      "properties": {
+        "kind": {
+          "description": "unknown-op, unknown-key, not-modelled, upstream, newer-list, unknown-version, invalid-document, conflict.",
+          "enum": [
+            "unknown-op",
+            "unknown-key",
+            "not-modelled",
+            "upstream",
+            "newer-list",
+            "unknown-version",
+            "invalid-document",
+            "conflict"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "description": "One sentence that says what is missing.",
+          "title": "Text",
+          "type": "string"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id of the step it touches, when there is one.",
+          "title": "Step"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The config key it comes from, when there is one.",
+          "title": "Key"
+        },
+        "cite": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the tool does it: repo@commit:file:line.",
+          "title": "Cite"
+        }
+      },
+      "required": [
+        "kind",
+        "text"
+      ],
+      "title": "Gap",
+      "type": "object"
+    },
+    "LeafCounts": {
+      "additionalProperties": false,
+      "description": "Leaves of the run. null for a count a dry run cannot hold.",
+      "properties": {
+        "declared": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared"
+        },
+        "excluded": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excluded"
+        },
+        "read": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Read"
+        },
+        "refused": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Refused"
+        },
+        "written": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Written"
+        }
+      },
+      "title": "LeafCounts",
+      "type": "object"
+    },
+    "LeafFormat": {
+      "additionalProperties": false,
+      "description": "The leaf format a run wrote and read. null when the document does not record it.",
+      "properties": {
+        "written": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Written"
+        },
+        "read": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Read"
+        }
+      },
+      "title": "LeafFormat",
+      "type": "object"
+    },
+    "LeftOut": {
+      "additionalProperties": false,
+      "description": "Targets left out of the statistics for one reason.",
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reason",
+        "count"
+      ],
+      "title": "LeftOut",
+      "type": "object"
+    },
+    "LibraryRef": {
+      "additionalProperties": false,
+      "description": "The library that wrote a document.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "LibraryRef",
+      "type": "object"
+    },
+    "OrderConstraint": {
+      "additionalProperties": false,
+      "description": "Two steps of a document whose order must stay, as the document states it.",
+      "properties": {
+        "before": {
+          "description": "Id of the step that runs first.",
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "description": "Id of the step that runs later.",
+          "title": "After",
+          "type": "string"
+        },
+        "reason": {
+          "description": "The document's sentence on the property that forces it.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "before",
+        "after",
+        "reason"
+      ],
+      "title": "OrderConstraint",
+      "type": "object"
+    },
+    "Output": {
+      "additionalProperties": false,
+      "description": "An array a step makes, and the file it is read from or written to.",
+      "properties": {
+        "name": {
+          "description": "Node id of the array.",
+          "title": "Name",
+          "type": "string"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "dims": {
+          "description": "Dimensions in order.",
+          "items": {
+            "$ref": "#/$defs/DimSize"
+          },
+          "title": "Dims",
+          "type": "array"
+        },
+        "dims_unknown": {
+          "default": false,
+          "description": "True when the config lists no dimensions for the array and states none. The text view prints ? for its shape.",
+          "title": "Dims Unknown",
+          "type": "boolean"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Size in memory: the product of the sizes, or the rows of a table, × itemsize.",
+          "title": "Bytes"
+        },
+        "rows": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rows of a table file. A long table holds one row per cell it has.",
+          "title": "Rows"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Relative path of the file, when there is one.",
+          "title": "File"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hex SHA-256 of the file, when it was read.",
+          "title": "Sha256"
+        },
+        "document_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For the load of an input an earlier job wrote: the hex SHA-256 of that job's document.",
+          "title": "Document Sha256"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Output",
+      "type": "object"
+    },
+    "Partial": {
+      "additionalProperties": false,
+      "description": "Targets that rest on part of their weight basis.",
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "smallest": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Smallest"
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "title": "Partial",
+      "type": "object"
+    },
+    "PassRecord": {
+      "additionalProperties": false,
+      "description": "One pass of the job, with what the manifest measured.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "n_workers": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Workers"
+        },
+        "started": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started"
+        },
+        "ended": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ended"
+        },
+        "peak_worker_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak Worker Bytes"
+        },
+        "blocks": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocks"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PassRecord",
+      "type": "object"
+    },
+    "PlanArray": {
+      "additionalProperties": false,
+      "description": "One array the flow reads, makes or writes.",
+      "properties": {
+        "name": {
+          "description": "Node id of the array in the plan.",
+          "title": "Name",
+          "type": "string"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Symbol of the array, as plain text.",
+          "title": "Symbol"
+        },
+        "meaning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the array is.",
+          "title": "Meaning"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Element type, when known.",
+          "title": "Dtype"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PlanArray",
+      "type": "object"
+    },
+    "PlanDim": {
+      "additionalProperties": false,
+      "description": "One dimension of the flow.",
+      "properties": {
+        "name": {
+          "description": "Name of the dimension in the plan.",
+          "title": "Name",
+          "type": "string"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Index letter, as plain text.",
+          "title": "Symbol"
+        },
+        "meaning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the dimension is.",
+          "title": "Meaning"
+        },
+        "role": {
+          "default": "other",
+          "description": "Semantic role: spatial, time, ensemble and so on.",
+          "title": "Role",
+          "type": "string"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Length. null when not known in this mode.",
+          "title": "Size"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Labels the config names, when it does.",
+          "title": "Values"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The config key that sets the dimension.",
+          "title": "Key"
+        },
+        "ragged_over": {
+          "description": "Dimensions the length depends on. A ragged dimension has no one size.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ragged Over",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PlanDim",
+      "type": "object"
+    },
+    "PlanGroup": {
+      "additionalProperties": false,
+      "description": "A group of steps by function, for example 1 INGEST.",
+      "properties": {
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "number",
+        "title"
+      ],
+      "title": "PlanGroup",
+      "type": "object"
+    },
+    "Producer": {
+      "additionalProperties": false,
+      "description": "A step that made an input before the tool read it.",
+      "properties": {
+        "title": {
+          "description": "What the step did, in a few words.",
+          "title": "Title",
+          "type": "string"
+        },
+        "source": {
+          "description": "declared: the author states the step. unknown: a step ran, not described.",
+          "enum": [
+            "declared",
+            "unknown"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The tool or script that ran it.",
+          "title": "By"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One sentence, for example the bounds of a clip.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title",
+        "source"
+      ],
+      "title": "Producer",
+      "type": "object"
+    },
+    "RefusalRecord": {
+      "additionalProperties": false,
+      "description": "A refusal that fired during the run.",
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id of the step that fired it, when one did.",
+          "title": "Step"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "unit",
+        "count",
+        "reason"
+      ],
+      "title": "RefusalRecord",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "description": "One step of the run: a load or an operation that makes data.",
+      "properties": {
+        "id": {
+          "description": "Node id in the plan.",
+          "title": "Id",
+          "type": "string"
+        },
+        "number": {
+          "description": "Group and position, for example 2.2.",
+          "title": "Number",
+          "type": "string"
+        },
+        "group": {
+          "description": "Number of the group of the step.",
+          "title": "Group",
+          "type": "integer"
+        },
+        "op": {
+          "description": "Verb: load, subtract, contract, reduce and so on.",
+          "title": "Op",
+          "type": "string"
+        },
+        "title": {
+          "description": "Label of the step.",
+          "title": "Title",
+          "type": "string"
+        },
+        "formula": {
+          "default": "",
+          "description": "Compact formula, for example Y = Σr X W.",
+          "title": "Formula",
+          "type": "string"
+        },
+        "formula_tex": {
+          "description": "Full formula lines in the TeX-like notation.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Formula Tex",
+          "type": "array"
+        },
+        "inputs": {
+          "description": "Arrays the step reads.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "outputs": {
+          "description": "Arrays the step makes.",
+          "items": {
+            "$ref": "#/$defs/Output"
+          },
+          "title": "Outputs",
+          "type": "array"
+        },
+        "transform": {
+          "description": "Changes per dimension.",
+          "items": {
+            "$ref": "#/$defs/Transform"
+          },
+          "title": "Transform",
+          "type": "array"
+        },
+        "linear": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true when the step commutes with weighted sums without condition, false when not, null otherwise. Follows commutes.",
+          "title": "Linear"
+        },
+        "commutes": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no",
+                "when",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "yes, no, when (under the conditions listed) or unknown.",
+          "title": "Commutes"
+        },
+        "conditions": {
+          "description": "Ids of the conditions under which the step commutes (vocabulary).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "couples": {
+          "description": "Dimensions an opaque step couples: each output cell may depend on every input cell along them.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Couples",
+          "type": "array"
+        },
+        "operands": {
+          "description": "Inputs that are fixed operands, a factor or a bound, not values the step maps. A swap with a reduction would not reduce them.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Operands",
+          "type": "array"
+        },
+        "produced_by": {
+          "description": "For a load: steps that made the input before the tool.",
+          "items": {
+            "$ref": "#/$defs/Producer"
+          },
+          "title": "Produced By",
+          "type": "array"
+        },
+        "order_statistic": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "true for a quantile, median or rank statistic. null when unknown.",
+          "title": "Order Statistic"
+        },
+        "group_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Title of the function group of the step.",
+          "title": "Group Title"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "enum": [
+                "D1",
+                "D2",
+                "D3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Processing level of what the step makes: D1 model output on native regions, D2 aggregated to target regions, D3 summary statistics.",
+          "title": "Level"
+        },
+        "config_keys": {
+          "description": "Config keys that set the step, first the main one.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Config Keys",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "n": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Position in the document.",
+          "title": "N"
+        },
+        "pass": {
+          "anyOf": [
+            {
+              "enum": [
+                "aggregate",
+                "reduce"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pass of the job.",
+          "title": "Pass"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "leaf",
+                "block",
+                "run"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What one call of the step holds.",
+          "title": "Unit"
+        },
+        "dims_in": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The key columns the document says the step reads.",
+          "title": "Dims In"
+        },
+        "rows_in": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rows read, summed over the units.",
+          "title": "Rows In"
+        },
+        "rows_out": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rows made, summed over the units.",
+          "title": "Rows Out"
+        },
+        "params": {
+          "additionalProperties": true,
+          "description": "Resolved values that change numbers.",
+          "title": "Params",
+          "type": "object"
+        },
+        "stated_linear": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The document's linear, as written.",
+          "title": "Stated Linear"
+        },
+        "stated_transforms": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The document's transforms, as written: whether the step changes values.",
+          "title": "Stated Transforms"
+        },
+        "meaning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The registry sentence of the op.",
+          "title": "Meaning"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "group",
+        "op",
+        "title"
+      ],
+      "title": "Step",
+      "type": "object"
+    },
+    "Tool": {
+      "additionalProperties": false,
+      "description": "The tool whose run the plan describes.",
+      "properties": {
+        "name": {
+          "description": "Name of the tool, for example cil_regionalization.",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "description": "Version of the tool the adapter follows: a commit or a tag.",
+          "title": "Version",
+          "type": "string"
+        },
+        "follows": {
+          "description": "The upstream schema the adapter follows, as repo@sha.",
+          "title": "Follows",
+          "type": "string"
+        },
+        "adapter": {
+          "description": "The okasa adapter that read the config.",
+          "title": "Adapter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "follows",
+        "adapter"
+      ],
+      "title": "Tool",
+      "type": "object"
+    },
+    "Transform": {
+      "additionalProperties": false,
+      "description": "What a step does to one dimension.",
+      "properties": {
+        "dim": {
+          "description": "The dimension.",
+          "title": "Dim",
+          "type": "string"
+        },
+        "kind": {
+          "description": "contract-into, reduce, introduce or select.",
+          "enum": [
+            "contract-into",
+            "reduce",
+            "introduce",
+            "select",
+            "broadcast"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "into": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For contract-into: the dimension it goes into.",
+          "title": "Into"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For introduce and select: the new length.",
+          "title": "Size"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "enum": [
+                "labels",
+                "data"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For select: labels the config names, or values of data decide.",
+          "title": "By"
+        },
+        "decided_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For a select by data: the array whose values decide.",
+          "title": "Decided By"
+        },
+        "overlap": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For contract-into: true when one cell may fall in two targets, as overlapping windows do. null means a partition.",
+          "title": "Overlap"
+        }
+      },
+      "required": [
+        "dim",
+        "kind"
+      ],
+      "title": "Transform",
+      "type": "object"
+    },
+    "YearCoverage": {
+      "additionalProperties": false,
+      "description": "What the library says of coverage per year.",
+      "properties": {
+        "recorded": {
+          "default": false,
+          "title": "Recorded",
+          "type": "boolean"
+        },
+        "statement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Statement"
+        }
+      },
+      "title": "YearCoverage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A plan: one run of a tool as steps, dimensions and arrays.\n\nMethods turn it into JSON (:meth:`to_json`), a text view (:meth:`text`),\nW3C PROV (:meth:`to_prov`) and stamps on output files (:meth:`stamp`).",
+  "properties": {
+    "format": {
+      "const": "okasa.plan",
+      "default": "okasa.plan",
+      "title": "Format",
+      "type": "string"
+    },
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "tool": {
+      "$ref": "#/$defs/Tool"
+    },
+    "config": {
+      "$ref": "#/$defs/ConfigRef"
+    },
+    "call": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConfigRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "A side file of call arguments."
+    },
+    "okasa_version": {
+      "title": "Okasa Version",
+      "type": "string"
+    },
+    "run_time": {
+      "description": "When the plan was made, ISO 8601 in UTC.",
+      "title": "Run Time",
+      "type": "string"
+    },
+    "mode": {
+      "description": "concept: no data read. inspect: sizes from files and config.",
+      "enum": [
+        "concept",
+        "inspect"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/PlanGroup"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "dims": {
+      "items": {
+        "$ref": "#/$defs/PlanDim"
+      },
+      "title": "Dims",
+      "type": "array"
+    },
+    "arrays": {
+      "items": {
+        "$ref": "#/$defs/PlanArray"
+      },
+      "title": "Arrays",
+      "type": "array"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "spec": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The flow spec the plan was derived from. okasa render draws it.",
+      "title": "Spec"
+    },
+    "annotations": {
+      "$ref": "#/$defs/Annotations",
+      "description": "Free notes on the run and on steps, with Slurm records."
+    },
+    "complete": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "true when the plan states every step the run takes, false when it has gaps, null or left out when the plan does not say.",
+      "title": "Complete"
+    },
+    "gaps": {
+      "description": "What the plan misses.",
+      "items": {
+        "$ref": "#/$defs/Gap"
+      },
+      "title": "Gaps",
+      "type": "array"
+    },
+    "source": {
+      "default": "config",
+      "description": "config, planned (a dry run) or as-run (a manifest). Left out for config.",
+      "enum": [
+        "config",
+        "planned",
+        "as-run"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "document": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DocumentRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The document the plan was read from."
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Coverage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "What reaches the targets, from a manifest."
+    },
+    "order_constraints": {
+      "description": "Pairs of steps whose order must stay, as the document states them. A pair with no entry is not stated. Left out when empty.",
+      "items": {
+        "$ref": "#/$defs/OrderConstraint"
+      },
+      "title": "Order Constraints",
+      "type": "array"
+    },
+    "stated_coverage": {
+      "description": "Coverage a spec states in meta.plan.coverage, one entry per step and dimension. okasa did not measure it. Left out when empty.",
+      "items": {
+        "$ref": "#/$defs/Coverage"
+      },
+      "title": "Stated Coverage",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "format_version",
+    "tool",
+    "config",
+    "okasa_version",
+    "run_time",
+    "mode"
+  ],
+  "title": "Okasa plan",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:x-okasa:plan:1"
+}

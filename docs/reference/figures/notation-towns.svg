@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="720" viewBox="0 0 700 720" role="img" aria-labelledby="dn54d0b247-title dn54d0b247-desc">
+  <title id="dn54d0b247-title">July temperature by region, weighted by population</title>
+  <desc id="dn54d0b247-desc">July temperature by region, weighted by population. Math style, minimal detail, part all.</desc>
+  <defs>
+    <path id="dn54d0b247g2c" d="M70 132C110 114 194 80 194 -33C194 -88 167 -121 117 -121C77 -121 55 -94 55 -62C55 -33 71 -8 110 -8C121 -8 130 -10 141 -14C141 67 95 91 58 107Z"/>
+    <path id="dn54d0b247g2f" d="M351 -709L296 -709L35 89L91 89Z"/>
+    <path id="dn54d0b247gd7" d="M644 -22L409 -258L644 -495L597 -541L360 -306L125 -541L77 -494L312 -258L77 -21L124 26L360 -210L597 26Z"/>
+    <path id="dn54d0b247g211d" d="M503 0L708 0L493 -285C570 -310 625 -365 625 -465C625 -609 511 -657 400 -657L72 -657L72 0L236 0L236 -268L310 -268ZM445 -612L445 -314C425 -311 405 -309 385 -309L236 -309L236 -615L397 -615C413 -615 429 -614 445 -612ZM115 -615L193 -615L193 -42L115 -42ZM448 -274L623 -42L525 -42L362 -268L375 -268C400 -268 424 -270 448 -274ZM578 -466C578 -389 539 -348 488 -327L488 -601C540 -581 578 -541 578 -466Z"/>
+    <path id="dn54d0b247g2192" d="M876 -264C778 -305 700 -382 634 -459L613 -439C636 -405 667 -369 697 -341C707 -331 711 -324 711 -315C711 -305 695 -293 685 -293L71 -293L71 -225L684 -225C702 -225 710 -215 710 -205C710 -196 705 -185 696 -176C665 -144 636 -111 612 -78L633 -58C700 -136 778 -212 876 -254Z"/>
+    <path id="dn54d0b247g2208" d="M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z"/>
+    <path id="dn54d0b247g2211" d="M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z"/>
+    <path id="dn54d0b247g22c5" d="M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z"/>
+    <path id="dn54d0b247g1d440" d="M786 0L792 -30C721 -30 702 -46 717 -119L802 -536C818 -610 837 -627 908 -627L914 -657L725 -657L420 -151L416 -151L308 -657L108 -657L102 -627C181 -627 193 -610 177 -535L98 -146C77 -43 60 -30 -17 -30L-23 0L208 0L214 -30C138 -30 126 -43 147 -146L230 -550L234 -550L355 0L377 0L713 -551L717 -551L628 -119C613 -46 599 -30 525 -30L519 0Z"/>
+    <path id="dn54d0b247g1d441" d="M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z"/>
+    <path id="dn54d0b247g1d446" d="M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z"/>
+    <path id="dn54d0b247g1d44a" d="M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z"/>
+    <path id="dn54d0b247g1d44b" d="M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z"/>
+    <path id="dn54d0b247g1d44c" d="M715 -657L496 -657L490 -627C538 -627 549 -619 549 -604C549 -591 539 -574 528 -561L341 -329L336 -329L309 -412L251 -558C245 -573 241 -587 241 -600C241 -614 259 -627 315 -627L321 -657L63 -657L57 -627C107 -627 131 -616 182 -491L268 -276L238 -131C220 -42 205 -30 116 -30L111 0L405 0L410 -30C327 -30 309 -43 328 -131L359 -281L557 -528C623 -609 649 -622 709 -627Z"/>
+    <path id="dn54d0b247g1d44d" d="M559 -186L529 -186C473 -75 448 -41 334 -41L129 -41L129 -46L633 -629L639 -657L153 -657L116 -492L148 -492C191 -603 222 -615 325 -615L508 -615L508 -611L2 -29L-3 0L501 0Z"/>
+    <path id="dn54d0b247g1d45f" d="M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z"/>
+    <path id="dn54d0b247g1d461" d="M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z"/>
+  </defs>
+  <rect width="700" height="720" fill="#FFFFFF"/>
+  <g class="dn-title">
+    <text x="32" y="36" font-size="18" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#111111" font-weight="600">July temperature by region, weighted by population</text>
+    <text x="32" y="56" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Synthetic data. Values are illustrative.</text>
+  </g>
+  <g class="dn-node" data-node="temperature" transform="translate(212.18 121.42)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="X \in \mathbb{R}^{t}">
+      <title>X \in \mathbb{R}^{t}</title>
+      <use href="#dn54d0b247g1d44b" transform="translate(61.37 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g2208" transform="translate(76 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g211d" transform="translate(91.97 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(103.63 6.64) scale(0.0112)"/>
+    </g>
+    <text x="0" y="33.58" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">mean July temperature per town</text>
+  </g>
+  <g class="dn-node" data-node="population" transform="translate(413.6 121.42)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="W \in \mathbb{R}^{t}">
+      <title>W \in \mathbb{R}^{t}</title>
+      <use href="#dn54d0b247g1d44a" transform="translate(26 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g2208" transform="translate(45.05 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g211d" transform="translate(61.01 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(72.68 6.64) scale(0.0112)"/>
+    </g>
+    <text x="0" y="33.58" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">population per town</text>
+  </g>
+  <g class="dn-node" data-node="membership" transform="translate(404.8 234.42)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="M \in \mathbb{R}^{t\times r}">
+      <title>M \in \mathbb{R}^{t\times r}</title>
+      <use href="#dn54d0b247g1d440" transform="translate(20.01 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g2208" transform="translate(38.36 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g211d" transform="translate(54.32 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(65.99 6.64) scale(0.0112)"/>
+      <use href="#dn54d0b247gd7" transform="translate(69.77 6.64) scale(0.0112)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(77.84 6.64) scale(0.0112)"/>
+    </g>
+    <text x="0" y="33.58" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">region of each town</text>
+  </g>
+  <g class="dn-node" data-node="weigh" transform="translate(278.59 182.49)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="X · W">
+      <title>X · W</title>
+      <use href="#dn54d0b247g1d44b" transform="translate(0 10.51) scale(0.016)"/>
+      <use href="#dn54d0b247g22c5" transform="translate(13.75 10.51) scale(0.016)"/>
+      <use href="#dn54d0b247g1d44a" transform="translate(21.99 10.51) scale(0.016)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="weighted" transform="translate(220.97 234.42)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="Z \in \mathbb{R}^{t}">
+      <title>Z \in \mathbb{R}^{t}</title>
+      <use href="#dn54d0b247g1d44d" transform="translate(52.82 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g2208" transform="translate(66.96 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g211d" transform="translate(82.92 14.58) scale(0.016)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(94.59 6.64) scale(0.0112)"/>
+    </g>
+    <text x="0" y="33.58" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">temperature times population</text>
+  </g>
+  <g class="dn-node" data-node="sum_z" transform="translate(287.19 393)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="Σ_t">
+      <title>Σ_t</title>
+      <use href="#dn54d0b247g2211" transform="translate(0 12.51) scale(0.016)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(14.98 18.27) scale(0.0112)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="sum_w" transform="translate(442.22 393)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="Σ_t">
+      <title>Σ_t</title>
+      <use href="#dn54d0b247g2211" transform="translate(0 12.51) scale(0.016)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(14.98 18.27) scale(0.0112)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="total_z" transform="translate(246.13 450.07)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="S \in \mathbb{R}^{r}">
+      <title>S \in \mathbb{R}^{r}</title>
+      <use href="#dn54d0b247g1d446" transform="translate(27.82 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g2208" transform="translate(40.81 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g211d" transform="translate(56.78 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(68.44 5.36) scale(0.0112)"/>
+    </g>
+    <text x="0" y="32.3" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">sum of Z per region</text>
+  </g>
+  <g class="dn-node" data-node="total_w" transform="translate(379.65 450.07)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="N \in \mathbb{R}^{r}">
+      <title>N \in \mathbb{R}^{r}</title>
+      <use href="#dn54d0b247g1d441" transform="translate(30.22 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g2208" transform="translate(46.09 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g211d" transform="translate(62.05 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(73.72 5.36) scale(0.0112)"/>
+    </g>
+    <text x="0" y="32.3" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">population per region</text>
+  </g>
+  <g class="dn-node" data-node="divide" transform="translate(283.82 509.03)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="S / N">
+      <title>S / N</title>
+      <use href="#dn54d0b247g1d446" transform="translate(0 11.34) scale(0.016)"/>
+      <use href="#dn54d0b247g2f" transform="translate(8.54 11.34) scale(0.016)"/>
+      <use href="#dn54d0b247g1d441" transform="translate(14.72 11.34) scale(0.016)"/>
+    </g>
+  </g>
+  <g class="dn-node" data-node="regional" transform="translate(183.3 563.07)">
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="Y \in \mathbb{R}^{r}">
+      <title>Y \in \mathbb{R}^{r}</title>
+      <use href="#dn54d0b247g1d44c" transform="translate(90.07 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g2208" transform="translate(104.23 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g211d" transform="translate(120.19 13.3) scale(0.016)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(131.85 5.36) scale(0.0112)"/>
+    </g>
+    <text x="0" y="32.3" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">weighted mean July temperature per region</text>
+  </g>
+  <g class="dn-edge" data-edge="temperature-&gt;weigh" data-source="temperature" data-target="weigh">
+    <path d="M296.89,161.00 L296.89,175.49" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="296.89,179.49 294.99,174.49 298.79,174.49" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="weigh-&gt;weighted" data-source="weigh" data-target="weighted">
+    <path d="M296.89,199.00 L296.89,227.42" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="296.89,231.42 294.99,226.42 298.79,226.42" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="weighted-&gt;sum_z" data-source="weighted" data-target="sum_z">
+    <path d="M301.74,274.00 L301.74,386.00" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="301.74,390 299.84,385 303.64,385" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="sum_z-&gt;total_z" data-source="sum_z" data-target="total_z">
+    <path d="M296.89,413.37 L296.89,443.07" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="296.89,447.07 294.99,442.07 298.79,442.07" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="total_z-&gt;divide" data-source="total_z" data-target="divide">
+    <path d="M296.89,488.37 L296.89,502.03" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="296.89,506.03 294.99,501.03 298.79,501.03" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="divide-&gt;regional" data-source="divide" data-target="regional">
+    <path d="M296.89,526.37 L296.89,556.07" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="296.89,560.07 294.99,555.07 298.79,555.07" fill="#949494"/>
+  </g>
+  <g class="dn-signature" data-edge="weigh-&gt;weighted">
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="t,\ t \to t">
+      <title>t,\ t \to t</title>
+      <use href="#dn54d0b247g1d461" transform="translate(306.89 219) scale(0.012)"/>
+      <use href="#dn54d0b247g2c" transform="translate(310.94 219) scale(0.012)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(319.88 219) scale(0.012)"/>
+      <use href="#dn54d0b247g2192" transform="translate(327.27 219) scale(0.012)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(341.98 219) scale(0.012)"/>
+    </g>
+  </g>
+  <g class="dn-signature" data-edge="sum_z-&gt;total_z">
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="t,\ t r \to r">
+      <title>t,\ t r \to r</title>
+      <use href="#dn54d0b247g1d461" transform="translate(306.89 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g2c" transform="translate(310.94 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(319.88 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(323.94 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g2192" transform="translate(332.22 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(346.93 433.37) scale(0.012)"/>
+    </g>
+  </g>
+  <g class="dn-signature" data-edge="sum_w-&gt;total_w">
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="t,\ t r \to r">
+      <title>t,\ t r \to r</title>
+      <use href="#dn54d0b247g1d461" transform="translate(461.92 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g2c" transform="translate(465.97 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(474.91 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(478.97 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g2192" transform="translate(487.25 433.37) scale(0.012)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(501.95 433.37) scale(0.012)"/>
+    </g>
+  </g>
+  <g class="dn-signature" data-edge="divide-&gt;regional">
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="r,\ r \to r">
+      <title>r,\ r \to r</title>
+      <use href="#dn54d0b247g1d45f" transform="translate(306.89 546.37) scale(0.012)"/>
+      <use href="#dn54d0b247g2c" transform="translate(311.83 546.37) scale(0.012)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(320.77 546.37) scale(0.012)"/>
+      <use href="#dn54d0b247g2192" transform="translate(329.05 546.37) scale(0.012)"/>
+      <use href="#dn54d0b247g1d45f" transform="translate(343.76 546.37) scale(0.012)"/>
+    </g>
+  </g>
+  <g class="dn-edge" data-edge="membership-&gt;sum_z" data-source="membership" data-stub="to">
+    <path d="M462.35,274.00 L462.35,294.00" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="462.35,298 460.45,293 464.25,293" fill="#949494"/>
+    <text x="468.35" y="300" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">to</text>
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="Σ_t">
+      <title>Σ_t</title>
+      <use href="#dn54d0b247g2211" transform="translate(482.3 300) scale(0.014)"/>
+      <use href="#dn54d0b247g1d461" transform="translate(495.4 305.23) scale(0.011)"/>
+    </g>
+    <text x="503.68" y="300" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">sum Z over the towns</text>
+  </g>
+  <g class="dn-edge" data-edge="membership-&gt;sum_z" data-stub="from" data-target="sum_z">
+    <path d="M292.04,366.00 L292.04,386.00" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="292.04,390 290.14,385 293.94,385" fill="#949494"/>
+    <text x="245.24" y="370" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">from</text>
+    <g class="dn-math" color="#707070" fill="currentColor" role="img" aria-label="M">
+      <title>M</title>
+      <use href="#dn54d0b247g1d440" transform="translate(273.87 370) scale(0.014)"/>
+    </g>
+  </g>
+  <g class="dn-edge" data-edge="population-&gt;weigh" data-source="population" data-target="weigh">
+    <path d="M465.15,161.00 L465.15,182.00 Q465.15,188.00 459.15,188.00 L323.19,188.00" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="319.19,188 324.19,186.1 324.19,189.9" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="population-&gt;sum_w" data-source="population" data-target="sum_w">
+    <path d="M465.15,161.00 L465.15,221.42 Q465.15,227.42 459.15,227.42 L387.80,227.42 Q381.80,227.42 381.80,233.42 L381.80,394.51 Q381.80,400.51 387.80,400.51 L434.22,400.51" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="438.22,400.51 433.22,402.41 433.22,398.61" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="membership-&gt;sum_w" data-source="membership" data-target="sum_w">
+    <path d="M450.35,274.00 L450.35,386.00" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="450.35,390 448.45,385 452.25,385" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="sum_w-&gt;total_w" data-source="sum_w" data-target="total_w">
+    <path d="M451.92,413.37 L451.92,443.07" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="451.92,447.07 450.02,442.07 453.82,442.07" fill="#949494"/>
+  </g>
+  <g class="dn-edge" data-edge="total_w-&gt;divide" data-source="total_w" data-target="divide">
+    <path d="M434.24,488.37 L434.24,509.37 Q434.24,515.37 428.24,515.37 L317.96,515.37" fill="none" stroke="#949494" stroke-width="0.75" stroke-linejoin="round"/>
+    <polygon points="313.96,515.37 318.96,513.47 318.96,517.27" fill="#949494"/>
+  </g>
+  <line x1="32" y1="617.37" x2="668" y2="617.37" stroke="#D9D9D9" stroke-width="0.75"/>
+  <g class="dn-where">
+    <text x="32" y="637.37" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#111111" font-style="italic">where</text>
+    <text x="102" y="637.37" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" font-style="italic">spatial, inferred</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="r">
+      <title>r</title>
+      <use href="#dn54d0b247g1d45f" transform="translate(186.99 637.37) scale(0.014)"/>
+    </g>
+    <text x="196.76" y="637.37" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111">region</text>
+    <text x="260.1" y="637.37" font-size="12" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070" font-style="italic">other</text>
+    <g class="dn-math" color="#111111" fill="currentColor" role="img" aria-label="t">
+      <title>t</title>
+      <use href="#dn54d0b247g1d461" transform="translate(289.82 637.37) scale(0.014)"/>
+    </g>
+    <text x="298.55" y="637.37" font-size="12" font-family="'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" fill="#111111">town</text>
+  </g>
+  <line x1="32" y1="655.37" x2="668" y2="655.37" stroke="#D9D9D9" stroke-width="0.75"/>
+  <g class="dn-footer">
+    <text x="32" y="673.37" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">to and from name an edge that is not drawn.</text>
+    <text x="32" y="688.37" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Sizes are labels.</text>
+    <text x="32" y="703.37" font-size="11" font-family="'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif" fill="#707070">Schematic. Positions and lengths carry no size. Source: spec towns.</text>
+  </g>
+</svg>

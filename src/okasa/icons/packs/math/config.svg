@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>configuration file</title>
+  <path d="M5.25,3.75Q3.75,3.75 3.75,5.25V10.5Q3.75,12 2.25,12Q3.75,12 3.75,13.5V18.75Q3.75,20.25 5.25,20.25"/>
+  <path d="M18.75,3.75Q20.25,3.75 20.25,5.25V10.5Q20.25,12 21.75,12Q20.25,12 20.25,13.5V18.75Q20.25,20.25 18.75,20.25"/>
+  <line x1="6.75" y1="8.25" x2="9.75" y2="8.25"/>
+  <line x1="12.75" y1="8.25" x2="17.25" y2="8.25"/>
+  <line x1="6.75" y1="15.75" x2="9.75" y2="15.75"/>
+  <line x1="12.75" y1="15.75" x2="17.25" y2="15.75"/>
+</svg>

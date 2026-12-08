@@ -1,0 +1,269 @@
+# Synthetic test flow. A variant set of four pipelines. Nothing was run.
+schema_version: '0.2'
+kind: variants
+id: pipeline_variants
+title: Four ways to carry dimensions to a cost (synthetic)
+subtitle: One pipeline, four ways to carry dimensions from sector damages to the SCC.
+dimensions:
+  batch: {symbol: b}
+  gcm: {symbol: g}
+  region: {symbol: r}
+  ssp: {symbol: s}
+  model: {label: IAM, symbol: m}
+  rcp: {symbol: p}
+  emission_scenario: {label: 'FaIR emission scenario, called rcp in the FaIR file', symbol: e}
+  year: {symbol: t}
+  simulation: {label: FaIR simulation, symbol: n}
+  q: {label: regression quantile, symbol: q}
+  quantile: {label: SCC quantile, symbol: κ}
+roles: {model: scenario, emission_scenario: scenario}
+caveats: ['Simplified as in the diagram: gas, weitzman_parameter, discount_type, fair_aggregation and
+    discrate are left out.', 'GWR: the diagram removes ssp and model before the fit. The source pools
+    them (Baseline) or takes a CE (other recipes).', 'Quantile regression: the source stacks simulation
+    × q after discounting.', 'Regional: not found in the source.']
+stages:
+- {id: input, label: input}
+- {id: reduced, label: reduced damages}
+- {id: dfcoef, label: DF coefficients}
+- {id: marginal, label: marginal damages}
+- {id: aggregated, label: aggregated}
+- {id: scc, label: SCC}
+baseline: standard
+variants:
+- id: standard
+  label: Standard
+  note: mean over batch · OLS fit
+  nodes:
+  - id: input
+    kind: data
+    label: Sector damages
+    stage: input
+    dims: [batch, gcm, ssp, model, rcp, year, region]
+  - id: mean
+    kind: op
+    label: mean over batch
+    symbol: μ
+    transform:
+      reduce: [batch]
+  - {id: reduced, kind: data, label: Reduced damages, stage: reduced}
+  - id: fit
+    kind: op
+    label: OLS damage-function fit
+    notes: ['sums over region, pools gcm and rcp']
+    symbol: f
+    transform:
+      reduce: [gcm, rcp, region]
+  - {id: dfcoef, kind: data, label: DF coefficients, stage: dfcoef, glyph: damage}
+  - id: fair
+    kind: data
+    label: FaIR pulse
+    dims: [emission_scenario, simulation, year]
+    glyph: series
+  - {id: fair_join, kind: op, label: fit FaIR to DF coefficients, symbol: ⋈}
+  - {id: marginal, kind: data, label: Marginal damages, stage: marginal}
+  - id: aggregate
+    kind: op
+    label: aggregate FaIR damages
+    symbol: ⊕
+    transform:
+      reduce: [simulation]
+  - {id: aggregated, kind: data, label: Aggregated damages, stage: aggregated}
+  - id: discount
+    kind: op
+    label: discount and sum over year
+    symbol: Σδ
+    transform:
+      reduce: [year]
+  - {id: scc, kind: data, label: SCC, stage: scc, glyph: dist}
+  edges:
+  - {source: input, target: mean}
+  - {source: mean, target: reduced}
+  - {source: reduced, target: fit}
+  - {source: fit, target: dfcoef}
+  - {source: dfcoef, target: fair_join}
+  - {source: fair, target: fair_join}
+  - {source: fair_join, target: marginal}
+  - {source: marginal, target: aggregate}
+  - {source: aggregate, target: aggregated}
+  - {source: aggregated, target: discount}
+  - {source: discount, target: scc}
+- id: gwr
+  label: GWR
+  note: global damages remove ssp and model before the fit
+  nodes:
+  - id: input
+    kind: data
+    label: Sector damages
+    stage: input
+    dims: [batch, gcm, ssp, model, rcp, year, region]
+  - id: mean
+    kind: op
+    label: mean over batch
+    symbol: μ
+    transform:
+      reduce: [batch]
+  - {id: reduced, kind: data, label: Reduced damages, stage: reduced}
+  - id: collapse
+    kind: op
+    label: global damages (remove ssp, model)
+    notes: ['In the source, Baseline pools all ssp × model points in one fit.', RiskAversion and Equity
+        take a CE over ssp and model.]
+    symbol: Σsm
+    transform:
+      reduce: [ssp, model]
+  - id: fit
+    kind: op
+    label: OLS damage-function fit
+    symbol: f
+    transform:
+      reduce: [gcm, rcp, region]
+  - {id: dfcoef, kind: data, label: DF coefficients, stage: dfcoef, glyph: damage}
+  - id: fair
+    kind: data
+    label: FaIR pulse
+    dims: [emission_scenario, simulation, year]
+    glyph: series
+  - {id: fair_join, kind: op, label: fit FaIR to DF coefficients, symbol: ⋈}
+  - {id: marginal, kind: data, label: Marginal damages, stage: marginal}
+  - id: aggregate
+    kind: op
+    label: aggregate FaIR damages
+    symbol: ⊕
+    transform:
+      reduce: [simulation]
+  - {id: aggregated, kind: data, label: Aggregated damages, stage: aggregated}
+  - id: discount
+    kind: op
+    label: discount and sum over year
+    symbol: Σδ
+    transform:
+      reduce: [year]
+  - {id: scc, kind: data, label: SCC, stage: scc, glyph: dist}
+  edges:
+  - {source: input, target: mean}
+  - {source: mean, target: reduced}
+  - {source: reduced, target: collapse}
+  - {source: collapse, target: fit}
+  - {source: fit, target: dfcoef}
+  - {source: dfcoef, target: fair_join}
+  - {source: fair, target: fair_join}
+  - {source: fair_join, target: marginal}
+  - {source: marginal, target: aggregate}
+  - {source: aggregate, target: aggregated}
+  - {source: aggregated, target: discount}
+  - {source: discount, target: scc}
+- id: quantreg
+  label: Quantile regression
+  note: no mean over batch · quantreg adds q · simulation × q are stacked
+  nodes:
+  - id: input
+    kind: data
+    label: Sector damages
+    stage: input
+    dims: [batch, gcm, ssp, model, rcp, year, region]
+  - id: reduced
+    kind: data
+    label: Reduced damages
+    notes: [batch is kept]
+    stage: reduced
+  - id: fit
+    kind: op
+    label: quantile-regression fit
+    notes: [19 quantiles from 0.05 to 0.95, 'quantiles are pointwise, not additive']
+    symbol: Qf
+    transform:
+      reduce: [batch, gcm, rcp, region]
+      introduce: [q]
+  - {id: dfcoef, kind: data, label: DF coefficients, stage: dfcoef, glyph: damage}
+  - id: fair
+    kind: data
+    label: FaIR pulse
+    dims: [emission_scenario, simulation, year]
+    glyph: series
+  - {id: fair_join, kind: op, label: fit FaIR to DF coefficients, symbol: ⋈}
+  - {id: marginal, kind: data, label: Marginal damages, stage: marginal}
+  - id: aggregate
+    kind: op
+    label: aggregate FaIR damages (stack simulation × q)
+    notes: ['quantiles are pointwise, not additive', 'In the source the stacking happens after discounting,
+        on uncollapsed SCCs.']
+    symbol: ⊕
+    transform:
+      reduce: [simulation, q]
+      introduce: [quantile]
+  - {id: aggregated, kind: data, label: Aggregated damages, stage: aggregated}
+  - id: discount
+    kind: op
+    label: discount and sum over year
+    symbol: Σδ
+    transform:
+      reduce: [year]
+  - {id: scc, kind: data, label: SCC, stage: scc, glyph: dist}
+  edges:
+  - {source: input, target: reduced}
+  - {source: reduced, target: fit}
+  - {source: fit, target: dfcoef}
+  - {source: dfcoef, target: fair_join}
+  - {source: fair, target: fair_join}
+  - {source: fair_join, target: marginal}
+  - {source: marginal, target: aggregate}
+  - {source: aggregate, target: aggregated}
+  - {source: aggregated, target: discount}
+  - {source: discount, target: scc}
+- id: regional
+  label: Regional
+  note: region is kept through the fit, FaIR and discounting
+  nodes:
+  - id: input
+    kind: data
+    label: Sector damages
+    stage: input
+    dims: [batch, gcm, ssp, model, rcp, year, region]
+  - id: mean
+    kind: op
+    label: mean over batch
+    symbol: μ
+    transform:
+      reduce: [batch]
+  - {id: reduced, kind: data, label: Reduced damages, stage: reduced}
+  - id: fit
+    kind: op
+    label: OLS damage-function fit
+    notes: [Not found in the source. Every recipe there sums over region before the fit.]
+    symbol: f
+    transform:
+      reduce: [gcm, rcp]
+  - {id: dfcoef, kind: data, label: DF coefficients, stage: dfcoef, glyph: damage}
+  - id: fair
+    kind: data
+    label: FaIR pulse
+    dims: [emission_scenario, simulation, year]
+    glyph: series
+  - {id: fair_join, kind: op, label: fit FaIR to DF coefficients, symbol: ⋈}
+  - {id: marginal, kind: data, label: Marginal damages, stage: marginal}
+  - id: aggregate
+    kind: op
+    label: aggregate FaIR damages
+    symbol: ⊕
+    transform:
+      reduce: [simulation]
+  - {id: aggregated, kind: data, label: Aggregated damages, stage: aggregated}
+  - id: discount
+    kind: op
+    label: discount and sum over year
+    symbol: Σδ
+    transform:
+      reduce: [year]
+  - {id: scc, kind: data, label: SCC, stage: scc, glyph: dist}
+  edges:
+  - {source: input, target: mean}
+  - {source: mean, target: reduced}
+  - {source: reduced, target: fit}
+  - {source: fit, target: dfcoef}
+  - {source: dfcoef, target: fair_join}
+  - {source: fair, target: fair_join}
+  - {source: fair_join, target: marginal}
+  - {source: marginal, target: aggregate}
+  - {source: aggregate, target: aggregated}
+  - {source: aggregated, target: discount}
+  - {source: discount, target: scc}

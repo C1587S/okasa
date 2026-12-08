@@ -1,0 +1,97 @@
+# Theme `patent`, design language v2.
+# Black line on white, one serif, no colour. Prints in black and white with no loss.
+name: patent
+family: patent
+description: Black line on white, one serif, reference numerals and a numbered description list.
+role_hue: false
+
+prefers:                # Geometry follows the option placement
+  layout: mission
+  options:
+    placement: spine
+
+colors:                 # every colour is #000000 or #FFFFFF
+  canvas: "#FFFFFF"
+  card: "#FFFFFF"
+  ink: "#000000"
+  muted: "#000000"      # equals ink. Weight carries dimming
+  hair: "#000000"
+  faint: "#FFFFFF"
+  grid: "#FFFFFF"
+  edge: "#000000"
+  select: "#000000"
+  code_bg: "#FFFFFF"
+  code_ink: "#000000"
+  chip_ink: "#FFFFFF"
+  track: "#000000"
+
+status:                 # monochrome: shape and word carry the status
+  ok: "#000000"
+  warn: "#000000"
+  fail: "#000000"
+  unknown: "#000000"
+
+marks:
+  m1: "#000000"
+  m2: "#000000"
+  m3: "#000000"
+  m4: "#000000"
+
+prov:                   # no hue
+  entity: "#FFFFFF"
+  activity: "#FFFFFF"
+  agent: "#FFFFFF"
+
+minard:                 # layout `minard` only. Paper, band, side band
+  paper: "#FFFFFF"
+  band: "#FFFFFF"
+  side: "#FFFFFF"
+
+ramp:                  # layout `worked-example` only. It refuses this theme, so these are card and edge
+  low: "#FFFFFF"
+  high: "#000000"
+
+fonts:                  # one serif. The mono stack differs only by the math fallback
+  sans: "'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif"
+  mono: "'STIX Two Text', 'Times New Roman', serif"
+  math: "'STIX Two Text', 'STIX Two Math', 'Times New Roman', serif"
+  min_size: 11
+
+type:
+  title: math
+  label: math
+  name: math
+  number: math
+
+strokes:
+  hair: 0.75
+  outline: 1.25
+  edge: 1.0
+  op: 1.25
+  lane: 2.0
+  track: 2.0
+  track_bar: 3.0
+  select: 2.0
+  mark: 2.0
+
+radius:
+  card: 0
+  chip: 0
+  panel: 0
+  group: 0
+
+space:
+  unit: 4
+  pad: 8
+  row: 20
+
+roles:                  # one ink. Dashes and initials as in paper
+  spatial:   {color: "#000000", shades: [], dash: "", initial: "S"}
+  target:    {color: "#000000", shades: [], dash: "18 6", initial: "A"}
+  time:      {color: "#000000", shades: [], dash: "2 3", initial: "T"}
+  ensemble:  {color: "#000000", shades: [], dash: "5 2 5 7", initial: "E"}
+  scenario:  {color: "#000000", shades: [], dash: "10 3 2 3", initial: "C"}
+  statistic: {color: "#000000", shades: [], dash: "2 7", initial: "Q"}
+  category:  {color: "#000000", shades: [], dash: "16 4 4 4", initial: "K"}
+  physical:  {color: "#000000", shades: [], dash: "10 3 2 3 2 3", initial: "P"}
+  other:     {color: "#000000", shades: [], dash: "6 3", initial: "o"}

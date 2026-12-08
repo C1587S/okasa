@@ -1,0 +1,76 @@
+# Synthetic data. Values are illustrative.
+schema_version: "0.6"
+kind: flow
+id: household_survey
+title: People per household by district, weighted by the expansion factor
+subtitle: Synthetic data. Values are illustrative.
+dimensions:
+  household: {size: 8}
+  district: {size: 2}
+nodes:
+  - id: people
+    kind: data
+    label: people per household
+    symbol: X
+    dims: [household]
+  - id: factor
+    kind: data
+    label: expansion factor per household
+    symbol: W
+    dims: [household]
+  - id: membership
+    kind: data
+    label: district of each household
+    symbol: M
+    dims: [household, district]
+  - id: weigh
+    kind: op
+    label: multiply by the factor
+    symbol: X · W
+  - id: weighted
+    kind: data
+    label: people the household stands for
+    symbol: Z
+    dims: [household]
+  - id: sum_z
+    kind: op
+    label: sum Z over the households
+    symbol: Σ_h
+    transform: {contract: {household: district}}
+  - id: sum_w
+    kind: op
+    label: sum W over the households
+    symbol: Σ_h
+    transform: {contract: {household: district}}
+  - id: total_z
+    kind: data
+    label: estimated people per district
+    symbol: S
+    dims: [district]
+  - id: total_w
+    kind: data
+    label: estimated households per district
+    symbol: N
+    dims: [district]
+  - id: divide
+    kind: op
+    label: divide by the households
+    symbol: S / N
+  - id: mean
+    kind: data
+    label: people per household, per district
+    symbol: Y
+    dims: [district]
+edges:
+  - {source: people, target: weigh}
+  - {source: factor, target: weigh}
+  - {source: weigh, target: weighted}
+  - {source: weighted, target: sum_z}
+  - {source: membership, target: sum_z}
+  - {source: sum_z, target: total_z}
+  - {source: factor, target: sum_w}
+  - {source: membership, target: sum_w}
+  - {source: sum_w, target: total_w}
+  - {source: total_z, target: divide}
+  - {source: total_w, target: divide}
+  - {source: divide, target: mean}

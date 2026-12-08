@@ -1,0 +1,3959 @@
+{
+ "payload_version": "0.3",
+ "generator": "okasa",
+ "kind": "flow",
+ "id": "synthetic_plan",
+ "title": "Synthetic plan · weighted aggregation",
+ "subtitle": "Synthetic. Made in Python to show the parts of payload 0.3.",
+ "mode": "inspect",
+ "plan": {
+  "adapter": "synthetic",
+  "follows": "synthetic-tool@0000000",
+  "entry": "synthetic_tool.run",
+  "inspect": false
+ },
+ "schematic": true,
+ "caveats": [],
+ "badges": [],
+ "figure": null,
+ "figure_layout": null,
+ "watch": false,
+ "dims": [
+  {
+   "name": "region",
+   "size": 120,
+   "role": "spatial",
+   "shade": 0,
+   "label": "source region",
+   "symbol": "r",
+   "origin": "flow",
+   "chunks": null,
+   "size_source": null,
+   "ragged_over": []
+  },
+  {
+   "name": "district",
+   "size": 12,
+   "role": "target",
+   "shade": 0,
+   "label": "district",
+   "symbol": "a",
+   "origin": "flow",
+   "chunks": null,
+   "size_source": null,
+   "ragged_over": []
+  },
+  {
+   "name": "year",
+   "size": 30,
+   "role": "time",
+   "shade": 0,
+   "label": null,
+   "symbol": "t",
+   "origin": "flow",
+   "chunks": null,
+   "size_source": null,
+   "ragged_over": []
+  },
+  {
+   "name": "draw",
+   "size": 50,
+   "role": "ensemble",
+   "shade": 0,
+   "label": null,
+   "symbol": "b",
+   "origin": "flow",
+   "chunks": null,
+   "size_source": null,
+   "ragged_over": []
+  },
+  {
+   "name": "quantile",
+   "size": 3,
+   "role": "statistic",
+   "shade": 0,
+   "label": null,
+   "symbol": "q",
+   "origin": "flow",
+   "chunks": null,
+   "size_source": null,
+   "ragged_over": []
+  }
+ ],
+ "nodes": [
+  {
+   "id": "x",
+   "kind": "data",
+   "type": null,
+   "concept": "table",
+   "label": "Synthetic projections",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "assets": {
+     "schema": "ceb0a415f01d",
+     "math": "c7229ba7c719"
+    },
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "icon": {
+    "ref": "table",
+    "art": {
+     "geometric": "77bdd5fd9a49",
+     "math": "e987b668020d",
+     "open": "9949d4811b59"
+    }
+   },
+   "notation": {
+    "name": "object",
+    "assets": {
+     "*": "29531d136417"
+    },
+    "width": 77.99,
+    "height": 22.25
+   },
+   "symbol": "x",
+   "face": [],
+   "badges": [],
+   "rows": [
+    {
+     "id": "x#region",
+     "node": "x",
+     "name": "region",
+     "kind": "dim",
+     "label": "source region",
+     "symbol": "r",
+     "size": 120,
+     "dtype": null,
+     "role": "spatial",
+     "shade": 0,
+     "labels": null,
+     "change": "source",
+     "origin": "flow",
+     "size_source": null
+    },
+    {
+     "id": "x#year",
+     "node": "x",
+     "name": "year",
+     "kind": "dim",
+     "label": null,
+     "symbol": "t",
+     "size": 30,
+     "dtype": "int64",
+     "role": "time",
+     "shade": 0,
+     "labels": null,
+     "change": "source",
+     "origin": "flow",
+     "size_source": null
+    },
+    {
+     "id": "x#draw",
+     "node": "x",
+     "name": "draw",
+     "kind": "dim",
+     "label": null,
+     "symbol": "b",
+     "size": 50,
+     "dtype": null,
+     "role": "ensemble",
+     "shade": 0,
+     "labels": null,
+     "change": "source",
+     "origin": "flow",
+     "size_source": null
+    },
+    {
+     "id": "x#value",
+     "node": "x",
+     "name": "value",
+     "kind": "var",
+     "label": null,
+     "symbol": "v",
+     "size": null,
+     "dtype": "float64",
+     "role": null,
+     "shade": 0,
+     "labels": null,
+     "change": "source",
+     "origin": "unknown",
+     "size_source": null
+    }
+   ],
+   "dims": [
+    {
+     "name": "region",
+     "size": 120,
+     "role": "spatial",
+     "shade": 0,
+     "label": "source region",
+     "symbol": "r",
+     "origin": "flow",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "year",
+     "size": 30,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "flow",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "draw",
+     "size": 50,
+     "role": "ensemble",
+     "shade": 0,
+     "label": null,
+     "symbol": "b",
+     "origin": "flow",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "couples": [],
+   "commutes": null,
+   "conditions": [],
+   "config": [
+    {
+     "file": "config.synthetic.toml",
+     "key": "data.path",
+     "line": 3,
+     "value": "leaves.parquet",
+     "dim": null,
+     "argument": false
+    }
+   ],
+   "needs": [],
+   "caveats": [],
+   "checks": [],
+   "weights": null,
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 0,
+   "variant": null,
+   "number": "1.1",
+   "level": null,
+   "function": "1.0",
+   "diff": null,
+   "run": null,
+   "preview": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "x",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Synthetic projections",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "format",
+       "value": "parquet",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 120,
+       "role": "spatial",
+       "shade": 0,
+       "label": "source region",
+       "symbol": "r",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "draw",
+       "size": 50,
+       "role": "ensemble",
+       "shade": 0,
+       "label": null,
+       "symbol": "b",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "notation",
+     "title": "Notation",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "x \\in \\mathbb{R}^{r \\times t \\times b}",
+     "art": null
+    },
+    {
+     "id": "config",
+     "title": "Config",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "data.path",
+       "value": "leaves.parquet · config.synthetic.toml, line 3",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "w",
+   "kind": "data",
+   "type": null,
+   "concept": "sparse-matrix",
+   "label": "Synthetic weights",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "matrix",
+    "assets": {
+     "schema": "c9f94e1cda5f",
+     "math": "c90173eb1513"
+    },
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "icon": {
+    "ref": "sparse-matrix",
+    "art": {
+     "geometric": "2ca817f4ccb3",
+     "math": "8561d1fde886",
+     "open": "9459c84a2613"
+    }
+   },
+   "notation": {
+    "name": "object",
+    "assets": {
+     "*": "c5d0cbc0632f"
+    },
+    "width": 72.22,
+    "height": 20.41
+   },
+   "symbol": "W",
+   "face": [],
+   "badges": [
+    {
+     "text": "per destination",
+     "tone": "neutral",
+     "title": "normalization of the weights"
+    }
+   ],
+   "rows": [
+    {
+     "id": "w#region",
+     "node": "w",
+     "name": "region",
+     "kind": "dim",
+     "label": "source region",
+     "symbol": "r",
+     "size": 120,
+     "dtype": null,
+     "role": "spatial",
+     "shade": 0,
+     "labels": null,
+     "change": "source",
+     "origin": "flow",
+     "size_source": null
+    },
+    {
+     "id": "w#district",
+     "node": "w",
+     "name": "district",
+     "kind": "dim",
+     "label": "district",
+     "symbol": "a",
+     "size": 12,
+     "dtype": null,
+     "role": "target",
+     "shade": 0,
+     "labels": null,
+     "change": "source",
+     "origin": "flow",
+     "size_source": null
+    }
+   ],
+   "dims": [
+    {
+     "name": "region",
+     "size": 120,
+     "role": "spatial",
+     "shade": 0,
+     "label": "source region",
+     "symbol": "r",
+     "origin": "flow",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "district",
+     "size": 12,
+     "role": "target",
+     "shade": 0,
+     "label": "district",
+     "symbol": "a",
+     "origin": "flow",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "couples": [],
+   "commutes": null,
+   "conditions": [],
+   "config": [
+    {
+     "file": "config.synthetic.toml",
+     "key": "weights.dir",
+     "line": 7,
+     "value": "weights/v3",
+     "dim": null,
+     "argument": false
+    }
+   ],
+   "needs": [],
+   "caveats": [],
+   "checks": [],
+   "weights": "per_destination · Σ over region = 1 for each district",
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 0,
+   "variant": null,
+   "number": "1.2",
+   "level": null,
+   "function": "1.0",
+   "diff": null,
+   "run": null,
+   "preview": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "w",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Synthetic weights",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "normalization",
+       "value": "per destination",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 120,
+       "role": "spatial",
+       "shade": 0,
+       "label": "source region",
+       "symbol": "r",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "notation",
+     "title": "Notation",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "W \\in \\mathbb{R}^{r \\times a}",
+     "art": null
+    },
+    {
+     "id": "config",
+     "title": "Config",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "weights.dir",
+       "value": "weights/v3 · config.synthetic.toml, line 7",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "agg",
+   "kind": "op",
+   "type": null,
+   "concept": "contract",
+   "label": "aggregate",
+   "short": null,
+   "description": null,
+   "shape": "pill",
+   "glyph": {
+    "name": "op",
+    "assets": {
+     "schema": "4f2a929873db",
+     "math": "4dd48b2afa89"
+    },
+    "width": 38.2304,
+    "height": 34.0
+   },
+   "block": null,
+   "icon": null,
+   "notation": {
+    "name": "op",
+    "assets": {
+     "*": "c4ed04b8db38"
+    },
+    "width": 26.23,
+    "height": 24.27
+   },
+   "symbol": "\\sum_r",
+   "face": [
+    {
+     "key": "op",
+     "value": "weighted contraction",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    },
+    {
+     "key": "dims",
+     "value": "region → district",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [],
+   "rows": [
+    {
+     "id": "agg#district",
+     "node": "agg",
+     "name": "district",
+     "kind": "dim",
+     "label": "district",
+     "symbol": "a",
+     "size": 12,
+     "dtype": null,
+     "role": "target",
+     "shade": 0,
+     "labels": null,
+     "change": "contract",
+     "origin": "propagated",
+     "size_source": null
+    },
+    {
+     "id": "agg#year",
+     "node": "agg",
+     "name": "year",
+     "kind": "dim",
+     "label": null,
+     "symbol": "t",
+     "size": 30,
+     "dtype": "int64",
+     "role": "time",
+     "shade": 0,
+     "labels": null,
+     "change": "pass",
+     "origin": "propagated",
+     "size_source": null
+    },
+    {
+     "id": "agg#draw",
+     "node": "agg",
+     "name": "draw",
+     "kind": "dim",
+     "label": null,
+     "symbol": "b",
+     "size": 50,
+     "dtype": null,
+     "role": "ensemble",
+     "shade": 0,
+     "labels": null,
+     "change": "pass",
+     "origin": "propagated",
+     "size_source": null
+    }
+   ],
+   "dims": [
+    {
+     "name": "district",
+     "size": 12,
+     "role": "target",
+     "shade": 0,
+     "label": "district",
+     "symbol": "a",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "year",
+     "size": 30,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "draw",
+     "size": 50,
+     "role": "ensemble",
+     "shade": 0,
+     "label": null,
+     "symbol": "b",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "region",
+     "size": 120,
+     "role": "spatial",
+     "shade": 0,
+     "label": "source region",
+     "symbol": "r",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "year",
+     "size": 30,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "draw",
+     "size": 50,
+     "role": "ensemble",
+     "shade": 0,
+     "label": null,
+     "symbol": "b",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "district",
+     "size": 12,
+     "role": "target",
+     "shade": 0,
+     "label": "district",
+     "symbol": "a",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    }
+   ],
+   "changes": [
+    {
+     "dim": "region",
+     "kind": "contract",
+     "into": "district",
+     "source": [],
+     "starts": false,
+     "ends": true,
+     "overlap": false,
+     "decided_by": null
+    },
+    {
+     "dim": "district",
+     "kind": "target",
+     "into": null,
+     "source": [
+      "region"
+     ],
+     "starts": false,
+     "ends": false,
+     "overlap": false,
+     "decided_by": null
+    }
+   ],
+   "couples": [],
+   "commutes": null,
+   "conditions": [],
+   "config": [
+    {
+     "file": "config.synthetic.toml",
+     "key": "data.kind",
+     "line": 4,
+     "value": "extensive",
+     "dim": null,
+     "argument": false
+    },
+    {
+     "file": "run.synthetic.call.yaml",
+     "key": "menu",
+     "line": null,
+     "value": "plain",
+     "dim": null,
+     "argument": true
+    }
+   ],
+   "needs": [
+    {
+     "text": "t \\ge 2015",
+     "art": {
+      "name": "needs",
+      "assets": {
+       "*": "0e26a39fca63"
+      },
+      "width": 49.12,
+      "height": 15.0
+     }
+    },
+    {
+     "text": "weights of the same version",
+     "art": null
+    },
+    {
+     "text": "per_source",
+     "art": null
+    }
+   ],
+   "caveats": [
+    "extensive values only"
+   ],
+   "checks": [
+    {
+     "label": "W here is per_destination: aggregate raises",
+     "status": "warn",
+     "node": "agg",
+     "detail": "agg needs per_source weights. w.normalization is per_destination",
+     "key": null
+    },
+    {
+     "label": "data.kind is extensive and the weights are per_destination",
+     "status": "warn",
+     "node": "agg",
+     "detail": "Synthetic check. weights.normalization is per_destination",
+     "key": "data.kind"
+    }
+   ],
+   "weights": null,
+   "status": "warn",
+   "parent": null,
+   "groups": [],
+   "rank": 1,
+   "variant": null,
+   "number": "2.1",
+   "level": null,
+   "function": "2.0",
+   "diff": null,
+   "run": null,
+   "preview": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "agg",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "aggregate",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "op",
+       "value": "weighted contraction",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "draw",
+       "size": 50,
+       "role": "ensemble",
+       "shade": 0,
+       "label": null,
+       "symbol": "b",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "transform",
+     "title": "Transform",
+     "kind": "changes",
+     "rows": [],
+     "dims": [],
+     "changes": [
+      {
+       "dim": "region",
+       "kind": "contract",
+       "into": "district",
+       "source": [],
+       "starts": false,
+       "ends": true,
+       "overlap": false,
+       "decided_by": null
+      },
+      {
+       "dim": "district",
+       "kind": "target",
+       "into": null,
+       "source": [
+        "region"
+       ],
+       "starts": false,
+       "ends": false,
+       "overlap": false,
+       "decided_by": null
+      }
+     ],
+     "checks": [],
+     "text": null,
+     "art": {
+      "name": "lanes",
+      "assets": {
+       "schema": "f72ee9f00e2f",
+       "math": "2cc28a4b2bff"
+      },
+      "width": 252.0,
+      "height": 116.0
+     }
+    },
+    {
+     "id": "formula",
+     "title": "Formula",
+     "kind": "text",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "y_{a,t,b} = \\sum_r W_{r,a} x_{r,t,b}",
+     "art": null
+    },
+    {
+     "id": "notation",
+     "title": "Notation",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "\\sum_r",
+     "art": null
+    },
+    {
+     "id": "config",
+     "title": "Config",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "data.kind",
+       "value": "extensive · config.synthetic.toml, line 4",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "call: menu",
+       "value": "plain · run.synthetic.call.yaml",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "checks",
+     "title": "Checks",
+     "kind": "checks",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [
+      {
+       "label": "W here is per_destination: aggregate raises",
+       "status": "warn",
+       "node": "agg",
+       "detail": "agg needs per_source weights. w.normalization is per_destination",
+       "key": null
+      },
+      {
+       "label": "data.kind is extensive and the weights are per_destination",
+       "status": "warn",
+       "node": "agg",
+       "detail": "Synthetic check. weights.normalization is per_destination",
+       "key": "data.kind"
+      }
+     ],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "y",
+   "kind": "data",
+   "type": null,
+   "concept": null,
+   "label": "Aggregated",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "assets": {
+     "schema": "91f6ac070918",
+     "math": "c7229ba7c719"
+    },
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "icon": null,
+   "notation": {
+    "name": "object",
+    "assets": {
+     "*": "a764390ba73b"
+    },
+    "width": 78.8,
+    "height": 25.35
+   },
+   "symbol": "y",
+   "face": [],
+   "badges": [],
+   "rows": [
+    {
+     "id": "y#district",
+     "node": "y",
+     "name": "district",
+     "kind": "dim",
+     "label": "district",
+     "symbol": "a",
+     "size": 12,
+     "dtype": null,
+     "role": "target",
+     "shade": 0,
+     "labels": null,
+     "change": "contract",
+     "origin": "propagated",
+     "size_source": null
+    },
+    {
+     "id": "y#year",
+     "node": "y",
+     "name": "year",
+     "kind": "dim",
+     "label": null,
+     "symbol": "t",
+     "size": 30,
+     "dtype": "int64",
+     "role": "time",
+     "shade": 0,
+     "labels": null,
+     "change": "pass",
+     "origin": "propagated",
+     "size_source": null
+    },
+    {
+     "id": "y#draw",
+     "node": "y",
+     "name": "draw",
+     "kind": "dim",
+     "label": null,
+     "symbol": "b",
+     "size": 50,
+     "dtype": null,
+     "role": "ensemble",
+     "shade": 0,
+     "labels": null,
+     "change": "pass",
+     "origin": "propagated",
+     "size_source": null
+    }
+   ],
+   "dims": [
+    {
+     "name": "district",
+     "size": 12,
+     "role": "target",
+     "shade": 0,
+     "label": "district",
+     "symbol": "a",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "year",
+     "size": 30,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "draw",
+     "size": 50,
+     "role": "ensemble",
+     "shade": 0,
+     "label": null,
+     "symbol": "b",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "couples": [],
+   "commutes": null,
+   "conditions": [],
+   "config": [],
+   "needs": [],
+   "caveats": [],
+   "checks": [],
+   "weights": null,
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 2,
+   "variant": null,
+   "number": null,
+   "level": null,
+   "function": "2.0",
+   "diff": null,
+   "run": null,
+   "preview": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "y",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Aggregated",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "draw",
+       "size": 50,
+       "role": "ensemble",
+       "shade": 0,
+       "label": null,
+       "symbol": "b",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "notation",
+     "title": "Notation",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "y \\in \\mathbb{R}^{a \\times t \\times b}",
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "kind": "op",
+   "type": null,
+   "concept": "statistic",
+   "label": "quantiles",
+   "short": null,
+   "description": null,
+   "shape": "pill",
+   "glyph": {
+    "name": "op",
+    "assets": {
+     "schema": "91770c996403",
+     "math": "24e26d4165ce"
+    },
+    "width": 35.7424,
+    "height": 34.0
+   },
+   "block": null,
+   "icon": null,
+   "notation": {
+    "name": "op",
+    "assets": {
+     "*": "cae79235fd34"
+    },
+    "width": 23.74,
+    "height": 23.73
+   },
+   "symbol": "Q_q",
+   "face": [
+    {
+     "key": "dims",
+     "value": "− draw · + quantile",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [],
+   "rows": [
+    {
+     "id": "stats#district",
+     "node": "stats",
+     "name": "district",
+     "kind": "dim",
+     "label": "district",
+     "symbol": "a",
+     "size": 12,
+     "dtype": null,
+     "role": "target",
+     "shade": 0,
+     "labels": null,
+     "change": "pass",
+     "origin": "propagated",
+     "size_source": null
+    },
+    {
+     "id": "stats#year",
+     "node": "stats",
+     "name": "year",
+     "kind": "dim",
+     "label": null,
+     "symbol": "t",
+     "size": 30,
+     "dtype": "int64",
+     "role": "time",
+     "shade": 0,
+     "labels": null,
+     "change": "pass",
+     "origin": "propagated",
+     "size_source": null
+    },
+    {
+     "id": "stats#quantile",
+     "node": "stats",
+     "name": "quantile",
+     "kind": "dim",
+     "label": null,
+     "symbol": "q",
+     "size": 3,
+     "dtype": null,
+     "role": "statistic",
+     "shade": 0,
+     "labels": [
+      "0.05",
+      "0.5",
+      "0.95"
+     ],
+     "change": "introduce",
+     "origin": "derived",
+     "size_source": null
+    }
+   ],
+   "dims": [
+    {
+     "name": "district",
+     "size": 12,
+     "role": "target",
+     "shade": 0,
+     "label": "district",
+     "symbol": "a",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "year",
+     "size": 30,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "quantile",
+     "size": 3,
+     "role": "statistic",
+     "shade": 0,
+     "label": null,
+     "symbol": "q",
+     "origin": "derived",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "district",
+     "size": 12,
+     "role": "target",
+     "shade": 0,
+     "label": "district",
+     "symbol": "a",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "year",
+     "size": 30,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "draw",
+     "size": 50,
+     "role": "ensemble",
+     "shade": 0,
+     "label": null,
+     "symbol": "b",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    }
+   ],
+   "changes": [
+    {
+     "dim": "draw",
+     "kind": "reduce",
+     "into": null,
+     "source": [],
+     "starts": false,
+     "ends": true,
+     "overlap": false,
+     "decided_by": null
+    },
+    {
+     "dim": "quantile",
+     "kind": "introduce",
+     "into": null,
+     "source": [],
+     "starts": true,
+     "ends": false,
+     "overlap": false,
+     "decided_by": null
+    }
+   ],
+   "couples": [],
+   "commutes": null,
+   "conditions": [],
+   "config": [
+    {
+     "file": "config.synthetic.toml",
+     "key": "stats.quantiles",
+     "line": 12,
+     "value": "[0.05, 0.5, 0.95]",
+     "dim": "quantile",
+     "argument": false
+    }
+   ],
+   "needs": [],
+   "caveats": [
+    "pointwise, not additive"
+   ],
+   "checks": [],
+   "weights": null,
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 3,
+   "variant": null,
+   "number": "2.2",
+   "level": null,
+   "function": "2.0",
+   "diff": null,
+   "run": null,
+   "preview": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "stats",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "quantiles",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "quantile",
+       "size": 3,
+       "role": "statistic",
+       "shade": 0,
+       "label": null,
+       "symbol": "q",
+       "origin": "derived",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "transform",
+     "title": "Transform",
+     "kind": "changes",
+     "rows": [],
+     "dims": [],
+     "changes": [
+      {
+       "dim": "draw",
+       "kind": "reduce",
+       "into": null,
+       "source": [],
+       "starts": false,
+       "ends": true,
+       "overlap": false,
+       "decided_by": null
+      },
+      {
+       "dim": "quantile",
+       "kind": "introduce",
+       "into": null,
+       "source": [],
+       "starts": true,
+       "ends": false,
+       "overlap": false,
+       "decided_by": null
+      }
+     ],
+     "checks": [],
+     "text": null,
+     "art": {
+      "name": "lanes",
+      "assets": {
+       "schema": "6c7886486968",
+       "math": "1e1c4059a089"
+      },
+      "width": 252.0,
+      "height": 116.0
+     }
+    },
+    {
+     "id": "notation",
+     "title": "Notation",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "Q_q",
+     "art": null
+    },
+    {
+     "id": "config",
+     "title": "Config",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "stats.quantiles",
+       "value": "[0.05, 0.5, 0.95] · config.synthetic.toml, line 12",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "z",
+   "kind": "data",
+   "type": null,
+   "concept": null,
+   "label": "Statistics",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "assets": {
+     "schema": "91f6ac070918",
+     "math": "c7229ba7c719"
+    },
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "icon": null,
+   "notation": {
+    "name": "object",
+    "assets": {
+     "*": "9b2df2a2502a"
+    },
+    "width": 78.52,
+    "height": 20.99
+   },
+   "symbol": "z",
+   "face": [],
+   "badges": [],
+   "rows": [
+    {
+     "id": "z#district",
+     "node": "z",
+     "name": "district",
+     "kind": "dim",
+     "label": "district",
+     "symbol": "a",
+     "size": 12,
+     "dtype": null,
+     "role": "target",
+     "shade": 0,
+     "labels": null,
+     "change": "pass",
+     "origin": "propagated",
+     "size_source": null
+    },
+    {
+     "id": "z#year",
+     "node": "z",
+     "name": "year",
+     "kind": "dim",
+     "label": null,
+     "symbol": "t",
+     "size": 30,
+     "dtype": "int64",
+     "role": "time",
+     "shade": 0,
+     "labels": null,
+     "change": "pass",
+     "origin": "propagated",
+     "size_source": null
+    },
+    {
+     "id": "z#quantile",
+     "node": "z",
+     "name": "quantile",
+     "kind": "dim",
+     "label": null,
+     "symbol": "q",
+     "size": 3,
+     "dtype": null,
+     "role": "statistic",
+     "shade": 0,
+     "labels": [
+      "0.05",
+      "0.5",
+      "0.95"
+     ],
+     "change": "introduce",
+     "origin": "propagated",
+     "size_source": null
+    }
+   ],
+   "dims": [
+    {
+     "name": "district",
+     "size": 12,
+     "role": "target",
+     "shade": 0,
+     "label": "district",
+     "symbol": "a",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "year",
+     "size": 30,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": "t",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    },
+    {
+     "name": "quantile",
+     "size": 3,
+     "role": "statistic",
+     "shade": 0,
+     "label": null,
+     "symbol": "q",
+     "origin": "propagated",
+     "chunks": null,
+     "size_source": null,
+     "ragged_over": []
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "couples": [],
+   "commutes": null,
+   "conditions": [],
+   "config": [],
+   "needs": [],
+   "caveats": [],
+   "checks": [],
+   "weights": null,
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 4,
+   "variant": null,
+   "number": null,
+   "level": null,
+   "function": "2.0",
+   "diff": null,
+   "run": null,
+   "preview": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "z",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Statistics",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "quantile",
+       "size": 3,
+       "role": "statistic",
+       "shade": 0,
+       "label": null,
+       "symbol": "q",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "notation",
+     "title": "Notation",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "z \\in \\mathbb{R}^{a \\times t \\times q}",
+     "art": null
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "key": "x->agg:values",
+   "source": "x",
+   "target": "agg",
+   "kind": "data",
+   "port": "values",
+   "label": null,
+   "dims": [
+    "region",
+    "year",
+    "draw"
+   ],
+   "links": [
+    {
+     "id": "x->agg:values#region",
+     "kind": "contract",
+     "source": "x#region",
+     "target": "agg#district"
+    },
+    {
+     "id": "x->agg:values#year",
+     "kind": "pass",
+     "source": "x#year",
+     "target": "agg#year"
+    },
+    {
+     "id": "x->agg:values#draw",
+     "kind": "pass",
+     "source": "x#draw",
+     "target": "agg#draw"
+    },
+    {
+     "id": "x->agg:values#value",
+     "kind": "unknown",
+     "source": "x#value",
+     "target": null
+    }
+   ],
+   "notation": null,
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "x->agg:values",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "port",
+       "value": "values",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "Synthetic projections",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "aggregate",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 120,
+       "role": "spatial",
+       "shade": 0,
+       "label": "source region",
+       "symbol": "r",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "draw",
+       "size": 50,
+       "role": "ensemble",
+       "shade": 0,
+       "label": null,
+       "symbol": "b",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "flows",
+     "title": "Flows",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "region",
+       "value": "contract into district",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "year",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "draw",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "value",
+       "value": "unknown, does not continue",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "w->agg:weights",
+   "source": "w",
+   "target": "agg",
+   "kind": "data",
+   "port": "weights",
+   "label": null,
+   "dims": [
+    "region",
+    "district"
+   ],
+   "links": [
+    {
+     "id": "w->agg:weights#region",
+     "kind": "contract",
+     "source": "w#region",
+     "target": "agg#district"
+    },
+    {
+     "id": "w->agg:weights#district",
+     "kind": "pass",
+     "source": "w#district",
+     "target": "agg#district"
+    }
+   ],
+   "notation": null,
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "w->agg:weights",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "port",
+       "value": "weights",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "Synthetic weights",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "aggregate",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 120,
+       "role": "spatial",
+       "shade": 0,
+       "label": "source region",
+       "symbol": "r",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "flow",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "flows",
+     "title": "Flows",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "region",
+       "value": "contract into district",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "district",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "agg->y",
+   "source": "agg",
+   "target": "y",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "district",
+    "year",
+    "draw"
+   ],
+   "links": [
+    {
+     "id": "agg->y#district",
+     "kind": "pass",
+     "source": "agg#district",
+     "target": "y#district"
+    },
+    {
+     "id": "agg->y#year",
+     "kind": "pass",
+     "source": "agg#year",
+     "target": "y#year"
+    },
+    {
+     "id": "agg->y#draw",
+     "kind": "pass",
+     "source": "agg#draw",
+     "target": "y#draw"
+    }
+   ],
+   "notation": {
+    "name": "signature",
+    "assets": {
+     "*": "6d7b4ec65050"
+    },
+    "width": 72.73,
+    "height": 16.04
+   },
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "agg->y",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "aggregate",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "Aggregated",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "draw",
+       "size": 50,
+       "role": "ensemble",
+       "shade": 0,
+       "label": null,
+       "symbol": "b",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "flows",
+     "title": "Flows",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "district",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "year",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "draw",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "notation",
+     "title": "Notation",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "r t b, r a \\to a t b",
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "y->stats",
+   "source": "y",
+   "target": "stats",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "district",
+    "year",
+    "draw"
+   ],
+   "links": [
+    {
+     "id": "y->stats#district",
+     "kind": "pass",
+     "source": "y#district",
+     "target": "stats#district"
+    },
+    {
+     "id": "y->stats#year",
+     "kind": "pass",
+     "source": "y#year",
+     "target": "stats#year"
+    },
+    {
+     "id": "y->stats#draw",
+     "kind": "reduce",
+     "source": "y#draw",
+     "target": null
+    }
+   ],
+   "notation": null,
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "y->stats",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "Aggregated",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "quantiles",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "draw",
+       "size": 50,
+       "role": "ensemble",
+       "shade": 0,
+       "label": null,
+       "symbol": "b",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "flows",
+     "title": "Flows",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "district",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "year",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "draw",
+       "value": "reduce, does not continue",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "stats->z",
+   "source": "stats",
+   "target": "z",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "district",
+    "year",
+    "quantile"
+   ],
+   "links": [
+    {
+     "id": "stats->z#district",
+     "kind": "pass",
+     "source": "stats#district",
+     "target": "z#district"
+    },
+    {
+     "id": "stats->z#year",
+     "kind": "pass",
+     "source": "stats#year",
+     "target": "z#year"
+    },
+    {
+     "id": "stats->z#quantile",
+     "kind": "pass",
+     "source": "stats#quantile",
+     "target": "z#quantile"
+    }
+   ],
+   "notation": {
+    "name": "signature",
+    "assets": {
+     "*": "3f089ba1f321"
+    },
+    "width": 57.89,
+    "height": 17.1
+   },
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "stats->z",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "quantiles",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "Statistics",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "district",
+       "size": 12,
+       "role": "target",
+       "shade": 0,
+       "label": "district",
+       "symbol": "a",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "year",
+       "size": 30,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": "t",
+       "origin": "propagated",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      },
+      {
+       "name": "quantile",
+       "size": 3,
+       "role": "statistic",
+       "shade": 0,
+       "label": null,
+       "symbol": "q",
+       "origin": "derived",
+       "chunks": null,
+       "size_source": null,
+       "ragged_over": []
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "flows",
+     "title": "Flows",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "district",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "year",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "quantile",
+       "value": "pass",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "notation",
+     "title": "Notation",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "a t b \\to a t q",
+     "art": null
+    }
+   ]
+  }
+ ],
+ "groups": [],
+ "tracks": [
+  {
+   "id": "dim:region",
+   "kind": "dim",
+   "name": "region",
+   "label": "source region",
+   "role": "spatial",
+   "rows": [
+    "x#region",
+    "w#region"
+   ],
+   "links": [
+    "x->agg:values#region",
+    "w->agg:weights#region"
+   ],
+   "edges": [
+    "x->agg:values",
+    "w->agg:weights"
+   ],
+   "nodes": [
+    "x",
+    "w",
+    "agg"
+   ],
+   "starts": [
+    "x",
+    "w"
+   ],
+   "ends": [
+    "agg"
+   ],
+   "summary": "region (source region) · from x, w · to agg · 3 nodes",
+   "motion": [
+    [
+     {
+      "node": "x",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     },
+     {
+      "node": "w",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "agg",
+      "kind": "contract",
+      "links": [
+       "x->agg:values#region"
+      ],
+      "end": true,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dim:year",
+   "kind": "dim",
+   "name": "year",
+   "label": "year",
+   "role": "time",
+   "rows": [
+    "x#year",
+    "agg#year",
+    "y#year",
+    "stats#year",
+    "z#year"
+   ],
+   "links": [
+    "x->agg:values#year",
+    "agg->y#year",
+    "y->stats#year",
+    "stats->z#year"
+   ],
+   "edges": [
+    "x->agg:values",
+    "agg->y",
+    "y->stats",
+    "stats->z"
+   ],
+   "nodes": [
+    "x",
+    "agg",
+    "y",
+    "stats",
+    "z"
+   ],
+   "starts": [
+    "x"
+   ],
+   "ends": [
+    "z"
+   ],
+   "summary": "year · from x · to z · 5 nodes",
+   "motion": [
+    [
+     {
+      "node": "x",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "agg",
+      "kind": "pass",
+      "links": [
+       "x->agg:values#year"
+      ],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "y",
+      "kind": "pass",
+      "links": [
+       "agg->y#year"
+      ],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "stats",
+      "kind": "pass",
+      "links": [
+       "y->stats#year"
+      ],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "z",
+      "kind": "pass",
+      "links": [
+       "stats->z#year"
+      ],
+      "end": true,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dim:draw",
+   "kind": "dim",
+   "name": "draw",
+   "label": "draw",
+   "role": "ensemble",
+   "rows": [
+    "x#draw",
+    "agg#draw",
+    "y#draw"
+   ],
+   "links": [
+    "x->agg:values#draw",
+    "agg->y#draw",
+    "y->stats#draw"
+   ],
+   "edges": [
+    "x->agg:values",
+    "agg->y",
+    "y->stats"
+   ],
+   "nodes": [
+    "x",
+    "agg",
+    "y",
+    "stats"
+   ],
+   "starts": [
+    "x"
+   ],
+   "ends": [
+    "stats"
+   ],
+   "summary": "draw · from x · to stats · 4 nodes",
+   "motion": [
+    [
+     {
+      "node": "x",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "agg",
+      "kind": "pass",
+      "links": [
+       "x->agg:values#draw"
+      ],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "y",
+      "kind": "pass",
+      "links": [
+       "agg->y#draw"
+      ],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "stats",
+      "kind": "reduce",
+      "links": [
+       "y->stats#draw"
+      ],
+      "end": true,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dim:district",
+   "kind": "dim",
+   "name": "district",
+   "label": "district",
+   "role": "target",
+   "rows": [
+    "w#district",
+    "agg#district",
+    "y#district",
+    "stats#district",
+    "z#district"
+   ],
+   "links": [
+    "w->agg:weights#district",
+    "agg->y#district",
+    "y->stats#district",
+    "stats->z#district"
+   ],
+   "edges": [
+    "w->agg:weights",
+    "agg->y",
+    "y->stats",
+    "stats->z"
+   ],
+   "nodes": [
+    "w",
+    "agg",
+    "y",
+    "stats",
+    "z"
+   ],
+   "starts": [
+    "w"
+   ],
+   "ends": [
+    "z"
+   ],
+   "summary": "district · from w · to z · 5 nodes",
+   "motion": [
+    [
+     {
+      "node": "w",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "agg",
+      "kind": "pass",
+      "links": [
+       "w->agg:weights#district"
+      ],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "y",
+      "kind": "pass",
+      "links": [
+       "agg->y#district"
+      ],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "stats",
+      "kind": "pass",
+      "links": [
+       "y->stats#district"
+      ],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "z",
+      "kind": "pass",
+      "links": [
+       "stats->z#district"
+      ],
+      "end": true,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dim:quantile",
+   "kind": "dim",
+   "name": "quantile",
+   "label": "quantile",
+   "role": "statistic",
+   "rows": [
+    "stats#quantile",
+    "z#quantile"
+   ],
+   "links": [
+    "stats->z#quantile"
+   ],
+   "edges": [
+    "stats->z"
+   ],
+   "nodes": [
+    "stats",
+    "z"
+   ],
+   "starts": [
+    "stats"
+   ],
+   "ends": [
+    "z"
+   ],
+   "summary": "quantile · from stats · to z · 2 nodes",
+   "motion": [
+    [
+     {
+      "node": "stats",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "z",
+      "kind": "pass",
+      "links": [
+       "stats->z#quantile"
+      ],
+      "end": true,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "var:value",
+   "kind": "var",
+   "name": "value",
+   "label": "value",
+   "role": null,
+   "rows": [
+    "x#value"
+   ],
+   "links": [
+    "x->agg:values#value"
+   ],
+   "edges": [
+    "x->agg:values"
+   ],
+   "nodes": [
+    "x",
+    "agg"
+   ],
+   "starts": [
+    "x"
+   ],
+   "ends": [
+    "agg"
+   ],
+   "summary": "variable value · from x · to agg · 2 nodes",
+   "motion": [
+    [
+     {
+      "node": "x",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "agg",
+      "kind": "unknown",
+      "links": [
+       "x->agg:values#value"
+      ],
+      "end": true,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "labels:stats#quantile",
+   "kind": "labels",
+   "name": "stats#quantile",
+   "label": "quantile",
+   "role": "statistic",
+   "rows": [
+    "stats#quantile",
+    "z#quantile"
+   ],
+   "links": [
+    "stats->z#quantile"
+   ],
+   "edges": [
+    "stats->z"
+   ],
+   "nodes": [
+    "stats",
+    "z"
+   ],
+   "starts": [
+    "stats"
+   ],
+   "ends": [
+    "z"
+   ],
+   "summary": "labels of stats#quantile · from stats · to z · 2 nodes",
+   "motion": [
+    [
+     {
+      "node": "stats",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "z",
+      "kind": "pass",
+      "links": [
+       "stats->z#quantile"
+      ],
+      "end": true,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "config:data.path",
+   "kind": "config",
+   "name": "data.path",
+   "label": "data.path",
+   "role": null,
+   "rows": [],
+   "links": [],
+   "edges": [],
+   "nodes": [
+    "x"
+   ],
+   "starts": [
+    "x"
+   ],
+   "ends": [
+    "x"
+   ],
+   "summary": "config key data.path · from x · to x · 1 node",
+   "motion": [
+    [
+     {
+      "node": "x",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "config:weights.dir",
+   "kind": "config",
+   "name": "weights.dir",
+   "label": "weights.dir",
+   "role": null,
+   "rows": [],
+   "links": [],
+   "edges": [],
+   "nodes": [
+    "w"
+   ],
+   "starts": [
+    "w"
+   ],
+   "ends": [
+    "w"
+   ],
+   "summary": "config key weights.dir · from w · to w · 1 node",
+   "motion": [
+    [
+     {
+      "node": "w",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "config:data.kind",
+   "kind": "config",
+   "name": "data.kind",
+   "label": "data.kind",
+   "role": null,
+   "rows": [],
+   "links": [],
+   "edges": [],
+   "nodes": [
+    "agg"
+   ],
+   "starts": [
+    "agg"
+   ],
+   "ends": [
+    "agg"
+   ],
+   "summary": "config key data.kind · from agg · to agg · 1 node",
+   "motion": [
+    [
+     {
+      "node": "agg",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "config:menu",
+   "kind": "config",
+   "name": "menu",
+   "label": "menu",
+   "role": null,
+   "rows": [],
+   "links": [],
+   "edges": [],
+   "nodes": [
+    "agg"
+   ],
+   "starts": [
+    "agg"
+   ],
+   "ends": [
+    "agg"
+   ],
+   "summary": "config key menu · from agg · to agg · 1 node",
+   "motion": [
+    [
+     {
+      "node": "agg",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  },
+  {
+   "id": "config:stats.quantiles",
+   "kind": "config",
+   "name": "stats.quantiles",
+   "label": "stats.quantiles",
+   "role": "statistic",
+   "rows": [
+    "stats#quantile",
+    "z#quantile"
+   ],
+   "links": [
+    "stats->z#quantile"
+   ],
+   "edges": [
+    "stats->z"
+   ],
+   "nodes": [
+    "stats",
+    "z"
+   ],
+   "starts": [
+    "stats"
+   ],
+   "ends": [
+    "z"
+   ],
+   "summary": "config key stats.quantiles · from stats · to z · 2 nodes",
+   "motion": [
+    [
+     {
+      "node": "stats",
+      "kind": "start",
+      "links": [],
+      "end": false,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ],
+    [
+     {
+      "node": "z",
+      "kind": "pass",
+      "links": [
+       "stats->z#quantile"
+      ],
+      "end": true,
+      "group": null,
+      "members": [],
+      "chosen": null
+     }
+    ]
+   ]
+  }
+ ],
+ "levels": [],
+ "diff": null,
+ "checks": [
+  {
+   "label": "W here is per_destination: aggregate raises",
+   "status": "warn",
+   "node": "agg",
+   "detail": "agg needs per_source weights. w.normalization is per_destination",
+   "key": null
+  },
+  {
+   "label": "data.kind is extensive and the weights are per_destination",
+   "status": "warn",
+   "node": "agg",
+   "detail": "Synthetic check. weights.normalization is per_destination",
+   "key": "data.kind"
+  },
+  {
+   "label": "stats.quantiles are sorted",
+   "status": "ok",
+   "node": null,
+   "detail": null,
+   "key": "stats.quantiles"
+  }
+ ],
+ "node_types": [],
+ "sections": [
+  {
+   "id": "checks",
+   "title": "Checks",
+   "kind": "checks",
+   "rows": [],
+   "dims": [],
+   "changes": [],
+   "checks": [
+    {
+     "label": "W here is per_destination: aggregate raises",
+     "status": "warn",
+     "node": "agg",
+     "detail": "agg needs per_source weights. w.normalization is per_destination",
+     "key": null
+    },
+    {
+     "label": "data.kind is extensive and the weights are per_destination",
+     "status": "warn",
+     "node": "agg",
+     "detail": "Synthetic check. weights.normalization is per_destination",
+     "key": "data.kind"
+    },
+    {
+     "label": "stats.quantiles are sorted",
+     "status": "ok",
+     "node": null,
+     "detail": null,
+     "key": "stats.quantiles"
+    }
+   ],
+   "text": null,
+   "art": null
+  }
+ ],
+ "assets": {
+  "0e26a39fca63": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 49.12 15\" width=\"49.12\" height=\"15\"><defs><path id=\"a0e26a39fca63g30\" d=\"M468 -317C468 -523 378 -642 249 -642C104 -642 27 -510 27 -320C27 -143 86 11 247 11C404 11 468 -146 468 -317ZM371 -311C371 -119 326 -25 247 -25C167 -25 123 -121 123 -315C123 -513 167 -608 246 -608C328 -608 371 -514 371 -311Z\"/><path id=\"a0e26a39fca63g31\" d=\"M426 0L426 -28C334 -28 297 -46 297 -95L297 -639L268 -639L74 -584L74 -551C105 -561 156 -567 176 -567C201 -567 209 -553 209 -518L209 -95C209 -45 174 -28 80 -28L80 0Z\"/><path id=\"a0e26a39fca63g32\" d=\"M464 -160L435 -160C412 -100 399 -79 346 -79L207 -79L137 -76L137 -81L269 -206C375 -313 432 -382 432 -471C432 -576 353 -644 240 -644C143 -644 75 -588 44 -491L68 -481C105 -556 149 -579 214 -579C291 -579 339 -531 339 -456C339 -351 289 -288 190 -186L38 -34L38 0L432 0Z\"/><path id=\"a0e26a39fca63g35\" d=\"M417 -549L433 -630L159 -630L97 -369L109 -354C123 -354 128 -354 154 -352C292 -345 370 -304 370 -179C370 -75 307 -37 236 -37C172 -37 139 -86 99 -86C74 -86 59 -66 59 -43C59 -6 97 13 174 13C333 13 443 -65 443 -219C443 -376 320 -423 202 -432L155 -435L182 -549Z\"/><path id=\"a0e26a39fca63g2265\" d=\"M650 -332L650 -342L71 -623L71 -557L514 -337L71 -116L71 -52ZM650 106L650 38L71 38L71 106Z\"/><path id=\"a0e26a39fca63g1d461\" d=\"M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>t \\ge 2015</title><use href=\"#a0e26a39fca63g1d461\" transform=\"translate(3 10.73) scale(0.012)\"/><use href=\"#a0e26a39fca63g2265\" transform=\"translate(10.39 10.73) scale(0.012)\"/><use href=\"#a0e26a39fca63g32\" transform=\"translate(22.36 10.73) scale(0.012)\"/><use href=\"#a0e26a39fca63g30\" transform=\"translate(28.3 10.73) scale(0.012)\"/><use href=\"#a0e26a39fca63g31\" transform=\"translate(34.24 10.73) scale(0.012)\"/><use href=\"#a0e26a39fca63g35\" transform=\"translate(40.18 10.73) scale(0.012)\"/></g></svg>",
+  "1e1c4059a089": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 116\" width=\"252\" height=\"116\"><text x=\"66.98\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#707070\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#707070\" text-anchor=\"end\">after</text><line x1=\"155.49\" y1=\"20\" x2=\"155.49\" y2=\"112\" stroke=\"#D9D9D9\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#111111\" font-weight=\"600\">district</text><line x1=\"66.98\" y1=\"35\" x2=\"244\" y2=\"35\" stroke=\"#111111\" stroke-width=\"3\" stroke-dasharray=\"18 6\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#111111\" font-weight=\"600\">year</text><line x1=\"66.98\" y1=\"57\" x2=\"244\" y2=\"57\" stroke=\"#111111\" stroke-width=\"3\" stroke-dasharray=\"2 3\"/><text x=\"6\" y=\"83\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#111111\" font-weight=\"600\">draw</text><line x1=\"66.98\" y1=\"79\" x2=\"149.49\" y2=\"79\" stroke=\"#111111\" stroke-width=\"3\" stroke-dasharray=\"5 2 5 7\"/><line x1=\"149.49\" y1=\"73\" x2=\"149.49\" y2=\"85\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"161.49\" y1=\"101\" x2=\"244\" y2=\"101\" stroke=\"#111111\" stroke-width=\"3\" stroke-dasharray=\"2 7\"/><circle cx=\"161.49\" cy=\"101\" r=\"4.5\" fill=\"#111111\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><text x=\"149.49\" y=\"105\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#111111\" text-anchor=\"end\" font-weight=\"600\">quantile</text></svg>",
+  "24e26d4165ce": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 35.74 34\" width=\"35.74\" height=\"34\"><defs><path id=\"a24e26d4165ceg1d444\" d=\"M685 -409C685 -545 610 -669 432 -669C219 -669 60 -492 60 -252C61 -82 145 -1 301 8L316 51C348 136 410 173 564 173L614 173L619 145C476 145 436 60 396 0L396 -3C555 -39 685 -176 685 -409ZM583 -415C583 -187 485 -31 324 -31C206 -31 163 -115 163 -243C162 -484 283 -626 417 -626C533 -626 583 -539 583 -415Z\"/><path id=\"a24e26d4165ceg1d45e\" d=\"M496 -472L448 -472L409 -434L405 -434C387 -456 353 -479 299 -479C168 -479 41 -346 41 -164C41 -65 79 12 158 12C167 12 260 11 331 -85L338 -85L267 220L443 220L448 192C389 192 376 175 376 140C376 123 379 109 379 109ZM381 -344C381 -309 369 -229 348 -173C322 -103 279 -54 209 -54C149 -54 130 -90 130 -167C130 -311 197 -441 292 -441C342 -441 381 -406 381 -344Z\"/></defs><rect x=\"3\" y=\"3\" width=\"29.74\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#111111\" fill=\"#111111\" role=\"img\" aria-label=\"Q_q\"><title>Q_q</title><use href=\"#a24e26d4165ceg1d444\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#a24e26d4165ceg1d45e\" transform=\"translate(20.31 26.36) scale(0.0112)\"/></g></svg>",
+  "29531d136417": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 77.99 22.25\" width=\"77.99\" height=\"22.25\"><defs><path id=\"a29531d136417gd7\" d=\"M644 -22L409 -258L644 -495L597 -541L360 -306L125 -541L77 -494L312 -258L77 -21L124 26L360 -210L597 26Z\"/><path id=\"a29531d136417g211d\" d=\"M503 0L708 0L493 -285C570 -310 625 -365 625 -465C625 -609 511 -657 400 -657L72 -657L72 0L236 0L236 -268L310 -268ZM445 -612L445 -314C425 -311 405 -309 385 -309L236 -309L236 -615L397 -615C413 -615 429 -614 445 -612ZM115 -615L193 -615L193 -42L115 -42ZM448 -274L623 -42L525 -42L362 -268L375 -268C400 -268 424 -270 448 -274ZM578 -466C578 -389 539 -348 488 -327L488 -601C540 -581 578 -541 578 -466Z\"/><path id=\"a29531d136417g2208\" d=\"M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z\"/><path id=\"a29531d136417g1d44f\" d=\"M198 -402L257 -705L235 -705L97 -694L97 -668C97 -668 116 -670 127 -670C147 -670 163 -663 163 -641C163 -629 160 -610 159 -606L46 -25C95 0 146 12 204 12C382 12 483 -140 483 -304C483 -424 421 -479 342 -479C289 -479 246 -450 203 -402ZM184 -316C205 -363 249 -423 313 -423C358 -423 395 -390 395 -300C395 -148 338 -30 219 -30C177 -30 148 -54 135 -66Z\"/><path id=\"a29531d136417g1d45f\" d=\"M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z\"/><path id=\"a29531d136417g1d461\" d=\"M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z\"/><path id=\"a29531d136417g1d465\" d=\"M315 -298L312 -298L300 -349C286 -403 267 -447 243 -475L228 -475L89 -459L89 -429C89 -429 104 -432 120 -432C186 -433 203 -406 230 -322L258 -231L186 -126C147 -70 129 -69 125 -69C108 -69 84 -82 62 -82C38 -82 23 -60 23 -40C23 -15 38 9 81 9C141 9 174 -38 206 -90L270 -194L274 -194L299 -93C313 -28 335 10 381 10C449 10 491 -58 520 -102L499 -118C472 -82 453 -62 427 -62C396 -62 376 -99 348 -191L327 -259L388 -356C405 -384 419 -398 442 -398C455 -398 478 -388 494 -388C521 -388 540 -411 540 -435C540 -463 528 -479 490 -479C431 -479 391 -430 364 -382Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>x \\in \\mathbb{R}^{r \\times t \\times b}</title><use href=\"#a29531d136417g1d465\" transform=\"translate(3 18.83) scale(0.016)\"/><use href=\"#a29531d136417g2208\" transform=\"translate(16.39 18.83) scale(0.016)\"/><use href=\"#a29531d136417g211d\" transform=\"translate(32.35 18.83) scale(0.016)\"/><use href=\"#a29531d136417g1d45f\" transform=\"translate(44.02 10.9) scale(0.0112)\"/><use href=\"#a29531d136417gd7\" transform=\"translate(48.63 10.9) scale(0.0112)\"/><use href=\"#a29531d136417g1d461\" transform=\"translate(56.7 10.9) scale(0.0112)\"/><use href=\"#a29531d136417gd7\" transform=\"translate(60.48 10.9) scale(0.0112)\"/><use href=\"#a29531d136417g1d44f\" transform=\"translate(68.54 10.9) scale(0.0112)\"/></g></svg>",
+  "2ca817f4ccb3": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3.75\" y=\"3.75\" width=\"16.5\" height=\"16.5\"/>\n  <rect x=\"6.75\" y=\"6.75\" width=\"1.5\" height=\"1.5\" fill=\"currentColor\"/>\n  <rect x=\"11.25\" y=\"6.75\" width=\"1.5\" height=\"1.5\" fill=\"currentColor\"/>\n  <rect x=\"11.25\" y=\"11.25\" width=\"1.5\" height=\"1.5\" fill=\"currentColor\"/>\n  <rect x=\"15.75\" y=\"11.25\" width=\"1.5\" height=\"1.5\" fill=\"currentColor\"/>\n  <rect x=\"15.75\" y=\"15.75\" width=\"1.5\" height=\"1.5\" fill=\"currentColor\"/>\n</svg>\n",
+  "2cc28a4b2bff": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 116\" width=\"252\" height=\"116\"><text x=\"66.98\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#707070\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#707070\" text-anchor=\"end\">after</text><line x1=\"155.49\" y1=\"20\" x2=\"155.49\" y2=\"112\" stroke=\"#D9D9D9\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#111111\" font-weight=\"600\">region</text><line x1=\"66.98\" y1=\"35\" x2=\"149.49\" y2=\"35\" stroke=\"#111111\" stroke-width=\"3\"/><line x1=\"149.49\" y1=\"29\" x2=\"149.49\" y2=\"41\" stroke=\"#111111\" stroke-width=\"2\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#111111\" font-weight=\"600\">district</text><line x1=\"66.98\" y1=\"57\" x2=\"244\" y2=\"57\" stroke=\"#111111\" stroke-width=\"3\" stroke-dasharray=\"18 6\"/><text x=\"6\" y=\"83\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#111111\" font-weight=\"600\">year</text><line x1=\"66.98\" y1=\"79\" x2=\"244\" y2=\"79\" stroke=\"#111111\" stroke-width=\"3\" stroke-dasharray=\"2 3\"/><text x=\"6\" y=\"105\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#111111\" font-weight=\"600\">draw</text><line x1=\"66.98\" y1=\"101\" x2=\"244\" y2=\"101\" stroke=\"#111111\" stroke-width=\"3\" stroke-dasharray=\"5 2 5 7\"/><path d=\"M149.49 35 C157.49 35 153.49 57 161.49 57\" fill=\"none\" stroke=\"#707070\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"162.49,57 157.49,54.9 157.49,59.1\" fill=\"#707070\"/></svg>",
+  "3f089ba1f321": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 57.89 17.1\" width=\"57.89\" height=\"17.1\"><defs><path id=\"a3f089ba1f321g2192\" d=\"M876 -264C778 -305 700 -382 634 -459L613 -439C636 -405 667 -369 697 -341C707 -331 711 -324 711 -315C711 -305 695 -293 685 -293L71 -293L71 -225L684 -225C702 -225 710 -215 710 -205C710 -196 705 -185 696 -176C665 -144 636 -111 612 -78L633 -58C700 -136 778 -212 876 -254Z\"/><path id=\"a3f089ba1f321g1d44e\" d=\"M502 -472L449 -472L413 -426L409 -426C388 -456 358 -479 305 -479C174 -479 49 -341 49 -159C49 -43 100 12 172 12C229 12 288 -22 339 -85L346 -85C343 -67 339 -53 339 -38C339 -5 359 10 395 10C455 10 497 -33 539 -97L519 -112C506 -95 477 -60 445 -60C429 -60 425 -68 425 -81C425 -96 430 -118 430 -118ZM389 -344C389 -313 378 -240 358 -181C329 -96 285 -54 218 -54C168 -54 138 -77 138 -169C138 -303 202 -441 302 -441C358 -441 389 -397 389 -344Z\"/><path id=\"a3f089ba1f321g1d44f\" d=\"M198 -402L257 -705L235 -705L97 -694L97 -668C97 -668 116 -670 127 -670C147 -670 163 -663 163 -641C163 -629 160 -610 159 -606L46 -25C95 0 146 12 204 12C382 12 483 -140 483 -304C483 -424 421 -479 342 -479C289 -479 246 -450 203 -402ZM184 -316C205 -363 249 -423 313 -423C358 -423 395 -390 395 -300C395 -148 338 -30 219 -30C177 -30 148 -54 135 -66Z\"/><path id=\"a3f089ba1f321g1d45e\" d=\"M496 -472L448 -472L409 -434L405 -434C387 -456 353 -479 299 -479C168 -479 41 -346 41 -164C41 -65 79 12 158 12C167 12 260 11 331 -85L338 -85L267 220L443 220L448 192C389 192 376 175 376 140C376 123 379 109 379 109ZM381 -344C381 -309 369 -229 348 -173C322 -103 279 -54 209 -54C149 -54 130 -90 130 -167C130 -311 197 -441 292 -441C342 -441 381 -406 381 -344Z\"/><path id=\"a3f089ba1f321g1d461\" d=\"M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>a t b \\to a t q</title><use href=\"#a3f089ba1f321g1d44e\" transform=\"translate(3 11.46) scale(0.012)\"/><use href=\"#a3f089ba1f321g1d461\" transform=\"translate(9.66 11.46) scale(0.012)\"/><use href=\"#a3f089ba1f321g1d44f\" transform=\"translate(13.72 11.46) scale(0.012)\"/><use href=\"#a3f089ba1f321g2192\" transform=\"translate(23.27 11.46) scale(0.012)\"/><use href=\"#a3f089ba1f321g1d44e\" transform=\"translate(37.97 11.46) scale(0.012)\"/><use href=\"#a3f089ba1f321g1d461\" transform=\"translate(44.63 11.46) scale(0.012)\"/><use href=\"#a3f089ba1f321g1d45e\" transform=\"translate(48.69 11.46) scale(0.012)\"/></g></svg>",
+  "4dd48b2afa89": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38.23 34\" width=\"38.23\" height=\"34\"><defs><path id=\"a4dd48b2afa89g2211\" d=\"M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z\"/><path id=\"a4dd48b2afa89g1d45f\" d=\"M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z\"/></defs><rect x=\"3\" y=\"3\" width=\"32.23\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#111111\" fill=\"#111111\" role=\"img\" aria-label=\"\\sum_r\"><title>\\sum_r</title><use href=\"#a4dd48b2afa89g2211\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#a4dd48b2afa89g1d45f\" transform=\"translate(23.98 27.56) scale(0.0112)\"/></g></svg>",
+  "4f2a929873db": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38.23 34\" width=\"38.23\" height=\"34\"><defs><path id=\"a4f2a929873dbg2211\" d=\"M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z\"/><path id=\"a4f2a929873dbg1d45f\" d=\"M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z\"/></defs><rect x=\"3\" y=\"3\" width=\"32.23\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#1C2733\" fill=\"#1C2733\" role=\"img\" aria-label=\"\\sum_r\"><title>\\sum_r</title><use href=\"#a4f2a929873dbg2211\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#a4f2a929873dbg1d45f\" transform=\"translate(23.98 27.56) scale(0.0112)\"/></g></svg>",
+  "6c7886486968": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 116\" width=\"252\" height=\"116\"><text x=\"66.98\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#5B6670\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#5B6670\" text-anchor=\"end\">after</text><line x1=\"155.49\" y1=\"20\" x2=\"155.49\" y2=\"112\" stroke=\"#D5DBE1\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#033952\" font-weight=\"600\">district</text><line x1=\"66.98\" y1=\"35\" x2=\"244\" y2=\"35\" stroke=\"#033952\" stroke-width=\"3\" stroke-dasharray=\"18 6\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#403C3A\" font-weight=\"600\">year</text><line x1=\"66.98\" y1=\"57\" x2=\"244\" y2=\"57\" stroke=\"#403C3A\" stroke-width=\"3\" stroke-dasharray=\"2 3\"/><text x=\"6\" y=\"83\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#9A6100\" font-weight=\"600\">draw</text><line x1=\"66.98\" y1=\"79\" x2=\"149.49\" y2=\"79\" stroke=\"#9A6100\" stroke-width=\"3\" stroke-dasharray=\"5 2 5 7\"/><line x1=\"149.49\" y1=\"73\" x2=\"149.49\" y2=\"85\" stroke=\"#1C2733\" stroke-width=\"2\"/><line x1=\"161.49\" y1=\"101\" x2=\"244\" y2=\"101\" stroke=\"#AF307E\" stroke-width=\"3\" stroke-dasharray=\"2 7\"/><circle cx=\"161.49\" cy=\"101\" r=\"4.5\" fill=\"#AF307E\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><text x=\"149.49\" y=\"105\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#AF307E\" text-anchor=\"end\" font-weight=\"600\">quantile</text></svg>",
+  "6d7b4ec65050": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72.73 16.04\" width=\"72.73\" height=\"16.04\"><defs><path id=\"a6d7b4ec65050g2c\" d=\"M70 132C110 114 194 80 194 -33C194 -88 167 -121 117 -121C77 -121 55 -94 55 -62C55 -33 71 -8 110 -8C121 -8 130 -10 141 -14C141 67 95 91 58 107Z\"/><path id=\"a6d7b4ec65050g2192\" d=\"M876 -264C778 -305 700 -382 634 -459L613 -439C636 -405 667 -369 697 -341C707 -331 711 -324 711 -315C711 -305 695 -293 685 -293L71 -293L71 -225L684 -225C702 -225 710 -215 710 -205C710 -196 705 -185 696 -176C665 -144 636 -111 612 -78L633 -58C700 -136 778 -212 876 -254Z\"/><path id=\"a6d7b4ec65050g1d44e\" d=\"M502 -472L449 -472L413 -426L409 -426C388 -456 358 -479 305 -479C174 -479 49 -341 49 -159C49 -43 100 12 172 12C229 12 288 -22 339 -85L346 -85C343 -67 339 -53 339 -38C339 -5 359 10 395 10C455 10 497 -33 539 -97L519 -112C506 -95 477 -60 445 -60C429 -60 425 -68 425 -81C425 -96 430 -118 430 -118ZM389 -344C389 -313 378 -240 358 -181C329 -96 285 -54 218 -54C168 -54 138 -77 138 -169C138 -303 202 -441 302 -441C358 -441 389 -397 389 -344Z\"/><path id=\"a6d7b4ec65050g1d44f\" d=\"M198 -402L257 -705L235 -705L97 -694L97 -668C97 -668 116 -670 127 -670C147 -670 163 -663 163 -641C163 -629 160 -610 159 -606L46 -25C95 0 146 12 204 12C382 12 483 -140 483 -304C483 -424 421 -479 342 -479C289 -479 246 -450 203 -402ZM184 -316C205 -363 249 -423 313 -423C358 -423 395 -390 395 -300C395 -148 338 -30 219 -30C177 -30 148 -54 135 -66Z\"/><path id=\"a6d7b4ec65050g1d45f\" d=\"M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z\"/><path id=\"a6d7b4ec65050g1d461\" d=\"M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>r t b, r a \\to a t b</title><use href=\"#a6d7b4ec65050g1d45f\" transform=\"translate(3 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g1d461\" transform=\"translate(7.94 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g1d44f\" transform=\"translate(12 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g2c\" transform=\"translate(18.22 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g1d45f\" transform=\"translate(23.16 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g1d44e\" transform=\"translate(28.1 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g2192\" transform=\"translate(38.09 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g1d44e\" transform=\"translate(52.8 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g1d461\" transform=\"translate(59.46 11.46) scale(0.012)\"/><use href=\"#a6d7b4ec65050g1d44f\" transform=\"translate(63.52 11.46) scale(0.012)\"/></g></svg>",
+  "77bdd5fd9a49": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"2.25\" y=\"2.25\" width=\"19.5\" height=\"18\" rx=\"1.5\"/>\n  <line x1=\"2.25\" y1=\"6.75\" x2=\"21.75\" y2=\"6.75\"/>\n  <line x1=\"2.25\" y1=\"11.25\" x2=\"21.75\" y2=\"11.25\"/>\n  <line x1=\"2.25\" y1=\"15.75\" x2=\"21.75\" y2=\"15.75\"/>\n  <line x1=\"8.25\" y1=\"6.75\" x2=\"8.25\" y2=\"20.25\"/>\n</svg>\n",
+  "8561d1fde886": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <polyline points=\"6.75,3.75 3.75,3.75 3.75,20.25 6.75,20.25\"/>\n  <polyline points=\"17.25,3.75 20.25,3.75 20.25,20.25 17.25,20.25\"/>\n  <circle cx=\"7.5\" cy=\"7.5\" r=\"0.75\" fill=\"currentColor\"/>\n  <circle cx=\"16.5\" cy=\"12\" r=\"0.75\" fill=\"currentColor\"/>\n  <circle cx=\"12\" cy=\"16.5\" r=\"0.75\" fill=\"currentColor\"/>\n</svg>\n",
+  "91770c996403": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 35.74 34\" width=\"35.74\" height=\"34\"><defs><path id=\"a91770c996403g1d444\" d=\"M685 -409C685 -545 610 -669 432 -669C219 -669 60 -492 60 -252C61 -82 145 -1 301 8L316 51C348 136 410 173 564 173L614 173L619 145C476 145 436 60 396 0L396 -3C555 -39 685 -176 685 -409ZM583 -415C583 -187 485 -31 324 -31C206 -31 163 -115 163 -243C162 -484 283 -626 417 -626C533 -626 583 -539 583 -415Z\"/><path id=\"a91770c996403g1d45e\" d=\"M496 -472L448 -472L409 -434L405 -434C387 -456 353 -479 299 -479C168 -479 41 -346 41 -164C41 -65 79 12 158 12C167 12 260 11 331 -85L338 -85L267 220L443 220L448 192C389 192 376 175 376 140C376 123 379 109 379 109ZM381 -344C381 -309 369 -229 348 -173C322 -103 279 -54 209 -54C149 -54 130 -90 130 -167C130 -311 197 -441 292 -441C342 -441 381 -406 381 -344Z\"/></defs><rect x=\"3\" y=\"3\" width=\"29.74\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#1C2733\" fill=\"#1C2733\" role=\"img\" aria-label=\"Q_q\"><title>Q_q</title><use href=\"#a91770c996403g1d444\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#a91770c996403g1d45e\" transform=\"translate(20.31 26.36) scale(0.0112)\"/></g></svg>",
+  "91f6ac070918": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"18\" y=\"1\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><rect x=\"14\" y=\"5\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><rect x=\"10\" y=\"9\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><rect x=\"6\" y=\"13\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><line x1=\"11.44\" y1=\"14\" x2=\"11.44\" y2=\"34\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"16.88\" y1=\"14\" x2=\"16.88\" y2=\"34\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"22.32\" y1=\"14\" x2=\"22.32\" y2=\"34\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"18.5\" x2=\"26.76\" y2=\"18.5\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"24\" x2=\"26.76\" y2=\"24\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"29.5\" x2=\"26.76\" y2=\"29.5\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><rect x=\"0\" y=\"13\" width=\"3\" height=\"22\" fill=\"#033952\"/><rect x=\"6\" y=\"38\" width=\"21.76\" height=\"3\" fill=\"#403C3A\"/><text x=\"55.5\" y=\"10.5\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#5B6670\" text-anchor=\"end\">+1</text></g></svg>",
+  "9459c84a2613": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"2.25\" y=\"2.25\" width=\"18\" height=\"18\"/>\n  <line x1=\"11.25\" y1=\"6.75\" x2=\"14.25\" y2=\"6.75\"/>\n  <line x1=\"5.25\" y1=\"11.25\" x2=\"8.25\" y2=\"11.25\"/>\n  <line x1=\"14.25\" y1=\"15.75\" x2=\"17.25\" y2=\"15.75\"/>\n</svg>\n",
+  "9949d4811b59": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"2.25\" y=\"3.75\" width=\"19.5\" height=\"15\" rx=\"1.5\"/>\n  <path d=\"M2.25 6.75 L2.25 5.25 A1.5 1.5 0 0 1 3.75 3.75 L20.25 3.75 A1.5 1.5 0 0 1 21.75 5.25 L21.75 6.75 Z\" fill=\"currentColor\"/>\n  <line x1=\"8.25\" y1=\"6.75\" x2=\"8.25\" y2=\"18.75\"/>\n  <line x1=\"15.75\" y1=\"6.75\" x2=\"15.75\" y2=\"18.75\"/>\n  <line x1=\"2.25\" y1=\"12.75\" x2=\"21.75\" y2=\"12.75\"/>\n</svg>\n",
+  "9b2df2a2502a": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78.52 20.99\" width=\"78.52\" height=\"20.99\"><defs><path id=\"a9b2df2a2502agd7\" d=\"M644 -22L409 -258L644 -495L597 -541L360 -306L125 -541L77 -494L312 -258L77 -21L124 26L360 -210L597 26Z\"/><path id=\"a9b2df2a2502ag211d\" d=\"M503 0L708 0L493 -285C570 -310 625 -365 625 -465C625 -609 511 -657 400 -657L72 -657L72 0L236 0L236 -268L310 -268ZM445 -612L445 -314C425 -311 405 -309 385 -309L236 -309L236 -615L397 -615C413 -615 429 -614 445 -612ZM115 -615L193 -615L193 -42L115 -42ZM448 -274L623 -42L525 -42L362 -268L375 -268C400 -268 424 -270 448 -274ZM578 -466C578 -389 539 -348 488 -327L488 -601C540 -581 578 -541 578 -466Z\"/><path id=\"a9b2df2a2502ag2208\" d=\"M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z\"/><path id=\"a9b2df2a2502ag1d44e\" d=\"M502 -472L449 -472L413 -426L409 -426C388 -456 358 -479 305 -479C174 -479 49 -341 49 -159C49 -43 100 12 172 12C229 12 288 -22 339 -85L346 -85C343 -67 339 -53 339 -38C339 -5 359 10 395 10C455 10 497 -33 539 -97L519 -112C506 -95 477 -60 445 -60C429 -60 425 -68 425 -81C425 -96 430 -118 430 -118ZM389 -344C389 -313 378 -240 358 -181C329 -96 285 -54 218 -54C168 -54 138 -77 138 -169C138 -303 202 -441 302 -441C358 -441 389 -397 389 -344Z\"/><path id=\"a9b2df2a2502ag1d45e\" d=\"M496 -472L448 -472L409 -434L405 -434C387 -456 353 -479 299 -479C168 -479 41 -346 41 -164C41 -65 79 12 158 12C167 12 260 11 331 -85L338 -85L267 220L443 220L448 192C389 192 376 175 376 140C376 123 379 109 379 109ZM381 -344C381 -309 369 -229 348 -173C322 -103 279 -54 209 -54C149 -54 130 -90 130 -167C130 -311 197 -441 292 -441C342 -441 381 -406 381 -344Z\"/><path id=\"a9b2df2a2502ag1d461\" d=\"M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z\"/><path id=\"a9b2df2a2502ag1d467\" d=\"M438 -172L405 -172C373 -88 351 -72 280 -72L126 -72L126 -75L477 -440L481 -467L115 -467L79 -313L110 -313C130 -380 141 -398 205 -398L368 -398L368 -395L17 -29L13 0L393 0Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>z \\in \\mathbb{R}^{a \\times t \\times q}</title><use href=\"#a9b2df2a2502ag1d467\" transform=\"translate(3 17.58) scale(0.016)\"/><use href=\"#a9b2df2a2502ag2208\" transform=\"translate(15.33 17.58) scale(0.016)\"/><use href=\"#a9b2df2a2502ag211d\" transform=\"translate(31.3 17.58) scale(0.016)\"/><use href=\"#a9b2df2a2502ag1d44e\" transform=\"translate(42.96 9.64) scale(0.0112)\"/><use href=\"#a9b2df2a2502agd7\" transform=\"translate(49.18 9.64) scale(0.0112)\"/><use href=\"#a9b2df2a2502ag1d461\" transform=\"translate(57.24 9.64) scale(0.0112)\"/><use href=\"#a9b2df2a2502agd7\" transform=\"translate(61.03 9.64) scale(0.0112)\"/><use href=\"#a9b2df2a2502ag1d45e\" transform=\"translate(69.09 9.64) scale(0.0112)\"/></g></svg>",
+  "a764390ba73b": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78.8 25.35\" width=\"78.8\" height=\"25.35\"><defs><path id=\"aa764390ba73bgd7\" d=\"M644 -22L409 -258L644 -495L597 -541L360 -306L125 -541L77 -494L312 -258L77 -21L124 26L360 -210L597 26Z\"/><path id=\"aa764390ba73bg211d\" d=\"M503 0L708 0L493 -285C570 -310 625 -365 625 -465C625 -609 511 -657 400 -657L72 -657L72 0L236 0L236 -268L310 -268ZM445 -612L445 -314C425 -311 405 -309 385 -309L236 -309L236 -615L397 -615C413 -615 429 -614 445 -612ZM115 -615L193 -615L193 -42L115 -42ZM448 -274L623 -42L525 -42L362 -268L375 -268C400 -268 424 -270 448 -274ZM578 -466C578 -389 539 -348 488 -327L488 -601C540 -581 578 -541 578 -466Z\"/><path id=\"aa764390ba73bg2208\" d=\"M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z\"/><path id=\"aa764390ba73bg1d44e\" d=\"M502 -472L449 -472L413 -426L409 -426C388 -456 358 -479 305 -479C174 -479 49 -341 49 -159C49 -43 100 12 172 12C229 12 288 -22 339 -85L346 -85C343 -67 339 -53 339 -38C339 -5 359 10 395 10C455 10 497 -33 539 -97L519 -112C506 -95 477 -60 445 -60C429 -60 425 -68 425 -81C425 -96 430 -118 430 -118ZM389 -344C389 -313 378 -240 358 -181C329 -96 285 -54 218 -54C168 -54 138 -77 138 -169C138 -303 202 -441 302 -441C358 -441 389 -397 389 -344Z\"/><path id=\"aa764390ba73bg1d44f\" d=\"M198 -402L257 -705L235 -705L97 -694L97 -668C97 -668 116 -670 127 -670C147 -670 163 -663 163 -641C163 -629 160 -610 159 -606L46 -25C95 0 146 12 204 12C382 12 483 -140 483 -304C483 -424 421 -479 342 -479C289 -479 246 -450 203 -402ZM184 -316C205 -363 249 -423 313 -423C358 -423 395 -390 395 -300C395 -148 338 -30 219 -30C177 -30 148 -54 135 -66Z\"/><path id=\"aa764390ba73bg1d461\" d=\"M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z\"/><path id=\"aa764390ba73bg1d466\" d=\"M251 -325C239 -405 232 -437 210 -475L195 -475L53 -464L53 -435C53 -435 74 -437 88 -437C149 -437 154 -388 161 -343L220 9C192 52 112 165 93 165C71 165 60 112 22 112C-1 112 -17 125 -17 155C-17 192 18 220 60 220C136 220 197 112 289 -15C341 -87 398 -173 452 -268C484 -322 496 -367 496 -406C496 -449 470 -482 433 -482C404 -482 389 -464 389 -443C389 -405 438 -377 438 -351C438 -327 429 -303 405 -264L290 -79L284 -79L275 -179Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>y \\in \\mathbb{R}^{a \\times t \\times b}</title><use href=\"#aa764390ba73bg1d466\" transform=\"translate(3 18.83) scale(0.016)\"/><use href=\"#aa764390ba73bg2208\" transform=\"translate(15.6 18.83) scale(0.016)\"/><use href=\"#aa764390ba73bg211d\" transform=\"translate(31.57 18.83) scale(0.016)\"/><use href=\"#aa764390ba73bg1d44e\" transform=\"translate(43.23 10.9) scale(0.0112)\"/><use href=\"#aa764390ba73bgd7\" transform=\"translate(49.45 10.9) scale(0.0112)\"/><use href=\"#aa764390ba73bg1d461\" transform=\"translate(57.51 10.9) scale(0.0112)\"/><use href=\"#aa764390ba73bgd7\" transform=\"translate(61.3 10.9) scale(0.0112)\"/><use href=\"#aa764390ba73bg1d44f\" transform=\"translate(69.36 10.9) scale(0.0112)\"/></g></svg>",
+  "c4ed04b8db38": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 26.23 24.27\" width=\"26.23\" height=\"24.27\"><defs><path id=\"ac4ed04b8db38g2211\" d=\"M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z\"/><path id=\"ac4ed04b8db38g1d45f\" d=\"M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>\\sum_r</title><use href=\"#ac4ed04b8db38g2211\" transform=\"translate(3 15.51) scale(0.016)\"/><use href=\"#ac4ed04b8db38g1d45f\" transform=\"translate(17.98 21.27) scale(0.0112)\"/></g></svg>",
+  "c5d0cbc0632f": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72.22 20.41\" width=\"72.22\" height=\"20.41\"><defs><path id=\"ac5d0cbc0632fgd7\" d=\"M644 -22L409 -258L644 -495L597 -541L360 -306L125 -541L77 -494L312 -258L77 -21L124 26L360 -210L597 26Z\"/><path id=\"ac5d0cbc0632fg211d\" d=\"M503 0L708 0L493 -285C570 -310 625 -365 625 -465C625 -609 511 -657 400 -657L72 -657L72 0L236 0L236 -268L310 -268ZM445 -612L445 -314C425 -311 405 -309 385 -309L236 -309L236 -615L397 -615C413 -615 429 -614 445 -612ZM115 -615L193 -615L193 -42L115 -42ZM448 -274L623 -42L525 -42L362 -268L375 -268C400 -268 424 -270 448 -274ZM578 -466C578 -389 539 -348 488 -327L488 -601C540 -581 578 -541 578 -466Z\"/><path id=\"ac5d0cbc0632fg2208\" d=\"M646 -293L155 -293C165 -390 223 -476 352 -476L646 -476L646 -543L347 -543C183 -543 75 -411 75 -260C75 -108 181 26 344 26L646 26L646 -42L353 -42C224 -42 166 -128 155 -225L646 -225Z\"/><path id=\"ac5d0cbc0632fg1d44a\" d=\"M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z\"/><path id=\"ac5d0cbc0632fg1d44e\" d=\"M502 -472L449 -472L413 -426L409 -426C388 -456 358 -479 305 -479C174 -479 49 -341 49 -159C49 -43 100 12 172 12C229 12 288 -22 339 -85L346 -85C343 -67 339 -53 339 -38C339 -5 359 10 395 10C455 10 497 -33 539 -97L519 -112C506 -95 477 -60 445 -60C429 -60 425 -68 425 -81C425 -96 430 -118 430 -118ZM389 -344C389 -313 378 -240 358 -181C329 -96 285 -54 218 -54C168 -54 138 -77 138 -169C138 -303 202 -441 302 -441C358 -441 389 -397 389 -344Z\"/><path id=\"ac5d0cbc0632fg1d45f\" d=\"M161 -259L212 -476L190 -476L51 -465L51 -438C51 -438 71 -440 82 -440C110 -440 115 -429 115 -410C115 -392 110 -366 106 -348L32 0L117 0L147 -140C163 -180 253 -395 301 -395C304 -395 314 -358 346 -358C372 -358 399 -377 399 -421C399 -460 375 -479 343 -479C263 -479 203 -326 171 -259Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>W \\in \\mathbb{R}^{r \\times a}</title><use href=\"#ac5d0cbc0632fg1d44a\" transform=\"translate(3 17) scale(0.016)\"/><use href=\"#ac5d0cbc0632fg2208\" transform=\"translate(22.05 17) scale(0.016)\"/><use href=\"#ac5d0cbc0632fg211d\" transform=\"translate(38.02 17) scale(0.016)\"/><use href=\"#ac5d0cbc0632fg1d45f\" transform=\"translate(49.68 9.06) scale(0.0112)\"/><use href=\"#ac5d0cbc0632fgd7\" transform=\"translate(54.3 9.06) scale(0.0112)\"/><use href=\"#ac5d0cbc0632fg1d44e\" transform=\"translate(62.36 9.06) scale(0.0112)\"/></g></svg>",
+  "c7229ba7c719": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"18\" y=\"1\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1\"/><rect x=\"14\" y=\"5\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1\"/><rect x=\"10\" y=\"9\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1\"/><rect x=\"6\" y=\"13\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1\"/><line x1=\"11.44\" y1=\"14\" x2=\"11.44\" y2=\"34\" stroke=\"#C8C8C8\" stroke-width=\"0.75\"/><line x1=\"16.88\" y1=\"14\" x2=\"16.88\" y2=\"34\" stroke=\"#C8C8C8\" stroke-width=\"0.75\"/><line x1=\"22.32\" y1=\"14\" x2=\"22.32\" y2=\"34\" stroke=\"#C8C8C8\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"18.5\" x2=\"26.76\" y2=\"18.5\" stroke=\"#C8C8C8\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"24\" x2=\"26.76\" y2=\"24\" stroke=\"#C8C8C8\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"29.5\" x2=\"26.76\" y2=\"29.5\" stroke=\"#C8C8C8\" stroke-width=\"0.75\"/><rect x=\"0\" y=\"13\" width=\"3\" height=\"22\" fill=\"#111111\"/><rect x=\"6\" y=\"38\" width=\"21.76\" height=\"3\" fill=\"#111111\"/><text x=\"55.5\" y=\"10.5\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#707070\" text-anchor=\"end\">+1</text></g></svg>",
+  "c90173eb1513": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"matrix\" transform=\"translate(3 3)\"><rect x=\"6\" y=\"6\" width=\"44\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1\"/><rect x=\"7\" y=\"7\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.9\"/><rect x=\"14.33\" y=\"7\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.45\"/><rect x=\"7\" y=\"11.29\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.9\"/><rect x=\"14.33\" y=\"15.57\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.9\"/><rect x=\"21.67\" y=\"15.57\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.45\"/><rect x=\"21.67\" y=\"19.86\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.9\"/><rect x=\"29\" y=\"24.14\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.9\"/><rect x=\"36.33\" y=\"24.14\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.45\"/><rect x=\"36.33\" y=\"28.43\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.9\"/><rect x=\"43.67\" y=\"32.71\" width=\"5.33\" height=\"2.29\" fill=\"#111111\" fill-opacity=\"0.9\"/><rect x=\"0\" y=\"6\" width=\"3\" height=\"30\" fill=\"#111111\"/><rect x=\"6\" y=\"0\" width=\"44\" height=\"3\" fill=\"#111111\"/></g></svg>",
+  "c9f94e1cda5f": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"matrix\" transform=\"translate(3 3)\"><rect x=\"6\" y=\"6\" width=\"44\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><rect x=\"7\" y=\"7\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.9\"/><rect x=\"14.33\" y=\"7\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.45\"/><rect x=\"7\" y=\"11.29\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.9\"/><rect x=\"14.33\" y=\"15.57\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.9\"/><rect x=\"21.67\" y=\"15.57\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.45\"/><rect x=\"21.67\" y=\"19.86\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.9\"/><rect x=\"29\" y=\"24.14\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.9\"/><rect x=\"36.33\" y=\"24.14\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.45\"/><rect x=\"36.33\" y=\"28.43\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.9\"/><rect x=\"43.67\" y=\"32.71\" width=\"5.33\" height=\"2.29\" fill=\"#033952\" fill-opacity=\"0.9\"/><rect x=\"0\" y=\"6\" width=\"3\" height=\"30\" fill=\"#027992\"/><rect x=\"6\" y=\"0\" width=\"44\" height=\"3\" fill=\"#033952\"/></g></svg>",
+  "cae79235fd34": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 23.74 23.73\" width=\"23.74\" height=\"23.73\"><defs><path id=\"acae79235fd34g1d444\" d=\"M685 -409C685 -545 610 -669 432 -669C219 -669 60 -492 60 -252C61 -82 145 -1 301 8L316 51C348 136 410 173 564 173L614 173L619 145C476 145 436 60 396 0L396 -3C555 -39 685 -176 685 -409ZM583 -415C583 -187 485 -31 324 -31C206 -31 163 -115 163 -243C162 -484 283 -626 417 -626C533 -626 583 -539 583 -415Z\"/><path id=\"acae79235fd34g1d45e\" d=\"M496 -472L448 -472L409 -434L405 -434C387 -456 353 -479 299 -479C168 -479 41 -346 41 -164C41 -65 79 12 158 12C167 12 260 11 331 -85L338 -85L267 220L443 220L448 192C389 192 376 175 376 140C376 123 379 109 379 109ZM381 -344C381 -309 369 -229 348 -173C322 -103 279 -54 209 -54C149 -54 130 -90 130 -167C130 -311 197 -441 292 -441C342 -441 381 -406 381 -344Z\"/></defs><g class=\"dn-math\" fill=\"currentColor\"><title>Q_q</title><use href=\"#acae79235fd34g1d444\" transform=\"translate(3 13.7) scale(0.016)\"/><use href=\"#acae79235fd34g1d45e\" transform=\"translate(14.31 18.26) scale(0.0112)\"/></g></svg>",
+  "ceb0a415f01d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"18\" y=\"1\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><rect x=\"14\" y=\"5\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><rect x=\"10\" y=\"9\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><rect x=\"6\" y=\"13\" width=\"21.76\" height=\"22\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1C2733\" stroke-width=\"1\"/><line x1=\"11.44\" y1=\"14\" x2=\"11.44\" y2=\"34\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"16.88\" y1=\"14\" x2=\"16.88\" y2=\"34\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"22.32\" y1=\"14\" x2=\"22.32\" y2=\"34\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"18.5\" x2=\"26.76\" y2=\"18.5\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"24\" x2=\"26.76\" y2=\"24\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"29.5\" x2=\"26.76\" y2=\"29.5\" stroke=\"#C3CAD2\" stroke-width=\"0.75\"/><rect x=\"0\" y=\"13\" width=\"3\" height=\"22\" fill=\"#027992\"/><rect x=\"6\" y=\"38\" width=\"21.76\" height=\"3\" fill=\"#403C3A\"/><text x=\"55.5\" y=\"10.5\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#5B6670\" text-anchor=\"end\">+1</text></g></svg>",
+  "e987b668020d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"2.25\" y1=\"3.75\" x2=\"21.75\" y2=\"3.75\"/>\n  <line x1=\"2.25\" y1=\"8.25\" x2=\"21.75\" y2=\"8.25\"/>\n  <polyline points=\"8.25,8.25 8.25,20.25 2.25,20.25 21.75,20.25\"/>\n  <path d=\"M12.75 11.25 L18.75 11.25 M14.25 14.25 L18.75 14.25 M11.25 17.25 L18.75 17.25\"/>\n</svg>\n",
+  "f72ee9f00e2f": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 116\" width=\"252\" height=\"116\"><text x=\"66.98\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#5B6670\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#5B6670\" text-anchor=\"end\">after</text><line x1=\"155.49\" y1=\"20\" x2=\"155.49\" y2=\"112\" stroke=\"#D5DBE1\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#027992\" font-weight=\"600\">region</text><line x1=\"66.98\" y1=\"35\" x2=\"149.49\" y2=\"35\" stroke=\"#027992\" stroke-width=\"3\"/><line x1=\"149.49\" y1=\"29\" x2=\"149.49\" y2=\"41\" stroke=\"#1C2733\" stroke-width=\"2\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#033952\" font-weight=\"600\">district</text><line x1=\"66.98\" y1=\"57\" x2=\"244\" y2=\"57\" stroke=\"#033952\" stroke-width=\"3\" stroke-dasharray=\"18 6\"/><text x=\"6\" y=\"83\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#403C3A\" font-weight=\"600\">year</text><line x1=\"66.98\" y1=\"79\" x2=\"244\" y2=\"79\" stroke=\"#403C3A\" stroke-width=\"3\" stroke-dasharray=\"2 3\"/><text x=\"6\" y=\"105\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#9A6100\" font-weight=\"600\">draw</text><line x1=\"66.98\" y1=\"101\" x2=\"244\" y2=\"101\" stroke=\"#9A6100\" stroke-width=\"3\" stroke-dasharray=\"5 2 5 7\"/><path d=\"M149.49 35 C157.49 35 153.49 57 161.49 57\" fill=\"none\" stroke=\"#5B6670\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"162.49,57 157.49,54.9 157.49,59.1\" fill=\"#5B6670\"/></svg>"
+ },
+ "themes": {
+  "schema": {
+   "family": "schema",
+   "face": "table",
+   "description": "Quiet table look. A row per dimension, row-to-row edges.",
+   "role_hue": true,
+   "colors": {
+    "canvas": "#F6F7F9",
+    "card": "#FFFFFF",
+    "ink": "#1C2733",
+    "muted": "#5B6670",
+    "hair": "#D5DBE1",
+    "faint": "#EEF1F4",
+    "grid": "#C3CAD2",
+    "edge": "#7D8792",
+    "select": "#1C2733",
+    "code_bg": "#1C2733",
+    "code_ink": "#FFFFFF",
+    "chip_ink": "#FFFFFF",
+    "track": "#7B3FF2"
+   },
+   "status": {
+    "ok": "#008030",
+    "warn": "#D47448",
+    "fail": "#980028",
+    "unknown": "#5B6670"
+   },
+   "marks": {
+    "m1": "#0078D2",
+    "m2": "#6C3054",
+    "m3": "#787800",
+    "m4": "#4E4206"
+   },
+   "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "mono": "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace",
+    "math": "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif"
+   },
+   "type": {
+    "title": "sans",
+    "label": "mono",
+    "name": "mono",
+    "number": "mono"
+   },
+   "strokes": {
+    "hair": 0.75,
+    "outline": 1.0,
+    "edge": 1.25,
+    "op": 1.25,
+    "lane": 3.0,
+    "track": 2.5,
+    "track_bar": 3.0,
+    "select": 2.5,
+    "mark": 2.0
+   },
+   "radius": {
+    "card": 4.0,
+    "chip": 2.0,
+    "panel": 4.0,
+    "group": 6.0
+   },
+   "space": {
+    "unit": 4.0,
+    "pad": 8.0,
+    "row": 22.0
+   },
+   "roles": {
+    "spatial": {
+     "color": "#027992",
+     "shades": [
+      "#027992",
+      "#4E95AB",
+      "#8AB8C8"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#033952",
+     "shades": [
+      "#033952",
+      "#33546B",
+      "#607586"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#403C3A",
+     "shades": [
+      "#403C3A",
+      "#5C5856",
+      "#7D7B79"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#9A6100",
+     "shades": [
+      "#9A6100",
+      "#B8813A",
+      "#D6A976"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#3B227E",
+     "shades": [
+      "#3B227E",
+      "#5C4192",
+      "#7E68A3"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#AF307E",
+     "shades": [
+      "#AF307E",
+      "#C75D99",
+      "#DC90B8"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#336535",
+     "shades": [
+      "#336535",
+      "#588257",
+      "#86A484"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#8B2B04",
+     "shades": [
+      "#8B2B04",
+      "#A7502D",
+      "#C07B61"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#707062",
+     "shades": [
+      "#707062",
+      "#8D8D81",
+      "#B2B2A9"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  },
+  "math": {
+   "family": "math",
+   "face": "notation",
+   "description": "Ink on white, typeset notation, very little ink. Paper-ready.",
+   "role_hue": false,
+   "colors": {
+    "canvas": "#FFFFFF",
+    "card": "#FFFFFF",
+    "ink": "#111111",
+    "muted": "#707070",
+    "hair": "#D9D9D9",
+    "faint": "#F5F5F5",
+    "grid": "#C8C8C8",
+    "edge": "#949494",
+    "select": "#111111",
+    "code_bg": "#F5F5F5",
+    "code_ink": "#111111",
+    "chip_ink": "#FFFFFF",
+    "track": "#7B3FF2"
+   },
+   "status": {
+    "ok": "#008030",
+    "warn": "#D47448",
+    "fail": "#980028",
+    "unknown": "#707070"
+   },
+   "marks": {
+    "m1": "#111111",
+    "m2": "#111111",
+    "m3": "#111111",
+    "m4": "#111111"
+   },
+   "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "mono": "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace",
+    "math": "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif"
+   },
+   "type": {
+    "title": "math",
+    "label": "math",
+    "name": "mono",
+    "number": "mono"
+   },
+   "strokes": {
+    "hair": 0.75,
+    "outline": 0.75,
+    "edge": 0.75,
+    "op": 1.0,
+    "lane": 3.0,
+    "track": 1.5,
+    "track_bar": 3.0,
+    "select": 2.0,
+    "mark": 2.0
+   },
+   "radius": {
+    "card": 0.0,
+    "chip": 0.0,
+    "panel": 0.0,
+    "group": 0.0
+   },
+   "space": {
+    "unit": 4.0,
+    "pad": 8.0,
+    "row": 20.0
+   },
+   "roles": {
+    "spatial": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#111111",
+     "shades": [],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  }
+ },
+ "packs": [
+  {
+   "id": "geometric",
+   "name": "Geometric",
+   "license": "Original work of the okasa project. Apache-2.0."
+  },
+  {
+   "id": "math",
+   "name": "Math",
+   "license": "Original work of the okasa project. Apache-2.0."
+  },
+  {
+   "id": "open",
+   "name": "Open",
+   "license": "Original work of the okasa project. Apache-2.0."
+  }
+ ],
+ "options": {
+  "direction": "LR",
+  "face": "table",
+  "theme": "schema",
+  "icons": "geometric",
+  "detail": "full",
+  "arrange": "layered",
+  "force": {
+   "seed": 1,
+   "charge": -900.0,
+   "link": 120.0,
+   "collide": 1.0,
+   "frozen": false
+  },
+  "columns": {
+   "full": [
+    "name",
+    "size",
+    "dtype",
+    "change"
+   ],
+   "minimal": [
+    "name",
+    "size",
+    "change"
+   ]
+  },
+  "minimap": true,
+  "inspector": true,
+  "layers": false
+ },
+ "state": {
+  "version": "0.3",
+  "selected": null,
+  "collapsed": null,
+  "hidden": null,
+  "viewport": null,
+  "arrange": null,
+  "direction": null,
+  "force": null,
+  "positions": null,
+  "tracks": null,
+  "marks": null,
+  "notes": null,
+  "theme": null,
+  "icons": null,
+  "detail": null,
+  "face": null,
+  "layers": null,
+  "ui": null
+ }
+}

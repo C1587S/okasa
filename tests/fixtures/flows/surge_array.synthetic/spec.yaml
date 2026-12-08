@@ -1,0 +1,237 @@
+# Synthetic test flow. A storm-surge job array on a cluster. All values are made up.
+schema_version: '0.6'
+kind: flow
+id: surge_array
+title: Storm surge ensemble on a cluster · synthetic
+subtitle: 200 made-up storms. One solver run for each storm in a Slurm job array. All jobs, resources
+  and paths are synthetic.
+dimensions:
+  storm: {size: 200, role: ensemble, label: synthetic storm}
+  gauge: {size: 12, role: target, label: gauge (fixed point)}
+  time: {symbol: t}
+  x: {}
+  y: {}
+  return_period: {size: 5, role: statistic, label: return period}
+  failed_storm: {role: ensemble, label: storm whose task failed}
+notation: ['sbatch --dependency=afterok:<prep> --array=0-199%20 --cpus-per-task=8 --mem=16G --time=12:00:00
+    surge.sh', 'sbatch --dependency=afterok:<surge> post.sh', 'sbatch --dependency=afternotok:<surge>
+    --kill-on-invalid-dep=yes triage.sh']
+notes: ['Slurm options: slurm.schedmd.com/sbatch.html and job_array.html.', Storage tiers are site policy.
+    They are not Slurm terms., 'max RSS: peak of one task, sampled.']
+caveats: ['Synthetic example. Jobs, resources, paths and run records are made up.', 'afterok on an array
+    uses the highest exit code of any task. One failed storm leaves post, aggregate and copy pending for
+    good (DependencyNeverSatisfied), even after a requeue.']
+meta:
+  plan:
+    complete: false
+    gaps:
+    - {kind: upstream, step: topo, text: The topography was made by steps this spec does not show.}
+nodes:
+- id: tracks
+  kind: data
+  label: Synthetic storm tracks
+  short: Storm tracks
+  notes: [Made up. One track file for each storm.]
+  dims: [storm, time]
+  produced_by:
+  - {title: made-up storm tracks, by: 'synthetic example, no storm model', note: The tracks are made up.
+      No real storm or storm model is behind them.}
+  glyph: track
+  storage: {tier: project, path: /project/surge/tracks}
+- id: topo
+  kind: data
+  label: Topography
+  dims: [x, y]
+  glyph: topo
+  storage: {tier: project, path: /project/surge/topo}
+- id: prep
+  kind: op
+  label: Prepare inputs
+  short: prepare
+  meta: {source: 'https://slurm.schedmd.com/sbatch.html'}
+  symbol: ⋈
+  op: write one run directory for each storm
+  transform: {unknown: true}
+  exec:
+    engine: slurm
+    job: prep
+    resources: {cpus_per_task: 1, mem: 4G, time: '00:30:00'}
+    workdir: scratch
+    command: python make_rundirs.py
+- id: rundirs
+  kind: data
+  label: Run directories
+  notes: ['setrun.py, the storm file and links to the topography.']
+  dims: [storm]
+  glyph: file
+  storage: {tier: scratch, path: $SCRATCH/surge/storm_NNN, retention: 'not kept (site policy, synthetic)'}
+- id: surge
+  kind: op
+  label: Run solver
+  short: solver
+  notes: [Each task reads SLURM_ARRAY_TASK_ID and runs one storm., The job script sets OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK.
+      Slurm does not set it., Apptainer passes it on unless --cleanenv. The solver must be built with OpenMP.,
+    'Apptainer binds $HOME, /tmp and the working directory by default. Other scratch paths need --bind
+      unless the site binds them.']
+  meta: {source: 'https://slurm.schedmd.com/job_array.html, https://slurm.schedmd.com/sbatch.html, https://apptainer.org/docs/user/latest/bind_paths_and_mounts.html,
+      https://apptainer.org/docs/user/latest/cli/apptainer_exec.html, https://apptainer.org/docs/user/latest/environment_and_metadata.html,
+      https://example.org/solver/openmp.html, solver@synthetic:examples/surge/case/setrun.py:L237'}
+  symbol: ∂t
+  op: one storm for each array task
+  transform:
+    introduce: [gauge, time]
+  exec:
+    engine: slurm
+    job: surge
+    array: {range: 0-199, throttle: 20, over: storm}
+    resources: {cpus_per_task: 8, mem: 16G, time: '12:00:00'}
+    container:
+      runtime: apptainer
+      image: solver.sif
+      binds: ['$SCRATCH/surge:/work']
+    workdir: scratch
+    command: apptainer exec --bind $SCRATCH/surge:/work --pwd /work/storm_$(printf %03d $SLURM_ARRAY_TASK_ID)
+      solver.sif make .output
+    checkpoint: true
+    note: Checkpoints need clawdata.checkpt_style > 0. The Ike example sets 0.
+- id: series
+  kind: data
+  label: Gauge series
+  notes: ['Depth, momentum and surface eta at each gauge.']
+  dims: [storm, gauge, time]
+  glyph: gauge
+  format: gaugeNNNNN.txt
+  storage: {tier: scratch, path: $SCRATCH/surge/storm_NNN/_output}
+- id: post
+  kind: op
+  label: Maximum surge per gauge
+  short: post-process
+  symbol: max
+  op: maximum of eta over time
+  transform:
+    reduce: [time]
+  exec:
+    engine: slurm
+    job: post
+    resources: {cpus_per_task: 4, mem: 32G, time: '02:00:00'}
+    workdir: scratch
+    command: python max_surge.py
+- id: peaks
+  kind: data
+  label: Peak surge
+  dims: [storm, gauge]
+  glyph: table
+  format: netcdf
+  storage: {tier: scratch, path: $SCRATCH/surge/results/peaks.nc}
+- id: aggregate
+  kind: op
+  label: Return periods
+  short: aggregate
+  symbol: Q
+  op: empirical exceedance rate
+  transform:
+    reduce: [storm]
+    introduce: {return_period: 5}
+  exec:
+    engine: slurm
+    job: aggregate
+    resources: {cpus_per_task: 1, mem: 8G, time: '00:30:00'}
+    workdir: scratch
+    command: python return_periods.py
+- id: levels
+  kind: data
+  label: Return levels
+  dims: [gauge, return_period]
+  glyph: curve
+  format: netcdf
+  storage: {tier: scratch, path: $SCRATCH/surge/results/return_levels.nc}
+- id: copy
+  kind: op
+  label: Copy to project storage
+  short: copy
+  symbol: →
+  op: copy results
+  exec:
+    engine: slurm
+    job: copy
+    resources: {cpus_per_task: 1, mem: 2G, time: '01:00:00'}
+    workdir: scratch
+    command: rsync -a $SCRATCH/surge/results/ /project/surge/results/
+- id: results
+  kind: data
+  label: Results
+  dims: [gauge, return_period]
+  glyph: curve
+  format: netcdf
+  storage: {tier: project, path: /project/surge/results, retention: kept}
+- id: triage
+  kind: op
+  label: List failed storms
+  short: triage
+  notes: [Runs only when the array failed (afternotok).]
+  meta: {source: 'https://slurm.schedmd.com/sbatch.html, https://slurm.schedmd.com/sacct.html'}
+  symbol: '!'
+  op: read the accounting records
+  transform: {unknown: true}
+  exec:
+    engine: slurm
+    job: triage
+    resources: {cpus_per_task: 1, mem: 1G, time: '00:10:00'}
+    workdir: scratch
+    command: sacct -j $ARRAY_JOB -X -n -P --state=FAILED,TIMEOUT,OUT_OF_MEMORY,NODE_FAIL --format=JobID,State,ExitCode
+      > $SCRATCH/surge/failed.txt
+    note: Submitted with --kill-on-invalid-dep=yes. Without it the job stays PENDING. $ARRAY_JOB is set
+      by the submit script, not by Slurm.
+- id: failed
+  kind: data
+  label: Failed task ids
+  notes: [A subset of the storms. Its size is not known before the run.]
+  dims: [failed_storm]
+  glyph: table
+  storage: {tier: scratch, path: $SCRATCH/surge/failed.txt}
+edges:
+- {source: tracks, target: prep}
+- {source: topo, target: prep}
+- {source: prep, target: rundirs}
+- {source: rundirs, target: surge}
+- {source: surge, target: series}
+- {source: series, target: post}
+- {source: post, target: peaks}
+- {source: peaks, target: aggregate}
+- {source: aggregate, target: levels}
+- {source: levels, target: copy}
+- {source: copy, target: results}
+- {source: triage, target: failed}
+- {source: prep, target: surge, kind: control, dependency: afterok}
+- {source: surge, target: post, kind: control, dependency: afterok}
+- {source: post, target: aggregate, kind: control, dependency: afterok}
+- {source: aggregate, target: copy, kind: control, dependency: afterok}
+- {source: surge, target: triage, kind: control, dependency: afternotok}
+groups:
+- id: inputs
+  kind: stage
+  label: Inputs
+  members: [tracks, topo]
+  tag: '1'
+- id: prepare
+  kind: stage
+  label: Prepare
+  members: [prep, rundirs]
+  tag: '2'
+- id: simulate
+  kind: stage
+  label: Simulate
+  sublabel: job array
+  members: [surge, series, triage, failed]
+  tag: '3'
+- id: reduce
+  kind: stage
+  label: Reduce
+  members: [post, peaks, aggregate, levels]
+  tag: '4'
+- id: publish
+  kind: stage
+  label: Publish
+  members: [copy, results]
+  tag: '5'
+main_path: [tracks, prep, rundirs, surge, series, post, peaks, aggregate, levels, copy, results]

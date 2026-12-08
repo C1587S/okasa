@@ -1,0 +1,4 @@
+# synthetic: the placeholder root of the synthetic configs prints as written.
+# The cluster roots of the real-shaped configs are not declared, so they stay private.
+[roots]
+"/synthetic" = "/synthetic"

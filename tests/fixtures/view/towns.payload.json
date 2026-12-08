@@ -1,0 +1,2556 @@
+{
+ "payload_version": "0.2",
+ "generator": "okasa",
+ "kind": "flow",
+ "id": "towns",
+ "title": "July temperature by region, weighted by population",
+ "subtitle": "Synthetic data. Values are illustrative.",
+ "mode": "concept",
+ "schematic": true,
+ "caveats": [],
+ "badges": [],
+ "figure": null,
+ "figure_layout": null,
+ "dims": [
+  {
+   "name": "town",
+   "size": 10,
+   "role": "other",
+   "shade": 0,
+   "label": null,
+   "symbol": null,
+   "origin": "flow",
+   "chunks": null
+  },
+  {
+   "name": "region",
+   "size": 2,
+   "role": "spatial",
+   "shade": 0,
+   "label": null,
+   "symbol": null,
+   "origin": "flow",
+   "chunks": null
+  }
+ ],
+ "nodes": [
+  {
+   "id": "temperature",
+   "kind": "data",
+   "type": null,
+   "label": "mean July temperature per town",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "c0e0ccc9eb86",
+    "dark": "32f94fe504f8",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "town",
+     "size": 10,
+     "role": "other",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "flow",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 0,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "temperature",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "mean July temperature per town",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "population",
+   "kind": "data",
+   "type": null,
+   "label": "population per town",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "c0e0ccc9eb86",
+    "dark": "32f94fe504f8",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "town",
+     "size": 10,
+     "role": "other",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "flow",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 0,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "population",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "population per town",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "membership",
+   "kind": "data",
+   "type": null,
+   "label": "region of each town",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "16af29d11169",
+    "dark": "6ad24c41f6d4",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "town",
+     "size": 10,
+     "role": "other",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "flow",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 0,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "membership",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "region of each town",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      },
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "weigh",
+   "kind": "op",
+   "type": null,
+   "label": "multiply by the weight",
+   "short": null,
+   "description": null,
+   "shape": "pill",
+   "glyph": {
+    "name": "op",
+    "light": "b3747826f266",
+    "dark": "c3d52e904df3",
+    "width": 54.599111111111114,
+    "height": 34.0
+   },
+   "block": null,
+   "symbol": "X · W",
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "town",
+     "size": 10,
+     "role": "other",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "town",
+     "size": 10,
+     "role": "other",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 1,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "weigh",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "multiply by the weight",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "weighted",
+   "kind": "data",
+   "type": null,
+   "label": "temperature times population",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "c0e0ccc9eb86",
+    "dark": "32f94fe504f8",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "town",
+     "size": 10,
+     "role": "other",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 2,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "weighted",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "temperature times population",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "sum_z",
+   "kind": "op",
+   "type": null,
+   "label": "sum Z over the towns",
+   "short": null,
+   "description": null,
+   "shape": "pill",
+   "glyph": {
+    "name": "op",
+    "light": "7dd307206ba0",
+    "dark": "fb8ac7875e10",
+    "width": 37.4016,
+    "height": 34.0
+   },
+   "block": null,
+   "symbol": "Σ_t",
+   "face": [
+    {
+     "key": "dims",
+     "value": "town → region",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "town",
+     "size": 10,
+     "role": "other",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    },
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "changes": [
+    {
+     "dim": "town",
+     "kind": "contract",
+     "into": "region",
+     "source": [],
+     "starts": false,
+     "ends": true
+    },
+    {
+     "dim": "region",
+     "kind": "target",
+     "into": null,
+     "source": [
+      "town"
+     ],
+     "starts": false,
+     "ends": false
+    }
+   ],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 3,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "sum_z",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "sum Z over the towns",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "transform",
+     "title": "Transform",
+     "kind": "changes",
+     "rows": [],
+     "dims": [],
+     "changes": [
+      {
+       "dim": "town",
+       "kind": "contract",
+       "into": "region",
+       "source": [],
+       "starts": false,
+       "ends": true
+      },
+      {
+       "dim": "region",
+       "kind": "target",
+       "into": null,
+       "source": [
+        "town"
+       ],
+       "starts": false,
+       "ends": false
+      }
+     ],
+     "checks": [],
+     "text": null,
+     "art": {
+      "name": "lanes",
+      "light": "b6f199c5c3bf",
+      "dark": "65c0746b4321",
+      "width": 252.0,
+      "height": 72.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sum_w",
+   "kind": "op",
+   "type": null,
+   "label": "sum W over the towns",
+   "short": null,
+   "description": null,
+   "shape": "pill",
+   "glyph": {
+    "name": "op",
+    "light": "7dd307206ba0",
+    "dark": "fb8ac7875e10",
+    "width": 37.4016,
+    "height": 34.0
+   },
+   "block": null,
+   "symbol": "Σ_t",
+   "face": [
+    {
+     "key": "dims",
+     "value": "town → region",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "town",
+     "size": 10,
+     "role": "other",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    },
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "changes": [
+    {
+     "dim": "town",
+     "kind": "contract",
+     "into": "region",
+     "source": [],
+     "starts": false,
+     "ends": true
+    },
+    {
+     "dim": "region",
+     "kind": "target",
+     "into": null,
+     "source": [
+      "town"
+     ],
+     "starts": false,
+     "ends": false
+    }
+   ],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 1,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "sum_w",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "sum W over the towns",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "transform",
+     "title": "Transform",
+     "kind": "changes",
+     "rows": [],
+     "dims": [],
+     "changes": [
+      {
+       "dim": "town",
+       "kind": "contract",
+       "into": "region",
+       "source": [],
+       "starts": false,
+       "ends": true
+      },
+      {
+       "dim": "region",
+       "kind": "target",
+       "into": null,
+       "source": [
+        "town"
+       ],
+       "starts": false,
+       "ends": false
+      }
+     ],
+     "checks": [],
+     "text": null,
+     "art": {
+      "name": "lanes",
+      "light": "b6f199c5c3bf",
+      "dark": "65c0746b4321",
+      "width": 252.0,
+      "height": 72.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "total_z",
+   "kind": "data",
+   "type": null,
+   "label": "sum of Z per region",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "5da3972a2c1d",
+    "dark": "4f7a9b1a7396",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 4,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "total_z",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "sum of Z per region",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "total_w",
+   "kind": "data",
+   "type": null,
+   "label": "population per region",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "5da3972a2c1d",
+    "dark": "4f7a9b1a7396",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 2,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "total_w",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "population per region",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "divide",
+   "kind": "op",
+   "type": null,
+   "label": "divide by the population",
+   "short": null,
+   "description": null,
+   "shape": "pill",
+   "glyph": {
+    "name": "op",
+    "light": "5cad8928c42d",
+    "dark": "32a4af1a81dc",
+    "width": 44.144,
+    "height": 34.0
+   },
+   "block": null,
+   "symbol": "S / N",
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 5,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "divide",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "divide by the population",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "regional",
+   "kind": "data",
+   "type": null,
+   "label": "weighted mean July temperature per region",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "5da3972a2c1d",
+    "dark": "4f7a9b1a7396",
+    "width": 62.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 2,
+     "role": "spatial",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "propagated",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 6,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "regional",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "weighted mean July temperature per region",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "key": "temperature->weigh",
+   "source": "temperature",
+   "target": "weigh",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "town"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "temperature->weigh",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "mean July temperature per town",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "multiply by the weight",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "population->weigh",
+   "source": "population",
+   "target": "weigh",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "town"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "population->weigh",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "population per town",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "multiply by the weight",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "weigh->weighted",
+   "source": "weigh",
+   "target": "weighted",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "town"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "weigh->weighted",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "multiply by the weight",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "temperature times population",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "weighted->sum_z",
+   "source": "weighted",
+   "target": "sum_z",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "town"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "weighted->sum_z",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "temperature times population",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "sum Z over the towns",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "membership->sum_z",
+   "source": "membership",
+   "target": "sum_z",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "town",
+    "region"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "membership->sum_z",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "region of each town",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "sum Z over the towns",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      },
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "sum_z->total_z",
+   "source": "sum_z",
+   "target": "total_z",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "sum_z->total_z",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "sum Z over the towns",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "sum of Z per region",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "population->sum_w",
+   "source": "population",
+   "target": "sum_w",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "town"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "population->sum_w",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "population per town",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "sum W over the towns",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "membership->sum_w",
+   "source": "membership",
+   "target": "sum_w",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "town",
+    "region"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "membership->sum_w",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "region of each town",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "sum W over the towns",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "town",
+       "size": 10,
+       "role": "other",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      },
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "flow",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "sum_w->total_w",
+   "source": "sum_w",
+   "target": "total_w",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "sum_w->total_w",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "sum W over the towns",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "population per region",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "total_z->divide",
+   "source": "total_z",
+   "target": "divide",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "total_z->divide",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "sum of Z per region",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "divide by the population",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "total_w->divide",
+   "source": "total_w",
+   "target": "divide",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "total_w->divide",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "population per region",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "divide by the population",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "key": "divide->regional",
+   "source": "divide",
+   "target": "regional",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "key",
+       "value": "divide->regional",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "from",
+       "value": "divide by the population",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "to",
+       "value": "weighted mean July temperature per region",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 2,
+       "role": "spatial",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "propagated",
+       "chunks": null
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  }
+ ],
+ "groups": [],
+ "checks": [],
+ "node_types": [],
+ "sections": [],
+ "assets": {
+  "16af29d11169": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"6\" y=\"1\" width=\"49\" height=\"34\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"18.25\" y1=\"2\" x2=\"18.25\" y2=\"34\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"30.5\" y1=\"2\" x2=\"30.5\" y2=\"34\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"42.75\" y1=\"2\" x2=\"42.75\" y2=\"34\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"9.5\" x2=\"54\" y2=\"9.5\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"18\" x2=\"54\" y2=\"18\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"26.5\" x2=\"54\" y2=\"26.5\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><rect x=\"0\" y=\"1\" width=\"3\" height=\"34\" fill=\"#707062\"/><rect x=\"6\" y=\"38\" width=\"49\" height=\"3\" fill=\"#027992\"/></g></svg>",
+  "32a4af1a81dc": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 44.14 34\" width=\"44.14\" height=\"34\"><defs><path id=\"a32a4af1a81dcg2f\" d=\"M351 -709L296 -709L35 89L91 89Z\"/><path id=\"a32a4af1a81dcg1d441\" d=\"M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z\"/><path id=\"a32a4af1a81dcg1d446\" d=\"M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z\"/></defs><rect x=\"3\" y=\"3\" width=\"38.14\" height=\"28\" rx=\"14\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#E8EDF2\" fill=\"#E8EDF2\" role=\"img\" aria-label=\"S / N\"><title>S / N</title><use href=\"#a32a4af1a81dcg1d446\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#a32a4af1a81dcg2f\" transform=\"translate(17.54 21.8) scale(0.016)\"/><use href=\"#a32a4af1a81dcg1d441\" transform=\"translate(23.72 21.8) scale(0.016)\"/></g></svg>",
+  "32f94fe504f8": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"6\" y=\"10\" width=\"49\" height=\"16\" rx=\"1.5\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"18.25\" y1=\"11\" x2=\"18.25\" y2=\"25\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"30.5\" y1=\"11\" x2=\"30.5\" y2=\"25\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"42.75\" y1=\"11\" x2=\"42.75\" y2=\"25\" stroke=\"#33475A\" stroke-width=\"0.75\"/><rect x=\"6\" y=\"29\" width=\"49\" height=\"3\" fill=\"#98887B\"/></g></svg>",
+  "4f7a9b1a7396": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"6\" y=\"10\" width=\"49\" height=\"16\" rx=\"1.5\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"18.25\" y1=\"11\" x2=\"18.25\" y2=\"25\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"30.5\" y1=\"11\" x2=\"30.5\" y2=\"25\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"42.75\" y1=\"11\" x2=\"42.75\" y2=\"25\" stroke=\"#33475A\" stroke-width=\"0.75\"/><rect x=\"6\" y=\"29\" width=\"49\" height=\"3\" fill=\"#17A6BB\"/></g></svg>",
+  "5cad8928c42d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 44.14 34\" width=\"44.14\" height=\"34\"><defs><path id=\"a5cad8928c42dg2f\" d=\"M351 -709L296 -709L35 89L91 89Z\"/><path id=\"a5cad8928c42dg1d441\" d=\"M783 -657L547 -657L541 -627C583 -627 602 -622 614 -602C623 -585 623 -558 611 -498L542 -165L537 -165L267 -657L110 -657L104 -627C147 -627 164 -618 187 -581L98 -149C78 -48 63 -30 -15 -30L-21 0L209 0L215 -30C140 -30 127 -49 147 -149L225 -529L230 -529L524 8L557 8L659 -493C675 -571 691 -591 710 -607C725 -620 741 -627 777 -627Z\"/><path id=\"a5cad8928c42dg1d446\" d=\"M505 -473L539 -667L515 -667C505 -646 493 -638 476 -638C454 -638 431 -667 344 -667C232 -667 126 -604 126 -488C126 -396 181 -358 247 -316C248 -316 248 -315 249 -315C319 -270 384 -229 383 -144C382 -67 321 -30 238 -30C137 -29 103 -63 94 -201L66 -201L24 15L54 15C58 -5 73 -18 87 -18C110 -18 140 12 244 12C368 12 476 -64 476 -191C476 -287 405 -327 332 -375C267 -415 211 -456 211 -517C211 -589 260 -631 343 -631C444 -631 472 -583 476 -473Z\"/></defs><rect x=\"3\" y=\"3\" width=\"38.14\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#1F2D3D\" fill=\"#1F2D3D\" role=\"img\" aria-label=\"S / N\"><title>S / N</title><use href=\"#a5cad8928c42dg1d446\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#a5cad8928c42dg2f\" transform=\"translate(17.54 21.8) scale(0.016)\"/><use href=\"#a5cad8928c42dg1d441\" transform=\"translate(23.72 21.8) scale(0.016)\"/></g></svg>",
+  "5da3972a2c1d": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"6\" y=\"10\" width=\"49\" height=\"16\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"18.25\" y1=\"11\" x2=\"18.25\" y2=\"25\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"30.5\" y1=\"11\" x2=\"30.5\" y2=\"25\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"42.75\" y1=\"11\" x2=\"42.75\" y2=\"25\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><rect x=\"6\" y=\"29\" width=\"49\" height=\"3\" fill=\"#027992\"/></g></svg>",
+  "65c0746b4321": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 72\" width=\"252\" height=\"72\"><text x=\"53.73\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#8D9BA8\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#8D9BA8\" text-anchor=\"end\">after</text><line x1=\"148.87\" y1=\"20\" x2=\"148.87\" y2=\"68\" stroke=\"#2C3E4D\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#98887B\" font-weight=\"600\">town</text><line x1=\"53.73\" y1=\"35\" x2=\"142.87\" y2=\"35\" stroke=\"#98887B\" stroke-width=\"3\" stroke-dasharray=\"6 3\"/><line x1=\"142.87\" y1=\"29\" x2=\"142.87\" y2=\"41\" stroke=\"#E8EDF2\" stroke-width=\"2\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#17A6BB\" font-weight=\"600\">region</text><line x1=\"53.73\" y1=\"57\" x2=\"244\" y2=\"57\" stroke=\"#17A6BB\" stroke-width=\"3\"/><path d=\"M142.87 35 C150.87 35 146.87 57 154.87 57\" fill=\"none\" stroke=\"#8D9BA8\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"155.87,57 150.87,54.9 150.87,59.1\" fill=\"#8D9BA8\"/></svg>",
+  "6ad24c41f6d4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"6\" y=\"1\" width=\"49\" height=\"34\" rx=\"1.5\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1\"/><line x1=\"18.25\" y1=\"2\" x2=\"18.25\" y2=\"34\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"30.5\" y1=\"2\" x2=\"30.5\" y2=\"34\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"42.75\" y1=\"2\" x2=\"42.75\" y2=\"34\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"9.5\" x2=\"54\" y2=\"9.5\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"18\" x2=\"54\" y2=\"18\" stroke=\"#33475A\" stroke-width=\"0.75\"/><line x1=\"7\" y1=\"26.5\" x2=\"54\" y2=\"26.5\" stroke=\"#33475A\" stroke-width=\"0.75\"/><rect x=\"0\" y=\"1\" width=\"3\" height=\"34\" fill=\"#98887B\"/><rect x=\"6\" y=\"38\" width=\"49\" height=\"3\" fill=\"#17A6BB\"/></g></svg>",
+  "7dd307206ba0": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37.4 34\" width=\"37.4\" height=\"34\"><defs><path id=\"a7dd307206ba0g2211\" d=\"M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z\"/><path id=\"a7dd307206ba0g1d461\" d=\"M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z\"/></defs><rect x=\"3\" y=\"3\" width=\"31.4\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#1F2D3D\" fill=\"#1F2D3D\" role=\"img\" aria-label=\"Σ_t\"><title>Σ_t</title><use href=\"#a7dd307206ba0g2211\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#a7dd307206ba0g1d461\" transform=\"translate(23.98 27.56) scale(0.0112)\"/></g></svg>",
+  "b3747826f266": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54.6 34\" width=\"54.6\" height=\"34\"><defs><path id=\"ab3747826f266g22c5\" d=\"M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z\"/><path id=\"ab3747826f266g1d44a\" d=\"M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z\"/><path id=\"ab3747826f266g1d44b\" d=\"M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z\"/></defs><rect x=\"3\" y=\"3\" width=\"48.6\" height=\"28\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#1F2D3D\" fill=\"#1F2D3D\" role=\"img\" aria-label=\"X · W\"><title>X · W</title><use href=\"#ab3747826f266g1d44b\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#ab3747826f266g22c5\" transform=\"translate(22.75 21.8) scale(0.016)\"/><use href=\"#ab3747826f266g1d44a\" transform=\"translate(30.99 21.8) scale(0.016)\"/></g></svg>",
+  "b6f199c5c3bf": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 252 72\" width=\"252\" height=\"72\"><text x=\"53.73\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#55636F\">before</text><text x=\"244\" y=\"13\" font-size=\"11\" font-family=\"Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif\" fill=\"#55636F\" text-anchor=\"end\">after</text><line x1=\"148.87\" y1=\"20\" x2=\"148.87\" y2=\"68\" stroke=\"#D3D8DE\" stroke-width=\"1\" stroke-dasharray=\"1 4\"/><text x=\"6\" y=\"39\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#707062\" font-weight=\"600\">town</text><line x1=\"53.73\" y1=\"35\" x2=\"142.87\" y2=\"35\" stroke=\"#707062\" stroke-width=\"3\" stroke-dasharray=\"6 3\"/><line x1=\"142.87\" y1=\"29\" x2=\"142.87\" y2=\"41\" stroke=\"#1F2D3D\" stroke-width=\"2\"/><text x=\"6\" y=\"61\" font-size=\"11\" font-family=\"'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace\" fill=\"#027992\" font-weight=\"600\">region</text><line x1=\"53.73\" y1=\"57\" x2=\"244\" y2=\"57\" stroke=\"#027992\" stroke-width=\"3\"/><path d=\"M142.87 35 C150.87 35 146.87 57 154.87 57\" fill=\"none\" stroke=\"#55636F\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"155.87,57 150.87,54.9 150.87,59.1\" fill=\"#55636F\"/></svg>",
+  "c0e0ccc9eb86": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 48\" width=\"62\" height=\"48\"><g class=\"dn-glyph\" data-glyph=\"tensor\" transform=\"translate(3 3)\"><rect x=\"6\" y=\"10\" width=\"49\" height=\"16\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\" stroke-width=\"1\"/><line x1=\"18.25\" y1=\"11\" x2=\"18.25\" y2=\"25\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"30.5\" y1=\"11\" x2=\"30.5\" y2=\"25\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><line x1=\"42.75\" y1=\"11\" x2=\"42.75\" y2=\"25\" stroke=\"#C9D2DB\" stroke-width=\"0.75\"/><rect x=\"6\" y=\"29\" width=\"49\" height=\"3\" fill=\"#707062\"/></g></svg>",
+  "c3d52e904df3": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54.6 34\" width=\"54.6\" height=\"34\"><defs><path id=\"ac3d52e904df3g22c5\" d=\"M208 -259C208 -292 180 -320 147 -320C113 -320 85 -290 85 -259C85 -228 113 -197 147 -197C180 -197 208 -226 208 -259Z\"/><path id=\"ac3d52e904df3g1d44a\" d=\"M1010 -657L806 -657L800 -627C844 -627 855 -619 855 -599C855 -570 832 -531 811 -498L598 -163L593 -163L589 -265L565 -535C560 -610 579 -627 653 -627L658 -657L403 -657L398 -627C455 -627 465 -619 473 -533L480 -454L278 -161L272 -161L267 -257L241 -539C239 -557 239 -573 239 -584C239 -586 239 -588 239 -590C241 -616 261 -627 318 -627L323 -657L73 -657L68 -627C125 -627 143 -602 149 -537L198 6L226 6L483 -383L487 -383L520 6L549 6L901 -558C935 -609 959 -626 1007 -627Z\"/><path id=\"ac3d52e904df3g1d44b\" d=\"M591 0L597 -29C548 -30 530 -41 508 -89L379 -358L554 -538C625 -611 648 -625 712 -627L717 -657L488 -657L483 -627C528 -627 537 -620 537 -605C537 -592 519 -569 496 -542L362 -394L359 -394L323 -488C303 -539 284 -575 284 -595C284 -619 307 -627 344 -627L355 -627L361 -657L94 -657L88 -627C156 -627 166 -612 199 -542L296 -330L82 -108C21 -45 2 -31 -50 -29L-55 0L165 0L171 -29C121 -29 111 -38 111 -55C111 -70 142 -104 158 -121L315 -291L318 -291L336 -239L380 -142C396 -105 402 -81 402 -64C402 -36 379 -29 338 -29L328 -29L322 0Z\"/></defs><rect x=\"3\" y=\"3\" width=\"48.6\" height=\"28\" rx=\"14\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#E8EDF2\" fill=\"#E8EDF2\" role=\"img\" aria-label=\"X · W\"><title>X · W</title><use href=\"#ac3d52e904df3g1d44b\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#ac3d52e904df3g22c5\" transform=\"translate(22.75 21.8) scale(0.016)\"/><use href=\"#ac3d52e904df3g1d44a\" transform=\"translate(30.99 21.8) scale(0.016)\"/></g></svg>",
+  "fb8ac7875e10": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37.4 34\" width=\"37.4\" height=\"34\"><defs><path id=\"afb8ac7875e10g2211\" d=\"M861 -70L821 -70C781 66 746 150 621 150L196 150L196 145L545 -315L545 -334L237 -725L237 -729L566 -729C700 -729 766 -699 789 -532L828 -532L817 -782L69 -782L69 -758L449 -282L62 224L62 248L800 248Z\"/><path id=\"afb8ac7875e10g1d461\" d=\"M317 -467L216 -467L244 -593L214 -593C164 -506 139 -482 75 -449L71 -428L128 -428L60 -101C58 -91 53 -61 53 -44C53 -13 72 9 114 9C193 9 235 -65 264 -104L244 -119C209 -74 188 -59 159 -59C145 -59 142 -69 142 -80C142 -97 149 -130 149 -130L208 -428L309 -428Z\"/></defs><rect x=\"3\" y=\"3\" width=\"31.4\" height=\"28\" rx=\"14\" fill=\"#16242F\" stroke=\"#E8EDF2\" stroke-width=\"1.5\"/><g class=\"dn-math\" color=\"#E8EDF2\" fill=\"#E8EDF2\" role=\"img\" aria-label=\"Σ_t\"><title>Σ_t</title><use href=\"#afb8ac7875e10g2211\" transform=\"translate(9 21.8) scale(0.016)\"/><use href=\"#afb8ac7875e10g1d461\" transform=\"translate(23.98 27.56) scale(0.0112)\"/></g></svg>"
+ },
+ "themes": {
+  "light": {
+   "colors": {
+    "canvas": "#F7F5F0",
+    "card": "#FFFFFF",
+    "ink": "#1F2D3D",
+    "muted": "#55636F",
+    "hair": "#D3D8DE",
+    "faint": "#EEF0F2",
+    "grid": "#C9D2DB",
+    "edge": "#7C8894",
+    "select": "#1F2D3D",
+    "code_bg": "#1F2D3D",
+    "code_ink": "#FFFFFF",
+    "chip_ink": "#FFFFFF",
+    "track": "#7B3FF2"
+   },
+   "status": {
+    "ok": "#008030",
+    "warn": "#D47448",
+    "fail": "#980028",
+    "unknown": "#55636F"
+   },
+   "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "serif": "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif",
+    "mono": "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+   },
+   "roles": {
+    "spatial": {
+     "color": "#027992",
+     "shades": [
+      "#027992",
+      "#4E95AB",
+      "#8AB8C8"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#033952",
+     "shades": [
+      "#033952",
+      "#33546B",
+      "#607586"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#403C3A",
+     "shades": [
+      "#403C3A",
+      "#5C5856",
+      "#7D7B79"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#9A6100",
+     "shades": [
+      "#9A6100",
+      "#B8813A",
+      "#D6A976"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#3B227E",
+     "shades": [
+      "#3B227E",
+      "#5C4192",
+      "#7E68A3"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#AF307E",
+     "shades": [
+      "#AF307E",
+      "#C75D99",
+      "#DC90B8"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#336535",
+     "shades": [
+      "#336535",
+      "#588257",
+      "#86A484"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#8B2B04",
+     "shades": [
+      "#8B2B04",
+      "#A7502D",
+      "#C07B61"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#707062",
+     "shades": [
+      "#707062",
+      "#8D8D81",
+      "#B2B2A9"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  },
+  "dark": {
+   "colors": {
+    "canvas": "#0F1A24",
+    "card": "#16242F",
+    "ink": "#E8EDF2",
+    "muted": "#8D9BA8",
+    "hair": "#2C3E4D",
+    "faint": "#1B2A36",
+    "grid": "#33475A",
+    "edge": "#8FA0B0",
+    "select": "#FFFFFF",
+    "code_bg": "#E8EDF2",
+    "code_ink": "#0F1A24",
+    "chip_ink": "#0F1A24",
+    "track": "#B57CFF"
+   },
+   "status": {
+    "ok": "#407A2A",
+    "warn": "#ECC81C",
+    "fail": "#FC7478",
+    "unknown": "#8D9BA8"
+   },
+   "fonts": {
+    "sans": "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "serif": "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif",
+    "mono": "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+   },
+   "roles": {
+    "spatial": {
+     "color": "#17A6BB",
+     "shades": [
+      "#17A6BB",
+      "#0F8495",
+      "#1C5E69"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#98C3FE",
+     "shades": [
+      "#98C3FE",
+      "#7FA2D3",
+      "#677D9E"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#C8C0C4",
+     "shades": [
+      "#C8C0C4",
+      "#A6A0A3",
+      "#807C7E"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#B68954",
+     "shades": [
+      "#B68954",
+      "#906C41",
+      "#654C30"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#FFD5FF",
+     "shades": [
+      "#FFD5FF",
+      "#D8B6D8",
+      "#AB94AB"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#DD5BA4",
+     "shades": [
+      "#DD5BA4",
+      "#AF4581",
+      "#773258"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#98BB86",
+     "shades": [
+      "#98BB86",
+      "#7D996E",
+      "#607356"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#E59044",
+     "shades": [
+      "#E59044",
+      "#BA7436",
+      "#86572E"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#98887B",
+     "shades": [
+      "#98887B",
+      "#776A60",
+      "#524942"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  }
+ },
+ "options": {
+  "direction": "LR",
+  "face_style": "card",
+  "theme": "light",
+  "minimap": true,
+  "inspector": true
+ },
+ "state": {
+  "collapsed": null,
+  "selected": null,
+  "viewport": null,
+  "direction": null,
+  "face_style": null,
+  "theme": null,
+  "trace": null
+ }
+}

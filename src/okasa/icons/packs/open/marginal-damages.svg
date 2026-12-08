@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>marginal damages</title>
+  <line x1="2.25" y1="20.25" x2="21.75" y2="20.25"/>
+  <path d="M2.25 18.75C9.75 18.75 15.75 13.5 20.25 3.75"/>
+  <path d="M14.25 20.25V13.25C15.25 12.25 16.25 11 17.25 9.25V20.25Z" fill="currentColor"/>
+</svg>

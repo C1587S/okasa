@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>sector damages</title>
+  <polyline points="2.25,2.25 2.25,20.25 21.75,20.25"/>
+  <path d="M2.25 14.25C10.5 14.25 15.75 10.5 18.75 2.25"/>
+  <path d="M2.25 14.25L21.75 8.25"/>
+  <path d="M2.25 14.25C9 11.25 15.75 11.25 21.75 15.75"/>
+</svg>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'">
+__FAVICON__
+<title>__TITLE__</title>
+<style>
+:root { __TOKENS__ }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--canvas); color: var(--ink);
+  font: 14px/1.45 var(--sans); }
+header { display: flex; align-items: center; gap: 12px; padding: 8px 14px;
+  border-bottom: 1px solid var(--hair); }
+.mark { display: inline-flex; opacity: .85; }
+.mark svg { display: block; }
+.mark[data-tone="gold"] path { fill: #D4AF37; }
+.mark[data-tone="ink"] path { fill: #292419; }
+header h1 { font-size: 15px; font-weight: 600; margin: 0; flex: 1; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--hair);
+  border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+button:hover, button:focus-visible { border-color: var(--ink); outline: none; }
+main { flex: 1; display: flex; min-height: 0; }
+#stage { flex: 1; overflow: hidden; position: relative; cursor: grab; touch-action: none; }
+#stage.dragging { cursor: grabbing; }
+#view { transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+#view svg { display: block; }
+#view [data-node] { cursor: pointer; }
+#view [data-node]:focus { outline: none; }
+#halo { position: absolute; border: 2px dashed var(--select); border-radius: 6px;
+  pointer-events: none; display: none; }
+aside { width: 340px; max-width: 45vw; overflow: auto; padding: 14px 16px;
+  border-left: 1px solid var(--hair); background: var(--card); }
+aside h2 { font-size: 15px; margin: 0 0 2px; }
+aside h3 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  margin: 16px 0 6px; }
+aside p { margin: 4px 0; }
+.kind { color: var(--muted); font-size: 12px; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.muted { color: var(--muted); }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 2px 0; }
+.dim { display: inline-block; font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+.size { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-left: 6px; }
+.status { display: inline-block; width: 1.3em; font-weight: 700; }
+@media (max-width: 720px) { main { flex-direction: column; }
+  aside { width: auto; max-width: none; max-height: 45%; border-left: 0;
+    border-top: 1px solid var(--hair); } }
+@media (prefers-reduced-motion: no-preference) { #view.smooth { transition: transform .12s; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="mark" data-tone="__TONE__" role="img" aria-label="okasa"><svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true" focusable="false"><path d="__MARK__"/></svg></span>
+  <h1>__TITLE__</h1>
+  <span class="kind" id="mode"></span>
+  <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+  <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+  <button type="button" id="fit">Fit</button>
+</header>
+<main>
+  <div id="stage" aria-label="Figure. Drag to pan. Use the wheel to zoom.">
+    <div id="view">__SVG__</div>
+    <div id="halo"></div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script type="application/json" id="okasa-payload">__PAYLOAD__</script>
+<script>
+(function () {
+  "use strict";
+  var payload = JSON.parse(document.getElementById("okasa-payload").textContent);
+  var stage = document.getElementById("stage");
+  var view = document.getElementById("view");
+  var halo = document.getElementById("halo");
+  var panel = document.getElementById("panel");
+  var svg = view.querySelector("svg");
+  var state = { x: 0, y: 0, k: 1 };
+  var selected = null;
+  var MARKS = { ok: "✓", warn: "!", fail: "✗", unknown: "?" };
+
+  function el(tag, text, cls) {
+    var node = document.createElement(tag);
+    if (text !== undefined && text !== null) { node.textContent = String(text); }
+    if (cls) { node.className = cls; }
+    return node;
+  }
+  function heading(text) { panel.appendChild(el("h3", text)); }
+  function line(text, cls) { panel.appendChild(el("p", text, cls)); }
+
+  function apply() {
+    view.style.transform = "translate(" + state.x + "px," + state.y + "px) scale(" + state.k + ")";
+    placeHalo();
+  }
+  function fit() {
+    var w = svg.width.baseVal.value, h = svg.height.baseVal.value;
+    var k = Math.min(stage.clientWidth / w, stage.clientHeight / h, 1.5);
+    state.k = k > 0 ? k : 1;
+    state.x = Math.max(0, (stage.clientWidth - w * state.k) / 2);
+    state.y = 8;
+    apply();
+  }
+  function zoom(factor, cx, cy) {
+    var k = Math.min(8, Math.max(0.1, state.k * factor));
+    if (cx === undefined) { cx = stage.clientWidth / 2; cy = stage.clientHeight / 2; }
+    state.x = cx - (cx - state.x) * (k / state.k);
+    state.y = cy - (cy - state.y) * (k / state.k);
+    state.k = k;
+    apply();
+  }
+  function placeHalo() {
+    if (!selected) { halo.style.display = "none"; return; }
+    var groups = view.querySelectorAll("[data-node]");
+    var box = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].getAttribute("data-node") !== selected) { continue; }
+      var r = groups[i].getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) { continue; }
+      box = box ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top),
+        r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) }
+        : { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    }
+    if (!box) { halo.style.display = "none"; return; }
+    var s = stage.getBoundingClientRect();
+    halo.style.display = "block";
+    halo.style.left = (box.l - s.left - 5) + "px";
+    halo.style.top = (box.t - s.top - 5) + "px";
+    halo.style.width = (box.r - box.l + 10) + "px";
+    halo.style.height = (box.b - box.t + 10) + "px";
+  }
+  function dimList(dims) {
+    var list = el("ul");
+    dims.forEach(function (d) {
+      var item = el("li");
+      var name = el("span", d.name, "dim");
+      name.style.color = "var(--role-" + d.role + ", var(--ink))";
+      item.appendChild(name);
+      item.appendChild(el("span", d.size === null ? "?" : d.size.toLocaleString("en-US"), "size"));
+      item.appendChild(el("span", d.role, "size"));
+      list.appendChild(item);
+    });
+    return list;
+  }
+  function checkList(checks) {
+    var list = el("ul");
+    checks.forEach(function (c) {
+      var item = el("li");
+      var mark = el("span", MARKS[c.status] || "?", "status");
+      mark.style.color = "var(--status-" + c.status + ", var(--muted))";
+      item.appendChild(mark);
+      item.appendChild(document.createTextNode(c.label + (c.node ? "  ·  " + c.node : "")));
+      list.appendChild(item);
+    });
+    return list;
+  }
+  function overview() {
+    panel.textContent = "";
+    panel.appendChild(el("h2", payload.title));
+    if (payload.subtitle) { line(payload.subtitle, "muted"); }
+    line("Click a node to see its details. Drag to pan. Use the wheel or + and − to zoom.", "muted");
+    if (payload.provenance && payload.provenance.repository) {
+      heading("Source");
+      line(payload.provenance.repository + (payload.provenance.commit ? " @ " + payload.provenance.commit.slice(0, 7) : ""), "mono");
+    }
+    heading("Dimensions");
+    panel.appendChild(dimList(payload.dims));
+    if (payload.checks && payload.checks.length) {
+      heading("Checks");
+      panel.appendChild(checkList(payload.checks));
+    }
+  }
+  function show(id) {
+    var node = payload.nodes[id];
+    selected = node ? id : null;
+    placeHalo();
+    if (!node) { overview(); return; }
+    panel.textContent = "";
+    panel.appendChild(el("h2", node.label));
+    var kind = node.kind + (node.op ? " · " + node.op : "") + (node.variant ? " · " + node.variant : "");
+    line(kind, "kind");
+    if (node.description) { line(node.description); }
+    if (node.symbol) { heading("Operation"); line(node.symbol + (node.formula ? "   " + node.formula : ""), "mono"); }
+    if (node.changes && node.changes.length) {
+      heading("Change of dimensions");
+      var list = el("ul");
+      node.changes.forEach(function (c) {
+        var text = c.kind + "  " + c.dim + (c.into ? " → " + c.into : "") +
+          (c.source && c.source.length ? "  (from " + c.source.join(", ") + ")" : "");
+        list.appendChild(el("li", text, "mono"));
+      });
+      panel.appendChild(list);
+    }
+    heading(node.kind === "op" ? "Output dimensions" : "Dimensions");
+    if (node.dims === null) { line("not listed", "muted"); } else { panel.appendChild(dimList(node.dims)); }
+    if (node.normalization) { heading("Normalization"); line(node.normalization, "mono"); }
+    if (node.bound) {
+      heading("Bound file");
+      line(node.bound.format + "  " + node.bound.name, "mono");
+      line(node.bound.lazy ? "metadata only, data not loaded" : "rows scanned", "muted");
+      if (node.bound.chunks) {
+        line("chunks: " + Object.keys(node.bound.chunks).map(function (k) { return k + " " + node.bound.chunks[k]; }).join(", "), "mono");
+      }
+    }
+    if (node.checks && node.checks.length) { heading("Checks"); panel.appendChild(checkList(node.checks)); }
+    if (node.notes && node.notes.length) {
+      heading("Notes");
+      node.notes.forEach(function (n) { line(n); });
+    }
+    if (node.code) {
+      heading("Code");
+      line([node.code.language, node.code.path, node.code.lines].filter(Boolean).join(" · "), "mono");
+    }
+    if (node.inputs.length || node.outputs.length) {
+      heading("Neighbours");
+      if (node.inputs.length) { line("from: " + node.inputs.join(", "), "mono"); }
+      if (node.outputs.length) { line("to: " + node.outputs.join(", "), "mono"); }
+    }
+  }
+
+  var groups = view.querySelectorAll("[data-node]");
+  for (var i = 0; i < groups.length; i++) {
+    var id = groups[i].getAttribute("data-node");
+    if (payload.nodes[id]) {
+      groups[i].setAttribute("tabindex", "0");
+      groups[i].setAttribute("role", "button");
+      groups[i].setAttribute("aria-label", payload.nodes[id].label);
+    }
+  }
+  var drag = null, moved = false;
+  stage.addEventListener("pointerdown", function (e) {
+    drag = { x: e.clientX - state.x, y: e.clientY - state.y }; moved = false;
+    stage.classList.add("dragging");
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!drag) { return; }
+    var nx = e.clientX - drag.x, ny = e.clientY - drag.y;
+    if (Math.abs(nx - state.x) + Math.abs(ny - state.y) > 3) { moved = true; }
+    state.x = nx; state.y = ny; apply();
+  });
+  window.addEventListener("pointerup", function () { drag = null; stage.classList.remove("dragging"); });
+  stage.addEventListener("click", function (e) {
+    if (moved) { return; }
+    var target = e.target.closest ? e.target.closest("[data-node]") : null;
+    show(target ? target.getAttribute("data-node") : null);
+  });
+  stage.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var s = stage.getBoundingClientRect();
+    zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - s.left, e.clientY - s.top);
+  }, { passive: false });
+  document.addEventListener("keydown", function (e) {
+    var active = document.activeElement;
+    if (e.key === "Enter" && active && active.getAttribute && active.getAttribute("data-node")) {
+      show(active.getAttribute("data-node"));
+    } else if (e.key === "Escape") { show(null); }
+    else if (e.key === "+" || e.key === "=") { zoom(1.2); }
+    else if (e.key === "-") { zoom(1 / 1.2); }
+    else if (e.key === "0") { fit(); }
+  });
+  document.getElementById("zoom-in").addEventListener("click", function () { zoom(1.2); });
+  document.getElementById("zoom-out").addEventListener("click", function () { zoom(1 / 1.2); });
+  document.getElementById("fit").addEventListener("click", fit);
+  window.addEventListener("resize", placeHalo);
+  document.getElementById("mode").textContent = payload.mode === "inspect" ? "inspect" : "concept · no data attached";
+  overview();
+  fit();
+})();
+</script>
+</body>
+</html>

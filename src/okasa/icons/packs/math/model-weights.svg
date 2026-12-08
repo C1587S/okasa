@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>SMME model weights</title>
+  <polyline points="9.75,2.25 6.75,2.25 6.75,18.75 9.75,18.75"/>
+  <polyline points="14.25,2.25 17.25,2.25 17.25,18.75 14.25,18.75"/>
+  <circle cx="12" cy="6" r="0.75" fill="currentColor"/>
+  <circle cx="12" cy="10.5" r="0.75" fill="currentColor"/>
+  <circle cx="12" cy="15" r="0.75" fill="currentColor"/>
+  <line x1="6.75" y1="21.75" x2="17.25" y2="21.75"/>
+</svg>

@@ -1,0 +1,137 @@
+# Theme `dark`, design language v2.
+# The paper family on a deep blue canvas, for slides and dark notebooks.
+# Lightness tiers mirror paper: the darkest role in paper is the lightest here.
+name: dark
+family: paper
+description: Deep canvas with light hues for slides and dark notebooks.
+role_hue: true
+
+prefers:                # The paper family has no preferred layout
+  layout: null
+
+colors:
+  canvas: "#0F1A24"
+  card: "#16242F"
+  ink: "#E8EDF2"
+  muted: "#8D9BA8"
+  hair: "#2C3E4D"       # decorative
+  faint: "#1B2A36"      # decorative
+  grid: "#33475A"       # decorative
+  edge: "#8FA0B0"
+  select: "#FFFFFF"     # never a role hue
+  code_bg: "#E8EDF2"
+  code_ink: "#0F1A24"
+  chip_ink: "#0F1A24"   # canvas-coloured text on a filled role chip
+  track: "#B57CFF"      # the one accent. Never a role hue
+
+status:                 # fills. Shape first, word in ink. 3:1 on canvas and card,
+                        # any two of ok, warn, fail >= 1.5 luminance contrast
+  ok: "#407A2A"
+  warn: "#ECC81C"
+  fail: "#FC7478"
+  unknown: "#8D9BA8"
+
+marks:                  # reader's marks, view only. Node outline and a
+                        # header square with the digit 1 to 4. Never a role hue
+  m1: "#00F6D8"
+  m2: "#94FCA4"
+  m3: "#D2E472"
+  m4: "#8A8400"
+
+prov:                   # fills of the PROV graph. Layout `prov` only. Text on them is ink
+  entity: "#3C3A1C"
+  activity: "#213254"
+  agent: "#4A3A1E"
+
+minard:                 # layout `minard` only. Paper, band, side band
+  paper: "#0F1A24"
+  band: "#6B5235"
+  side: "#3A4652"
+
+ramp:                  # layout `worked-example` only. Lightness is linear in the value
+  low: "#16242F"
+  high: "#576674"
+
+fonts:
+  sans: "Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif"
+  mono: "'JetBrains Mono', Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace"
+  math: "'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif"
+  min_size: 11
+
+type:
+  title: sans
+  label: sans
+  name: mono
+  number: mono
+
+strokes:
+  hair: 0.75
+  outline: 1.0
+  edge: 1.25
+  op: 1.5
+  lane: 3.0
+  track: 2.5
+  track_bar: 3.0        # bar at the left edge of a tracked row
+  select: 2.5
+  mark: 2.0             # outline of a node the reader marked
+
+radius:
+  card: 2
+  chip: 3
+  panel: 4
+  group: 6
+
+space:
+  unit: 4
+  pad: 8
+  row: 20
+
+# Tiers (L*): high 78-90 target, scenario, time. Mid 67-72 physical, category.
+# Low 57-63 spatial, ensemble, statistic, other.
+# shades: strongest to weakest against the canvas, here light to dark.
+roles:
+  spatial:              # teal, L* 62.5
+    color: "#17A6BB"
+    shades: ["#17A6BB", "#0F8495", "#1C5E69"]
+    dash: ""
+    initial: "S"
+  target:               # sky blue, L* 77.8
+    color: "#98C3FE"
+    shades: ["#98C3FE", "#7FA2D3", "#677D9E"]
+    dash: "18 6"
+    initial: "A"
+  time:                 # pale graphite, L* 78.4
+    color: "#C8C0C4"
+    shades: ["#C8C0C4", "#A6A0A3", "#807C7E"]
+    dash: "2 3"
+    initial: "T"
+  ensemble:             # ochre, L* 60.3
+    color: "#B68954"
+    shades: ["#B68954", "#906C41", "#654C30"]
+    dash: "5 2 5 7"
+    initial: "E"
+  scenario:             # pale lilac, L* 89.9
+    color: "#FFD5FF"
+    shades: ["#FFD5FF", "#D8B6D8", "#AB94AB"]
+    dash: "10 3 2 3"
+    initial: "C"
+  statistic:            # orchid, L* 57.6
+    color: "#DD5BA4"
+    shades: ["#DD5BA4", "#AF4581", "#773258"]
+    dash: "2 7"
+    initial: "Q"
+  category:             # sage, L* 72.2
+    color: "#98BB86"
+    shades: ["#98BB86", "#7D996E", "#607356"]
+    dash: "16 4 4 4"
+    initial: "K"
+  physical:             # apricot, L* 67.3
+    color: "#E59044"
+    shades: ["#E59044", "#BA7436", "#86572E"]
+    dash: "10 3 2 3 2 3"
+    initial: "P"
+  other:                # warm grey, L* 57.8
+    color: "#98887B"
+    shades: ["#98887B", "#776A60", "#524942"]
+    dash: "6 3"
+    initial: "o"

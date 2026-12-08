@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>mean or sum over an axis</title>
+  <rect x="2.25" y="2.25" width="3" height="18"/>
+  <line x1="2.25" y1="8.25" x2="5.25" y2="8.25"/>
+  <line x1="2.25" y1="14.25" x2="5.25" y2="14.25"/>
+  <line x1="8.25" y1="11.25" x2="14.25" y2="11.25"/>
+  <polyline points="9.75,6.75 14.25,11.25 9.75,15.75"/>
+  <rect x="17.25" y="8.25" width="4.5" height="6"/>
+</svg>

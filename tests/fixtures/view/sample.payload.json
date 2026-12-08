@@ -1,0 +1,1576 @@
+{
+ "payload_version": "0.2",
+ "generator": "okasa",
+ "kind": "flow",
+ "id": "sample",
+ "title": "Sample flow for the viewer",
+ "subtitle": "Hand-made. Covers every part of the payload.",
+ "mode": "inspect",
+ "schematic": true,
+ "caveats": [
+  "Synthetic sample. Not a real pipeline."
+ ],
+ "badges": [
+  {
+   "text": "synthetic run records",
+   "tone": "warn",
+   "title": "hand-made sample"
+  }
+ ],
+ "figure": {
+  "name": "lanes",
+  "light": "f1",
+  "dark": "f2",
+  "width": 240.0,
+  "height": 120.0
+ },
+ "figure_layout": "lanes",
+ "dims": [
+  {
+   "name": "region",
+   "size": 24378,
+   "role": "spatial",
+   "shade": 0,
+   "label": "impact region",
+   "symbol": "r",
+   "origin": "flow",
+   "chunks": null
+  },
+  {
+   "name": "year",
+   "size": null,
+   "role": "time",
+   "shade": 0,
+   "label": null,
+   "symbol": null,
+   "origin": "unknown",
+   "chunks": null
+  },
+  {
+   "name": "draw",
+   "size": 15,
+   "role": "ensemble",
+   "shade": 0,
+   "label": null,
+   "symbol": null,
+   "origin": "declared",
+   "chunks": 5
+  },
+  {
+   "name": "storm",
+   "size": 1000,
+   "role": "ensemble",
+   "shade": 1,
+   "label": null,
+   "symbol": null,
+   "origin": "flow",
+   "chunks": null
+  }
+ ],
+ "nodes": [
+  {
+   "id": "impacts",
+   "kind": "data",
+   "type": null,
+   "label": "Impacts",
+   "short": null,
+   "description": null,
+   "shape": "stack",
+   "glyph": {
+    "name": "tensor",
+    "light": "a1",
+    "dark": "a2",
+    "width": 64.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [
+    {
+     "key": "units",
+     "value": "deaths per 100,000",
+     "mono": false,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [
+    {
+     "text": "ZARR",
+     "tone": "info",
+     "title": "bound file format"
+    }
+   ],
+   "dims": [
+    {
+     "name": "region",
+     "size": 24378,
+     "role": "spatial",
+     "shade": 0,
+     "label": "impact region",
+     "symbol": "r",
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "year",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "draw",
+     "size": 15,
+     "role": "ensemble",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "declared",
+     "chunks": 5
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": "ok",
+   "parent": "prepare",
+   "groups": [
+    "prepare"
+   ],
+   "rank": 0,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "impacts",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Impacts",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "dims",
+     "title": "Dimensions",
+     "kind": "dims",
+     "rows": [],
+     "dims": [
+      {
+       "name": "region",
+       "size": 24378,
+       "role": "spatial",
+       "shade": 0,
+       "label": "impact region",
+       "symbol": "r",
+       "origin": "flow",
+       "chunks": null
+      },
+      {
+       "name": "year",
+       "size": null,
+       "role": "time",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "unknown",
+       "chunks": null
+      },
+      {
+       "name": "draw",
+       "size": 15,
+       "role": "ensemble",
+       "shade": 0,
+       "label": null,
+       "symbol": null,
+       "origin": "declared",
+       "chunks": 5
+      }
+     ],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "file",
+     "title": "File",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "format",
+       "value": "ZARR",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "path",
+       "value": "/data/impacts_synthetic.zarr",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "lazy",
+       "value": "yes, metadata only",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "checks",
+     "title": "Checks",
+     "kind": "checks",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [
+      {
+       "label": "dims match the spec",
+       "status": "ok",
+       "node": "impacts",
+       "detail": null
+      }
+     ],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "meta",
+     "title": "Attributes",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "synthetic",
+       "value": "true",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "owner",
+       "value": "<script>alert(1)</script>",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "mean",
+   "kind": "op",
+   "type": null,
+   "label": "Mean over draws",
+   "short": "mean",
+   "description": null,
+   "shape": "pill",
+   "glyph": null,
+   "block": null,
+   "symbol": "μ",
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 24378,
+     "role": "spatial",
+     "shade": 0,
+     "label": "impact region",
+     "symbol": "r",
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "year",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "region",
+     "size": 24378,
+     "role": "spatial",
+     "shade": 0,
+     "label": "impact region",
+     "symbol": "r",
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "year",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "draw",
+     "size": 15,
+     "role": "ensemble",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "declared",
+     "chunks": 5
+    }
+   ],
+   "changes": [
+    {
+     "dim": "draw",
+     "kind": "reduce",
+     "into": null,
+     "source": [],
+     "starts": false,
+     "ends": true
+    }
+   ],
+   "status": null,
+   "parent": "reduce",
+   "groups": [
+    "reduce",
+    "prepare"
+   ],
+   "rank": 1,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "mean",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Mean over draws",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "transform",
+     "title": "Transform",
+     "kind": "changes",
+     "rows": [],
+     "dims": [],
+     "changes": [
+      {
+       "dim": "draw",
+       "kind": "reduce",
+       "into": null,
+       "source": [],
+       "starts": false,
+       "ends": true
+      }
+     ],
+     "checks": [],
+     "text": null,
+     "art": {
+      "name": "lanes",
+      "light": "s1",
+      "dark": "s1",
+      "width": 120.0,
+      "height": 40.0
+     }
+    },
+    {
+     "id": "formula",
+     "title": "Formula",
+     "kind": "text",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "y[r, t] = mean over d of x[r, t, d]",
+     "art": null
+    },
+    {
+     "id": "code",
+     "title": "Implementation",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "path",
+       "value": "src/aggregate.py",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "call",
+       "value": "aggregate.mean",
+       "mono": true,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "lines",
+       "value": "10-42",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "median",
+   "kind": "op",
+   "type": null,
+   "label": "Median over draws",
+   "short": "median",
+   "description": null,
+   "shape": "pill",
+   "glyph": null,
+   "block": null,
+   "symbol": "Q",
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 24378,
+     "role": "spatial",
+     "shade": 0,
+     "label": "impact region",
+     "symbol": "r",
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "year",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": [
+    {
+     "name": "region",
+     "size": 24378,
+     "role": "spatial",
+     "shade": 0,
+     "label": "impact region",
+     "symbol": "r",
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "year",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    },
+    {
+     "name": "draw",
+     "size": 15,
+     "role": "ensemble",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "declared",
+     "chunks": 5
+    }
+   ],
+   "changes": [
+    {
+     "dim": "draw",
+     "kind": "reduce",
+     "into": null,
+     "source": [],
+     "starts": false,
+     "ends": true
+    }
+   ],
+   "status": null,
+   "parent": "reduce",
+   "groups": [
+    "reduce",
+    "prepare"
+   ],
+   "rank": 1,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "median",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Median over draws",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "result",
+   "kind": "data",
+   "type": null,
+   "label": "Regional result",
+   "short": null,
+   "description": null,
+   "shape": "card",
+   "glyph": {
+    "name": "tensor",
+    "light": "a1",
+    "dark": "a2",
+    "width": 64.0,
+    "height": 48.0
+   },
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": [
+    {
+     "name": "region",
+     "size": 24378,
+     "role": "spatial",
+     "shade": 0,
+     "label": "impact region",
+     "symbol": "r",
+     "origin": "flow",
+     "chunks": null
+    },
+    {
+     "name": "year",
+     "size": null,
+     "role": "time",
+     "shade": 0,
+     "label": null,
+     "symbol": null,
+     "origin": "unknown",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 2,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "result",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Regional result",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "kind": "op",
+   "type": "slurm-array",
+   "label": "Run the surge model",
+   "short": null,
+   "description": null,
+   "shape": "stack",
+   "glyph": null,
+   "block": null,
+   "symbol": "▶",
+   "face": [
+    {
+     "key": "image",
+     "value": "solver.sif",
+     "mono": true,
+     "copyable": false,
+     "tone": null
+    }
+   ],
+   "badges": [
+    {
+     "text": "array 0-999 %50",
+     "tone": "info",
+     "title": null
+    },
+    {
+     "text": "8 cpu · 16G · 02:00:00",
+     "tone": "neutral",
+     "title": null
+    }
+   ],
+   "dims": [
+    {
+     "name": "storm",
+     "size": 1000,
+     "role": "ensemble",
+     "shade": 1,
+     "label": null,
+     "symbol": null,
+     "origin": "flow",
+     "chunks": null
+    }
+   ],
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 3,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "op",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "run",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Run the surge model",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "exec",
+     "title": "Execution",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "engine",
+       "value": "slurm",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "array",
+       "value": "0-999 %50",
+       "mono": true,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "cpus per task",
+       "value": "8",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "memory",
+       "value": "16G",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "time",
+       "value": "02:00:00",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "container",
+       "value": "solver.sif",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    },
+    {
+     "id": "script",
+     "title": "Submit line",
+     "kind": "code",
+     "rows": [],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": "sbatch --array=0-999%50 --cpus-per-task=8 --mem=16G --time=02:00:00 run_storm.sh",
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "scratch",
+   "kind": "data",
+   "type": "storage",
+   "label": "Scratch",
+   "short": null,
+   "description": null,
+   "shape": "cylinder",
+   "glyph": null,
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [
+    {
+     "text": "scratch",
+     "tone": "warn",
+     "title": "not backed up"
+    }
+   ],
+   "dims": null,
+   "input_dims": null,
+   "changes": [],
+   "status": null,
+   "parent": null,
+   "groups": [],
+   "rank": 4,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "data",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "scratch",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "Scratch",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "external",
+   "kind": "external",
+   "type": null,
+   "label": "impact-calculations",
+   "short": null,
+   "description": "Code outside this repository. Its inside is not shown.",
+   "shape": "document",
+   "glyph": null,
+   "block": null,
+   "symbol": null,
+   "face": [],
+   "badges": [],
+   "dims": null,
+   "input_dims": null,
+   "changes": [],
+   "status": "warn",
+   "parent": null,
+   "groups": [],
+   "rank": 5,
+   "variant": null,
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "external",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "external",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      },
+      {
+       "key": "label",
+       "value": "impact-calculations",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "key": "impacts->mean",
+   "source": "impacts",
+   "target": "mean",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region",
+    "year",
+    "draw"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": []
+  },
+  {
+   "key": "impacts->median",
+   "source": "impacts",
+   "target": "median",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region",
+    "year",
+    "draw"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": []
+  },
+  {
+   "key": "mean->result",
+   "source": "mean",
+   "target": "result",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region",
+    "year"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": []
+  },
+  {
+   "key": "median->result",
+   "source": "median",
+   "target": "result",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region",
+    "year"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": []
+  },
+  {
+   "key": "result->run",
+   "source": "result",
+   "target": "run",
+   "kind": "data",
+   "port": "forcing",
+   "label": "forcing",
+   "dims": [
+    "region",
+    "year"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": []
+  },
+  {
+   "key": "run->scratch",
+   "source": "run",
+   "target": "scratch",
+   "kind": "data",
+   "port": null,
+   "label": null,
+   "dims": [
+    "region",
+    "year"
+   ],
+   "dependency": null,
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": []
+  },
+  {
+   "key": "scratch->external",
+   "source": "scratch",
+   "target": "external",
+   "kind": "reference",
+   "port": null,
+   "label": null,
+   "dims": [],
+   "dependency": null,
+   "line": "dotted",
+   "tone": null,
+   "variant": null,
+   "sections": []
+  },
+  {
+   "key": "mean->run",
+   "source": "mean",
+   "target": "run",
+   "kind": "control",
+   "port": null,
+   "label": "afterok",
+   "dims": [],
+   "dependency": "afterok",
+   "line": "solid",
+   "tone": null,
+   "variant": null,
+   "sections": []
+  },
+  {
+   "key": "median->run",
+   "source": "median",
+   "target": "run",
+   "kind": "control",
+   "port": null,
+   "label": "afternotok",
+   "dims": [],
+   "dependency": "afternotok",
+   "line": "double",
+   "tone": "fail",
+   "variant": null,
+   "sections": []
+  }
+ ],
+ "groups": [
+  {
+   "id": "prepare",
+   "kind": "stage",
+   "label": "Prepare",
+   "sublabel": "stage 1",
+   "tag": "A",
+   "members": [
+    "impacts",
+    "reduce"
+   ],
+   "parent": null,
+   "default": null,
+   "collapsed": false,
+   "summary": {
+    "nodes": 3,
+    "dims": [
+     {
+      "name": "region",
+      "size": 24378,
+      "role": "spatial",
+      "shade": 0,
+      "label": "impact region",
+      "symbol": "r",
+      "origin": "flow",
+      "chunks": null
+     },
+     {
+      "name": "year",
+      "size": null,
+      "role": "time",
+      "shade": 0,
+      "label": null,
+      "symbol": null,
+      "origin": "unknown",
+      "chunks": null
+     },
+     {
+      "name": "draw",
+      "size": 15,
+      "role": "ensemble",
+      "shade": 0,
+      "label": null,
+      "symbol": null,
+      "origin": "declared",
+      "chunks": 5
+     }
+    ],
+    "status": "ok"
+   },
+   "badges": [],
+   "sections": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "kind": "rows",
+     "rows": [
+      {
+       "key": "kind",
+       "value": "stage",
+       "mono": false,
+       "copyable": false,
+       "tone": null
+      },
+      {
+       "key": "id",
+       "value": "prepare",
+       "mono": true,
+       "copyable": true,
+       "tone": null
+      }
+     ],
+     "dims": [],
+     "changes": [],
+     "checks": [],
+     "text": null,
+     "art": null
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "kind": "one_of",
+   "label": "Reduction",
+   "sublabel": null,
+   "tag": null,
+   "members": [
+    "mean",
+    "median"
+   ],
+   "parent": "prepare",
+   "default": "mean",
+   "collapsed": true,
+   "summary": {
+    "nodes": 2,
+    "dims": [
+     {
+      "name": "region",
+      "size": 24378,
+      "role": "spatial",
+      "shade": 0,
+      "label": "impact region",
+      "symbol": "r",
+      "origin": "flow",
+      "chunks": null
+     },
+     {
+      "name": "year",
+      "size": null,
+      "role": "time",
+      "shade": 0,
+      "label": null,
+      "symbol": null,
+      "origin": "unknown",
+      "chunks": null
+     },
+     {
+      "name": "draw",
+      "size": 15,
+      "role": "ensemble",
+      "shade": 0,
+      "label": null,
+      "symbol": null,
+      "origin": "declared",
+      "chunks": 5
+     }
+    ],
+    "status": null
+   },
+   "badges": [],
+   "sections": []
+  }
+ ],
+ "checks": [
+  {
+   "label": "dims match the spec",
+   "status": "ok",
+   "node": "impacts",
+   "detail": null
+  }
+ ],
+ "node_types": [
+  {
+   "name": "slurm-array",
+   "label": "Slurm array job",
+   "shape": "stack",
+   "description": "One task per array index."
+  },
+  {
+   "name": "storage",
+   "label": "Storage",
+   "shape": "cylinder",
+   "description": null
+  }
+ ],
+ "sections": [
+  {
+   "id": "provenance",
+   "title": "Provenance",
+   "kind": "rows",
+   "rows": [
+    {
+     "key": "repository",
+     "value": "example/repo",
+     "mono": true,
+     "copyable": true,
+     "tone": null
+    },
+    {
+     "key": "commit",
+     "value": "0000000",
+     "mono": true,
+     "copyable": true,
+     "tone": null
+    }
+   ],
+   "dims": [],
+   "changes": [],
+   "checks": [],
+   "text": null,
+   "art": null
+  },
+  {
+   "id": "notes",
+   "title": "Notes",
+   "kind": "text",
+   "rows": [],
+   "dims": [],
+   "changes": [],
+   "checks": [],
+   "text": "This sample is not a real pipeline.",
+   "art": null
+  }
+ ],
+ "assets": {
+  "a1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 48\" width=\"64\" height=\"48\"><rect x=\"14\" y=\"6\" width=\"40\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\"/><rect x=\"9\" y=\"11\" width=\"40\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\"/><rect x=\"4\" y=\"16\" width=\"40\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#1F2D3D\"/></svg>",
+  "a2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 48\" width=\"64\" height=\"48\"><rect x=\"14\" y=\"6\" width=\"40\" height=\"30\" fill=\"#1B2430\" stroke=\"#E6EAEE\"/><rect x=\"9\" y=\"11\" width=\"40\" height=\"30\" fill=\"#1B2430\" stroke=\"#E6EAEE\"/><rect x=\"4\" y=\"16\" width=\"40\" height=\"30\" fill=\"#1B2430\" stroke=\"#E6EAEE\"/></svg>",
+  "s1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 40\" width=\"120\" height=\"40\"><line x1=\"4\" y1=\"10\" x2=\"116\" y2=\"10\" stroke=\"#037A8D\" stroke-width=\"3\"/><line x1=\"4\" y1=\"24\" x2=\"60\" y2=\"24\" stroke=\"#926119\" stroke-width=\"3\" stroke-dasharray=\"5 2 5 7\"/><circle cx=\"60\" cy=\"24\" r=\"3\" fill=\"#926119\"/></svg>",
+  "f1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 120\" width=\"240\" height=\"120\"><title>Static figure (sample)</title><rect x=\"8\" y=\"8\" width=\"224\" height=\"104\" fill=\"#F7F5F0\" stroke=\"#1F2D3D\"/><text x=\"20\" y=\"64\" font-size=\"14\" fill=\"#1F2D3D\">static figure, light</text></svg>",
+  "f2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 120\" width=\"240\" height=\"120\"><title>Static figure (sample)</title><rect x=\"8\" y=\"8\" width=\"224\" height=\"104\" fill=\"#151B23\" stroke=\"#E6EAEE\"/><text x=\"20\" y=\"64\" font-size=\"14\" fill=\"#E6EAEE\">static figure, dark</text></svg>"
+ },
+ "themes": {
+  "light": {
+   "colors": {
+    "canvas": "#F7F5F0",
+    "card": "#FFFFFF",
+    "ink": "#1F2D3D",
+    "muted": "#55636F",
+    "hair": "#D3D8DE",
+    "faint": "#EEF0F2",
+    "grid": "#C9D2DB",
+    "edge": "#7C8894",
+    "select": "#1F2D3D",
+    "code_bg": "#1F2D3D",
+    "code_ink": "#FFFFFF"
+   },
+   "status": {
+    "ok": "#3B7A1E",
+    "warn": "#B04E00",
+    "fail": "#B3303F",
+    "unknown": "#55636F"
+   },
+   "fonts": {
+    "sans": "Inter, 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "serif": "'STIX Two Text', 'Source Serif 4', Georgia, 'Times New Roman', serif",
+    "mono": "'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+   },
+   "roles": {
+    "spatial": {
+     "color": "#037A8D",
+     "shades": [
+      "#037A8D",
+      "#4796A8",
+      "#80BDCC"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#043B58",
+     "shades": [
+      "#043B58",
+      "#3D607C",
+      "#69859E"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#404548",
+     "shades": [
+      "#404548",
+      "#666B6E",
+      "#8D9194"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#926119",
+     "shades": [
+      "#926119",
+      "#B48242",
+      "#DAAB75"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#492974",
+     "shades": [
+      "#492974",
+      "#715098",
+      "#9678B6"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#A5407C",
+     "shades": [
+      "#A5407C",
+      "#CA6DA1",
+      "#EC9BC7"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#2B663D",
+     "shades": [
+      "#2B663D",
+      "#598E66",
+      "#88B491"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#7E3F17",
+     "shades": [
+      "#7E3F17",
+      "#A86842",
+      "#CC9170"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#716C65",
+     "shades": [
+      "#716C65",
+      "#8F8A84",
+      "#B7B2AD"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  },
+  "dark": {
+   "colors": {
+    "canvas": "#0F1A24",
+    "card": "#16242F",
+    "ink": "#E8EDF2",
+    "muted": "#8D9BA8",
+    "hair": "#2C3E4D",
+    "faint": "#1B2A36",
+    "grid": "#33475A",
+    "edge": "#8FA0B0",
+    "select": "#FFFFFF",
+    "code_bg": "#E8EDF2",
+    "code_ink": "#0F1A24"
+   },
+   "status": {
+    "ok": "#9CCB5E",
+    "warn": "#E8C15A",
+    "fail": "#EF6B6B",
+    "unknown": "#8D9BA8"
+   },
+   "fonts": {
+    "sans": "Inter, 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "serif": "'STIX Two Text', 'Source Serif 4', Georgia, 'Times New Roman', serif",
+    "mono": "'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+   },
+   "roles": {
+    "spatial": {
+     "color": "#02A5B6",
+     "shades": [
+      "#02A5B6",
+      "#037885",
+      "#02515A"
+     ],
+     "dash": "",
+     "initial": "S"
+    },
+    "target": {
+     "color": "#CED9FF",
+     "shades": [
+      "#CED9FF",
+      "#A3ADCE",
+      "#7E86A0"
+     ],
+     "dash": "18 6",
+     "initial": "A"
+    },
+    "time": {
+     "color": "#B8BDBF",
+     "shades": [
+      "#B8BDBF",
+      "#8E9294",
+      "#686C6D"
+     ],
+     "dash": "2 3",
+     "initial": "T"
+    },
+    "ensemble": {
+     "color": "#B58338",
+     "shades": [
+      "#B58338",
+      "#8E6422",
+      "#62420D"
+     ],
+     "dash": "5 2 5 7",
+     "initial": "E"
+    },
+    "scenario": {
+     "color": "#D8B1FE",
+     "shades": [
+      "#D8B1FE",
+      "#A988CA",
+      "#7F6599"
+     ],
+     "dash": "10 3 2 3",
+     "initial": "C"
+    },
+    "statistic": {
+     "color": "#D067A3",
+     "shades": [
+      "#D067A3",
+      "#A74C81",
+      "#752E58"
+     ],
+     "dash": "2 7",
+     "initial": "Q"
+    },
+    "category": {
+     "color": "#80B687",
+     "shades": [
+      "#80B687",
+      "#5C8A62",
+      "#3E6343"
+     ],
+     "dash": "16 4 4 4",
+     "initial": "K"
+    },
+    "physical": {
+     "color": "#F39C67",
+     "shades": [
+      "#F39C67",
+      "#BE7547",
+      "#8C532F"
+     ],
+     "dash": "10 3 2 3 2 3",
+     "initial": "P"
+    },
+    "other": {
+     "color": "#8F8B82",
+     "shades": [
+      "#8F8B82",
+      "#6F6C64",
+      "#4B4842"
+     ],
+     "dash": "6 3",
+     "initial": "o"
+    }
+   },
+   "min_size": 11.0
+  }
+ },
+ "options": {
+  "direction": "LR",
+  "face_style": "card",
+  "theme": "light",
+  "minimap": true,
+  "inspector": true
+ },
+ "state": {
+  "collapsed": [
+   "reduce"
+  ],
+  "selected": null,
+  "viewport": null,
+  "direction": null,
+  "face_style": null,
+  "theme": null,
+  "trace": null
+ }
+}

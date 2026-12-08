@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>time window</title>
+  <line x1="2.25" y1="18.75" x2="21.75" y2="18.75"/>
+  <path d="M6.75 8.25V14.25M17.25 8.25V14.25M6.75 11.25H17.25"/>
+</svg>
